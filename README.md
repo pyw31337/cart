@@ -34,7 +34,7 @@ functions/            Cloudflare Pages Functions
   _lib/access.js      JWKS 검증 (헤더 신뢰 없음)
   api/private/*.js    summary·orders·ledger·rebuy·compare (D1, compare는 읽기 전용)
   media/[[path]].js   R2 `letscart-media` 이미지 서빙 (immutable)
-  thumbs/[[path]].js  R2 `letsbuy-thumbs` 사진 서빙 (/thumbs/t/<hash>.webp, /thumbs/has?h=…)
+  thumbs/[[path]].js  R2 `letscart-media` 사진 서빙 (/thumbs/t/<hash>.webp, /thumbs/has?h=…) — PUT 은 Access JWT 또는 X-Thumb-Key 필요
 tracker/              기존 4개 플랫폼 가격 트래커 (data.json 은 루트에 유지)
 ```
 
@@ -72,7 +72,7 @@ tracker/              기존 4개 플랫폼 가격 트래커 (data.json 은 루�
 
 - 공개 저장소에는 **개인 지출·주문·가계부 행을 절대 넣지 않습니다.** `letscart.db`, `ledger_*`, `orders`, `order_items`, `rebuy_alerts`는 Git에 없습니다.
 - 개인 데이터는 Cloudflare D1 `letscart`에만 있고, `/api/private/*`는 `functions/_lib/access.js`가 Access JWT의 서명·aud·exp·iss를 Workers 안에서 직접 검증한 뒤에만 응답합니다.
-- 공개 경로(`/`, `/assets/*`, `/data/*`, `/tracker/*`, `/media/*`, `/local/*`)는 인증 없이 열립니다.
+- 공개 경로(`/`, `/assets/*`, `/data/*`, `/tracker/*`, `/media/*`, `/local/*`)는 인증 없이 열립니다. `/thumbs` 는 읽기만 공개이고 업로드(PUT)는 Access JWT 또는 `X-Thumb-Key` 가 있어야 합니다.
 - `/local/`은 서버를 쓰지 않습니다. 확장이 수집한 주문·메일은 `chrome.storage.local`에만 남고, 페이지는 `localStorage`만 씁니다. 공개 카탈로그(`data/catalog.json`) 조회는 공개 상품 정보만 읽습니다.
 
 ## 라이벌 데이터 (`data/rivals.json`)
@@ -94,9 +94,21 @@ python3 rivals.py --assemble                    # groups.json 으로 rivals.json
 ## 데이터 갱신
 
 ```bash
-python3 letscart/src/export_web.py     # catalog.json + d1/*.json 재생성
-python3 letscart/src/d1_seed.py        # D1 적재 (CF_API_TOKEN 필요)
+python3 letscart/src/export_web.py          # catalog.json + d1/*.json 재생성
+python3 letscart/src/d1_export_canon.py     # 카탈로그는 그대로, d1/*.json 만 정본 letscart.db 기준 재생성
+python3 letscart/src/d1_backup.py           # (재적재 전) 원격 D1 전체 행 백업
+python3 letscart/src/d1_seed.py             # D1 적재 (CF_D1_TOKEN 또는 /workspace/.cf_d1_token)
 ```
+
+### 원격 D1 정합과 드리프트 감시 (Phase 0 · 2026-11-30)
+
+- 정본 `letscart.db` 기준으로 원격 D1을 다시 적재했습니다: orders 3,183 · order_items 4,148 · products 305 ·
+  danawa_specs 270 · media_assets 321 · product_media 296 · rebuy_signals 128 · markets 29 · market_collection_status 22(스키마 PK 로 24→22) ·
+  ledger_shopping/ledger_matches 2,470 · rebuy_alerts 128. 13개 테이블 전부 정본과 일치합니다(합계 13,883행).
+- 기준선은 `data/d1_baseline.json` 입니다. 재적재 직후에만 `python3 scripts/check_d1_drift.py --write-baseline` 로 재고정합니다.
+- 감시: `python3 scripts/check_d1_drift.py` — 기준선 대비 행이 줄면(데이터 소실) 또는 5% 넘게 늘면 `exit 1`(drift),
+  같으면 `0`, 관측 실패면 `2`. 표·JSON(`--json`) 두 형태로 보고합니다.
+- D1 운영용 테이블 `app_setting`(비밀값·상한), `thumb_upload_day`(업로드 카운터)는 드리프트 감시 대상이 아닙니다.
 
 - 카탈로그: 다나와 매칭 80종 + 반복구매 54개 상품군 + 기존 추적 39종 (총 259개 상품)
 - 이미지: 168장 WebP(2.86MB) → R2 `letscart-media`, 키 `products/{sha[:2]}/{sha16}.webp`
@@ -109,3 +121,11 @@ python3 letscart/src/d1_seed.py        # D1 적재 (CF_API_TOKEN 필요)
 - `/my/` 재구매 카드·주문 상세, `/local/` 품목, 공개 카탈로그가 `assets/thumbs.js`를 사용합니다.
 - Pages 엔드포인트를 통해 통일 서빙됩니다: `/thumbs/t/<32hex>.webp`, `/thumbs/has?h=a,b,c`, `PUT /thumbs/t/<32hex>.webp`.
 - Pages 프로젝트의 `MEDIA_BUCKET` 바인딩(`letscart-media`)을 통해 R2 `thumbs/` 경로에서 직접 읽고 씁니다.
+- **업로드(PUT)는 잠금 상태입니다(2026-11-30 Phase 0).** 자격 증명이 없으면 `403`:
+  - `Cf-Access-Jwt-Assertion` 헤더의 Access JWT(`/my`와 같은 서명 검증) 또는
+  - `X-Thumb-Key: <키>` 헤더 — 서버 비밀값과 일치해야 함. 비밀값은 Pages 환경변수 `THUMBS_PUT_KEY`,
+    없으면 D1 `app_setting`의 `thumbs_put_key`에서 읽습니다(공개 저장소에 두지 않음).
+  - 하루 업로드 상한: D1 `app_setting.thumbs_put_daily_cap`(기본 200) — 넘으면 `429`. 카운터는 `thumb_upload_day`.
+  - 키를 하나도 설정하지 않으면 업로드는 닫힌 상태(`403 lock_unconfigured`)로 남습니다.
+  - 확장에서 공유 썸네일 업로드를 쓰려면 `chrome.storage.local` 설정에 `thumbKey`를 넣습니다:
+    `{ settings: { shareThumbs: true, thumbKey: '<키>' } }` (`extension/background.js`가 `X-Thumb-Key`로 보냄).

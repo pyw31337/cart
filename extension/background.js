@@ -98,7 +98,7 @@ chrome.runtime.onMessage.addListener((m, _s, reply) => {
     chrome.storage.local.get(['orders', 'mails', 'pricedAt', 'collectProgress', 'settings'], d => reply({ ready: true, storage: true, orders: (d.orders || []).length, mails: (d.mails || []).length, pricedAt: d.pricedAt || null, collectProgress: d.collectProgress || null, settings: d.settings || { shareThumbs: false }, version: chrome.runtime.getManifest().version }));
     return true;
   }
-  if (m.type === 'settings') { chrome.storage.local.set({ settings: { shareThumbs: !!m.settings?.shareThumbs } }).then(() => reply({ ok: true })); return true; }
+  if (m.type === 'settings') { chrome.storage.local.set({ settings: { shareThumbs: !!m.settings?.shareThumbs, thumbKey: String(m.settings?.thumbKey || '').trim() } }).then(() => reply({ ok: true })); return true; }
   if (m.type === 'cancelCollect') { cancelCollections().then(() => reply({ ok: true })); return true; }
 });
 
@@ -449,7 +449,7 @@ async function fillImages(force) {
       }
       if (blob) {
         thumbs[key] = { d: await b64(blob), from }; batchGot++; job.found++;
-        if (st.settings?.shareThumbs && hash) fetch(LetsBuy.THUMBS + '/t/' + hash + '.webp', { method: 'PUT', headers: { 'Content-Type': 'image/webp' }, body: blob }).catch(() => {});
+        if (st.settings?.shareThumbs && hash) fetch(LetsBuy.THUMBS + '/t/' + hash + '.webp', { method: 'PUT', headers: { 'Content-Type': 'image/webp', ...(st.settings?.thumbKey ? { 'X-Thumb-Key': st.settings.thumbKey } : {}) }, body: blob }).catch(() => {});
       } else { miss[key] = today; reasons[key] = { at: today, reason: sourceReason }; }
     };
     const worker = async () => {

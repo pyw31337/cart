@@ -10,6 +10,15 @@ const MARKETS = {
   auction: ['옥션', '#E5261F'], wemakeprice: ['위메프', '#8E2DE2'], tmon: ['티몬', '#FF5A5F'],
   interpark: ['인터파크', '#1D7FE0'], emart: ['이마트몰', '#FFB81C'], homeplus: ['홈플러스', '#E60012'],
   lotte_hs: ['롯데홈쇼핑', '#D6001C'], malltail: ['몰테일', '#0F4C81'],
+  // 2026-11-30 Phase 0 재적재로 원격에 다시 들어온 마켓 코드 — 이름표가 없으면 /my 에 코드가 그대로 보인다
+  payco: ['PAYCO', '#FA2828'], naverpay: ['네이버페이', '#03C75A'], naverstore: ['네이버스토어', '#03C75A'],
+  megamart: ['메가마트', '#00A651'], baemin: ['배달의민족', '#2AC1BC'], lottecinema: ['롯데시네마', '#E60013'],
+  yanolja: ['야놀자', '#FF7A00'], camfit: ['캠핏', '#8B95A1'], catchtable: ['캐치테이블', '#8B95A1'],
+  yeogi: ['여기어때', '#8B95A1'], hotels: ['호텔스닷컴', '#8B95A1'], agoda: ['아고다', '#8B95A1'],
+  klook: ['클룩', '#FF5722'], ticketsuda: ['티켓수다', '#8E44AD'], cafe24: ['카페24', '#2B6CB0'],
+  rethinkmall: ['리씽크몰', '#2F4F4F'], nhnlink: ['NHN링크', '#1B6FE0'], yes24: ['예스24', '#E8452C'],
+  netflix: ['넷플릭스', '#E50914'], meta: ['메타(광고)', '#1877F2'], card: ['카드 결제', '#4E5968'],
+  other: ['기타', '#8B95A1'],
 };
 
 export async function onRequestGet(context) {

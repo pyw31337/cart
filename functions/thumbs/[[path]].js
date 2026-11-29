@@ -1,20 +1,95 @@
 // functions/thumbs/[[path]].js — 렛츠카트 썸네일 캐시 서빙 (R2 letscart-media / thumbs/ 경로)
-//   /thumbs/t/<32hex>.webp     → 사진
-//   /thumbs/has?h=aaa,bbb      → 존재 여부 일괄 확인(최대 300개)
-//   PUT /thumbs/t/<32hex>.webp → 사진 업로드 (공유 썸네일 캐시)
+//   GET  /thumbs/t/<32hex>.webp  → 사진 (공개)
+//   GET  /thumbs/has?h=aaa,bbb   → 존재 여부 일괄 확인(최대 300개, 공개)
+//   PUT  /thumbs/t/<32hex>.webp  → 사진 업로드 (공유 썸네일 캐시) — 잠금
+//
+// 업로드 잠금 (2026-11-30, Phase 0):
+//   자격 증명이 없으면 403. 두 가지 중 하나면 통과한다.
+//     1) Cloudflare Access JWT (Cf-Access-Jwt-Assertion) — /my 와 같은 신원 검증
+//     2) 공유 키 헤더 `X-Thumb-Key` — 서버 비밀값(env.THUMBS_PUT_KEY 또는 D1 app_setting)과 일치
+//   비밀값이 하나도 설정되지 않았으면 업로드는 닫힌 상태(403 lock_unconfigured)로 둔다.
+//   하루 업로드 상한(D1 app_setting `thumbs_put_daily_cap`, 기본 200) 을 넘으면 429.
+import { requireAccess } from '../_lib/access.js';
+
 const KEY = /^[0-9a-f]{32}\.webp$/;
 const MAX_SIZE = 60 * 1024;
+const DEFAULT_DAILY_CAP = 200;
 const CORS = {
   'Access-Control-Allow-Origin': '*',
   'Access-Control-Allow-Methods': 'GET,HEAD,PUT,OPTIONS',
-  'Access-Control-Allow-Headers': 'Content-Type',
+  'Access-Control-Allow-Headers': 'Content-Type, X-Thumb-Key',
 };
 
-function json(obj, status) {
+function json(obj, status, extraHeaders) {
   return new Response(JSON.stringify(obj), {
     status: status || 200,
-    headers: { 'Content-Type': 'application/json', 'Cache-Control': 'public, max-age=300', ...CORS },
+    headers: {
+      'Content-Type': 'application/json',
+      'Cache-Control': status && status >= 400 ? 'no-store' : 'public, max-age=300',
+      ...CORS,
+      ...(extraHeaders || {}),
+    },
   });
+}
+
+/** 길이가 같은 두 문자열을 시간 차이 없이 비교한다. */
+function sameSecret(a, b) {
+  if (typeof a !== 'string' || typeof b !== 'string' || !a || !b) return false;
+  if (a.length !== b.length) return false;
+  let diff = 0;
+  for (let i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  return diff === 0;
+}
+
+async function setting(db, name) {
+  if (!db) return null;
+  try {
+    const row = await db.prepare('SELECT value FROM app_setting WHERE key = ?').bind(name).first();
+    return row && row.value != null ? String(row.value) : null;
+  } catch (e) {
+    return null; // app_setting 이 아직 없으면 설정 없음으로 본다
+  }
+}
+
+/** 업로드 자격 확인. 통과하면 { ok:true, via } 아니면 { ok:false, status, why }. */
+async function authorisePut(context) {
+  const { request, env } = context;
+  const db = env.DB;
+
+  // 1) Access JWT — /my·/api/private 와 동일한 검증(서명·aud·exp·iss)
+  if (request.headers.get('Cf-Access-Jwt-Assertion')) {
+    try {
+      const id = await requireAccess(request, env);
+      return { ok: true, via: 'access-jwt', email: id.email };
+    } catch (e) {
+      // 서명이 틀린 JWT 로 통과시키지 않는다 — 아래 공유 키로만 다시 본다
+    }
+  }
+
+  // 2) 공유 키 — 서버에 설정된 값과 일치해야 한다
+  const expected = (env.THUMBS_PUT_KEY || '').trim() || (await setting(db, 'thumbs_put_key')) || '';
+  if (!expected) return { ok: false, status: 403, why: 'lock_unconfigured' };
+  const given = (request.headers.get('X-Thumb-Key') || '').trim();
+  if (given && given.length <= 200 && sameSecret(given, expected.trim())) return { ok: true, via: 'thumb-key' };
+  return { ok: false, status: 403, why: 'need_credential' };
+}
+
+/** 하루 업로드 상한 확인 + 카운트. DB 가 없으면 상한 없이 통과(자격은 이미 확인됨). */
+async function takeDailySlot(env) {
+  const db = env.DB;
+  if (!db) return { ok: true, counted: false };
+  const day = new Date().toISOString().slice(0, 10);
+  const cap = Number(await setting(db, 'thumbs_put_daily_cap')) || DEFAULT_DAILY_CAP;
+  try {
+    const row = await db.prepare('SELECT n FROM thumb_upload_day WHERE day = ?').bind(day).first();
+    const used = row ? Number(row.n) || 0 : 0;
+    if (used >= cap) return { ok: false, used, cap };
+    await db.prepare('INSERT INTO thumb_upload_day (day, n) VALUES (?, 1) ON CONFLICT(day) DO UPDATE SET n = n + 1')
+      .bind(day).run();
+    return { ok: true, used: used + 1, cap, counted: true };
+  } catch (e) {
+    return { ok: true, counted: false, error: 'counter_unavailable' };
+  }
 }
 
 export async function onRequest(context) {
@@ -48,8 +123,12 @@ export async function onRequest(context) {
   const m = path.match(/^t\/([0-9a-f]{32})\.webp$/);
   if (!m) return new Response('Not found', { status: 404, headers: CORS });
 
-  // PUT: 썸네일 업로드 (공유 캐시)
+  // PUT: 썸네일 업로드 (공유 캐시) — 자격 증명 필수
   if (request.method === 'PUT') {
+    const auth = await authorisePut(context);
+    if (!auth.ok) {
+      return json({ ok: false, why: auth.why }, auth.status, { 'WWW-Authenticate': 'Cloudflare-Access' });
+    }
     if (!bucket) return json({ ok: false, why: 'no_bucket' }, 503);
     const cType = request.headers.get('Content-Type') || '';
     if (cType !== 'image/webp') return json({ ok: false, why: 'type' }, 415);
@@ -61,10 +140,12 @@ export async function onRequest(context) {
     if (tag(0) !== 'RIFF' || tag(8) !== 'WEBP') return json({ ok: false, why: 'notwebp' }, 415);
     const key = 'thumbs/' + m[1] + '.webp';
     if ((await bucket.head(key)) || (await bucket.head(m[1] + '.webp'))) {
-      return json({ ok: true, exists: true });
+      return json({ ok: true, exists: true, via: auth.via });
     }
+    const slot = await takeDailySlot(env);
+    if (!slot.ok) return json({ ok: false, why: 'daily_cap', used: slot.used, cap: slot.cap }, 429);
     await bucket.put(key, b, { httpMetadata: { contentType: 'image/webp' } });
-    return json({ ok: true }, 201);
+    return json({ ok: true, via: auth.via }, 201);
   }
 
   if (request.method !== 'GET' && request.method !== 'HEAD') {
