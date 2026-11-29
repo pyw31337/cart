@@ -179,3 +179,23 @@ export async function stateDoc(env) {
 }
 
 export { SCHEMA, MAX_ROWS };
+
+/**
+ * purchase_id 목록의 라인을 청크로 나눠 읽는다.
+ * D1 은 한 쿼리에 묶을 수 있는 파라미터 수가 작아서(500개 IN 목록 → 500 오류),
+ * 90개씩 끊어 batch 로 보낸다.
+ */
+export async function fetchLines(db, ids, chunkSize = 90) {
+  const out = [];
+  for (let i = 0; i < ids.length; i += chunkSize) {
+    const part = ids.slice(i, i + chunkSize);
+    const ph = part.map(() => '?').join(',');
+    const res = await db.prepare(
+      `SELECT line_id, purchase_id, product_id, product_raw, option_name, qty, paid_krw,
+              unit_price_krw, unit_json, item_status
+         FROM purchase_line WHERE purchase_id IN (${ph}) ORDER BY purchase_id, line_id`)
+      .bind(...part).all();
+    out.push(...(res.results || []));
+  }
+  return out;
+}

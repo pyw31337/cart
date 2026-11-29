@@ -13,7 +13,7 @@ import { requireAccess } from '../../../_lib/access.js';
 import { fail } from '../../../_lib/http.js';
 import {
   requireLinkAuth, stateDoc, linkJson, int, productRow, watchRow, priceRow,
-  redactPurchase, redactPurchaseLine, MAX_ROWS,
+  redactPurchase, redactPurchaseLine, fetchLines, MAX_ROWS,
 } from '../../../_lib/link.js';
 
 async function purchasesPage(db, limit) {
@@ -25,15 +25,7 @@ async function purchasesPage(db, limit) {
   return res.results || [];
 }
 
-async function linesFor(db, ids) {
-  if (!ids.length) return [];
-  const ph = ids.map(() => '?').join(',');
-  const res = await db.prepare(
-    `SELECT line_id, purchase_id, product_id, product_raw, option_name, qty, paid_krw,
-            unit_price_krw, unit_json, item_status
-       FROM purchase_line WHERE purchase_id IN (${ph}) ORDER BY purchase_id, line_id`).bind(...ids).all();
-  return res.results || [];
-}
+const linesFor = (db, ids) => fetchLines(db, ids);
 
 export async function onRequestGet(context) {
   const { request, env } = context;

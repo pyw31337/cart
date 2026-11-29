@@ -6,7 +6,7 @@ import { requireAccess } from '../../../_lib/access.js';
 import { fail, HttpError } from '../../../_lib/http.js';
 import {
   requireLinkAuth, stateDoc, linkJson, int, productRow, watchRow, priceRow,
-  redactPurchase, redactPurchaseLine, MAX_ROWS,
+  redactPurchase, redactPurchaseLine, fetchLines, MAX_ROWS,
 } from '../../../_lib/link.js';
 
 const SECTIONS = ['products', 'purchases', 'prices', 'watches'];
@@ -66,15 +66,7 @@ export async function onRequestGet(context) {
       total = (cnt.results && cnt.results[0]) ? Number(cnt.results[0].n) : null;
       const prow = res.results || [];
       const ids = prow.map((r) => r.purchase_id);
-      let lines = [];
-      if (ids.length) {
-        const ph = ids.map(() => '?').join(',');
-        const lr = await db.prepare(
-          `SELECT line_id, purchase_id, product_id, product_raw, option_name, qty, paid_krw,
-                  unit_price_krw, unit_json, item_status
-             FROM purchase_line WHERE purchase_id IN (${ph}) ORDER BY purchase_id, line_id`).bind(...ids).all();
-        lines = lr.results || [];
-      }
+      const lines = await fetchLines(db, ids);
       const byPurchase = {};
       lines.forEach((l) => { (byPurchase[l.purchase_id] = byPurchase[l.purchase_id] || []).push(redactPurchaseLine(l)); });
       for (const r of prow) {
