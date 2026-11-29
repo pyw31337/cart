@@ -78,7 +78,7 @@ async function authorisePut(context) {
 async function takeDailySlot(env) {
   const db = env.DB;
   if (!db) return { ok: true, counted: false };
-  const day = new Date().toISOString().slice(0, 10);
+  const day = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10); // KST 기준 하루
   const cap = Number(await setting(db, 'thumbs_put_daily_cap')) || DEFAULT_DAILY_CAP;
   try {
     const row = await db.prepare('SELECT n FROM thumb_upload_day WHERE day = ?').bind(day).first();
