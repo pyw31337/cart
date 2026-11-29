@@ -60,6 +60,10 @@ function fakeDB() {
     else if (/FROM purchase\b/.test(s)) rows = ORDERS;
     else if (/FROM watch/.test(s)) rows = [{ watch_id: 'gomgom-milk', product_id: 'p1', offer_id: 'coupang:i:1',
       target_krw: 3690, restock_only: 0, status: 'active', notify: 'pickle' }];
+    else if (/FROM rebuy_cycle/.test(s)) rows = [{ product_id: '서울우유-1급a우유', product_name: '서울우유 1급A우유',
+      buy_count: 39, purchase_days: 39, avg_cycle_days: 9.2, median_cycle_days: 8, first_bought: '2024-09-09',
+      last_bought: '2025-09-05', next_expected: '2025-09-13', avg_price_krw: 6900, min_price_krw: 5890,
+      max_price_krw: 7580 }];
     else if (/FROM price_observation/.test(s)) rows = [{ offer_id: 'coupang:i:1', product_id: 'p1', source: 'coupang',
       price_krw: 3690, unit_price_krw: 2050, in_stock: 1, observed_at: '2026-11-29' }];
     const o = { results: rows };
@@ -128,6 +132,12 @@ function fakeDB() {
   ok(['card', 'point', 'pay', 'bank', 'other'].includes(p0.method_kind), '결제수단은 종류만');
   ok(p0.lines.length === 1 && p0.lines[0].unit_json.base === 'ml', '라인 단위 규격 전달');
   ok(!('paid_total_krw' in p0.lines[0]) || p0.lines[0].paid_krw === 7580, '라인 금액 정수');
+  ok(cdoc.upserts.cycles.length === 1 && cdoc.upserts.cycles[0].median_cycle_days === 8,
+    '재구매 주기(단일 엔진) 섹션 전달');
+  r = await call(snapshot, 'https://letscart.pages.dev/api/link/v2/snapshot?section=cycles',
+    { Authorization: 'Bearer test-token-value' });
+  const cyc = await r.json();
+  ok(cyc.section === 'cycles' && cyc.rows[0].next_expected === '2025-09-13', 'cycles 스냅샷');
 
   // 5) snapshot 페이지
   r = await call(snapshot, 'https://letscart.pages.dev/api/link/v2/snapshot?section=purchases&limit=1',

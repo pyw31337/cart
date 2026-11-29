@@ -5,11 +5,11 @@
 import { requireAccess } from '../../../_lib/access.js';
 import { fail, HttpError } from '../../../_lib/http.js';
 import {
-  requireLinkAuth, stateDoc, linkJson, int, productRow, watchRow, priceRow,
+  requireLinkAuth, stateDoc, linkJson, int, productRow, watchRow, priceRow, cycleRow,
   redactPurchase, redactPurchaseLine, fetchLines, MAX_ROWS,
 } from '../../../_lib/link.js';
 
-const SECTIONS = ['products', 'purchases', 'prices', 'watches'];
+const SECTIONS = ['products', 'purchases', 'prices', 'watches', 'cycles'];
 
 export async function onRequestGet(context) {
   const { request, env } = context;
@@ -43,6 +43,17 @@ export async function onRequestGet(context) {
       ]);
       total = (cnt.results && cnt.results[0]) ? Number(cnt.results[0].n) : null;
       rows = (res.results || []).map(watchRow);
+    } else if (section === 'cycles') {
+      const [cnt, res] = await db.batch([
+        db.prepare('SELECT COUNT(*) AS n FROM rebuy_cycle'),
+        db.prepare(`SELECT product_id, product_name, buy_count, purchase_days, avg_cycle_days,
+                           median_cycle_days, first_bought, last_bought, next_expected,
+                           avg_price_krw, min_price_krw, max_price_krw
+                      FROM rebuy_cycle WHERE median_cycle_days IS NOT NULL
+                     ORDER BY next_expected, product_id LIMIT ? OFFSET ?`).bind(limit, offset),
+      ]);
+      total = (cnt.results && cnt.results[0]) ? Number(cnt.results[0].n) : null;
+      rows = (res.results || []).map(cycleRow);
     } else if (section === 'prices') {
       const [cnt, res] = await db.batch([
         db.prepare('SELECT COUNT(*) AS n FROM price_observation'),

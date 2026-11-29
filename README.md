@@ -140,8 +140,8 @@ python3 letscart/src/d1_seed.py             # D1 적재 (CF_D1_TOKEN 또는 /wor
 | 엔드포인트 | 하는 일 |
 |---|---|
 | `GET /api/link/v2/state` | `revision`·`generated_at`·`counts`·`ETag` — 이 1회로 "바뀌었나" 판단 |
-| `GET /api/link/v2/changes?since=N` | `since` 가 현재 revision 과 같으면 빈 응답, 다르면 전체 섹션 upserts(`full:true`) |
-| `GET /api/link/v2/snapshot?section=products\|purchases\|prices\|watches&offset=&limit=` | 섹션 전체 페이지(`next` 가 다음 offset) |
+| `GET /api/link/v2/changes?since=N` | `since` 가 현재 revision 과 같으면 빈 응답, 다르면 전체 섹션 upserts(`full:true`) — products·purchases·watches·observations·cycles |
+| `GET /api/link/v2/snapshot?section=products\|purchases\|prices\|watches\|cycles&offset=&limit=` | 섹션 전체 페이지(`next` 가 다음 offset) |
 
 **인증(둘 중 하나, 없으면 401)**
 

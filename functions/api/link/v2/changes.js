@@ -13,7 +13,7 @@ import { requireAccess } from '../../../_lib/access.js';
 import { fail } from '../../../_lib/http.js';
 import {
   requireLinkAuth, stateDoc, linkJson, int, productRow, watchRow, priceRow,
-  redactPurchase, redactPurchaseLine, fetchLines, MAX_ROWS,
+  redactPurchase, redactPurchaseLine, fetchLines, cycleRow, MAX_ROWS,
 } from '../../../_lib/link.js';
 
 async function purchasesPage(db, limit) {
@@ -39,12 +39,12 @@ export async function onRequestGet(context) {
 
     if (since === state.revision) {
       return linkJson({ schema: state.schema, revision: state.revision, full: false,
-                        upserts: { products: [], purchases: [], watches: [], observations: [] },
+                        upserts: { products: [], purchases: [], watches: [], observations: [], cycles: [] },
                         tombstones: [] }, { etag: state.etag });
     }
 
     const limit = int(u.searchParams.get('limit'), 1000, MAX_ROWS);
-    const [prod, purch, watch, obs] = await db.batch([
+    const [prod, purch, watch, obs, cyc] = await db.batch([
       db.prepare(`SELECT product_id, canonical_name, brand, category_path, unit_label, unit_qty, unit_base,
                          unit_json, visibility FROM products ORDER BY product_id LIMIT ?`).bind(limit),
       db.prepare(`SELECT purchase_id, market_code, ordered_at, paid_total_krw, line_count, status, source
@@ -54,6 +54,10 @@ export async function onRequestGet(context) {
         .bind(limit),
       db.prepare(`SELECT offer_id, product_id, source, price_krw, unit_price_krw, in_stock, observed_at
                     FROM price_observation ORDER BY observed_at DESC LIMIT ?`).bind(limit),
+      db.prepare(`SELECT product_id, product_name, buy_count, purchase_days, avg_cycle_days,
+                         median_cycle_days, first_bought, last_bought, next_expected,
+                         avg_price_krw, min_price_krw, max_price_krw
+                    FROM rebuy_cycle WHERE median_cycle_days IS NOT NULL LIMIT ?`).bind(limit),
     ]);
 
     const prow = purch.results || [];
@@ -79,6 +83,7 @@ export async function onRequestGet(context) {
         purchases,
         watches: (watch.results || []).map(watchRow),
         observations: (obs.results || []).map(priceRow),
+        cycles: (cyc.results || []).map(cycleRow),
       },
       tombstones: [],
     }, { etag: state.etag });

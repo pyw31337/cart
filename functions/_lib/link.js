@@ -165,6 +165,23 @@ export function priceRow(row) {
   };
 }
 
+export function cycleRow(row) {
+  return {
+    product_id: row.product_id,
+    name: row.product_name || null,
+    buy_count: row.buy_count === null || row.buy_count === undefined ? null : Number(row.buy_count),
+    purchase_days: row.purchase_days === null || row.purchase_days === undefined ? null : Number(row.purchase_days),
+    avg_cycle_days: row.avg_cycle_days === null || row.avg_cycle_days === undefined ? null : Number(row.avg_cycle_days),
+    median_cycle_days: row.median_cycle_days === null || row.median_cycle_days === undefined ? null : Number(row.median_cycle_days),
+    first_bought: row.first_bought || null,
+    last_bought: row.last_bought || null,
+    next_expected: row.next_expected || null,
+    avg_price_krw: row.avg_price_krw === null || row.avg_price_krw === undefined ? null : Number(row.avg_price_krw),
+    min_price_krw: row.min_price_krw === null || row.min_price_krw === undefined ? null : Number(row.min_price_krw),
+    max_price_krw: row.max_price_krw === null || row.max_price_krw === undefined ? null : Number(row.max_price_krw),
+  };
+}
+
 export async function stateDoc(env) {
   const row = await env.DB.prepare(
     'SELECT revision, generated_at, checksum, counts_json FROM link_state WHERE id = 1').first();
