@@ -45,7 +45,7 @@ export async function onRequestGet(context) {
       rows = (res.results || []).map(watchRow);
     } else if (section === 'cycles') {
       const [cnt, res] = await db.batch([
-        db.prepare('SELECT COUNT(*) AS n FROM rebuy_cycle'),
+        db.prepare('SELECT COUNT(*) AS n FROM rebuy_cycle WHERE median_cycle_days IS NOT NULL'),
         db.prepare(`SELECT product_id, product_name, buy_count, purchase_days, avg_cycle_days,
                            median_cycle_days, first_bought, last_bought, next_expected,
                            avg_price_krw, min_price_krw, max_price_krw
