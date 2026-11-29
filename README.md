@@ -152,6 +152,18 @@ python3 letscart/src/d1_seed.py             # D1 적재 (CF_D1_TOKEN 또는 /wor
 `purchase_uid = sha256(purchase_id + salt)[:12]` 뿐이고, 결제수단은 `method_kind`(card/point/pay/bank/other)만 나갑니다.
 `tests/linkv2.js` 가 응답 JSON 에 주문번호 문자열이 없는지 검사합니다.
 
+**경계(2026-11-30 적용)** — `/api/link/v2/*` 는 Cloudflare Access 앱 `letscart — link v2 (Access 서비스 토큰)`
+(`letscart.pages.dev` · path `api/link/v2`) 뒤에 있습니다. 정책은 **Service Auth 하나뿐**이라 서비스 토큰이 없는 요청은
+Access 가 302/403 으로 먼저 막고, 토큰을 통과해도 이 Worker 가 Bearer 를 다시 확인합니다. 호출자는 두 헤더를 모두 보냅니다.
+
+  `CF-Access-Client-Id: <id>.access` · `CF-Access-Client-Secret: cfast_…` · `Authorization: Bearer <LINK_V2_TOKEN>`
+
+토큰은 Cloudflare Zero Trust → Access → Service credentials(`limery-link-v2-20261130`, 2027-11-30 만료)에 있고,
+로컬 사본은 `/workspace/letscart/.cf_access_service_token.json`(600, git 제외), GitHub Actions 는
+`LETSCART_CF_ACCESS_CLIENT_ID`·`LETSCART_CF_ACCESS_CLIENT_SECRET`·`LETSCART_LINK_TOKEN` 시크릿을 씁니다.
+Pages 환경변수 `LINK_V2_TOKEN`·`LINK_UID_SALT` 도 설정했습니다(2026-11-30) — `LINK_UID_SALT` 가 고정이라
+토큰을 바꿔도 `purchase_uid` 가 흔들리지 않습니다(적용 시점에 한 번 새 염으로 재계산됨).
+
 **캐싱** — `ETag`(= link_state.checksum) + `Cache-Control: private, max-age=300, stale-while-revalidate=86400`.
 `/api/link/*` 는 미들웨어의 `no-store` 예외입니다(ETag 재사용이 계약의 일부).
 
