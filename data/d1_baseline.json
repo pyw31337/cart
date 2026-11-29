@@ -1,24 +1,36 @@
 {
- "updatedAt": "2026-11-30T05:39:00+0900",
+ "updatedAt": "2026-11-30T06:05:23+0900",
  "db": "letscart/f84b8de7-3592-48fd-9fe3-56b4b346370b",
  "counts": {
-  "markets": 29,
-  "products": 305,
+  "markets": 45,
+  "products": 1822,
   "danawa_specs": 270,
   "price_history": 113,
   "media_assets": 321,
   "product_media": 296,
-  "rebuy_signals": 128,
+  "rebuy_signals": 276,
   "ledger_shopping": 2470,
-  "orders": 3183,
+  "orders": 3702,
   "order_items": 4148,
   "ledger_matches": 2470,
-  "rebuy_alerts": 128,
-  "market_collection_status": 22
+  "rebuy_alerts": 276,
+  "market_collection_status": 24,
+  "brand": 144,
+  "category": 22,
+  "purchase": 3702,
+  "purchase_line": 4148,
+  "offer": 2693,
+  "price_observation": 2905,
+  "watch": 39,
+  "rebuy_cycle": 1679,
+  "external_ref": 270,
+  "collect_run": 5,
+  "link_state": 1
  },
  "freshness": {
   "max_order_date": "2026-11-22",
-  "max_price_observed": "2026-11-20"
+  "max_price_observed": "2026-11-20",
+  "max_observation": "2026-11-20"
  },
  "note": "정본 letscart.db 를 원격 D1 에 재적재한 직후 행 수"
 }

@@ -15,6 +15,10 @@ export async function onRequest(context) {
   const p = url.pathname;
   const isPrivate = p === '/my' || p.startsWith('/my/') || p.startsWith('/api/private');
   const isApi = p.startsWith('/api/');
+  // 링크 v2 는 자체 인증(Access JWT 또는 서비스 토큰 Bearer)을 하고, 캐시 지시자를
+  // 계약대로 `private, max-age=300` 으로 내보낸다. 미들웨어가 no-store 로 덮어쓰면
+  // ETag 재사용이 사라지므로 이 경로만 예외로 둔다.
+  const isLink = p.startsWith('/api/link/');
 
   if (isPrivate) {
     try {
@@ -49,7 +53,7 @@ export async function onRequest(context) {
   const out = new Response(res.body, res);
   Object.entries(SEC_HEADERS).forEach(([k, v]) => out.headers.set(k, v));
   if (p === '/' || p.endsWith('.html')) out.headers.set('X-Frame-Options', 'DENY');
-  if (isApi) out.headers.set('Cache-Control', 'no-store');
+  if (isApi && !isLink) out.headers.set('Cache-Control', 'no-store');
   return out;
 }
 

@@ -35,7 +35,10 @@ BASELINE = HERE / "data" / "d1_baseline.json"
 # 감시 대상 = D1 개인·공개 테이블 (app_setting·thumb_upload_day 는 운영용이라 뺀다)
 TABLES = ["markets", "products", "danawa_specs", "price_history", "media_assets", "product_media",
           "rebuy_signals", "ledger_shopping", "orders", "order_items", "ledger_matches", "rebuy_alerts",
-          "market_collection_status"]
+          "market_collection_status",
+          # Phase 1 SSOT v2 — 링크 v2 가 읽는 표도 감시한다(비면 라임리 연계가 조용히 멈춘다)
+          "brand", "category", "purchase", "purchase_line", "offer", "price_observation", "watch",
+          "rebuy_cycle", "external_ref", "collect_run", "link_state"]
 GROWTH_LIMIT = 0.05   # 기준선 대비 +5% 초과 증가는 이상
 
 
@@ -84,7 +87,8 @@ def observe(tok):
         counts[t] = int(rows[0]["c"])
     fresh = query(tok, "SELECT MAX(order_date) AS d FROM orders")[0].get("d")
     prices = query(tok, "SELECT MAX(observed_at) AS d FROM price_history")[0].get("d")
-    return counts, {"max_order_date": fresh, "max_price_observed": prices}
+    obs = query(tok, "SELECT MAX(observed_at) AS d FROM price_observation")[0].get("d")
+    return counts, {"max_order_date": fresh, "max_price_observed": prices, "max_observation": obs}
 
 
 def judge(counts, baseline):
@@ -149,7 +153,8 @@ def main():
             want, got = int(base.get(t, 0)), counts[t]
             mark = "OK" if want == got else f"DIFF {got - want:+d}"
             print(f"  {t:26} {want:6} → {got:6}  {mark}")
-        print(f"  최신 주문일 {fresh['max_order_date']} · 최신 가격 관측 {fresh['max_price_observed']}")
+        print(f"  최신 주문일 {fresh['max_order_date']} · 최신 가격 관측 {fresh['max_price_observed']}"
+              f" · 최신 관측(v2) {fresh.get('max_observation')}")
         if findings:
             print("DRIFT:", "; ".join(f["table"] + " " + f["detail"] for f in findings))
         else:

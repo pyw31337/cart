@@ -30,9 +30,10 @@ assets/logos/         14개 마켓 로고 WebP (렛츠바이 자산 → WebP 변
 extension/            렛츠카트 수집기 v0.19.0 (MV3, 로컬-퍼스트)
 tests/                `node --test` 대신 기존 러너 — `npm test`
 functions/            Cloudflare Pages Functions
-  _middleware.js      /my·/api/private/* 만 Access JWT(RS256) 검증
+  _middleware.js      /my·/api/private/* 만 Access JWT(RS256) 검증 (api/link/* 는 자체 인증)
   _lib/access.js      JWKS 검증 (헤더 신뢰 없음)
   api/private/*.js    summary·orders·ledger·rebuy·compare (D1, compare는 읽기 전용)
+  api/link/v2/*.js    라임리 단일 계약 — state·changes·snapshot (Access 서비스토큰 또는 링크 토큰)
   media/[[path]].js   R2 `letscart-media` 이미지 서빙 (immutable)
   thumbs/[[path]].js  R2 `letscart-media` 사진 서빙 (/thumbs/t/<hash>.webp, /thumbs/has?h=…) — PUT 은 Access JWT 또는 X-Thumb-Key 필요
 tracker/              기존 4개 플랫폼 가격 트래커 (data.json 은 루트에 유지)
@@ -129,3 +130,31 @@ python3 letscart/src/d1_seed.py             # D1 적재 (CF_D1_TOKEN 또는 /wor
   - 키를 하나도 설정하지 않으면 업로드는 닫힌 상태(`403 lock_unconfigured`)로 남습니다.
   - 확장에서 공유 썸네일 업로드를 쓰려면 `chrome.storage.local` 설정에 `thumbKey`를 넣습니다:
     `{ settings: { shareThumbs: true, thumbKey: '<키>' } }` (`extension/background.js`가 `X-Thumb-Key`로 보냄).
+
+
+## 링크 v2 — 라임리 단일 계약 (2026-11-30, Phase 1)
+
+라임리가 렛츠카트의 카탈로그·원장·재구매를 **한 계약**으로 읽는다. 예전에는 `cart_catalog`(11-29)·
+`cart_rebuy`(11-23)·`money_extra`(11-20) 세 번들이 서로 다른 시점의 숫자를 보여 줬다.
+
+| 엔드포인트 | 하는 일 |
+|---|---|
+| `GET /api/link/v2/state` | `revision`·`generated_at`·`counts`·`ETag` — 이 1회로 "바뀌었나" 판단 |
+| `GET /api/link/v2/changes?since=N` | `since` 가 현재 revision 과 같으면 빈 응답, 다르면 전체 섹션 upserts(`full:true`) |
+| `GET /api/link/v2/snapshot?section=products\|purchases\|prices\|watches&offset=&limit=` | 섹션 전체 페이지(`next` 가 다음 offset) |
+
+**인증(둘 중 하나, 없으면 401)**
+
+1. Cloudflare Access **서비스 토큰** — Access 앱에 서비스 토큰 정책을 걸면 Access 가 `Cf-Access-Jwt-Assertion` 을 붙여 주고, 이 Worker 가 `_lib/access.js` 로 서명·aud·exp·iss 를 직접 검증합니다.
+2. `Authorization: Bearer <LINK_V2_TOKEN>` — Pages 환경변수 `LINK_V2_TOKEN`, 없으면 D1 `app_setting` 의 `link_v2_token`(Phase 0 의 `/thumbs` 잠금과 같은 방식). 값이 어디에도 없으면 **항상 401**(fail-closed).
+
+**리댁션(코드로 강제)** — 주소·수령인·전화·카드·계좌·**주문번호 원문**은 응답에 없습니다. 주문 식별은
+`purchase_uid = sha256(purchase_id + salt)[:12]` 뿐이고, 결제수단은 `method_kind`(card/point/pay/bank/other)만 나갑니다.
+`tests/linkv2.js` 가 응답 JSON 에 주문번호 문자열이 없는지 검사합니다.
+
+**캐싱** — `ETag`(= link_state.checksum) + `Cache-Control: private, max-age=300, stale-while-revalidate=86400`.
+`/api/link/*` 는 미들웨어의 `no-store` 예외입니다(ETag 재사용이 계약의 일부).
+
+**증분에 대해** — v1 은 "어긋나면 전체"입니다. 행별 개정 번호 없이 증분을 흉내내면 조용히 빠지는 행이 생기기 때문입니다.
+`revision` 은 적재 배치마다 +1 이고, 소비자는 `purchase_uid`·`product_id` 로 멱등 upsert 하면 됩니다.
+
