@@ -20,16 +20,22 @@ const CORS = {
   'Access-Control-Allow-Headers': 'Content-Type, X-Thumb-Key',
 };
 
-function json(obj, status, extraHeaders) {
+function json(obj, status, extraHeaders, noStore) {
   return new Response(JSON.stringify(obj), {
     status: status || 200,
     headers: {
       'Content-Type': 'application/json',
-      'Cache-Control': status && status >= 400 ? 'no-store' : 'public, max-age=300',
+      // PUT 응답은 절대 캐시하지 않는다 — 같은 URL 의 GET(이미지) 응답을 오염시키지 않도록
+      'Cache-Control': noStore || (status && status >= 400) ? 'no-store' : 'public, max-age=300',
       ...CORS,
       ...(extraHeaders || {}),
     },
   });
+}
+
+/** PUT 경로 전용 — 항상 no-store */
+function putJson(obj, status, extraHeaders) {
+  return json(obj, status, extraHeaders, true);
 }
 
 /** 길이가 같은 두 문자열을 시간 차이 없이 비교한다. */
@@ -127,25 +133,25 @@ export async function onRequest(context) {
   if (request.method === 'PUT') {
     const auth = await authorisePut(context);
     if (!auth.ok) {
-      return json({ ok: false, why: auth.why }, auth.status, { 'WWW-Authenticate': 'Cloudflare-Access' });
+      return putJson({ ok: false, why: auth.why }, auth.status, { 'WWW-Authenticate': 'Cloudflare-Access' });
     }
-    if (!bucket) return json({ ok: false, why: 'no_bucket' }, 503);
+    if (!bucket) return putJson({ ok: false, why: 'no_bucket' }, 503);
     const cType = request.headers.get('Content-Type') || '';
-    if (cType !== 'image/webp') return json({ ok: false, why: 'type' }, 415);
+    if (cType !== 'image/webp') return putJson({ ok: false, why: 'type' }, 415);
     const len = +(request.headers.get('Content-Length') || 0);
-    if (len > MAX_SIZE) return json({ ok: false, why: 'size' }, 413);
+    if (len > MAX_SIZE) return putJson({ ok: false, why: 'size' }, 413);
     const b = new Uint8Array(await request.arrayBuffer());
-    if (b.length > MAX_SIZE || b.length < 30) return json({ ok: false, why: 'size' }, 413);
+    if (b.length > MAX_SIZE || b.length < 30) return putJson({ ok: false, why: 'size' }, 413);
     const tag = (s) => String.fromCharCode(...b.slice(s, s + 4));
-    if (tag(0) !== 'RIFF' || tag(8) !== 'WEBP') return json({ ok: false, why: 'notwebp' }, 415);
+    if (tag(0) !== 'RIFF' || tag(8) !== 'WEBP') return putJson({ ok: false, why: 'notwebp' }, 415);
     const key = 'thumbs/' + m[1] + '.webp';
     if ((await bucket.head(key)) || (await bucket.head(m[1] + '.webp'))) {
-      return json({ ok: true, exists: true, via: auth.via });
+      return putJson({ ok: true, exists: true, via: auth.via });
     }
     const slot = await takeDailySlot(env);
-    if (!slot.ok) return json({ ok: false, why: 'daily_cap', used: slot.used, cap: slot.cap }, 429);
+    if (!slot.ok) return putJson({ ok: false, why: 'daily_cap', used: slot.used, cap: slot.cap }, 429);
     await bucket.put(key, b, { httpMetadata: { contentType: 'image/webp' } });
-    return json({ ok: true, via: auth.via }, 201);
+    return putJson({ ok: true, via: auth.via }, 201);
   }
 
   if (request.method !== 'GET' && request.method !== 'HEAD') {
