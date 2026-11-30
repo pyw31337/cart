@@ -290,7 +290,7 @@
 .wk-range button[aria-pressed="true"] { background: var(--c-text); color: #fff; }
 .wk-chartbox { border: 1px solid var(--c-border); border-radius: var(--r-md); padding: 8px 6px 2px; overflow: hidden; }
 .wk-chart { width: 100%; height: auto; display: block; }
-.wk-grid line { stroke: #e9ece5; stroke-width: 1; }
+.wk-gridline { stroke: #e9ece5; stroke-width: 1; }
 .wk-axis { font-size: 10.5px; fill: #8b9187; font-weight: 600; }
 .wk-path { fill: none; stroke: #111315; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
 .wk-dot { fill: #111315; }

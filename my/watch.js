@@ -110,18 +110,19 @@
     var danPath = danPts.map(function (p, i) { return (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1); }).join(" ");
 
     var yTicks = [min, (min + max) / 2, max].map(function (v) {
-      return '<g><line x1="' + padL + '" x2="' + (w - padR) + '" y1="' + yOf(v).toFixed(1) + '" y2="' + yOf(v).toFixed(1) + '" class="wk-grid" />' +
+      return '<g><line x1="' + padL + '" x2="' + (w - padR) + '" y1="' + yOf(v).toFixed(1) + '" y2="' + yOf(v).toFixed(1) + '" class="wk-gridline" />' +
         '<text x="' + (padL - 6) + '" y="' + (yOf(v) + 3.5).toFixed(1) + '" class="wk-axis" text-anchor="end">' + LC.compact(Math.round(v)) + "</text></g>";
     }).join("");
     var xTicks = [];
     for (var i = 0; i <= 3; i++) {
       var t = Date.parse(s.from + "T00:00:00Z") + (Date.parse(s.to + "T00:00:00Z") - Date.parse(s.from + "T00:00:00Z")) * (i / 3);
       var d = new Date(t).toISOString().slice(0, 10);
-      xTicks.push('<text x="' + xOf(d).toFixed(1) + '" y="' + (h - 8) + '" class="wk-axis" text-anchor="middle">' + LC.shortDate(d) + "</text>");
+      var anchor = i === 0 ? 'start' : i === 3 ? 'end' : 'middle';
+      xTicks.push('<text x="' + xOf(d).toFixed(1) + '" y="' + (h - 8) + '" class="wk-axis" text-anchor="' + anchor + '">' + LC.shortDate(d) + "</text>");
     }
     var markers = buys.map(function (b) {
       var x = xOf(b.d), y = yOf(b.p);
-      return '<g class="wk-buy"><line x1="' + x.toFixed(1) + '" x2="' + x.toFixed(1) + '" y1="' + (h - padB) + '" y2="' + yOf(min) + '" />' +
+      return '<g class="wk-buy"><line x1="' + x.toFixed(1) + '" x2="' + x.toFixed(1) + '" y1="' + y.toFixed(1) + '" y2="' + (h - padB) + '" />' +
         '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="3.2"><title>' + LC.date(b.d) + " 구매 " + won(b.p) + "</title></circle></g>";
     }).join("");
     var lastPt = obsPts.length ? obsPts[obsPts.length - 1] : null;
