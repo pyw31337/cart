@@ -626,6 +626,8 @@
   }
 
   function bind() {
+    if (state.bound) return;
+    state.bound = true;
     var grid = $("wkGrid");
     if (grid) {
       grid.addEventListener("click", function (e) {
