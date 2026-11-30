@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
   <link rel="stylesheet" href="../assets/lc.css?v=3.2.5" />
-  <link rel="stylesheet" href="my.css?v=3.2.5" />
+  <link rel="stylesheet" href="my.css?v=3.3.0" />
 </head>
 <body>
   <header class="topbar">
@@ -50,6 +50,7 @@
         <button class="tab" role="tab" aria-selected="false" data-tab="ledger"><span data-icon="wallet" data-icon-class="icon-sm"></span>가계부 <span class="n" id="nLedger"></span></button>
         <button class="tab" role="tab" aria-selected="false" data-tab="watch"><span data-icon="tag" data-icon-class="icon-sm"></span>추적 <span class="n" id="nWatch"></span></button>
         <button class="tab" role="tab" aria-selected="false" data-tab="rebuy"><span data-icon="refresh" data-icon-class="icon-sm"></span>재구매 <span class="n" id="nRebuy"></span></button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="receipts"><span data-icon="receipt" data-icon-class="icon-sm"></span>영수증</button>
       </nav>
 
       <section id="view-dash">
@@ -201,6 +202,58 @@
         <div class="rgrid" id="rebuyAll"></div>
       </section>
 
+      <section id="view-receipts" hidden>
+        <div class="rcp-head">
+          <div>
+            <h2 class="rcp-title">오프라인 영수증</h2>
+            <p class="rcp-lead">마트 영수증 사진을 올리면 기기 안에서 글자를 읽어 초안을 만듭니다. 확인한 뒤에만 원장에 들어갑니다.</p>
+          </div>
+          <button type="button" class="btn btn-dark btn-sm" id="rcpPick"><span data-icon="plus" data-icon-class="icon-sm"></span> 사진 고르기</button>
+        </div>
+        <input type="file" id="rcpFile" accept="image/*" capture="environment" hidden />
+
+        <div class="rcp-grid">
+          <div class="panel rcp-left">
+            <div class="panel-head"><h3>사진</h3><span class="hint" id="rcpOcrState"></span></div>
+            <div class="panel-body">
+              <div class="rcp-preview" id="rcpPreview"><span class="rcp-hint">영수증 사진을 고르면 여기에 보입니다.</span></div>
+            </div>
+          </div>
+
+          <div class="panel rcp-right">
+            <div class="panel-head"><h3>확인</h3><span class="hint" id="rcpEngine">직접 입력</span></div>
+            <div class="panel-body">
+              <div class="rcp-field">
+                <label class="rcp-label">마트</label>
+                <div class="rcp-chips" id="rcpMarkets" role="radiogroup" aria-label="마트 선택"></div>
+              </div>
+              <div class="rcp-row">
+                <div class="rcp-field"><label class="rcp-label" for="rcpStore">매장</label><input class="rcp-in" id="rcpStore" placeholder="이마트 포천점" /></div>
+                <div class="rcp-field"><label class="rcp-label" for="rcpDate">구매일</label><input class="rcp-in" id="rcpDate" placeholder="2026-11-07" inputmode="numeric" /><button type="button" class="rcp-mini" id="rcpToday">오늘</button></div>
+                <div class="rcp-field"><label class="rcp-label" for="rcpTotal">합계</label><input class="rcp-in num" id="rcpTotal" placeholder="0" inputmode="numeric" /></div>
+              </div>
+              <div class="rcp-sum" id="rcpSum"></div>
+              <table class="rcp-table">
+                <thead><tr><th>상품</th><th>수량</th><th>단가</th><th>금액</th><th></th></tr></thead>
+                <tbody id="rcpLines"></tbody>
+              </table>
+              <button type="button" class="rcp-mini" id="rcpAddLine">+ 줄 추가</button>
+              <div class="rcp-actions">
+                <button type="button" class="btn btn-ghost btn-sm" id="rcpDiscard">버리기</button>
+                <button type="button" class="btn btn-ghost btn-sm" id="rcpSave">초안 저장</button>
+                <button type="button" class="btn btn-dark btn-sm" id="rcpConfirm">확인하고 원장에 넣기</button>
+              </div>
+              <div class="rcp-status" id="rcpStatus"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel" style="margin-top:12px">
+          <div class="panel-head"><h3>최근 영수증</h3><span class="hint">초안 먼저</span></div>
+          <div class="panel-body"><div class="rcp-list" id="rcpList"></div></div>
+        </div>
+      </section>
+
       <footer class="footer" style="margin-top:24px">
         <div>수치는 Access 인증 후 D1에서 계산되어 브라우저에는 결과만 전달됩니다.</div>
         <div><a href="../">공개 카탈로그로</a> · <a href="../local/">내 브라우저에서 시작</a></div>
@@ -215,6 +268,7 @@
   <script src="../assets/rivals.js?v=3.1.6"></script>
   <script src="../assets/thumbs.js?v=3.1.6"></script>
   <script src="watch.js?v=3.2.5"></script>
-  <script src="my.js?v=3.2.5"></script>
+  <script src="receipt.js?v=3.3.0"></script>
+  <script src="my.js?v=3.3.0"></script>
 </body>
 </html>

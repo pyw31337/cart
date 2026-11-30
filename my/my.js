@@ -480,8 +480,9 @@
         document.querySelectorAll(".tab").forEach(function (x) {
           x.setAttribute("aria-selected", x === t ? "true" : "false");
         });
-        ["dash", "rivals", "orders", "ledger", "watch", "rebuy"].forEach(function (v) {
-          $("view-" + v).hidden = v !== tab;
+        ["dash", "rivals", "orders", "ledger", "watch", "rebuy", "receipts"].forEach(function (v) {
+          var el = $("view-" + v);
+          if (el) el.hidden = v !== tab;
         });
         if (tab === "rivals") renderRivalGrid();
         if (tab === "watch" && window.LCWatch) window.LCWatch.boot();
@@ -489,6 +490,7 @@
         if (tab === "ledger" && !state.ledger.rows.length) initLedger();
         // 재구매 데이터는 대시보드에서 먼저 받아 두므로, 탭을 열 때는 그려 주기만 하면 된다.
         if (tab === "rebuy") { if (state.rebuy) renderRebuy(state.rebuy); else initRebuy(); }
+        if (tab === "receipts" && window.LCReceipt) window.LCReceipt.boot();
         window.scrollTo({ top: 0, behavior: "smooth" });
       });
     });
