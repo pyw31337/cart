@@ -81,7 +81,7 @@
   /* ---------------------------------------------------------- chart */
   function chartSvg(series, opts) {
     var o = opts || {};
-    var w = 680, h = o.h || 230;
+    var w = Math.max(300, Math.round(o.w || 680)), h = o.h || 230;
     var padL = 46, padR = 14, padT = 14, padB = 26;
     var s = series || {};
     var obs = s.points || [], dan = s.danawa || [], buys = s.purchases || [];
@@ -242,11 +242,14 @@
     var hint = $("wkHint");
     if (hint) {
       var withPrice = (d.counts && d.counts.withPrice) || 0;
-      hint.textContent = "관측 " + withPrice + "/" + c.all + " · " + (d.generatedAt ? "" : "");
+      var tot = (d.counts && d.counts.total) || c.all;
+      hint.textContent = "관측 " + withPrice + "/" + tot + "종 · 매일 09시 수집 · " + LC.date(d.today);
     }
     var pushBtn = $("wkPush");
-    if (pushBtn && !state.push) {
-      pushBtn.textContent = "알림 상태 확인";
+    if (pushBtn && state.push) {
+      pushBtn.textContent = state.push.enabled
+        ? (state.push.count ? "푸시 켜짐 · " + state.push.count + "대" : "알림 켜기")
+        : "알림 켜기";
     }
   }
 
@@ -329,7 +332,7 @@
           api("prices", { watchId: w.watchId, days: days }).then(function (r) {
             var s = r.series;
             var box = b.querySelector("#wkChart");
-            if (box) box.innerHTML = chartSvg(s, { h: 210 });
+            if (box) box.innerHTML = chartSvg(s, { h: 210, w: box.clientWidth || 340 });
             var st = b.querySelector("#wkStats");
             if (st) {
               if (!s.stats) { st.innerHTML = '<div class="wk-line">관측이 아직 없습니다. 매일 09시 수집이 쌓입니다.</div>'; return; }

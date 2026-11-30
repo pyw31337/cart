@@ -365,3 +365,7 @@
   .wk-pricehero b { font-size: 17px; }
   .wk-actions button { font-size: 11px; }
 }
+@media (max-width: 359px) {
+  .wk-spark { max-width: 102px; }
+  .wk-when { margin-left: auto; }
+}

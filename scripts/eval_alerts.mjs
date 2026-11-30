@@ -150,10 +150,17 @@ async function writeAlerts(cands, watches) {
       params: [r.alertId, now],
     }));
     for (const part of chunks([revStmt, ...changeStmts, ...stmts], 40)) await batch(part);
-    await batch([{
-      sql: 'UPDATE link_state SET checksum = ? WHERE id = 1',
-      params: ['sha256:r' + sha1(now).slice(0, 12)],
-    }]).catch(() => {});
+    try {
+      const counts = {};
+      for (const t of ['products', 'purchase', 'purchase_line', 'price_observation', 'watch', 'offer', 'rebuy_cycle', 'alert_event']) {
+        const r = await query(`SELECT COUNT(*) AS n FROM ${t}`);
+        counts[t] = r[0] ? r[0].n : 0;
+      }
+      await batch([{
+        sql: 'UPDATE link_state SET checksum = ?, counts_json = ? WHERE id = 1',
+        params: ['sha256:r' + sha1(now).slice(0, 12), JSON.stringify(counts)],
+      }]).catch(() => {});
+    } catch (e) { /* counts 실패는 계약 본문을 막지 않는다 */ }
   }
   return rows;
 }
