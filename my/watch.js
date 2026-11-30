@@ -82,7 +82,7 @@
   function chartSvg(series, opts) {
     var o = opts || {};
     var w = Math.max(300, Math.round(o.w || 680)), h = o.h || 230;
-    var padL = 46, padR = 14, padT = 14, padB = 26;
+    var padL = 50, padR = 16, padT = 16, padB = 28;
     var s = series || {};
     var obs = s.points || [], dan = s.danawa || [], buys = s.purchases || [];
     var all = obs.map(function (p) { return p.p; })
@@ -668,7 +668,7 @@
       bind();
       if (!state.data) load();
       else { render(); renderDash(); }
-      api("push", {}).then(function (r) { state.push = r; }).catch(function () {});
+      api("push", {}).then(function (r) { state.push = r; render(); }).catch(function () {});
     },
     load: load,
     render: render,
