@@ -250,14 +250,18 @@
       var chip = t.kind === "price" ? ["price", "목표가 이하"] : t.kind === "restock" ? ["restock", "재입고"] : ["surge", "급등락"];
       var sub = [];
       if (price && w.target) sub.push("목표 " + LC.won(w.target));
-      if (w.deltaPct !== null && w.deltaPct !== undefined) sub.push((w.deltaPct <= 0 ? w.deltaPct + "% 아래" : w.deltaPct + "% 위"));
+      if (w.deltaPct !== null && w.deltaPct !== undefined) {
+        if (w.deltaPct === 0) sub.push("목표 도달");
+        else if (w.deltaPct < 0) sub.push(Math.abs(w.deltaPct) + "% 아래");
+        else sub.push(w.deltaPct + "% 위");
+      }
       if (w.marketName) sub.push(w.marketName);
       return '<button type="button" class="task" data-task="watch" data-id="' + LC.esc(w.watchId) + '">' +
         '<span class="task-thumb">' + thumb(w) + "</span>" +
         '<span class="task-main"><span class="task-t"><b>' + LC.text(cleanName({ name: w.name, watchId: w.watchId, marketName: w.marketName, market: w.market })) + '</b><span class="chip-reason ' + chip[0] + '">' + chip[1] + "</span></span>" +
         '<span class="task-s">' + sub.map(function (x) { return "<span>" + LC.esc(x) + "</span>"; }).join('<span class="dot">·</span>') + "</span></span>" +
         '<span class="task-side"><span class="task-price">' + LC.won(price) + "</span>" +
-        '<span class="task-delta ' + ((w.deltaPct || 0) <= 0 ? "down" : "up") + '">' + (w.deltaPct === null || w.deltaPct === undefined ? "" : (w.deltaPct <= 0 ? "−" : "+") + Math.abs(w.deltaPct) + "%") + "</span></span></button>";
+        '<span class="task-delta ' + ((w.deltaPct || 0) <= 0 ? "down" : "up") + '">' + (w.deltaPct === null || w.deltaPct === undefined ? "" : (w.deltaPct === 0 ? "목표가" : (w.deltaPct < 0 ? "−" : "+") + Math.abs(w.deltaPct) + "%")) + "</span></span></button>";
     }
     if (t.kind === "cycle") {
       var r = t.r;
