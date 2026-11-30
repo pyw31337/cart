@@ -504,15 +504,17 @@
     else setTimeout(function () { var q = $("findQ"); if (q) q.focus(); }, 50);
   }
 
+  // 같은 상품·같은 판매처는 가장 싼 후보 하나만 남긴다(나머지 판매처는 드로어의 '판매처'에서 본다).
   function dedupeCandidates(rows) {
-    var seen = {}, out = [];
+    var by = {};
     (rows || []).forEach(function (c) {
-      var k = [c.productId || c.name, c.market || "", c.price == null ? "" : c.price].join("|");
-      if (seen[k]) return;
-      seen[k] = 1;
-      out.push(c);
+      var k = [c.productId || c.name, c.market || ""].join("|");
+      var prev = by[k];
+      if (!prev) { by[k] = c; return; }
+      var a = prev.price, b = c.price;
+      if (b != null && (a == null || b < a)) by[k] = c;
     });
-    return out;
+    return Object.keys(by).map(function (k) { return by[k]; });
   }
 
   function findRun(q) {
@@ -967,7 +969,7 @@
       box.innerHTML = offers.length ? '<div class="dr-table">' + offers.map(function (o) {
         return '<div class="dr-tr" style="align-items:center">' +
           '<span style="display:flex;align-items:center;gap:6px;min-width:0"><i style="width:7px;height:7px;border-radius:50%;background:' + LC.esc(marketColor(o.market)) + ';flex:none"></i>' +
-          '<span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + LC.text(o.marketName) + "</span>" +
+          '<span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + LC.text(o.marketName) + (o.option ? ' <span style="color:var(--c-text-3);font-weight:600">· ' + LC.text(String(o.option).slice(0, 24)) + "</span>" : "") + "</span>" +
           (o.inStock === 0 ? ' <span class="badge badge-red">품절</span>' : "") + "</span>" +
           '<span style="display:flex;align-items:center;gap:8px"><b>' + (o.price != null ? LC.won(o.price) : "관측 없음") + "</b>" +
           (o.url ? '<a class="btn btn-ghost btn-sm" style="min-height:34px;padding:0 10px" href="' + LC.esc(o.url) + '" target="_blank" rel="noopener">열기</a>' : "") +
@@ -1410,7 +1412,15 @@
     loadToday();
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", function () {
-        navigator.serviceWorker.register("/sw.js", { scope: "/" }).catch(function () {});
+        navigator.serviceWorker.register("/sw.js", { scope: "/" }).then(function () {
+          // 첫 방문에는 컨트롤러가 아직 없다. 붙은 뒤 한 번만 다시 읽어 자산·API 까지 캐시한다.
+          if (navigator.serviceWorker.controller) return;
+          try { if (sessionStorage.getItem("lc-sw-reloaded") === "1") return; } catch (e) { /* ignore */ }
+          navigator.serviceWorker.ready.then(function () {
+            try { sessionStorage.setItem("lc-sw-reloaded", "1"); } catch (e) { /* ignore */ }
+            location.reload();
+          });
+        }).catch(function () {});
       });
     }
   }

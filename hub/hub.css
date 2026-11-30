@@ -256,6 +256,7 @@ body.hub {
 .filters { display: grid; gap: 8px; margin-bottom: 10px; }
 .filters .chiprow { gap: 6px; }
 .filters .search { flex: 1 1 auto; }
+.filter-label { font-size: 10.5px; font-weight: 800; color: var(--c-text-3); letter-spacing: .02em; flex: none; }
 .filters-row { display: flex; gap: 8px; row-gap: 8px; align-items: center; flex-wrap: wrap; min-width: 0; }
 .filters-row > * { min-width: 0; }
 .filters .chiprow { flex: 1 1 100%; max-width: 100%; min-width: 0; }
@@ -512,7 +513,7 @@ body.hub {
   .hero-h1 { font-size: 23px; }
   .hero-kpi b { font-size: 15px; }
   .task { grid-template-columns: 42px minmax(0, 1fr); }
-  .task-side { grid-column: 2; justify-items: start; text-align: left; }
+  .task-side { grid-column: 2; display: flex; justify-content: flex-end; align-items: baseline; gap: 8px; }
   .wk-sum { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .bar { grid-template-columns: 58px minmax(0, 1fr) 56px; }
 }

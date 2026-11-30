@@ -254,6 +254,8 @@ Pages 환경변수 `LINK_V2_TOKEN`·`LINK_UID_SALT` 도 설정했습니다(2026-
 - **라우팅**: `/` = 허브 · `/my`(·`/my/*`) → 301 `/` · `/catalog` → 302 GitHub Pages · `/local`·`/tracker`·`/thumbs`·`/media`·`/data`·`/assets`·`/sw.js`·`/manifest.webmanifest` 는 공개.
 - **보안 경계**: Access 앱 `letscart - 내 지출·재구매 허브` 가 `letscart.pages.dev/` + `/api/private` 를 덮고, 공개 자산 앱이 `/thumbs`·`/media`·`/data`·`/local`·`/tracker`·`/assets`·`/catalog`·`/sw.js`·`/manifest.webmanifest` 만 Bypass 합니다.
   `/api/link/v2` 는 더 구체적인 경로의 서비스 토큰 앱이 이깁니다. 허브 함수(`functions/index.js`)가 JWT 를 한 번 더 검증합니다(이중 방어).
-- **PWA**: `manifest.webmanifest` + `sw.js`(설치·오프라인). 셸(허브 HTML·CSS·JS·아이콘)과 **개인 API GET 응답을 7일** 캐시하고, 쓰기 요청은 캐시하지 않습니다. 오프라인 화면 상단에 `오프라인 · 최근 저장한 화면` 배너가 뜹니다. 웹 푸시 핸들러는 Phase 2 그대로입니다.
+- **PWA**: `manifest.webmanifest` + `sw.js`(설치·오프라인). 셸(허브 HTML·CSS·JS·아이콘)과 **개인 API GET 응답을 7일** 캐시하고, 쓰기 요청은 캐시하지 않습니다.
+  첫 방문에는 서비스워커가 붙은 직후 한 번만 자동 새로고침해 자산·API 까지 캐시합니다(`sessionStorage lc-sw-reloaded`).
+  오프라인에는 상단에 `오프라인 · 최근 저장한 화면` 배너가 뜨고, `?v=` 쿼리가 붙은 자산 요청도 셸 프리캐시로 폴백합니다. 웹 푸시 핸들러는 Phase 2 그대로입니다.
 - **반응형**: 320px 1열 / 768px 2열 / 1280px 3열+사이드, 모바일 하단 탭바·데스크톱 상단 탭, 누름 영역 44px 하한.
 - **테스트**: `node tests/hub.js` — 5탭·요소 이식·OS 기본 UI 금지·manifest/SW·미들웨어 라우팅(무인증 401, `/my` 301, `/catalog` 302, link v2·thumbs 통과)·허브 함수.

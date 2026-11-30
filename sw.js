@@ -97,16 +97,28 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // 정적 자산 — 캐시 우선 + 뒤에서 갱신
+  // 정적 자산 — 캐시 우선 + 뒤에서 갱신. 네트워크가 없으면 설치 때 프리캐시한 셸에서 찾는다
+  // (?v= 쿼리가 붙은 요청도 /hub/hub.js 같은 셸 파일과 같은 내용이라 쿼리를 떼고 한 번 더 찾는다).
   if (isStatic(url)) {
     event.respondWith((async () => {
       const c = await caches.open(RUNTIME);
       const hit = await c.match(req);
-      const net = fetch(req).then((res) => {
+      if (hit) {
+        fetch(req).then((res) => { if (res.ok) c.put(req, res.clone()); }).catch(() => {});
+        return hit;
+      }
+      try {
+        const res = await fetch(req);
         if (res.ok) c.put(req, res.clone());
         return res;
-      }).catch((e) => { throw e; });
-      return hit || net;
+      } catch (err) {
+        const shell = await caches.open(SHELL);
+        const bare = await shell.match(url.origin + url.pathname);
+        const exact = await shell.match(req);
+        const fallback = bare || exact;
+        if (fallback) return fallback;
+        throw err;
+      }
     })());
   }
 });
