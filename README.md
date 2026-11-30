@@ -162,11 +162,19 @@ python3 rivals.py --assemble                    # groups.json 으로 rivals.json
 ## 데이터 갱신
 
 ```bash
-python3 letscart/src/export_web.py          # catalog.json + d1/*.json 재생성
-python3 letscart/src/d1_export_canon.py     # 카탈로그는 그대로, d1/*.json 만 정본 letscart.db 기준 재생성
-python3 letscart/src/d1_backup.py           # (재적재 전) 원격 D1 전체 행 백업
-python3 letscart/src/d1_seed.py             # D1 적재 (CF_D1_TOKEN 또는 /workspace/.cf_d1_token)
+python3 letscart/src/export_web.py            # catalog.json + d1/*.json 재생성
+python3 letscart/src/export_prices_static.py  # 가격 시계열 → data/prices/series.json (D1 밖)
+python3 letscart/src/d1_diff.py --plan        # 원격과 무엇이 다른지 세기만(쓰기 0)
+python3 letscart/src/d1_diff.py --preset live # 바뀐 행만 반영(쓰기 예산 가드)
+python3 letscart/src/d1_backup.py             # (재적재 전) 원격 D1 전체 행 백업
 ```
+
+원격 D1 쓰기는 2026-12-01부터 전부 증분(Diff)이다. 전체 `DELETE` → 재적재는 `--full-reset --force-budget`
+뒤로 격리했고, 실행 전 예상 쓰기 행 수를 계산해 1회 10,000행 · 하루 90,000행(무료 한도의 90%)을 넘으면
+한 행도 쓰지 않고 멈춘다. 규칙·스케줄·실측 표는 [`docs/d1-write-budget.md`](docs/d1-write-budget.md).
+
+가격 시계열은 `/api/private/prices` 가 `data/prices/series.json`(공개 상품)을 먼저 읽고,
+개인 상품이거나 파일이 3일 넘게 낡았을 때만 D1로 물러난다(`sources.origin` 으로 확인).
 
 ### 원격 D1 정합과 드리프트 감시 (Phase 0 · 2026-11-30)
 
