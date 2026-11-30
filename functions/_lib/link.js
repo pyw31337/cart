@@ -184,15 +184,69 @@ export function cycleRow(row) {
 
 export async function stateDoc(env) {
   const row = await env.DB.prepare(
-    'SELECT revision, generated_at, checksum, counts_json FROM link_state WHERE id = 1').first();
+    'SELECT revision, base_rev, generated_at, checksum, counts_json FROM link_state WHERE id = 1').first();
   if (!row) throw new HttpError(503, '링크 상태가 아직 만들어지지 않았습니다(link_state 없음)');
   return {
     schema: SCHEMA,
     revision: Number(row.revision),
+    base_rev: Number(row.base_rev || 0),
     generated_at: row.generated_at,
     counts: row.counts_json ? JSON.parse(row.counts_json) : {},
     etag: row.checksum,
   };
+}
+
+/* ------------------------------------------------------------------ 증분 조회(Phase 2)
+ * link_change(rev, kind, id) 가 "몇 번째 개정에서 어떤 행이 바뀌었나"의 유일한 근거다.
+ * chat 이 기준선(base_rev)보다 앞선 소비자는 이력이 없으므로 전체(full)로 응답한다.
+ */
+async function byIds(db, sqlHead, ids, chunkSize = 90) {
+  const out = [];
+  for (let i = 0; i < ids.length; i += chunkSize) {
+    const part = ids.slice(i, i + chunkSize);
+    const ph = part.map(() => '?').join(',');
+    const res = await db.prepare(`${sqlHead} IN (${ph})`).bind(...part).all();
+    out.push(...(res.results || []));
+  }
+  return out;
+}
+
+export async function fetchProducts(db, ids) {
+  return byIds(db, `SELECT product_id, canonical_name, brand, category_path, unit_label, unit_qty,
+                           unit_base, unit_json, visibility FROM products WHERE product_id`, ids);
+}
+
+export async function fetchWatches(db, ids) {
+  return byIds(db, `SELECT watch_id, product_id, offer_id, target_krw, restock_only, status, notify
+                      FROM watch WHERE watch_id`, ids);
+}
+
+export async function fetchObservations(db, ids) {
+  return byIds(db, `SELECT offer_id, product_id, source, price_krw, unit_price_krw, in_stock, observed_at
+                      FROM price_observation WHERE obs_id`, ids);
+}
+
+export async function fetchCycles(db, ids) {
+  return byIds(db, `SELECT product_id, product_name, buy_count, purchase_days, avg_cycle_days,
+                           median_cycle_days, first_bought, last_bought, next_expected,
+                           avg_price_krw, min_price_krw, max_price_krw
+                      FROM rebuy_cycle WHERE product_id`, ids);
+}
+
+export async function fetchPurchases(db, ids, env) {
+  const rows = await byIds(db, `SELECT p.purchase_id, p.market_code, p.ordered_at, p.paid_total_krw, p.line_count,
+                                       p.status, p.source
+                                  FROM purchase p WHERE p.purchase_id`, ids);
+  const lines = await fetchLines(db, rows.map((r) => r.purchase_id));
+  const by = {};
+  lines.forEach((l) => { (by[l.purchase_id] = by[l.purchase_id] || []).push(redactPurchaseLine(l)); });
+  const out = [];
+  for (const r of rows) {
+    const p = await redactPurchase(r, env || {});
+    p.lines = by[r.purchase_id] || [];
+    out.push(p);
+  }
+  return out;
 }
 
 export { SCHEMA, MAX_ROWS };

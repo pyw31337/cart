@@ -45,7 +45,7 @@ const PRODS = [
     category_path: '식품 > 유제품', unit_label: '2.3L', unit_qty: 2300, unit_base: 'ml',
     unit_json: JSON.stringify({ qty: 2.3, unit: 'l', pack: 1, base: 'ml', base_qty: 2300 }), visibility: 'public' },
 ];
-const STATE = { revision: 7, generated_at: '2026-11-30T06:10:00+09:00', checksum: 'sha256:abc123',
+const STATE = { revision: 7, base_rev: 5, generated_at: '2026-11-30T06:10:00+09:00', checksum: 'sha256:abc123',
   counts_json: JSON.stringify({ products: 1822, purchase: 3702, purchase_line: 4148 }) };
 
 function fakeDB() {
@@ -64,6 +64,7 @@ function fakeDB() {
       buy_count: 39, purchase_days: 39, avg_cycle_days: 9.2, median_cycle_days: 8, first_bought: '2024-09-09',
       last_bought: '2025-09-05', next_expected: '2025-09-13', avg_price_krw: 6900, min_price_krw: 5890,
       max_price_krw: 7580 }];
+    else if (/FROM link_change/.test(s)) rows = [{ rev: 6, kind: 'watch', id: 'gomgom-milk', op: 'upsert' }];
     else if (/FROM price_observation/.test(s)) rows = [{ offer_id: 'coupang:i:1', product_id: 'p1', source: 'coupang',
       price_krw: 3690, unit_price_krw: 2050, in_stock: 1, observed_at: '2026-11-29' }];
     const o = { results: rows };
@@ -138,6 +139,18 @@ function fakeDB() {
     { Authorization: 'Bearer test-token-value' });
   const cyc = await r.json();
   ok(cyc.section === 'cycles' && cyc.rows[0].next_expected === '2025-09-13', 'cycles 스냅샷');
+
+  // 4b) 증분 — since >= base_rev 면 link_change 만
+  r = await call(changes, 'https://letscart.pages.dev/api/link/v2/changes?since=6',
+    { Authorization: 'Bearer test-token-value' });
+  cdoc = await r.json();
+  ok(cdoc.full === false && cdoc.revision === 7 && cdoc.since === 6, 'since>=base_rev 면 증분(full:false)');
+  ok(cdoc.upserts.watches.length === 1 && cdoc.upserts.watches[0].watch_id === 'gomgom-milk', '증분: 바뀐 watch 만');
+  ok(Array.isArray(cdoc.tombstones), '증분: tombstones 배열');
+  const sdoc2 = await call(state, 'https://letscart.pages.dev/api/link/v2/state',
+    { Authorization: 'Bearer test-token-value' });
+  const s2 = await sdoc2.json();
+  ok(s2.base_rev === 5, 'state 에 base_rev 노출');
 
   // 5) snapshot 페이지
   r = await call(snapshot, 'https://letscart.pages.dev/api/link/v2/snapshot?section=purchases&limit=1',

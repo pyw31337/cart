@@ -1,19 +1,19 @@
 // GET /api/link/v2/changes?since=<revision>
 //
-// 계약: revision 은 적재 배치마다 +1 되는 단조 증가 값이다.
-//   · since == 현재 revision  → 바뀐 것이 없다(`full:false`, 빈 upserts)
-//   · since != 현재 revision  → **전체 섹션을 upserts 로 돌려준다**(`full:true`)
+// 계약 (2026-11-30 Phase 2 개정)
+//   · since == 현재 revision            → 바뀐 것이 없다(`full:false`, 빈 upserts)
+//   · since <  base_rev                 → **전체** 섹션(`full:true`) — 개정 이력이 생기기 전 소비자
+//   · since >= base_rev                 → **증분**(`full:false`) — link_change 에서 rev > since 인 행만
 //
-// 왜 증분 대신 전체인가: 행별 개정 번호를 두려면 모든 쓰기 경로가 그 값을 올려야 한다.
-// 지금 적재는 배치 스크립트가 표를 다시 만드는 방식이라 "몇 번째 개정에서 바뀐 행"의
-// 이력이 없다. 이력 없이 증분을 흉내내면 **조용히 빠지는 행**이 생긴다. 그래서 v1 계약은
-// 어긋나면 전부 보내고, 소비자는 revision 으로 중복을 걸러 쓴다(멱등 upsert).
-// 행별 개정은 Phase 2 에서 `updated_at/revision` 컬럼을 쓰기 경로에 넣은 뒤 좁힌다.
+// 증분의 근거는 `link_change(rev, kind, id, op, at)` 다. 쓰기 경로(watch API·판정 스크립트·적재)가
+// 행을 바꾸면서 이 표에 (rev, kind, id)를 남긴다. 남기지 않은 쓰기는 소비자에게 조용히 빠지므로
+// Phase 2 부터 모든 쓰기 경로가 남긴다. `op='delete'` 는 tombstones 로 보낸다(행 자체는 남아 있다).
 import { requireAccess } from '../../../_lib/access.js';
 import { fail } from '../../../_lib/http.js';
 import {
   requireLinkAuth, stateDoc, linkJson, int, productRow, watchRow, priceRow,
   redactPurchase, redactPurchaseLine, fetchLines, cycleRow, MAX_ROWS,
+  fetchProducts, fetchWatches, fetchObservations, fetchCycles, fetchPurchases,
 } from '../../../_lib/link.js';
 
 async function purchasesPage(db, limit) {
@@ -25,7 +25,136 @@ async function purchasesPage(db, limit) {
   return res.results || [];
 }
 
-const linesFor = (db, ids) => fetchLines(db, ids);
+async function fullResponse(env, state, limit, u) {
+  const db = env.DB;
+  const [prod, watch, obs, cyc] = await db.batch([
+    db.prepare(`SELECT product_id, canonical_name, brand, category_path, unit_label, unit_qty, unit_base,
+                       unit_json, visibility FROM products ORDER BY product_id LIMIT ?`).bind(limit),
+    db.prepare('SELECT watch_id, product_id, offer_id, target_krw, restock_only, status, notify FROM watch LIMIT ?')
+      .bind(limit),
+    db.prepare(`SELECT offer_id, product_id, source, price_krw, unit_price_krw, in_stock, observed_at
+                  FROM price_observation ORDER BY observed_at DESC LIMIT ?`).bind(limit),
+    db.prepare(`SELECT product_id, product_name, buy_count, purchase_days, avg_cycle_days,
+                       median_cycle_days, first_bought, last_bought, next_expected,
+                       avg_price_krw, min_price_krw, max_price_krw
+                  FROM rebuy_cycle WHERE median_cycle_days IS NOT NULL LIMIT ?`).bind(limit),
+  ]);
+  const prow = await purchasesPage(db, Math.min(limit, 500));
+  const lines = await fetchLines(db, prow.map((r) => r.purchase_id));
+  const byPurchase = {};
+  lines.forEach((l) => { (byPurchase[l.purchase_id] = byPurchase[l.purchase_id] || []).push(redactPurchaseLine(l)); });
+  const payBy = Object.fromEntries(prow.map((r) => [r.purchase_id, r.payment_method]));
+  const purchases = [];
+  for (const r of prow) {
+    const p = await redactPurchase({ ...r, payment_method: payBy[r.purchase_id] || null }, env);
+    p.lines = byPurchase[r.purchase_id] || [];
+    purchases.push(p);
+  }
+  return linkJson({
+    schema: state.schema,
+    revision: state.revision,
+    full: true,
+    upserts: {
+      products: (prod.results || []).map(productRow),
+      purchases,
+      watches: (watch.results || []).map(watchRow),
+      observations: (obs.results || []).map(priceRow),
+      cycles: (cyc.results || []).map(cycleRow),
+      alerts: await recentAlerts(env, 30),
+    },
+    tombstones: [],
+  }, { etag: state.etag });
+}
+
+async function recentAlerts(env, days) {
+  try {
+    const r = await env.DB.prepare(
+      `SELECT alert_id, watch_id, kind, payload_json, created_at, sent_at, channel
+         FROM alert_event WHERE created_at >= datetime('now','+9 hours','-${Number(days) || 30} days')
+        ORDER BY created_at DESC LIMIT 200`).all();
+    return (r.results || []).map((a) => {
+      let p = {};
+      try { p = a.payload_json ? JSON.parse(a.payload_json) : {}; } catch (e) { p = {}; }
+      // 리댁션: 알림 본문에는 주소·전화·주문번호가 없다(판정 스크립트가 넣는 값만).
+      return {
+        alert_id: a.alert_id, watch_id: a.watch_id, kind: a.kind,
+        product_name: p.label || null, price_krw: p.price === undefined ? null : p.price,
+        target_krw: p.target === undefined ? null : p.target, pct: p.pct === undefined ? null : p.pct,
+        market: p.market || null, created_at: a.created_at, sent_at: a.sent_at || null, channel: a.channel || null,
+      };
+    });
+  } catch (e) { return []; }
+}
+
+async function incrementalResponse(env, state, since, limit) {
+  const db = env.DB;
+  const rows = await db.prepare(
+    'SELECT rev, kind, id, op FROM link_change WHERE rev > ? ORDER BY rev DESC, kind, id LIMIT ?')
+    .bind(since, Math.max(limit * 4, 400)).all();
+  const changes = rows.results || [];
+  const byKind = { product: new Map(), watch: new Map(), observation: new Map(), cycle: new Map(), purchase: new Map(), alert: new Map(), offer: new Map() };
+  changes.forEach((c) => {
+    const m = byKind[c.kind];
+    if (!m) return;
+    if (!m.has(c.id) || m.get(c.id).op !== 'delete') m.set(c.id, { rev: c.rev, op: c.op });
+  });
+  const ids = (k) => [...byKind[k].keys()];
+
+  const [products, watches, observations, cycles, purchases] = await Promise.all([
+    ids('product').length ? fetchProducts(db, ids('product')) : [],
+    ids('watch').length ? fetchWatches(db, ids('watch')) : [],
+    ids('observation').length ? fetchObservations(db, ids('observation')) : [],
+    ids('cycle').length ? fetchCycles(db, ids('cycle')) : [],
+    ids('purchase').length ? fetchPurchases(db, ids('purchase'), env) : [],
+  ]);
+
+  const tombstones = [];
+  byKind.watch.forEach((v, id) => { if (v.op === 'delete') tombstones.push({ kind: 'watch', id, rev: v.rev }); });
+  byKind.product.forEach((v, id) => { if (v.op === 'delete') tombstones.push({ kind: 'product', id, rev: v.rev }); });
+  // 알림은 id 로 다시 읽는다(페이로드가 바뀌지 않는다).
+  let alerts = [];
+  if (ids('alert').length) {
+    alerts = await (async () => {
+      const out = [];
+      const list = ids('alert');
+      for (let i = 0; i < list.length; i += 90) {
+        const part = list.slice(i, i + 90);
+        const ph = part.map(() => '?').join(',');
+        const r = await db.prepare(
+          `SELECT alert_id, watch_id, kind, payload_json, created_at, sent_at, channel
+             FROM alert_event WHERE alert_id IN (${ph})`).bind(...part).all();
+        (r.results || []).forEach((a) => {
+          let p = {};
+          try { p = a.payload_json ? JSON.parse(a.payload_json) : {}; } catch (e) { p = {}; }
+          out.push({
+            alert_id: a.alert_id, watch_id: a.watch_id, kind: a.kind,
+            product_name: p.label || null, price_krw: p.price === undefined ? null : p.price,
+            target_krw: p.target === undefined ? null : p.target, pct: p.pct === undefined ? null : p.pct,
+            market: p.market || null, created_at: a.created_at, sent_at: a.sent_at || null, channel: a.channel || null,
+          });
+        });
+      }
+      return out;
+    })();
+  }
+
+  return linkJson({
+    schema: state.schema,
+    revision: state.revision,
+    since,
+    full: false,
+    upserts: {
+      products: products.map(productRow),
+      purchases: purchases,
+      watches: watches.map(watchRow),
+      observations: observations.map(priceRow),
+      cycles: cycles.map(cycleRow),
+      alerts,
+    },
+    tombstones,
+    truncated: changes.length >= Math.max(limit * 4, 400),
+  }, { etag: state.etag });
+}
 
 export async function onRequestGet(context) {
   const { request, env } = context;
@@ -34,59 +163,17 @@ export async function onRequestGet(context) {
     const db = env.DB;
     if (!db) return fail(new Error('D1 binding missing'));
     const u = new URL(request.url);
-    const since = int(u.searchParams.get('since'), 0, 1e9);
+    const since = int(u.searchParams.get('since'), -1, 1e9);
     const state = await stateDoc(env);
 
     if (since === state.revision) {
       return linkJson({ schema: state.schema, revision: state.revision, full: false,
-                        upserts: { products: [], purchases: [], watches: [], observations: [], cycles: [] },
+                        upserts: { products: [], purchases: [], watches: [], observations: [], cycles: [], alerts: [] },
                         tombstones: [] }, { etag: state.etag });
     }
-
     const limit = int(u.searchParams.get('limit'), 1000, MAX_ROWS);
-    const [prod, purch, watch, obs, cyc] = await db.batch([
-      db.prepare(`SELECT product_id, canonical_name, brand, category_path, unit_label, unit_qty, unit_base,
-                         unit_json, visibility FROM products ORDER BY product_id LIMIT ?`).bind(limit),
-      db.prepare(`SELECT purchase_id, market_code, ordered_at, paid_total_krw, line_count, status, source
-                    FROM purchase ORDER BY ordered_at DESC, purchase_id DESC LIMIT ?`).bind(
-        Math.min(limit, 500)),
-      db.prepare('SELECT watch_id, product_id, offer_id, target_krw, restock_only, status, notify FROM watch LIMIT ?')
-        .bind(limit),
-      db.prepare(`SELECT offer_id, product_id, source, price_krw, unit_price_krw, in_stock, observed_at
-                    FROM price_observation ORDER BY observed_at DESC LIMIT ?`).bind(limit),
-      db.prepare(`SELECT product_id, product_name, buy_count, purchase_days, avg_cycle_days,
-                         median_cycle_days, first_bought, last_bought, next_expected,
-                         avg_price_krw, min_price_krw, max_price_krw
-                    FROM rebuy_cycle WHERE median_cycle_days IS NOT NULL LIMIT ?`).bind(limit),
-    ]);
-
-    const prow = purch.results || [];
-    const payBy = {};
-    (await purchasesPage(db, Math.min(limit, 500))).forEach((r) => { payBy[r.purchase_id] = r.payment_method; });
-    const lines = await linesFor(db, prow.map((r) => r.purchase_id));
-    const byPurchase = {};
-    lines.forEach((l) => { (byPurchase[l.purchase_id] = byPurchase[l.purchase_id] || []).push(redactPurchaseLine(l)); });
-
-    const purchases = [];
-    for (const r of prow) {
-      const p = await redactPurchase({ ...r, payment_method: payBy[r.purchase_id] || null }, env);
-      p.lines = byPurchase[r.purchase_id] || [];
-      purchases.push(p);
-    }
-
-    return linkJson({
-      schema: state.schema,
-      revision: state.revision,
-      full: true,
-      upserts: {
-        products: (prod.results || []).map(productRow),
-        purchases,
-        watches: (watch.results || []).map(watchRow),
-        observations: (obs.results || []).map(priceRow),
-        cycles: (cyc.results || []).map(cycleRow),
-      },
-      tombstones: [],
-    }, { etag: state.etag });
+    if (since < 0 || since < state.base_rev) return fullResponse(env, state, limit, u);
+    return incrementalResponse(env, state, since, limit);
   } catch (e) {
     return fail(e);
   }

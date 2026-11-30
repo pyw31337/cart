@@ -23,7 +23,7 @@ assets/landing.js     `/` 히어로 보드·라이벌 스트립·샘플 구매�
 data/rivals.json      자주 사는 20품목 × (내 상품 + 라이벌 2종) 다나와 실측 데이터
 assets/catalog.js     카탈로그 렌더·검색·필터·상세 드로어
 data/catalog.json     공개 카탈로그 데이터 (letscart/src/export_web.py 생성)
-my/                   내 지출 허브 (Access 필수)
+my/                   내 지출 허브 (Access 필수) — watch.js 추적 탭
 local/                로컬 모드 — 확장·.eml·붙여넣기·백업 JSON, 살 때 판정/내 소비/구매 기록
 assets/engine/        렛츠바이 v0.18.3 분석 엔진 이식 (core·insights·action)
 assets/logos/         14개 마켓 로고 WebP (렛츠바이 자산 → WebP 변환)
@@ -33,7 +33,9 @@ functions/            Cloudflare Pages Functions
   _middleware.js      /my·/api/private/* 만 Access JWT(RS256) 검증 (api/link/* 는 자체 인증)
   _lib/access.js      JWKS 검증 (헤더 신뢰 없음)
   api/private/*.js    summary·orders·ledger·rebuy·compare (D1, compare는 읽기 전용)
-  api/link/v2/*.js    라임리 단일 계약 — state·changes·snapshot (Access 서비스토큰 또는 링크 토큰)
+  api/link/v2/*.js    라임리 단일 계약 — state·changes(증분)·snapshot (Access 서비스토큰 또는 링크 토큰)
+  api/private/watch.js·prices.js·search.js·alerts.js·push.js  추적·그래프·알림·웹 푸시 구독
+  sw.js               웹 푸시 service worker (공개, /my 에서만 등록)
   media/[[path]].js   R2 `letscart-media` 이미지 서빙 (immutable)
   thumbs/[[path]].js  R2 `letscart-media` 사진 서빙 (/thumbs/t/<hash>.webp, /thumbs/has?h=…) — PUT 은 Access JWT 또는 X-Thumb-Key 필요
 tracker/              기존 4개 플랫폼 가격 트래커 (data.json 은 루트에 유지)
@@ -68,6 +70,66 @@ tracker/              기존 4개 플랫폼 가격 트래커 (data.json 은 루�
 | 곧 떨어져요 D-n | 가격 기록에 반복되는 할인 주기가 있어 n일 뒤 내려갈 것으로 보임 |
 | 기다리세요 | 지금 값이 최근 평균보다 높음 |
 | 살 때 됐어요 | 구매 주기가 도래했고 값은 평소 수준 |
+
+## 폴센트형 추적·알림 (Phase 2 · 2026-11-30)
+
+`/my` 에 **추적** 탭을 추가했습니다. 39종(트래커 이관) + 화면에서 직접 추가한 상품을 같은 목록에서 관리합니다.
+
+| 요소 | 내용 |
+|---|---|
+| 화면 | `/my#watch` — 추적 카드(사진·현재가·목표가·스파크·주기 D-day), 필터(목표가 이하/품절/주기 도래/일시정지) |
+| 추가 | `+ 추가` → **URL 붙여넣기** 또는 **내 상품 검색** → 목표가 확인 → 저장 (모바일 3탭) |
+| 수정 | 카드의 `목표가`·`일시정지`·`삭제`. 삭제는 `status='deleted'` 소프트 삭제(관측·알림 이력 보존) |
+| 그래프 | 상세 시트에서 30/90/365일. 일별 관측(실선) + 다나와 주간(점선) + 실제 구매 마커(세로선·점) + 목표가 선 |
+| 알림 | `alert_event`(판정 스크립트) → 피클 다이제스트·웹 푸시·메일. 목표가 진입·재입고 전이·급등락·주기 도래 |
+
+### API (`/api/private/*`, Cloudflare Access 필수)
+
+| 경로 | 하는 일 |
+|---|---|
+| `GET /api/private/watch` | 추적 카드 전체(현재가·목표가·스파크·주기·오늘 종류) + 최근 알림 |
+| `POST /api/private/watch` | `{url}` 또는 `{offerId}` + `{targetKrw, restockOnly, notify}`. URL 이 D1 에 없으면 서버가 한 번 읽어 보고(`probe`), 막히면 `409 needs_product` 로 화면이 이름을 묻는다 |
+| `PATCH /api/private/watch` | 목표가·재입고 전용·알림 채널·상태(active/paused) |
+| `DELETE /api/private/watch?watchId=` | 소프트 삭제 |
+| `GET /api/private/prices?watchId=&days=` | 관측·다나와 주간·구매 마커·통계 |
+| `GET /api/private/search?q=` · `?url=` | 추가 후보(내 구매 횟수·최저 구매가 제안) / URL 해석(쓰지 않음) |
+| `GET /api/private/alerts` | 알림 이력(오늘·종류별·미발송) |
+| `GET·POST·DELETE /api/private/push` | 웹 푸시 구독(공개키는 `app_setting.vapid_public_key` 또는 `VAPID_PUBLIC_KEY`) |
+
+### 판정 규칙 (`functions/_lib/watch-core.mjs` — API·스크립트·테스트가 같은 코드)
+
+- **목표가**: 현재가 ≤ 목표가이면서 판매중일 때, **직전 관측이 목표가 위였거나 2% 이상 추가 하락**했을 때만. 목표가 아래에 머무는 동안 매일 알리지 않는다.
+- **재입고**: 직전 품절(0) → 이번 판매중(1) 전이만. 재입고 전용(`restock_only`)이면 가격 알림은 끈다.
+- **급등락**: 같은 판매처의 트래커 일별 관측 3회 이상일 때 직전 7회 중앙값 대비 ±20%. 구매 기록은 묶음·용량이 섞여 있어 쓰지 않는다.
+- **주기**: `rebuy_cycle.next_expected` 가 지났고 근거가 신선(마지막 구매 400일 이내·45일 이내 도래·중앙값 2~400일)할 때만. 오래된 주기(예: 2022년 분유)는 알리지 않는다.
+- **중복**: `dedupe_key = watch|kind|가격구간(500원)|YYYY-MM-DD`, 주기는 예상일 기준. 쿨다운은 가격·급등락 24시간, 재입고·주기 7일.
+
+### 실행
+
+```bash
+cd repos/cart
+node scripts/eval_alerts.mjs                  # 드라이런(판정만)
+node scripts/eval_alerts.mjs --sync --write   # 트래커 data.json 반영 + alert_event 기록 + 다이제스트
+node scripts/check_watch_parity.mjs           # 39종 data.json ↔ D1 watch 대조(MATCH/DIFF)
+node scripts/send_alerts.mjs                  # 미발송 알림 드라이런
+node scripts/send_alerts.mjs --send --push-only   # 웹 푸시(목표가·재입고)
+```
+
+- 다이제스트는 `reports/letscart-alerts/YYYY-MM-DD.md`(워크스페이스, 저장소 아님 — 개인 알림).
+- 스케줄 `🛒-렛츠카트-추적-알림`(매일 09:20)이 판정·대조·푸시를 돌리고, 새 알림이 있을 때만 피클 다이제스트로 보고합니다.
+- `data.json` 은 09:00 수집기가 쓰는 파일이므로 이 경로들은 **읽기만** 합니다.
+
+### 웹 푸시 키
+
+- 공개키: D1 `app_setting.vapid_public_key`(87자 base64url). 브라우저 구독에 쓴다.
+- 개인키: D1 `app_setting.vapid_private_key`(43자) 또는 Pages 환경변수 `VAPID_PRIVATE_KEY`. **저장소·로그에 넣지 않는다**. 발송은 `scripts/send_alerts.mjs` 만 읽는다.
+- 구독은 `/my` 의 `알림 켜기` 로 등록한다(`sw.js` 가 `push`·`notificationclick` 처리). 구독 0대면 푸시는 건너뛴다.
+
+### 링크 v2 증분 (`/api/link/v2/changes`)
+
+- `link_change(rev, kind, id, op)` 가 행별 개정의 근거다. 쓰기 경로(watch API·판정 스크립트)가 바뀐 행을 남긴다.
+- `since = 현재 revision` → 빈 응답, `since < base_rev` → 전체(full), `since ≥ base_rev` → 증분(rev > since 행만) + `tombstones`(op=delete).
+- `state` 에 `base_rev` 를 추가했다. `alerts` 섹션은 additive(기존 소비자는 무시 가능).
 
 ## 보안 경계
 

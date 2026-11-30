@@ -9,8 +9,8 @@
   <title>내 구매 리듬 · 렛츠카트</title>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
-  <link rel="stylesheet" href="../assets/lc.css?v=3.1.6" />
-  <link rel="stylesheet" href="my.css?v=3.1.6" />
+  <link rel="stylesheet" href="../assets/lc.css?v=3.2.0" />
+  <link rel="stylesheet" href="my.css?v=3.2.0" />
 </head>
 <body>
   <header class="topbar">
@@ -34,6 +34,11 @@
     <div id="gate" hidden></div>
 
     <div id="app" hidden>
+      <section class="panel" id="alertPanel" style="margin-bottom:12px">
+        <div class="panel-head"><h3>오늘 추적 알림</h3><span class="hint" id="alertHint">목표가·재입고·주기</span></div>
+        <div class="panel-body" id="alertBoard"><div class="wk-line">추적 데이터를 불러오는 중…</div></div>
+      </section>
+
       <section id="rhythm" class="rhythm" aria-label="내 구매 리듬 요약"></section>
 
       <section class="kpis" id="kpis" style="margin-top:12px"></section>
@@ -43,6 +48,7 @@
         <button class="tab" role="tab" aria-selected="false" data-tab="rivals"><span data-icon="scale" data-icon-class="icon-sm"></span>라이벌 비교</button>
         <button class="tab" role="tab" aria-selected="false" data-tab="orders"><span data-icon="receipt" data-icon-class="icon-sm"></span>주문 <span class="n" id="nOrders"></span></button>
         <button class="tab" role="tab" aria-selected="false" data-tab="ledger"><span data-icon="wallet" data-icon-class="icon-sm"></span>가계부 <span class="n" id="nLedger"></span></button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="watch"><span data-icon="tag" data-icon-class="icon-sm"></span>추적 <span class="n" id="nWatch"></span></button>
         <button class="tab" role="tab" aria-selected="false" data-tab="rebuy"><span data-icon="refresh" data-icon-class="icon-sm"></span>재구매 <span class="n" id="nRebuy"></span></button>
       </nav>
 
@@ -162,6 +168,19 @@
         <div class="loadmore" id="lMore"></div>
       </section>
 
+      <section id="view-watch" hidden>
+        <div class="wk-head">
+          <div class="wk-sum" id="wkSummary"></div>
+          <div class="wk-hactions">
+            <button type="button" class="btn btn-ghost btn-sm" id="wkPush">알림 켜기</button>
+            <button type="button" class="btn btn-dark btn-sm" id="wkAdd"><span data-icon="plus" data-icon-class="icon-sm"></span> 추가</button>
+          </div>
+        </div>
+        <div class="seg wk-filter" id="wkFilter" role="group" aria-label="추적 필터"></div>
+        <div class="wk-grid" id="wkGrid"></div>
+        <div class="wk-foot-note" id="wkHint"></div>
+      </section>
+
       <section id="view-rebuy" hidden>
         <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:4px 0 10px">
           <div class="seg" id="rebuySplit" role="group" aria-label="정산·디지털 분리">
@@ -195,6 +214,7 @@
   <script src="../assets/engine/action.js?v=3.1.6"></script>
   <script src="../assets/rivals.js?v=3.1.6"></script>
   <script src="../assets/thumbs.js?v=3.1.6"></script>
-  <script src="my.js?v=3.1.6"></script>
+  <script src="watch.js?v=3.2.0"></script>
+  <script src="my.js?v=3.2.0"></script>
 </body>
 </html>
