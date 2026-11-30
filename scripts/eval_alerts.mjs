@@ -17,6 +17,16 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { query, batch, d1Ready, kstDate, kstNow } from './lib/d1.mjs';
+
+// 쓰기 예산 가드 — D1 무료 한도는 하루 10만 행(09:00 KST 리셋)이다. 이 스크립트는 보통
+// 추적 수(≈40) × 2 + 알림 몇 행이라 100행 안팎이지만, 추적이 폭증했을 때 조용히 만 행을
+// 쓰지 않도록 상한을 두고 멈춘다(`docs/d1-write-budget.md`).
+const MAX_WRITE_STMTS = 5000;
+function guardBudget(n) {
+  if (n > MAX_WRITE_STMTS) {
+    throw new Error(`쓰기 예산 초과: ${n}행 > 이 실행 상한 ${MAX_WRITE_STMTS}행 — 멈췄습니다`);
+  }
+}
 import { evaluateAll, dedupeKey, kstDate as coreDate } from '../functions/_lib/watch-core.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
@@ -66,6 +76,7 @@ async function syncTracker() {
     stmts.push({ sql: 'UPDATE offer SET last_seen = ? WHERE offer_id = ?', params: [day, w.offer_id] });
   }
   if (DO_WRITE && stmts.length) {
+    guardBudget(stmts.length);
     for (const part of chunks(stmts, 40)) await batch(part);
   }
   out.imported = out.newRows || 0;
@@ -151,6 +162,7 @@ async function writeAlerts(cands, watches) {
             VALUES ((SELECT revision FROM link_state WHERE id = 1), 'alert', ?, 'upsert', ?)`,
       params: [r.alertId, now],
     }));
+    guardBudget(1 + changeStmts.length + stmts.length);
     for (const part of chunks([revStmt, ...changeStmts, ...stmts], 40)) await batch(part);
     try {
       const counts = {};

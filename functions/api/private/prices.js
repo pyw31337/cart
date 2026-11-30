@@ -23,11 +23,12 @@ const STATIC_MAX_AGE_DAYS = 3;              // 이보다 낡으면 D1 로 물러
 async function loadStaticDoc(env, request) {
   let res = null;
   try {
-    const url = new URL(STATIC_PATH, request.url).toString();
+    // 다른 개인 API(compare.js 의 data/rivals.json)와 같은 방식: 같은 배포의 정적 자산을 읽는다.
+    const url = new URL(STATIC_PATH, request.url);
     if (env && env.ASSETS && typeof env.ASSETS.fetch === 'function') {
-      res = await env.ASSETS.fetch(new Request(url, { headers: { Accept: 'application/json' } }));
+      res = await env.ASSETS.fetch(url);
     } else {
-      res = await fetch(url, { headers: { Accept: 'application/json' } });
+      res = await fetch(url.toString(), { headers: { Accept: 'application/json' } });
     }
   } catch (e) {
     return null;
