@@ -214,6 +214,7 @@
       renderKpis(d);
       renderDash(d);
       bindAll();
+      if (window.LCWatch) window.LCWatch.boot();  // 대시보드 '오늘 추적 알림'·탭 숫자를 먼저 채운다
       bootRivals();
     })
     .catch(function (e) {
