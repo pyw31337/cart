@@ -45,6 +45,7 @@ async function syncTracker() {
   const watches = await query('SELECT watch_id, product_id, offer_id, target_krw FROM watch WHERE status <> \'deleted\'');
   const byId = Object.fromEntries(watches.map((w) => [w.watch_id, w]));
   const stmts = [];
+  const cand = [];
   for (const it of items) {
     const w = byId[it.id];
     if (!w || !w.offer_id) { out.missing.push(it.id); continue; }
@@ -67,7 +68,8 @@ async function syncTracker() {
   if (DO_WRITE && stmts.length) {
     for (const part of chunks(stmts, 40)) await batch(part);
   }
-  out.imported = stmts.length / 2;
+  out.imported = out.newRows || 0;
+  out.observed = cand.length;
   out.items = items.length;
   return out;
 }
