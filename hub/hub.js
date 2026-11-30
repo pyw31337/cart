@@ -261,7 +261,7 @@
         '<span class="task-main"><span class="task-t"><b>' + LC.text(cleanName({ name: w.name, watchId: w.watchId, marketName: w.marketName, market: w.market })) + '</b><span class="chip-reason ' + chip[0] + '">' + chip[1] + "</span></span>" +
         '<span class="task-s">' + sub.map(function (x) { return "<span>" + LC.esc(x) + "</span>"; }).join('<span class="dot">·</span>') + "</span></span>" +
         '<span class="task-side"><span class="task-price">' + LC.won(price) + "</span>" +
-        '<span class="task-delta ' + ((w.deltaPct || 0) <= 0 ? "down" : "up") + '">' + (w.deltaPct === null || w.deltaPct === undefined ? "" : (w.deltaPct === 0 ? "목표가" : (w.deltaPct < 0 ? "−" : "+") + Math.abs(w.deltaPct) + "%")) + "</span></span></button>";
+        '<span class="task-delta ' + ((w.deltaPct || 0) <= 0 ? "down" : "up") + '">' + (w.deltaPct === null || w.deltaPct === undefined ? "" : (w.deltaPct === 0 ? "" : (w.deltaPct < 0 ? "−" : "+") + Math.abs(w.deltaPct) + "%")) + "</span></span></button>";
     }
     if (t.kind === "cycle") {
       var r = t.r;
