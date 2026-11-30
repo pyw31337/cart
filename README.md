@@ -1,4 +1,4 @@
-# 렛츠카트 (LetsCart) Ver 3.1
+# 렛츠카트 (LetsCart) Ver 4.0
 
 **내 구매이력 × 라이벌 가격 비교** 서비스. 자주 사는 20품목마다 내가 낸 가격·구매주기와 다나와 인기 라이벌 2종의 단위가격·스펙·주간 가격 추이를 비교합니다.
 상품 DB 전체를 따라가는 대신 개인 구매이력의 해석에 집중하며, 기존 쿠팡 가격 트래커(`pyw31337/coupang`)를 `/cart`로 격상한 결과물입니다.
@@ -6,10 +6,13 @@
 
 | 영역 | 주소 | 데이터 | 보호 |
 |---|---|---|---|
-| 공개 카탈로그·라이벌 | https://pyw31337.github.io/cart/ · https://letscart.pages.dev/ | `data/catalog.json` 265종 + `data/rivals.json` 20품목·60상품(다나와 실측) | 공개 |
+| **내 허브 (개인)** | https://letscart.pages.dev/ | `orders`·`purchase`·`ledger_shopping`·`watch`·`price_observation`·`rebuy_*` (Cloudflare D1) + 공개 `rivals.json` 결합 | **Cloudflare Access** (`pyw31337.cloudflareaccess.com`) |
+| 공개 카탈로그·라이벌 | https://pyw31337.github.io/cart/ · `/catalog`(302) | `data/catalog.json` 302종 + `data/rivals.json` 20품목·60상품(다나와 실측) | 공개 |
 | 가격 트래커(기존) | https://pyw31337.github.io/cart/tracker/ | `data.json` (매일 09:00 자동 갱신) | 공개 |
-| 내 구매 리듬·라이벌 | https://letscart.pages.dev/my | `orders`·`order_items`·`ledger_shopping`·`ledger_matches`·`rebuy_alerts` (Cloudflare D1) + 공개 `rivals.json` 결합 | Cloudflare Access (`ywfamily.cloudflareaccess.com`) |
 | 내 브라우저에서 시작하기 | https://letscart.pages.dev/local/ | 브라우저 `localStorage` + 확장 `chrome.storage` (서버 없음) | 로그인 없음 · 데이터가 기기를 떠나지 않음 |
+
+> 2026-11-30 Phase 4: 루트 `/` 가 공개 카탈로그에서 **개인 허브**(5탭)로 바뀌었습니다. 공개 카탈로그는 GitHub Pages 가 정본이고,
+> Pages 의 `/catalog` 는 그리로 302 합니다. 예전 `/my` 링크는 `/` 로 301(해시·쿼리 보존) 됩니다.
 
 ## 구조
 
@@ -23,14 +26,16 @@ assets/landing.js     `/` 히어로 보드·라이벌 스트립·샘플 구매�
 data/rivals.json      자주 사는 20품목 × (내 상품 + 라이벌 2종) 다나와 실측 데이터
 assets/catalog.js     카탈로그 렌더·검색·필터·상세 드로어
 data/catalog.json     공개 카탈로그 데이터 (letscart/src/export_web.py 생성)
-my/                   내 지출 허브 (Access 필수) — watch.js 추적 탭
+hub/                  개인 허브 (Access 필수) — 5탭·전역 검색·상품 드로어·PWA
+my/                   옛 개인 화면 (2026-11-30 부로 `/` 로 301 · 참고용 보존)
 local/                로컬 모드 — 확장·.eml·붙여넣기·백업 JSON, 살 때 판정/내 소비/구매 기록
 assets/engine/        렛츠바이 v0.18.3 분석 엔진 이식 (core·insights·action)
 assets/logos/         14개 마켓 로고 WebP (렛츠바이 자산 → WebP 변환)
 extension/            렛츠카트 수집기 v0.19.0 (MV3, 로컬-퍼스트)
 tests/                `node --test` 대신 기존 러너 — `npm test`
 functions/            Cloudflare Pages Functions
-  _middleware.js      /my·/api/private/* 만 Access JWT(RS256) 검증 (api/link/* 는 자체 인증)
+  index.js            `/` = 개인 허브 (hub/index.html 을 ASSETS 로 응답, Access JWT 재검증)
+  _middleware.js      `/`·/api/private/* Access 검증 · `/my` 301 · `/catalog` 302 (api/link/* 는 자체 인증)
   _lib/access.js      JWKS 검증 (헤더 신뢰 없음)
   api/private/*.js    summary·orders·ledger·rebuy·compare (D1, compare는 읽기 전용)
   api/link/v2/*.js    라임리 단일 계약 — state·changes(증분)·snapshot (Access 서비스토큰 또는 링크 토큰)
@@ -232,3 +237,23 @@ Pages 환경변수 `LINK_V2_TOKEN`·`LINK_UID_SALT` 도 설정했습니다(2026-
 **증분에 대해** — v1 은 "어긋나면 전체"입니다. 행별 개정 번호 없이 증분을 흉내내면 조용히 빠지는 행이 생기기 때문입니다.
 `revision` 은 적재 배치마다 +1 이고, 소비자는 `purchase_uid`·`product_id` 로 멱등 upsert 하면 됩니다.
 
+
+
+## 개인 허브 (`/`, Phase 4 · 2026-11-30)
+
+매일 쓰는 첫 화면을 공개 카탈로그에서 개인 허브로 바꿨습니다. 5탭 + 전역 검색(⌘K) + 상품 드로어.
+
+| 탭 | 첫 3초에 보이는 것 | 하는 일 |
+|---|---|---|
+| **오늘** | `목표가 이하 N개` · 주기 도래 · 배송 중 | 할 일 카드 → 드로어 → 추적/주문 |
+| **추적** | 추적 카드(사진·현재가·목표가·스파크·D-day) | 목표가 수정 · 일시정지 · 삭제 · 추가 · 웹 푸시(Phase 2 그대로) |
+| **찾기** | 검색창 + 최근 본 상품 | 이름/판매처 주소로 찾기 → 판매처별 가격 → 추적에 추가 |
+| **원장** | 주문·가계부·재구매·영수증 하위 탭 | 주문 펼침(라인·사진) · 가계부 대조 · 재구매 주기 · 오프라인 영수증(Phase 3 그대로) |
+| **인사이트** | `지금 바꾸면 아끼는 금액` | 갈아타기 TOP · 단위가격 · 마켓 지출 · 슁크 주의 · 20품목 라이벌 |
+
+- **라우팅**: `/` = 허브 · `/my`(·`/my/*`) → 301 `/` · `/catalog` → 302 GitHub Pages · `/local`·`/tracker`·`/thumbs`·`/media`·`/data`·`/assets`·`/sw.js`·`/manifest.webmanifest` 는 공개.
+- **보안 경계**: Access 앱 `letscart - 내 지출·재구매 허브` 가 `letscart.pages.dev/` + `/api/private` 를 덮고, 공개 자산 앱이 `/thumbs`·`/media`·`/data`·`/local`·`/tracker`·`/assets`·`/catalog`·`/sw.js`·`/manifest.webmanifest` 만 Bypass 합니다.
+  `/api/link/v2` 는 더 구체적인 경로의 서비스 토큰 앱이 이깁니다. 허브 함수(`functions/index.js`)가 JWT 를 한 번 더 검증합니다(이중 방어).
+- **PWA**: `manifest.webmanifest` + `sw.js`(설치·오프라인). 셸(허브 HTML·CSS·JS·아이콘)과 **개인 API GET 응답을 7일** 캐시하고, 쓰기 요청은 캐시하지 않습니다. 오프라인 화면 상단에 `오프라인 · 최근 저장한 화면` 배너가 뜹니다. 웹 푸시 핸들러는 Phase 2 그대로입니다.
+- **반응형**: 320px 1열 / 768px 2열 / 1280px 3열+사이드, 모바일 하단 탭바·데스크톱 상단 탭, 누름 영역 44px 하한.
+- **테스트**: `node tests/hub.js` — 5탭·요소 이식·OS 기본 UI 금지·manifest/SW·미들웨어 라우팅(무인증 401, `/my` 301, `/catalog` 302, link v2·thumbs 통과)·허브 함수.
