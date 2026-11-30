@@ -129,7 +129,12 @@ body.hub {
   .today-grid { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(300px, .85fr); gap: 16px; align-items: start; }
   .cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-@media (min-width: 768px) and (max-width: 1099px) { .cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 768px) and (max-width: 1099px) {
+  .cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* 768px 2열: 할 일·판정 | 이번 달·아낄 곳·수집 */
+  .today-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(250px, .62fr); gap: 14px; align-items: start; }
+  .today-grid .card + .card { margin-top: 12px; }
+}
 
 .card {
   background: var(--c-surface); border: 1px solid var(--c-border); border-radius: var(--r-lg);
