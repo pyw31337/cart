@@ -107,3 +107,35 @@ R2 로 완전히 옮기려면 R2 쓰기 권한이 있는 토큰과 Pages R2 바�
   `d1_diff.py` 의 `prune_old_observations()` 로 오래된 관측을 정리할 수 있지만,
   이는 삭제라 **사용자 승인 후** 별도로 실행한다(기본은 dry-run).
 - R2 분리는 R2 쓰기 권한 토큰이 없어(403) GitHub Pages 정적 JSON 으로 대신하고 있다.
+
+## 8. 읽기 예산 — 2026-12-01 실측으로 밝혀진 진짜 원인
+
+계정 D1 읽기 한도(하루 **5,000,000행**, 계정 전체 공유)의 **93%를 `letscart` 혼자** 썼다(24시간 4.67M행 ·
+쿼리 5.49k). 라임리 88k·뉴스보드 266k 는 원인이 아니었다. "읽기는 여유"(§1)는 틀렸다.
+
+대시보드(D1 → letscart → Queries) 상위 쿼리는 모두 **반영 스크립트가 원격 표를 통째로 읽는 SELECT** 였다.
+쿼리 하나하나는 효율적(읽은/돌려준 행 1~5배)이지만 같은 표를 반복해서 다 읽는다.
+
+| 쿼리(앞부분) | 횟수 | 읽은 행 |
+|---|---|---|
+| `SELECT "line_id","purchase_id",… FROM purchase_line` | 157 | 332.8k |
+| `SELECT "obs_id","offer_id",… FROM price_observation` | 125 | 255.5k |
+| `SELECT "item_id","order_id",… FROM order_items` | 72 | 162.0k |
+| `SELECT product_id, canonical_name FROM products` | 84 | 154.5k |
+| `SELECT l.product_id, p.ordered_at … purchase_line JOIN purchase … IN (…)` | 181 | 135.9k |
+
+읽기는 세 번의 덩어리로 몰렸다 — 11-30 11시(재적재 + 쓰기 12.7만행 → **쓰기 한도도 초과**), 11-30 15시, 12-01 07~08시
+(§6 `--plan` 실측). 덩어리 하나가 100만~190만 행이다. 즉 **`d1_diff.py` 를 한 번 돌릴 때마다(‑‑plan 포함) 원격 DB 를
+여러 번 통째로 읽는다.** 하루 3번이면 한도가 끝난다.
+
+### 규칙
+
+1. **차이 계산은 원격을 읽지 않는다.** 마지막으로 올린 상태를 로컬에 둔다(`letscart/d1_shadow.db` 또는
+   표별 `{키: 행 해시}` JSON). `d1_diff.py` 는 `정본 letscart.db` ↔ `shadow` 를 비교해 차이만 올리고,
+   올리기에 성공한 행만 shadow 에 반영한다. → `--plan` 의 원격 읽기 **0행**.
+2. 원격 확인은 **행 수 대조만** 한다(`check_d1_drift.py`, 하루 1회). 표 전체 SELECT 로 검증하지 않는다.
+3. shadow 를 새로 만들 때(처음 1회·재적재 직후)만 원격을 전부 읽는다. 이때도 `WHERE rowid > ? ORDER BY rowid
+   LIMIT 2000` 이어 읽기로 한 번만 훑는다(OFFSET 금지 — 건너뛴 행도 읽기로 센다).
+4. 테스트·반복 실행은 로컬 D1(`wrangler d1 execute --local`) 또는 sqlite 사본으로 한다. 원격에는 하루 1번.
+5. 한 번 실행의 예상 **읽기**도 쓰기처럼 출력하고, 1회 20만 행·하루 200만 행을 넘으면 중단한다
+   (계정을 라임리·뉴스보드와 나눠 쓴다).
