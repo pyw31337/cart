@@ -98,11 +98,16 @@ R2 로 완전히 옮기려면 R2 쓰기 권한이 있는 토큰과 Pages R2 바�
 
 ## 7. 알려진 한계 (다음 단계 후보)
 
-- 적재(d1_diff)는 `link_change` 에 개정 행을 남기지 않는다. 앱의 `bumpRevision` 경로(watch API·판정 스크립트)만
-  남기므로, **적재로만 추가된 구매·관측은 라임리의 `since=현재 revision` 증분에 실리지 않는다**.
-  라임리는 스냅샷(`/api/link/v2/snapshot`)으로 받으면 된다. 적재도 `link_change` 를 남기려면
-  표→kind 매핑(`products`·`purchases`·`observations`·`cycles`·`watches`)을 정해
-  `bumpRevision` 과 같은 개정 번호를 써야 한다(별도 작업).
+- 적재(d1_diff·d1_phase1~3)는 이제 **바뀐 행을 `link_change` 에 남기고 `link_state.revision` 을 올린다**
+  (2026-12-02). 표→kind 매핑은 `letscart/src/d1_diff.py` 의 `LINK_KINDS`:
+  purchase·purchase_line → `purchase`(구매 id) · price_observation → `observation` · products → `product` ·
+  watch → `watch` · rebuy_cycle → `cycle`. 계약에 없는 표(offer·external_ref·orders·ledger_*)는 feed 에 넣지 않는다
+  (소비자가 받을 자리가 없다). 개정 행 + `link_state` UPDATE 1행도 쓰기 예산에 포함되고, 쓰기 0건 재실행은
+  revision 도 0 이다. `--no-bump` 로 끌 수 있다.
+  · 2026-12-01 Phase 3 적재분(구매 416·에누리 관측 116)은 `letscart/src/link_backfill.py` 로 되메웠다 → revision 13,
+    `purchase 4,128 · purchase_line 4,591 · price_observation 3,738`. `changes?since=12` 가 그 532행을 돌려준다.
+  · 남은 한계: `full:true` 응답과 증분 응답 모두 한 회 최대 2,000행·변경 4,000행이라, 한 번에 그보다 많이 바뀌면
+    `truncated:true` 가 될 수 있다(대량 재적재 뒤에는 소비자가 스냅샷으로 재동기화하는 편이 안전).
 - `price_observation` 은 아직 원격에 전체 이력이 남아 있다. 정적 JSON 이 1년치를 들고 있으므로
   `d1_diff.py` 의 `prune_old_observations()` 로 오래된 관측을 정리할 수 있지만,
   이는 삭제라 **사용자 승인 후** 별도로 실행한다(기본은 dry-run).

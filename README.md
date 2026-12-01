@@ -132,7 +132,8 @@ node scripts/send_alerts.mjs --send --push-only   # 웹 푸시(목표가·재입
 
 ### 링크 v2 증분 (`/api/link/v2/changes`)
 
-- `link_change(rev, kind, id, op)` 가 행별 개정의 근거다. 쓰기 경로(watch API·판정 스크립트)가 바뀐 행을 남긴다.
+- `link_change(rev, kind, id, op)` 가 행별 개정의 근거다. 쓰기 경로(watch API·판정 스크립트·**적재 스크립트**)가 바뀐 행을 남긴다.
+- 적재(`letscart/src/d1_diff.py`·`d1_phase1~3.py`)도 행을 실제로 쓴 뒤 `link_state.revision` 을 +1 하고 바뀐 행을 feed 에 남긴다(2026-12-02) — 매핑은 `LINK_KINDS`(purchase/purchase_line→purchase · price_observation→observation · products→product · watch→watch · rebuy_cycle→cycle). 개정 행은 쓰기 예산에 포함되고, 쓰기 0건이면 revision 도 0.
 - `since = 현재 revision` → 빈 응답, `since < base_rev` → 전체(full), `since ≥ base_rev` → 증분(rev > since 행만) + `tombstones`(op=delete).
 - `state` 에 `base_rev` 를 추가했다. `alerts` 섹션은 additive(기존 소비자는 무시 가능).
 
