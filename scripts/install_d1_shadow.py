@@ -46,14 +46,62 @@ def say(msg: str) -> None:
     print(msg, flush=True)
 
 
+SEARCH_ROOTS = [Path(p).expanduser() for p in (
+    "~/Developer", "~/workspace", "/workspace", "/Volumes/My Passport for Mac/LETS_DATA_VAULT", "~/Documents", "~")]
+SKIP = {"Library", "node_modules", ".git", ".Trash", "Pictures", "Movies", "Music", ".venv", "venv", "__pycache__"}
+
+
+def search(name: str, max_depth: int = 6) -> list[Path]:
+    """알려진 위치에 없으면 홈·작업 폴더를 얕게 뒤진다(숨김·Library·node_modules 제외)."""
+    found, seen = [], set()
+    for root in SEARCH_ROOTS:
+        if not root.is_dir():
+            continue
+        base = len(root.parts)
+        for dirpath, dirnames, filenames in os.walk(root):
+            real = os.path.realpath(dirpath)
+            if real in seen:
+                dirnames[:] = []
+                continue
+            seen.add(real)
+            depth = len(Path(dirpath).parts) - base
+            dirnames[:] = [] if depth >= max_depth else [d for d in dirnames if d not in SKIP and not d.startswith(".")]
+            if name in filenames:
+                found.append(Path(dirpath) / name)
+        if found:
+            break
+    return found
+
+
+def pick(paths: list[Path], what: str) -> Path | None:
+    if not paths:
+        return None
+    if len(paths) > 1:
+        say(f"{what} 후보가 여러 개입니다(가장 최근에 바뀐 것을 씁니다):")
+        for p in paths:
+            say(f"  - {p}")
+    return max(paths, key=lambda p: p.stat().st_mtime)
+
+
 def find_db() -> Path | None:
     sys.path.insert(0, str(ENGINE.parent))
     import d1_shadow  # noqa: E402
-    return next((c for c in d1_shadow.LOCAL_CANDIDATES if c.exists() and c.name.endswith(".db")), None)
+    hit = next((c for c in d1_shadow.LOCAL_CANDIDATES if c.exists() and c.name.endswith(".db")), None)
+    if hit:
+        return hit
+    say("정본 letscart.db 를 알려진 위치에서 찾지 못해 폴더를 찾아봅니다…")
+    return pick([p for p in search("letscart.db") if p.stat().st_size > 0], "정본")
 
 
-def find_diff() -> Path | None:
-    return next((d / "d1_diff.py" for d in SRC_CANDIDATES if (d / "d1_diff.py").exists()), None)
+def find_diff(db: Path | None = None) -> Path | None:
+    hit = next((d / "d1_diff.py" for d in SRC_CANDIDATES if (d / "d1_diff.py").exists()), None)
+    if hit:
+        return hit
+    if db:   # 정본 근처(같은 폴더·src·상위)를 먼저 본다
+        for d in (db.parent, db.parent / "src", db.parent.parent, db.parent.parent / "src"):
+            if (d / "d1_diff.py").exists():
+                return d / "d1_diff.py"
+    return pick(search("d1_diff.py"), "d1_diff.py")
 
 
 def undo() -> int:
@@ -85,10 +133,12 @@ def main() -> int:
     # 1) 위치 찾기
     db = find_db()
     if not db:
-        say("정본 letscart.db 를 찾지 못했습니다 → LETSCART_DB=/경로/letscart.db 로 다시 실행해 주세요")
+        say("정본 letscart.db 를 찾지 못했습니다. 아래 명령으로 위치를 찾아 LETSCART_DB=/경로/letscart.db 를 붙여 다시 실행해 주세요"
+            "\n  mdfind -name letscart.db ; mdfind -name d1_diff.py")
         return 2
     say(f"정본: {db}")
-    diff = find_diff()
+    diff = find_diff(db)
+    say(f"d1_diff.py: {diff or '없음'}")
 
     # 2) 바꿔 끼우기
     if diff:
