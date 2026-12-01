@@ -47,7 +47,7 @@ def args(tmp, **kw):
     base = dict(local=str(tmp / "local.db"), shadow=str(tmp / "shadow.db"), ledger=str(tmp / "ledger.json"),
                 plan=False, preset=None, only=TABLES, prune=False, budget=10_000, daily_cap=90_000,
                 read_budget=200_000, read_cap=2_000_000, force_budget=False, init_from_local=False,
-                init_from_remote=False, verify=False, json=False, auto_init=False)
+                init_from_remote=False, verify=False, json=False, auto_init=False, no_bump=True)
     base.update(kw)
     return SimpleNamespace(**base)
 
@@ -192,6 +192,57 @@ with tempfile.TemporaryDirectory() as d:
 
 print("13) 예전 d1_diff 옵션 호환: --full-reset 은 거부, 모르는 옵션은 무시")
 check(S.main(["--full-reset", "--json"]) == 3, "--full-reset → 종료 코드 3")
+
+print("14) 적재 후 link_state revision·link_change 개정 feed (2026-12-02)")
+BUMP_SCHEMA = """
+CREATE TABLE products (product_id TEXT PRIMARY KEY, canonical_name TEXT);
+CREATE TABLE purchase (purchase_id TEXT PRIMARY KEY, paid_total_krw INTEGER);
+CREATE TABLE purchase_line (purchase_id TEXT NOT NULL, line_no INTEGER NOT NULL, PRIMARY KEY (purchase_id, line_no));
+CREATE TABLE price_observation (obs_id TEXT PRIMARY KEY, price_krw INTEGER);
+CREATE TABLE watch (watch_id TEXT PRIMARY KEY, target_krw INTEGER);
+CREATE TABLE offer (offer_id TEXT PRIMARY KEY);
+CREATE TABLE rebuy_cycle (product_id TEXT PRIMARY KEY);
+CREATE TABLE alert_event (alert_id TEXT PRIMARY KEY);
+CREATE TABLE link_state (id INTEGER PRIMARY KEY, revision INTEGER, base_rev INTEGER, generated_at TEXT,
+  checksum TEXT, counts_json TEXT);
+CREATE TABLE link_change (rev INTEGER NOT NULL, kind TEXT NOT NULL, id TEXT NOT NULL,
+  op TEXT NOT NULL DEFAULT 'upsert', at TEXT, PRIMARY KEY (rev, kind, id));
+"""
+with tempfile.TemporaryDirectory() as d:
+    tmp = Path(d)
+    for name in ("local.db", "remote.db"):
+        c = sqlite3.connect(tmp / name)
+        c.executescript(BUMP_SCHEMA)
+        c.commit()
+    sqlite3.connect(tmp / "remote.db").execute(
+        "INSERT INTO link_state VALUES (1,7,3,'2026-12-01T09:00:00+09:00','sha256:r7','{}')").connection.commit()
+    only = "purchase,purchase_line,price_observation,products,watch"
+    S.run(args(tmp, only=only, init_from_local=True), remote_factory=lambda: (_ for _ in ()).throw(AssertionError()))
+    loc = sqlite3.connect(tmp / "local.db")
+    loc.executemany("INSERT INTO purchase VALUES (?,?)", [("pu1", 1000), ("pu2", 2000)])
+    loc.executemany("INSERT INTO purchase_line VALUES (?,?)", [("pu1", 1), ("pu1", 2), ("pu2", 1)])
+    loc.execute("INSERT INTO price_observation VALUES ('ob1', 500)")
+    loc.execute("INSERT INTO watch VALUES ('w1', 9000)")
+    loc.commit()
+
+    out = S.run(args(tmp, only=only, no_bump=False), remote_factory=lambda: FakeRemote(tmp / "remote.db"))
+    rev = rows(tmp / "remote.db", "SELECT revision, base_rev, counts_json FROM link_state WHERE id=1")[0]
+    feed = sorted(rows(tmp / "remote.db", "SELECT rev, kind, id, op FROM link_change"))
+    check(rev[0] == 8 and rev[1] == 3, f"revision 7→8 · base_rev 유지 ({rev[0]}, {rev[1]})")
+    check(feed == [(8, "observation", "ob1", "upsert"), (8, "purchase", "pu1", "upsert"),
+                   (8, "purchase", "pu2", "upsert"), (8, "watch", "w1", "upsert")], f"feed {feed}")
+    check(json.loads(rev[2])["purchase"] == 2, "counts 는 원격 실측 행 수(purchase 2)")
+    check(out["link"]["change_rows"] == 4 and out["link_feed_rows"] == 4, "응답에 feed 4행 기록")
+
+    print("15) 변경 0건 재실행과 --no-bump 는 revision 을 건드리지 않는다")
+    out = S.run(args(tmp, only=only, no_bump=False), remote_factory=lambda: (_ for _ in ()).throw(AssertionError()))
+    check(rows(tmp / "remote.db", "SELECT revision FROM link_state")[0][0] == 8 and out["estimated_rows_written"] == 0,
+          "변경 0건 → 원격 호출 0 · revision 8 유지")
+    loc.execute("INSERT INTO purchase VALUES ('pu3', 3000)")
+    loc.commit()
+    out = S.run(args(tmp, only=only), remote_factory=lambda: FakeRemote(tmp / "remote.db"))
+    check(rows(tmp / "remote.db", "SELECT revision FROM link_state")[0][0] == 8, "--no-bump → revision 유지")
+    check(rows(tmp / "remote.db", "SELECT COUNT(*) FROM link_change WHERE id='pu3'")[0][0] == 0, "feed 에 남기지 않음")
 
 print("\n실패", fails, "건")
 sys.exit(1 if fails else 0)

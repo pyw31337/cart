@@ -15,6 +15,13 @@ shadow 를 만드는 법 (딱 한 번)
   --init-from-local   원격이 정본과 같다고 확신할 때(전체 재적재 직후). 원격 읽기 0행.
   --init-from-remote  원격을 rowid 이어 읽기로 한 번 훑어 해시를 만든다(OFFSET 금지). 표 크기만큼 읽음.
 
+개정 feed (2026-12-02)
+  행을 실제로 썼으면 `link_state.revision` 을 +1 하고 바뀐 행을 `link_change(rev, kind, id, op)` 에 남긴다
+  — 적재분도 라임리 `since=revision` 증분에 실린다. 매핑은 `LINK_KINDS`(purchase·purchase_line→purchase ·
+  price_observation→observation · products→product · watch→watch · rebuy_cycle→cycle). 계약에 없는 표는
+  남기지 않고, 쓰기 0건이면 revision 도 0 이다. 개정 행 + link_state 1행도 쓰기 예산에 포함된다.
+  `--no-bump` 로 끌 수 있다.
+
 사용
   python3 d1_shadow.py --local letscart.db --plan                  # 무엇을 쓸지 세기만(원격 0행)
   python3 d1_shadow.py --local letscart.db --preset live           # 매일 바뀌는 표만 반영
@@ -45,7 +52,8 @@ DB_ID = "f84b8de7-3592-48fd-9fe3-56b4b346370b"
 BASE = f"https://api.cloudflare.com/client/v4/accounts/{ACCOUNT}/d1/database/{DB_ID}"
 
 # 원격에 올리는 표(링크 v2·개인 API 가 읽는 것). 운영용 표(app_setting·thumb_upload_day·link_state·
-# link_change·alert_event·push_subscription·watch)는 앱이 원격에서 직접 쓰므로 여기서 덮어쓰지 않는다.
+# link_change·alert_event·push_subscription·watch)는 앱이 원격에서 직접 쓰므로 여기서 데이터로 덮어쓰지 않는다.
+# 단 적재 뒤 `link_state`(revision·counts)·`link_change`(개정 feed)는 이 엔진이 직접 갱신한다(아래 bump_link_state).
 TABLES = [
     "markets", "brand", "category", "products", "danawa_specs", "media_assets", "product_media",
     "offer", "external_ref", "price_observation", "price_history", "purchase", "purchase_line",
@@ -59,6 +67,21 @@ PRESETS = {
 }
 # 삭제는 이 표에서만, --prune 일 때만(관계가 걸린 표는 지우지 않는다)
 PRUNE_TABLES = {"market_collection_status", "rebuy_signals", "rebuy_alerts", "collect_run", "price_history"}
+
+# 표 → 링크 v2 개정 feed(kind, id 열). 계약(/api/link/v2/changes)이 내보내는 섹션과 1:1 로 맞춘다.
+#   purchase_line 은 부모 purchase 로 묶는다(소비자는 구매와 라인을 함께 받는다).
+#   offer·external_ref·orders·ledger_* 처럼 계약에 없는 표는 feed 에 남기지 않는다(받을 자리가 없다).
+LINK_KINDS = {
+    "purchase": ("purchase", "purchase_id"),
+    "purchase_line": ("purchase", "purchase_id"),
+    "price_observation": ("observation", "obs_id"),
+    "products": ("product", "product_id"),
+    "watch": ("watch", "watch_id"),
+    "rebuy_cycle": ("cycle", "product_id"),
+}
+LINK_TOMBSTONE_KINDS = {"watch", "product"}   # 삭제 톰스톤을 보내는 kind
+LINK_COUNT_TABLES = ["products", "purchase", "purchase_line", "price_observation",
+                     "watch", "offer", "rebuy_cycle", "alert_event"]
 
 D1_MAX_PARAMS = 100        # D1 문장 하나에 묶을 수 있는 바인드 값 상한
 READ_BUDGET_RUN = 200_000  # 1회 원격 읽기 상한(init-from-remote 포함)
@@ -299,6 +322,68 @@ def init_from_remote(local: sqlite3.Connection, remote: RemoteD1, shadow: sqlite
     return n
 
 
+# ───────────────────────────── 링크 v2 개정 feed ─────────────────────────────
+def feed_changes(plans: list[dict]) -> dict[str, dict[str, str]]:
+    """차이 계획 → `link_change` 에 남길 (kind → id → op).
+
+    적재분이 라임리 `since=` 증분에 실리지 않던 문제(2026-12-01)를 막는다.
+    계약 표가 하나도 안 바뀌면 빈 dict → revision 도 올리지 않는다.
+    """
+    out: dict[str, dict[str, str]] = {}
+    for p in plans:
+        if "error" in p:
+            continue
+        spec = LINK_KINDS.get(p["table"])
+        if not spec:
+            continue
+        kind, col = spec
+        if col not in p["cols"]:
+            continue
+        bucket = out.setdefault(kind, {})
+        for _, _, row in p["upserts"]:
+            v = row.get(col)
+            if v is None or v == "":
+                continue
+            bucket[str(v)] = "upsert"
+        if kind in LINK_TOMBSTONE_KINDS:
+            for key in p["deletes"]:
+                try:
+                    vals = json.loads(key)
+                except ValueError:
+                    continue
+                for c, v in zip(p["pk"], vals):
+                    if c == col and v is not None and v != "":
+                        bucket[str(v)] = "delete"
+    return {k: v for k, v in out.items() if v}
+
+
+def bump_link_state(remote: RemoteD1, changes: dict[str, dict[str, str]]) -> dict:
+    """개정 행을 `link_change` 에 넣고 `link_state` 를 revision+1·실측 counts 로 올린다.
+
+    앱의 `bumpRevision`(functions/_lib/watch-db.js)과 같은 규칙이다.
+    base_rev 는 건드리지 않는다(그 아래 소비자는 여전히 전체 스냅샷을 받아야 한다).
+    """
+    row = remote.execute("SELECT revision FROM link_state WHERE id = 1")
+    if not row:
+        raise RuntimeError("link_state 가 없습니다(앱이 만들어 둔 뒤에 반영해야 합니다)")
+    rev = int(row[0]["revision"]) + 1
+    at = datetime.now(KST).isoformat(timespec="seconds")
+    pairs = [(kind, cid, op) for kind, bucket in changes.items() for cid, op in bucket.items()]
+    per = max(1, D1_MAX_PARAMS // 5)
+    for i in range(0, len(pairs), per):
+        part = pairs[i:i + per]
+        sql = ("INSERT OR REPLACE INTO link_change (rev, kind, id, op, at) VALUES "
+               + ",".join(["(?,?,?,?,?)"] * len(part)))
+        params = [v for kind, cid, op in part for v in (rev, kind, cid, op, at)]
+        remote.execute(sql, params)
+    counts = {t: int(remote.execute(f'SELECT COUNT(*) AS n FROM "{t}"')[0]["n"]) for t in LINK_COUNT_TABLES}
+    checksum = f"sha256:r{rev}"
+    remote.execute("UPDATE link_state SET revision = ?, generated_at = ?, counts_json = ?, checksum = ? WHERE id = 1",
+                   [rev, at, json.dumps(counts, ensure_ascii=False), checksum])
+    return {"revision": rev, "generated_at": at, "checksum": checksum, "counts": counts,
+            "change_rows": len(pairs), "kinds": {k: len(v) for k, v in changes.items()}}
+
+
 # ───────────────────────────── 하루 누계 장부 ─────────────────────────────
 def load_ledger(path: Path) -> dict:
     try:
@@ -385,6 +470,12 @@ def run(args, remote_factory=None) -> dict:
         plans = [plan_table(local, shadow, t, args.prune) for t in tables]
         missing = [p for p in plans if "error" in p]
     est = sum(estimate_writes(local, p) for p in plans if "error" not in p)
+    feed = {} if getattr(args, "no_bump", False) else feed_changes(plans)
+    feed_rows = sum(len(b) for b in feed.values())
+    if feed_rows:
+        # 개정 feed 행 + link_state UPDATE 1행도 쓰기 예산에 넣는다.
+        est += feed_rows + 1
+    out["link_feed_rows"] = feed_rows
     for p in plans:
         out["tables"].append({k: p[k] for k in ("table", "error") if k in p} if "error" in p else
                              {"table": p["table"], "new": p["new"], "changed": p["changed"],
@@ -411,6 +502,11 @@ def run(args, remote_factory=None) -> dict:
         for p in plans:
             if p["upserts"] or p["deletes"]:
                 apply_table(remote, shadow, p)
+        if feed_rows:
+            try:
+                out["link"] = bump_link_state(remote, feed)
+            except Exception as e:  # noqa: BLE001   데이터는 이미 들어갔으니 개정 실패를 따로 알린다
+                out["link_error"] = f"{type(e).__name__}: {e}"[:300]
     finally:
         day = add_ledger(ledger_path, remote.rows_read, remote.rows_written)
         out.update(remote_rows_read=remote.rows_read, remote_rows_written=remote.rows_written,
@@ -438,6 +534,8 @@ def main(argv=None) -> int:
     ap.add_argument("--no-auto-init", dest="auto_init", action="store_false",
                     help="shadow 가 없을 때 원격에서 자동으로 만들지 않는다")
     ap.add_argument("--full-reset", action="store_true", help="(예전 d1_diff 호환) 전체 재적재 — 이 엔진은 하지 않는다")
+    ap.add_argument("--no-bump", action="store_true",
+                    help="link_state revision·link_change 개정을 건너뛴다(기본: 바뀐 행을 개정 feed 에 남긴다)")
     ap.add_argument("--json", action="store_true")
     args, unknown = ap.parse_known_args(argv)
     if unknown:
@@ -475,9 +573,14 @@ def main(argv=None) -> int:
             for t in out["tables"]:
                 print("  " + " · ".join(f"{k}={v}" for k, v in t.items()))
             for k in ("first_apply_init_rows_read_est", "init_rows_read", "estimated_rows_written", "remote_rows_read", "remote_rows_written",
-                      "today_rows_read", "today_rows_written"):
+                      "today_rows_read", "today_rows_written", "link_feed_rows"):
                 if k in out:
                     print(f"  {k}: {out[k]:,}")
+            if out.get("link"):
+                print(f"  link_state revision {out['link']['revision']} · feed {out['link']['change_rows']}행 "
+                      f"{out['link']['kinds']}")
+            if out.get("link_error"):
+                print("  ! 개정 feed 실패: " + out["link_error"])
             if out.get("skipped_tables"):
                 print("  정본에 없어 건너뛴 표: " + ", ".join(out["skipped_tables"]))
             if out.get("error"):

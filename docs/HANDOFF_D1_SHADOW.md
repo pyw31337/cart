@@ -32,3 +32,4 @@ cd ~/Developer/cart && git pull && python3 scripts/install_d1_shadow.py
 3. 계정 한도는 라임리·뉴스보드와 공유한다 — 렛츠카트 몫은 읽기 하루 200만·쓰기 9만.
 4. 표 목록(`TABLES`·`PRESETS`·`PRUNE_TABLES`)은 정본 스키마와 다를 수 있다. 정본에 없는 표는 건너뛰고 출력에 `정본에 없어 건너뛴 표` 로 알려 준다 — 맞춰서 고친다.
 5. 확인: Cloudflare 대시보드(Pyw213@naver) → D1 → letscart → Queries 를 "Rows read" 순으로. 맥미니 wrangler 는 gmail 계정이라 `d1 insights` 가 권한 오류다.
+6. **개정 feed(2026-12-02 추가)**: 행을 쓴 뒤 `link_state.revision`+1 과 `link_change`(kind·id) 를 엔진이 남긴다 — 적재분이 라임리 `since=` 증분에 실린다. 매핑은 `LINK_KINDS`, 쓰기 0건이면 개정 0, `--no-bump` 로 끌 수 있다. `link_state`·`link_change` 를 데이터로 동기화하는 표에 다시 넣으면 안 된다(위 `TABLES` 주석).
