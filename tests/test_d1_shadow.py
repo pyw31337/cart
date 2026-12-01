@@ -47,7 +47,7 @@ def args(tmp, **kw):
     base = dict(local=str(tmp / "local.db"), shadow=str(tmp / "shadow.db"), ledger=str(tmp / "ledger.json"),
                 plan=False, preset=None, only=TABLES, prune=False, budget=10_000, daily_cap=90_000,
                 read_budget=200_000, read_cap=2_000_000, force_budget=False, init_from_local=False,
-                init_from_remote=False, verify=False, json=False)
+                init_from_remote=False, verify=False, json=False, auto_init=False)
     base.update(kw)
     return SimpleNamespace(**base)
 
@@ -170,6 +170,28 @@ with tempfile.TemporaryDirectory() as d:
         check(False, "BudgetBlocked 가 나야 합니다")
     except S.BudgetBlocked:
         check(True, "BLOCKED_BUDGET")
+
+print("12) 처음 바꿔 끼운 날: shadow 가 없으면 반영 때 원격에서 자동으로 한 번 만든다")
+with tempfile.TemporaryDirectory() as d:
+    tmp = Path(d)
+    for name in ("local.db", "remote.db"):
+        c = sqlite3.connect(tmp / name)
+        c.executescript(SCHEMA)
+        c.executemany("INSERT INTO products VALUES (?,?,?)", [(f"p{i}", f"상품{i}", "b") for i in range(20)])
+        c.commit()
+    sqlite3.connect(tmp / "local.db").execute("UPDATE products SET brand='x' WHERE product_id='p3'").connection.commit()
+    out = S.run(args(tmp, plan=True, only="products,없는표"), remote_factory=lambda: (_ for _ in ()).throw(AssertionError()))
+    check(out.get("first_apply_init_rows_read_est") == 20 and out.get("skipped_tables") == ["없는표"],
+          "미리보기: 원격 0 · 첫 초기화 예상 20행 · 없는 표는 건너뜀")
+    r = FakeRemote(tmp / "remote.db")
+    out = S.run(args(tmp, only="products", auto_init=True), remote_factory=lambda: r)
+    t = {x["table"]: x for x in out["tables"]}
+    check(out["auto_init"][0]["shadow_rows"] == 20 and t["products"]["changed"] == 1 and t["products"]["new"] == 0,
+          "자동 초기화 20행 → 실제 바뀐 1행만 반영")
+    check(rows(tmp / "remote.db", "SELECT brand FROM products WHERE product_id='p3'")[0][0] == "x", "원격 값 갱신")
+
+print("13) 예전 d1_diff 옵션 호환: --full-reset 은 거부, 모르는 옵션은 무시")
+check(S.main(["--full-reset", "--json"]) == 3, "--full-reset → 종료 코드 3")
 
 print("\n실패", fails, "건")
 sys.exit(1 if fails else 0)

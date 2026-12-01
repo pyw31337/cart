@@ -64,6 +64,10 @@ D1_MAX_PARAMS = 100        # D1 문장 하나에 묶을 수 있는 바인드 값
 READ_BUDGET_RUN = 200_000  # 1회 원격 읽기 상한(init-from-remote 포함)
 READ_DAILY_CAP = 2_000_000 # 하루 원격 읽기 상한(계정 500만 중 렛츠카트 몫)
 KST = timezone(timedelta(hours=9))
+# 정본 위치 후보(맥미니 → 아이맥 이전 뒤에도 찾도록). 환경변수 LETSCART_DB 가 있으면 그것이 먼저다.
+LOCAL_CANDIDATES = [Path(p).expanduser() for p in filter(None, [
+    os.environ.get("LETSCART_DB"), "/workspace/letscart/letscart.db", "/workspace/letscart/data/letscart.db",
+    "~/Developer/letscart/letscart.db", "~/workspace/letscart/letscart.db", "letscart.db"])]
 
 
 class BudgetBlocked(Exception):
@@ -183,7 +187,7 @@ def plan_table(local: sqlite3.Connection, shadow: sqlite3.Connection, tbl: str, 
     cols, pk = table_shape(local, tbl)
     meta = shadow.execute("SELECT cols FROM shadow_meta WHERE tbl=?", (tbl,)).fetchone()
     if meta is None:
-        return {"table": tbl, "error": "shadow 없음 — --init-from-local 또는 --init-from-remote 를 먼저 실행해 주세요"}
+        return {"table": tbl, "error": "shadow 없음 — 첫 반영 때 원격에서 1회 자동으로 만듭니다(또는 --init-from-local)"}
     known = dict(shadow.execute("SELECT pk, h FROM shadow WHERE tbl=?", (tbl,)).fetchall())
     upserts, seen = [], set()
     new = changed = 0
@@ -320,9 +324,14 @@ def run(args, remote_factory=None) -> dict:
     shadow = open_shadow(Path(args.shadow))
     tables = args.only.split(",") if args.only else PRESETS.get(args.preset, TABLES) if args.preset else TABLES
     tables = [t.strip() for t in tables if t.strip()]
+    have = {r[0] for r in local.execute("SELECT name FROM sqlite_master WHERE type='table'")}
+    skipped = [t for t in tables if t not in have]
+    tables = [t for t in tables if t in have]
     ledger_path = Path(args.ledger)
     today = load_ledger(ledger_path).get(quota_day(), {"rows_read": 0, "rows_written": 0})
     out = {"day": quota_day(), "tables": [], "mode": "plan" if args.plan else "apply"}
+    if skipped:
+        out["skipped_tables"] = skipped          # 정본에 없는 표는 건너뛴다(목록이 정본과 달라도 멈추지 않음)
     make_remote = remote_factory or (lambda: RemoteD1(token()))
 
     if args.init_from_local:
@@ -359,6 +368,22 @@ def run(args, remote_factory=None) -> dict:
 
     plans = [plan_table(local, shadow, t, args.prune) for t in tables]
     missing = [p for p in plans if "error" in p]
+    if missing and not args.plan and args.auto_init:
+        # 처음 바꿔 끼운 날: shadow 가 없는 표만 원격을 rowid 이어 읽기로 한 번 훑어 만든다(이후로는 원격 읽기 0).
+        remote = make_remote()
+        left = min(args.read_budget, args.read_cap - today["rows_read"])
+        if left <= 0:
+            raise BudgetBlocked(f"오늘 원격 읽기 누계 {today['rows_read']:,}행 — 하루 상한 {args.read_cap:,}행")
+        try:
+            for p in missing:
+                n = init_from_remote(local, remote, shadow, p["table"], left)
+                out.setdefault("auto_init", []).append({"table": p["table"], "shadow_rows": n})
+        finally:
+            add_ledger(ledger_path, remote.rows_read, remote.rows_written)
+            today = load_ledger(ledger_path).get(quota_day(), today)
+        out["init_rows_read"] = remote.rows_read
+        plans = [plan_table(local, shadow, t, args.prune) for t in tables]
+        missing = [p for p in plans if "error" in p]
     est = sum(estimate_writes(local, p) for p in plans if "error" not in p)
     for p in plans:
         out["tables"].append({k: p[k] for k in ("table", "error") if k in p} if "error" in p else
@@ -367,8 +392,12 @@ def run(args, remote_factory=None) -> dict:
     out["estimated_rows_written"] = est
     out["remote_rows_read"] = 0
     if args.plan or missing:
-        if missing:
-            out["error"] = "shadow 가 없는 표가 있어 반영하지 않습니다"
+        if missing and args.plan:
+            # 미리보기는 원격을 읽지 않는다. 첫 반영 때 원격에서 1회 초기화할 예상 읽기만 알려 준다.
+            out["first_apply_init_rows_read_est"] = sum(
+                local.execute(f'SELECT COUNT(*) FROM "{p["table"]}"').fetchone()[0] for p in missing)
+        elif missing:
+            out["error"] = "shadow 가 없는 표가 있어 반영하지 않습니다(--init-from-remote 또는 자동 초기화를 켜 주세요)"
         return out
     if est > args.budget and not args.force_budget:
         raise BudgetBlocked(f"예상 쓰기 {est:,}행 > 1회 상한 {args.budget:,}행")
@@ -391,7 +420,7 @@ def run(args, remote_factory=None) -> dict:
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--local", default="letscart.db", help="정본 sqlite 경로")
+    ap.add_argument("--local", default=None, help="정본 sqlite 경로(기본: 아래 후보 중 처음 있는 것)")
     ap.add_argument("--shadow", default=None, help="shadow 경로(기본: 정본 옆 d1_shadow.db)")
     ap.add_argument("--ledger", default=None, help="하루 누계 장부(기본: 정본 옆 d1_io_ledger.json)")
     ap.add_argument("--plan", action="store_true", help="세기만 한다(원격 0행)")
@@ -406,8 +435,22 @@ def main(argv=None) -> int:
     ap.add_argument("--init-from-local", action="store_true", help="원격 = 정본이라 보고 shadow 생성(원격 0행)")
     ap.add_argument("--init-from-remote", action="store_true", help="원격을 한 번 훑어 shadow 생성")
     ap.add_argument("--verify", action="store_true", help="원격 COUNT ↔ shadow 행 수 대조")
+    ap.add_argument("--no-auto-init", dest="auto_init", action="store_false",
+                    help="shadow 가 없을 때 원격에서 자동으로 만들지 않는다")
+    ap.add_argument("--full-reset", action="store_true", help="(예전 d1_diff 호환) 전체 재적재 — 이 엔진은 하지 않는다")
     ap.add_argument("--json", action="store_true")
-    args = ap.parse_args(argv)
+    args, unknown = ap.parse_known_args(argv)
+    if unknown:
+        print(f"  ! 이 엔진이 모르는 옵션은 무시합니다: {' '.join(unknown)}", file=sys.stderr)
+    if args.full_reset:
+        msg = {"status": "BLOCKED_BUDGET", "reason": "전체 재적재는 하지 않습니다 — 차이만 반영합니다(사람 승인 후 d1_diff.legacy.py 사용)"}
+        print(json.dumps(msg, ensure_ascii=False) if args.json else f"[{msg['status']}] {msg['reason']}")
+        return 3
+    if not args.local:
+        args.local = next((str(c) for c in LOCAL_CANDIDATES if c.exists()), None)
+        if not args.local:
+            print("[ERROR] 정본 letscart.db 를 찾지 못했습니다 — --local 로 지정해 주세요", file=sys.stderr)
+            return 2
     base = Path(args.local).resolve().parent
     args.shadow = args.shadow or str(base / "d1_shadow.db")
     args.ledger = args.ledger or str(base / "d1_io_ledger.json")
@@ -431,10 +474,12 @@ def main(argv=None) -> int:
             print(f"[{out['mode']}] 하루 {out['day']}(00:00 UTC 기준)")
             for t in out["tables"]:
                 print("  " + " · ".join(f"{k}={v}" for k, v in t.items()))
-            for k in ("estimated_rows_written", "remote_rows_read", "remote_rows_written",
+            for k in ("first_apply_init_rows_read_est", "init_rows_read", "estimated_rows_written", "remote_rows_read", "remote_rows_written",
                       "today_rows_read", "today_rows_written"):
                 if k in out:
                     print(f"  {k}: {out[k]:,}")
+            if out.get("skipped_tables"):
+                print("  정본에 없어 건너뛴 표: " + ", ".join(out["skipped_tables"]))
             if out.get("error"):
                 print("  ! " + out["error"])
     return code

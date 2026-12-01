@@ -140,21 +140,21 @@ R2 로 완전히 옮기려면 R2 쓰기 권한이 있는 토큰과 Pages R2 바�
 5. 한 번 실행의 예상 **읽기**도 쓰기처럼 출력하고, 1회 20만 행·하루 200만 행을 넘으면 중단한다
    (계정을 라임리·뉴스보드와 나눠 쓴다).
 
-### 구현: `scripts/d1_shadow.py` (2026-12-01)
+### 구현: `scripts/d1_shadow.py` (2026-12-01) — `d1_diff.py` 교체본
 
-§8 규칙을 코드로 옮긴 반영 엔진이다. `d1_diff.py` 와 같은 사용법(`--plan`·`--preset live`·`--budget`·`--daily-cap`·
-`--json`·`--prune`, 종료 코드 3 `BLOCKED_BUDGET`·4 `QUOTA_EXCEEDED`)을 쓴다.
+§8 규칙을 코드로 옮긴 반영 엔진이다. `d1_diff.py` 와 같은 사용법(`--plan`·`--preset live`·`--only`·`--budget`·
+`--daily-cap`·`--json`·`--prune`, 종료 코드 3 `BLOCKED_BUDGET`·4 `QUOTA_EXCEEDED`)이라 그대로 바꿔 끼운다.
+인계 문서: [`docs/HANDOFF_D1_SHADOW.md`](HANDOFF_D1_SHADOW.md).
 
 ```bash
-cd /workspace/letscart                                   # letscart.db 가 있는 곳
-python3 /path/to/cart/scripts/d1_shadow.py --local letscart.db --init-from-remote --only purchase   # 표마다 1회(원격 표 크기만큼 읽음)
-#   전체 재적재 직후라 원격 = 정본이 확실하면: --init-from-local (원격 0행)
-python3 d1_shadow.py --local letscart.db --plan          # 원격 0행
-python3 d1_shadow.py --local letscart.db --preset live   # 바뀐 행만 UPSERT, 성공한 묶음만 shadow 반영
-python3 d1_shadow.py --local letscart.db --verify        # 원격 COUNT ↔ shadow (하루 1회면 충분)
+python3 ~/Developer/cart/scripts/install_d1_shadow.py      # 맥미니·아이맥에서 1회: 보관 → 연결 → 정본 색인 → 미리보기(원격 0행)
+python3 /workspace/letscart/src/d1_diff.py --plan          # 이후 명령은 예전과 같다(속은 새 엔진)
+python3 /workspace/letscart/src/d1_diff.py --preset live   # 첫 실행만 shadow 를 원격에서 1회 생성, 그 뒤로 원격 읽기 ≈ 0
+python3 ~/Developer/cart/scripts/install_d1_shadow.py --undo   # 되돌리기
 ```
 
 - shadow: `letscart.db` 옆 `d1_shadow.db`(표·기본키·행 해시). 장부: `d1_io_ledger.json`(원격 응답 meta 의 실제 읽기·쓰기).
 - 읽기 상한: 1회 20만·하루 200만 행(`--read-budget`·`--read-cap`). 쓰기 상한은 기존과 같다(1회 1만·하루 9만).
+- `--full-reset` 은 거부한다(종료 코드 3). 전체 재적재가 꼭 필요하면 사람 승인 후 `d1_diff.legacy.py` 로.
 - 앱이 원격에서 직접 쓰는 표(`watch`·`link_state`·`link_change`·`alert_event`·`app_setting` 등)는 덮어쓰지 않는다.
-- 검증: `python3 tests/test_d1_shadow.py` (plan 원격 0회·예산 차단·중간 실패 후 이어 반영·멱등·prune 범위·장부).
+- 검증: `python3 tests/test_d1_shadow.py` (13개 시나리오).
