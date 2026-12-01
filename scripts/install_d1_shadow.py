@@ -48,12 +48,13 @@ def say(msg: str) -> None:
 
 SEARCH_ROOTS = [Path(p).expanduser() for p in (
     "~/Developer", "~/workspace", "/workspace", "/Volumes/My Passport for Mac/LETS_DATA_VAULT", "~/Documents", "~")]
-SKIP = {"Library", "node_modules", ".git", ".Trash", "Pictures", "Movies", "Music", ".venv", "venv", "__pycache__"}
+SKIP = {"newsboard-local", "LETS_DATA_VAULT_cache", "Library", "node_modules", ".git", ".Trash", "Pictures", "Movies", "Music", ".venv", "venv", "__pycache__"}
 
 
-def search(name: str, max_depth: int = 6) -> list[Path]:
+def search(name: str, max_depth: int = 4, limit_sec: float = 45) -> list[Path]:
     """알려진 위치에 없으면 홈·작업 폴더를 얕게 뒤진다(숨김·Library·node_modules 제외)."""
-    found, seen = [], set()
+    import time
+    found, seen, t0 = [], set(), time.time()
     for root in SEARCH_ROOTS:
         if not root.is_dir():
             continue
@@ -64,6 +65,9 @@ def search(name: str, max_depth: int = 6) -> list[Path]:
                 dirnames[:] = []
                 continue
             seen.add(real)
+            if time.time() - t0 > limit_sec:
+                say(f"  찾기 {int(limit_sec)}초 제한에 걸려 멈춥니다(마지막: {dirpath})")
+                return found
             depth = len(Path(dirpath).parts) - base
             dirnames[:] = [] if depth >= max_depth else [d for d in dirnames if d not in SKIP and not d.startswith(".")]
             if name in filenames:
