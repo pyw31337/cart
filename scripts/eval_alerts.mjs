@@ -212,7 +212,7 @@ function buildDigest({ cands, watches, sync, written, today, todayAlerts }) {
   };
   const lines = [`# 렛츠카트 추적 알림 — ${today}`, ''];
   if (sync) {
-    lines.push(`- 트래커 동기화: ${sync.items || 0}종 중 ${sync.imported || 0}건 관측 반영${sync.missing && sync.missing.length ? ` (watch 미연결 ${sync.missing.length}종)` : ''}`);
+    lines.push(`- 트래커 동기화: ${sync.items || 0}종 중 ${sync.imported || 0}건 신규 관측${sync.skipped ? ` (이미 반영 ${sync.skipped}건)` : ''}${sync.missing && sync.missing.length ? ` (watch 미연결 ${sync.missing.length}종)` : ''}`);
     if (sync.targetDiff && sync.targetDiff.length) {
       lines.push(`- 목표가 불일치 ${sync.targetDiff.length}건: ` + sync.targetDiff.map((d) => `${d.id}(watch ${d.watch}≠tracker ${d.tracker})`).join(', '));
     }
