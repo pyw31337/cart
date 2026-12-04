@@ -306,6 +306,18 @@ def main(argv=None) -> int:
     print(json.dumps(summary, ensure_ascii=False))
     if args.dry_run:
         return 3 if stale else 0
+    # 퇴보 방지: D1 을 못 읽어 로컬 스냅샷으로 물러났는데, 이미 커밋된 파일이 더 최신이면
+    # 덮어쓰지 않는다(좋은 파일을 옛 데이터로 되돌리는 일 방지).
+    if out.exists():
+        try:
+            prev = json.loads(out.read_text(encoding='utf-8'))
+        except (OSError, ValueError):
+            prev = None
+        if prev and str(prev.get('maxObserved') or '') > str(doc.get('maxObserved') or ''):
+            print(json.dumps({'keptExisting': True, 'reason': '기존 파일이 더 최신',
+                              'existingMaxObserved': prev.get('maxObserved'),
+                              'newMaxObserved': doc.get('maxObserved')}, ensure_ascii=False))
+            return 1
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(text, encoding='utf-8')
     print('written', out, len(text.encode()), 'bytes')
