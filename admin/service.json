@@ -1,0 +1,104 @@
+{
+ "id": "cart",
+ "name": "렛츠카트",
+ "repo": "pyw31337/cart",
+ "site": "https://pyw31337.github.io/cart/",
+ "workflow_filter": "observability|ledger|limery|Limery",
+ "datasets": [
+  {
+   "id": "catalog",
+   "label": "공개 카탈로그(상품)",
+   "paths": [
+    "data/catalog.json"
+   ],
+   "count": "path:products",
+   "cadence_hours": 72,
+   "kpi": true,
+   "kpi_label": "카탈로그 상품",
+   "unit": "개"
+  },
+  {
+   "id": "rivals",
+   "label": "라이벌 가격 비교(다나와)",
+   "paths": [
+    "data/rivals.json"
+   ],
+   "count": "path:groups",
+   "cadence_hours": 168,
+   "kpi": true,
+   "kpi_label": "비교 품목",
+   "unit": "개"
+  },
+  {
+   "id": "limery-feed",
+   "label": "라임리 연동 피드",
+   "paths": [
+    "data/limery.json"
+   ],
+   "count": "path:products",
+   "cadence_hours": 36,
+   "kpi": true,
+   "kpi_label": "라임리 피드 상품",
+   "unit": "개"
+  },
+  {
+   "id": "tracker",
+   "label": "가격 트래커(data.json)",
+   "paths": [
+    "data.json"
+   ],
+   "count": "len",
+   "cadence_hours": 36,
+   "kpi": true,
+   "kpi_label": "트래킹 상품",
+   "unit": "개"
+  },
+  {
+   "id": "d1-baseline",
+   "label": "D1 원격 행 수 기준선",
+   "paths": [
+    "data/d1_baseline.json"
+   ],
+   "count": "none",
+   "cadence_hours": 72
+  }
+ ],
+ "storage": {
+  "limit_bytes": 1000000000,
+  "groups": [
+   {
+    "label": "카탈로그·피드(JSON)",
+    "paths": [
+     "data/*.json"
+    ]
+   },
+   {
+    "label": "가격 시계열",
+    "paths": [
+     "data/prices/**"
+    ]
+   },
+   {
+    "label": "화면·확장",
+    "paths": [
+     "my/**",
+     "hub/**",
+     "tracker/**",
+     "extension/**",
+     "local/**"
+    ]
+   }
+  ]
+ },
+ "links": {
+  "docs": "https://github.com/pyw31337/cart/blob/main/README.md",
+  "personal": "https://letscart.pages.dev/"
+ },
+ "feeds": [
+  [
+   "라임리 연동 피드(letscart.limery.v1)",
+   "https://pyw31337.github.io/cart/data/limery.json",
+   "상품·가격·추이만 담은 공개 피드(주소·결제수단 제외)"
+  ]
+ ]
+}
