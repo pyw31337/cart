@@ -164,7 +164,7 @@ python3 rivals.py --assemble                    # groups.json 으로 rivals.json
 
 ```bash
 python3 letscart/src/export_web.py            # catalog.json + d1/*.json 재생성
-python3 letscart/src/export_prices_static.py  # 가격 시계열 → data/prices/series.json (D1 밖)
+python3 scripts/export_prices_static.py    # 가격 시계열 → data/prices/series.json (D1 읽기 전용, 저장소 정본)
 python3 letscart/src/d1_diff.py --plan        # 원격과 무엇이 다른지 세기만(쓰기 0)
 python3 letscart/src/d1_diff.py --preset live # 바뀐 행만 반영(쓰기 예산 가드)
 python3 letscart/src/d1_backup.py             # (재적재 전) 원격 D1 전체 행 백업
@@ -176,6 +176,8 @@ python3 letscart/src/d1_backup.py             # (재적재 전) 원격 D1 전체
 
 가격 시계열은 `/api/private/prices` 가 `data/prices/series.json`(공개 상품)을 먼저 읽고,
 개인 상품이거나 파일이 3일 넘게 낡았을 때만 D1로 물러난다(`sources.origin` 으로 확인).
+내보내기(`scripts/export_prices_static.py`)는 D1 을 읽기만 하며, 공개 관측이 3일 넘게 낡으면
+exit 3(STALE)으로 알린다 — 멈춘 것을 조용히 넘기지 않는다.
 
 ### 원격 D1 정합과 드리프트 감시 (Phase 0 · 2026-11-30)
 

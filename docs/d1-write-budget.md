@@ -59,13 +59,18 @@ python3 d1_diff.py --json                    # 예약 작업용 기계 판독
 | 자료 | 위치 | 갱신 |
 |---|---|---|
 | 공개 카탈로그(상품·스펙·가격) | `data/catalog.json` → `/catalog`(GitHub Pages) | 수집 직후 |
-| 가격 시계열(공개 상품) | `data/prices/series.json` (약 96KB) | `python3 export_prices_static.py` |
+| 가격 시계열(공개 상품) | `data/prices/series.json` (약 155KB) | `python3 scripts/export_prices_static.py` (D1 읽기 전용) |
 | 라임리 연동 공개 피드 | `data/limery.json` | 수집 직후 |
 | 개인 상품 시계열 | D1(비공개) | 차이만 |
 
 `/api/private/prices` 는 **정적 JSON 우선 → 없거나 3일 지났으면 D1** 로 물러난다(무중단).
 응답의 `sources.origin` 이 `static-json` 인지 `d1` 인지 알려 준다. 계약 필드(`ok`·`today`·`days`·
 `meta`·`target`·`series`·`sources`)는 예전과 같다.
+
+내보내기는 **원격 D1 을 읽기만** 한다(2026-12-05 수정). 매일의 새 관측은 09:00 수집 → 09:20
+`eval_alerts.mjs --sync` 가 D1 에 쌓으므로, 내보내기만 D1 을 읽으면 항상 최신이다. 처음판은 로컬
+`letscart.db`(11-30 스냅샷)만 읽어 12-01 이후 같은 데이터를 다시 썼고, 정적 파일이 3일 낡아
+D1 fallback 으로 떨어졌다. 공개 관측이 3일 넘게 낡으면 exit 3(STALE)으로 알린다.
 
 R2 로 완전히 옮기려면 R2 쓰기 권한이 있는 토큰과 Pages R2 바인딩이 필요하다.
 현재 작업 토큰(`.cf_d1_token`)은 D1 전용이라 R2 API 가 403 이다(2026-12-01 확인). 그때까지는
@@ -79,7 +84,6 @@ R2 로 완전히 옮기려면 R2 쓰기 권한이 있는 토큰과 Pages R2 바�
 | **09:05** | 리셋 직후 증분 반영(`d1_phase3.py` 또는 `d1_diff.py --preset live`) | 차이만 |
 | 09:20 | 드리프트 감시(`check_d1_drift.py`) — 읽기 | 0 |
 | 21:00 | 추적·알림 판정(`eval_alerts.mjs`) — 읽기 + `alert_event` 기록 | 소량(수십 행) |
-
 - **한 시간 안에 두 개의 쓰기 작업을 넣지 않는다**(예산 누계가 겹친다).
 - 새 정기 작업을 만들 때는 위 표의 쓰기 칸에 무엇을 넣을지 먼저 정한다.
 - 쓰기 작업이 `BLOCKED_BUDGET` 으로 멈추면 표를 나눠(`--only`, `--preset`) 다시 실행한다.
