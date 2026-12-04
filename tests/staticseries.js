@@ -68,6 +68,13 @@ function makeDB() {
 }
 
 const TODAY = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
+// 날짜를 고정 문자열로 두면 오늘이 흘러가는 순간 days 필터 기대값이 틀어진다(2026-12-02부터 상시 실패).
+// 픽스처는 오늘 기준 상대 날짜로 만든다.
+const day = (n) => new Date(Date.now() + 9 * 3600e3 - n * 86400000).toISOString().slice(0, 10);
+const D_OLD = day(15);      // 7일 창 밖
+const D_RECENT = day(4);    // 7일 창 안
+const D_DANAWA = day(25);   // 다나와 추이(7일 창 밖)
+const D_BUY = day(17);      // 구매 마커
 
 function seed(db) {
   const ins = (sql, ...p) => db.__sq.prepare(sql).run(...p);
@@ -76,13 +83,13 @@ function seed(db) {
   ins("INSERT INTO products (product_id,canonical_name,visibility) VALUES ('내가-산-것','개인 상품','private')");
   ins("INSERT INTO offer (offer_id,product_id,market_code,market_item_id,status) VALUES ('coupang:i:1','곰곰-우유','coupang','1','active')");
   [
-    ['o1', '2026-11-20', 3900], ['o2', '2026-11-24', 3800], ['o3', TODAY, 3690],
+    ['o1', D_OLD, 3900], ['o2', D_RECENT, 3800], ['o3', TODAY, 3690],
   ].forEach(([id, d, p]) => ins(
     'INSERT INTO price_observation (obs_id,offer_id,product_id,source,price_krw,in_stock,observed_at) VALUES (?,?,?,?,?,?,?)',
     id, 'coupang:i:1', '곰곰-우유', 'coupang', p, 1, d));
-  ins("INSERT INTO price_observation (obs_id,offer_id,product_id,source,price_krw,in_stock,observed_at) VALUES ('o4','coupang:i:1','곰곰-우유','danawa',3980,1,'2026-11-10')");
-  ins("INSERT INTO purchase (purchase_id,ordered_at) VALUES ('coupang:2026-11-18:1','2026-11-18')");
-  ins("INSERT INTO purchase_line (line_id,purchase_id,product_id,paid_krw,qty) VALUES ('l1','coupang:2026-11-18:1','곰곰-우유',3690,1)");
+  ins("INSERT INTO price_observation (obs_id,offer_id,product_id,source,price_krw,in_stock,observed_at) VALUES ('o4','coupang:i:1','곰곰-우유','danawa',3980,1,?)", D_DANAWA);
+  ins("INSERT INTO purchase (purchase_id,ordered_at) VALUES ('coupang:buy:1',?)", D_BUY);
+  ins("INSERT INTO purchase_line (line_id,purchase_id,product_id,paid_krw,qty) VALUES ('l1','coupang:buy:1','곰곰-우유',3690,1)");
   ins("INSERT INTO watch (watch_id,product_id,offer_id,target_krw,restock_only,notify,status) VALUES ('gomgom','곰곰-우유','coupang:i:1',3650,0,'pickle','active')");
 }
 
@@ -95,12 +102,12 @@ function staticDoc(generatedAt) {
     products: {
       '곰곰-우유': {
         // 내보내기는 다나와 관측도 '오퍼 관측'에 함께 담는다(D1 경로와 같은 결과를 만들기 위해).
-        o: [['2026-11-10', 3980, 1, 'danawa', 'coupang:i:1'],
-          ['2026-11-20', 3900, 1, 'coupang', 'coupang:i:1'],
-          ['2026-11-24', 3800, 1, 'coupang', 'coupang:i:1'],
+        o: [[D_DANAWA, 3980, 1, 'danawa', 'coupang:i:1'],
+          [D_OLD, 3900, 1, 'coupang', 'coupang:i:1'],
+          [D_RECENT, 3800, 1, 'coupang', 'coupang:i:1'],
           [TODAY, 3690, 1, 'coupang', 'coupang:i:1']],
-        d: [['2026-11-10', 3980]],
-        b: [['2026-11-18', 3690, 1]],
+        d: [[D_DANAWA, 3980]],
+        b: [[D_BUY, 3690, 1]],
       },
     },
   };
@@ -170,7 +177,7 @@ function assetsWith(doc) {
   r = await call('https://letscart.pages.dev/api/private/prices?watchId=gomgom&days=7',
     { DB: db, ASSETS: assetsWith(fresh) });
   body = await r.json();
-  ok(body.series.points.length === 2, '정적 경로도 days 범위를 지킨다(7일 → 11-24·오늘 2점)');
+  ok(body.series.points.length === 2, '정적 경로도 days 범위를 지킨다(7일 → 최근 2점)');
 
   fs.rmSync(TMP, { recursive: true, force: true });
   console.log(fail ? `STATIC ${fail} FAILED` : 'STATIC ALL PASS');
