@@ -67,20 +67,36 @@ async function syncTracker() {
     }
     const status = String(it.liveStatus || '');
     const inStock = /품절|soldout|sold_out/i.test(status) ? 0 : 1;
+    const obsId = `trk:${w.offer_id}:${day}`;
+    cand.push({ obsId, offerId: w.offer_id, productId: w.product_id,
+      price: Math.round(price), inStock, day, status: status || null });
     stmts.push({
       sql: `INSERT OR IGNORE INTO price_observation
               (obs_id, offer_id, product_id, source, price_krw, in_stock, observed_at, collector, note)
             VALUES (?, ?, ?, 'tracker', ?, ?, ?, 'tracker-live', ?)`,
-      params: [`trk:${w.offer_id}:${day}`, w.offer_id, w.product_id, Math.round(price), inStock, day, status || null],
+      params: [obsId, w.offer_id, w.product_id, Math.round(price), inStock, day, status || null],
     });
     stmts.push({ sql: 'UPDATE offer SET last_seen = ? WHERE offer_id = ?', params: [day, w.offer_id] });
   }
+  // 이미 들어 있는 관측은 INSERT OR IGNORE 로 조용히 건너뛰므로, 몇 건이 실제로 새로
+  // 들어가는지는 미리 존재 여부를 읽어야 알 수 있다. (예전에는 `cand` 를 채우지 않고
+  // `out.newRows` 라는 없는 값을 읽어 imported·observed 가 늘 0 으로 찍혔다.)
+  out.observed = cand.length;
+  const existing = new Set();
+  const ids = [...new Set(cand.map((c) => c.obsId))];
+  for (const part of chunks(ids)) {
+    const ph = part.map(() => '?').join(',');
+    const rows = await query(`SELECT obs_id FROM price_observation WHERE obs_id IN (${ph})`, part);
+    rows.forEach((r) => existing.add(r.obs_id));
+  }
+  const fresh = cand.filter((c) => !existing.has(c.obsId));
+  out.skipped = cand.length - fresh.length;
+  out.newRows = fresh.length;
+  out.imported = fresh.length;
   if (DO_WRITE && stmts.length) {
     guardBudget(stmts.length);
     for (const part of chunks(stmts, 40)) await batch(part);
   }
-  out.imported = out.newRows || 0;
-  out.observed = cand.length;
   out.items = items.length;
   return out;
 }
