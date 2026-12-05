@@ -1,7 +1,7 @@
 {
   "schema": "lets_observability_v1",
-  "run_id": "cart-20261203T195546Z",
-  "observed_at": "2026-12-03T19:55:46.226727+00:00",
+  "run_id": "cart-20261205T011807Z",
+  "observed_at": "2026-12-05T01:18:07.468057+00:00",
   "service_id": "cart",
   "source": "persisted_letscart_catalog",
   "stages": {
@@ -27,8 +27,8 @@
   "counts": {
     "records": 39,
     "catalog_products": 302,
-    "increment": 39,
-    "increment_date": "2026-12-03",
+    "increment": 37,
+    "increment_date": "2026-12-05",
     "reviews": 997520
   },
   "note": "Persisted LetsCart catalog and price snapshot; source service is LetsCart, not deprecated LetsBuy."
