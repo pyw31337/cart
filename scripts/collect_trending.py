@@ -479,6 +479,55 @@ def summarize(items: list[dict], series: dict) -> list[dict]:
     return out
 
 
+def verify() -> int:
+    """저장된 정적 데이터가 화면·계약을 만족하는지 다시 본다(Node 없이 돌 수 있게)."""
+    data = load_json(TRENDING, {})
+    series = load_json(SERIES, {"series": {}})
+    items = data.get("items") or []
+    errs = []
+    if not data.get("ok"):
+        errs.append("trending.json ok!=true")
+    if len(items) < 100:
+        errs.append(f"상품 {len(items)}개 < 100")
+    if data.get("count") != len(items):
+        errs.append("count 불일치")
+    if sum(c.get("count", 0) for c in data.get("categories") or []) != len(items):
+        errs.append("분류 합계 불일치")
+    no_review = [i for i in items if not i.get("reviews")]
+    no_image = [i for i in items if not i.get("image") or not media_path(i["id"]).exists()]
+    bad_price = [i for i in items if not isinstance(i.get("price"), int) or i["price"] < 500]
+    bad_url = [i for i in items if not str(i.get("url", "")).startswith("http")]
+    if no_review:
+        errs.append(f"후기 없는 상품 {len(no_review)}")
+    if no_image:
+        errs.append(f"사진 없는 상품 {len(no_image)} (예: {no_image[0]['id']})")
+    if bad_price:
+        errs.append(f"가격 이상 {len(bad_price)}")
+    if bad_url:
+        errs.append(f"링크 이상 {len(bad_url)}")
+    today = data.get("date")
+    miss_series = [i for i in items if not ((series.get("series") or {}).get(i["id"], {}).get("points"))]
+    if miss_series:
+        errs.append(f"시계열 없는 상품 {len(miss_series)}")
+    else:
+        mism = [i for i in items
+                if [p for p in series["series"][i["id"]]["points"] if p[0] == today] and
+                [p for p in series["series"][i["id"]]["points"] if p[0] == today][0][1] != i["price"]]
+        if mism:
+            errs.append(f"오늘 가격 불일치 {len(mism)}")
+    media = list(MEDIA.glob("*.webp")) if MEDIA.exists() else []
+    total_kb = sum(p.stat().st_size for p in media) // 1024
+
+    print(f"[verify] {data.get('date')} · 상품 {len(items)} · 후기 {len(items) - len(no_review)} · "
+          f"사진 {len(items) - len(no_image)} · 시계열 {len(series.get('series') or {})} · "
+          f"사진 파일 {len(media)}개 {total_kb}KB")
+    if errs:
+        print("[verify] FAIL: " + " / ".join(errs))
+        return 1
+    print("[verify] PASS")
+    return 0
+
+
 def reindex() -> int:
     """이미 모은 data/trending.json 의 분류 코드만 다시 계산한다(네트워크·D1 없음)."""
     data = load_json(TRENDING, {})
@@ -521,10 +570,13 @@ def main(argv=None) -> int:
     ap.add_argument("--push", action="store_true", help="commit 후 git push")
     ap.add_argument("--json", action="store_true", help="결과 요약을 JSON 한 줄로 출력")
     ap.add_argument("--reindex", action="store_true", help="모은 데이터의 분류 코드만 다시 계산하고 종료")
+    ap.add_argument("--verify", action="store_true", help="저장된 정적 데이터를 검사만 하고 종료")
     args = ap.parse_args(argv)
 
     if args.reindex:
         return reindex()
+    if args.verify:
+        return verify()
 
     now = dt.datetime.now().astimezone()
     date = args.date or now.date().isoformat()
