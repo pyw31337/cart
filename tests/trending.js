@@ -94,7 +94,8 @@ Object.entries(S.series).forEach(([id, rec]) => {
   }
 });
 ok(badPoints === 0, '시계열 점 형식·오늘 가격 일치 (' + badPoints + '개 불일치)');
-ok(todayPoints === D.items.length, '오늘 점이 상품 수와 같음 (' + todayPoints + ')');
+ok(D.items.every((it) => ((S.series[it.id] || {}).points || []).some((p) => p[0] === D.date)), '모든 상품에 오늘 점이 있음');
+ok(Object.keys(S.series).length >= D.items.length, '목록에서 빠진 상품의 과거 시계열도 보존 (' + Object.keys(S.series).length + ')');
 
 /* 5. 지어낸 값 금지 */
 const raw = JSON.stringify(D).toLowerCase();
