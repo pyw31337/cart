@@ -2,6 +2,14 @@
    토큰은 assets/lc.css 의 CSS 변수를 그대로 쓴다(라임 × 딥블랙). */
 
 .tr-wrap { min-width: 0; }
+.tr-wrap [hidden] { display: none !important; }
+
+/* 공개 카탈로그 섹션 제목이 좁은 화면에서 눌리지 않게 */
+#trending .sec-head h2 { flex: 0 0 auto; white-space: nowrap; }
+@media (max-width: 560px) {
+  #trending .sec-head { flex-wrap: wrap; row-gap: 2px; }
+  #trending .sec-meta { flex: 1 1 100%; margin-left: 0; white-space: normal; }
+}
 
 /* ---------------------------------------------------------------- 보기 전환·품목군 바로가기 */
 .tr-viewbar { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
