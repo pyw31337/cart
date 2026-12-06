@@ -1,0 +1,54 @@
+name: trending-collect
+
+# 매일 10:30 KST(01:30 UTC) 에누리 쇼핑베스트에서 잘 팔리는 상품 100+ 를 모아
+# data/trending.json · data/trending_series.json · assets/trending-media/ 를 갱신한다.
+# D1 은 건드리지 않는다(정적 JSON, docs/d1-write-budget.md §4).
+on:
+  schedule:
+    - cron: "30 1 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: trending-collect
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Pillow
+        run: python -m pip install --quiet pillow
+
+      - name: 수집 (160개)
+        run: python scripts/collect_trending.py --limit 160 --json
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: 데이터 계약 검증
+        run: node tests/trending.js
+
+      - name: 변경분 커밋
+        run: |
+          git config user.name "letscart-bot"
+          git config user.email "pyw31337@gmail.com"
+          git add data/trending.json data/trending_series.json assets/trending-media
+          if git diff --cached --quiet; then
+            echo "변경 없음"
+          else
+            git commit -m "chore(trending): 인기 상품 수집 $(date -u -d '+9 hours' +%Y-%m-%d)"
+            git push
+          fi
