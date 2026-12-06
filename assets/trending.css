@@ -2,6 +2,7 @@
    토큰은 assets/lc.css 의 CSS 변수를 그대로 쓴다(라임 × 딥블랙). */
 
 .tr-wrap { min-width: 0; }
+#trending { scroll-margin-top: 72px; }
 .tr-wrap [hidden] { display: none !important; }
 
 /* 공개 카탈로그 섹션 제목이 좁은 화면에서 눌리지 않게 */
