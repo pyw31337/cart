@@ -52,7 +52,12 @@ DATA = ROOT / "data"
 MEDIA = ROOT / "assets" / "trending-media"
 TRENDING = DATA / "trending.json"
 SERIES = DATA / "trending_series.json"
+GROUPS = DATA / "groups.json"
+CATALOG = DATA / "catalog.json"
 PARTIAL = DATA / "trending.partial.json"
+
+sys.path.insert(0, str(Path(__file__).resolve().parent / "lib"))
+from groups_build import build as build_group_rankings  # noqa: E402  (scripts/lib/groups_build.py)
 
 BEST_URL = "https://m.enuri.com/m/ajax/main/getBestGoods_v4.jsp?spm_cd={code}"
 CATALOG_URL = "https://mobile.enuri.com/catalog/{model}"
@@ -515,6 +520,43 @@ def verify() -> int:
                 [p for p in series["series"][i["id"]]["points"] if p[0] == today][0][1] != i["price"]]
         if mism:
             errs.append(f"오늘 가격 불일치 {len(mism)}")
+
+    # 품목군 랭킹 계약 — 모든 상품이 품목군과 순위를 가져야 한다.
+    groups = load_json(GROUPS, {})
+    g_items = [x for g in (groups.get("groups") or []) for x in (g.get("items") or [])]
+    g_by_id = {x.get("id"): x for x in g_items if x.get("src") == "trending"}
+    if not groups.get("ok"):
+        errs.append("groups.json 없음/ok!=true")
+    elif groups.get("date") != data.get("date"):
+        errs.append(f"품목군 날짜 불일치({groups.get('date')} != {data.get('date')})")
+    else:
+        totals = groups.get("totals") or {}
+        if totals.get("trending") != len(items):
+            errs.append(f"품목군 인기 상품 수 불일치({totals.get('trending')} != {len(items)})")
+        if totals.get("items") != len(g_items) or totals.get("items") != sum(
+                len(g.get("items") or []) for g in groups.get("groups") or []):
+            errs.append("품목군 합계 불일치")
+        no_group = [i for i in items if not i.get("group") or not i.get("groupSlug") or not i.get("groupRank")]
+        if no_group:
+            errs.append(f"품목군·순위 없는 인기 상품 {len(no_group)}")
+        for g in groups.get("groups") or []:
+            its = g.get("items") or []
+            ranks = sorted(x.get("groupRank") for x in its)
+            if not its or ranks != list(range(1, len(its) + 1)):
+                errs.append(f"순위 이상: {g.get('label')}")
+            for x in its:
+                if x.get("group") != g.get("label") or x.get("groupSlug") != g.get("slug"):
+                    errs.append(f"품목군 불일치: {x.get('id')}")
+                    break
+        if len(g_by_id) != len(items) or any(i.get("id") not in g_by_id for i in items):
+            errs.append("품목군에 빠진 인기 상품")
+        unclassified = totals.get("unclassified", 0)
+        if unclassified and unclassified / max(1, totals.get("items", 1)) > 0.02:
+            errs.append(f"분류 불가 상품 과다 {unclassified}")
+        grp_media = [x for x in g_items if x.get("src") == "trending" and x.get("image") and
+                     not media_path(str(x["id"])).exists()]
+        if grp_media:
+            errs.append(f"품목군 사진 누락 {len(grp_media)}")
     media = list(MEDIA.glob("*.webp")) if MEDIA.exists() else []
     total_kb = sum(p.stat().st_size for p in media) // 1024
 
@@ -570,11 +612,17 @@ def main(argv=None) -> int:
     ap.add_argument("--push", action="store_true", help="commit 후 git push")
     ap.add_argument("--json", action="store_true", help="결과 요약을 JSON 한 줄로 출력")
     ap.add_argument("--reindex", action="store_true", help="모은 데이터의 분류 코드만 다시 계산하고 종료")
+    ap.add_argument("--groups-only", action="store_true", help="품목군 랭킹(data/groups.json)만 다시 만들고 종료")
     ap.add_argument("--verify", action="store_true", help="저장된 정적 데이터를 검사만 하고 종료")
     args = ap.parse_args(argv)
 
     if args.reindex:
         return reindex()
+    if args.groups_only:
+        out = build_group_rankings()
+        log(f"[groups] {out['items']}개 상품 · {out['groups']}개 품목군 · "
+            f"확인 필요 {out['unclassified']} · {out['bytes']/1024:.0f}KB")
+        return 0
     if args.verify:
         return verify()
 
@@ -715,6 +763,15 @@ def main(argv=None) -> int:
             f"{SERIES.relative_to(ROOT)} ({SERIES.stat().st_size/1024:.0f}KB)")
         if PARTIAL.exists():
             PARTIAL.unlink()
+        # 품목군 랭킹(공개 카탈로그 + 오늘 인기 상품)을 같은 실행에서 다시 만든다.
+        try:
+            gsum = build_group_rankings(snapshot=meta["snapshot"])
+            log(f"  품목군 랭킹: {gsum['items']}개 상품 · {gsum['groups']}개 품목군 · "
+                f"확인 필요 {gsum['unclassified']} · {gsum['bytes']/1024:.0f}KB")
+            summary_groups = {k: gsum[k] for k in ("groups", "items", "unclassified")}
+        except Exception as e:  # noqa: BLE001 - 인기 상품 수집은 살리고 실패를 드러낸다
+            log(f"  ! 품목군 랭킹 생성 실패: {e}")
+            summary_groups = {"error": str(e)}
 
     media_n = sum(1 for it in items if it["image"])
     summary = {
@@ -727,13 +784,15 @@ def main(argv=None) -> int:
         "shops": {s["name"]: s["count"] for s in payload["shops"]},
         "skipped": skipped,
         "series": len(series),
+        "groups": summary_groups if not args.dry_run else None,
         "seconds": round(time.time() - started, 1),
     }
     log(f"[trending] {len(items)}개 완료 · 사진 {media_n} · 시계열 {len(series)} · "
         f"{summary['seconds']}s · 건너뜀 {skipped}")
 
     if args.commit and not args.dry_run:
-        rc, out = git(["add", "data/trending.json", "data/trending_series.json", "assets/trending-media"])
+        rc, out = git(["add", "data/trending.json", "data/trending_series.json", "data/groups.json",
+                       "assets/trending-media"])
         rc2, out2 = git(["commit", "-m", f"chore(trending): 인기 상품 {len(items)}개 수집 ({date})"])
         if rc2 not in (0,) and "nothing to commit" not in out2:
             log(f"  ! commit 실패: {out2}")
