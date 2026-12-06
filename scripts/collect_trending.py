@@ -11,8 +11,9 @@
   · 지어낸 값은 쓰지 않는다. 없는 값(정가·할인율 등)은 null 로 두고 화면에서도 숨긴다.
 
 어디에 쓰나 (D1 쓰기 0행 — docs/d1-write-budget.md §4 정적 분리)
-  · data/trending.json          오늘의 인기 상품 목록(사진·후기·스펙·가격·순위·판매처 링크)
+  · data/trending.json          오늘의 인기 상품 목록(사진·후기·스펙·가격·순위·품목군·판매처 링크)
   · data/trending_series.json   상품별 일별 최저가 [["YYYY-MM-DD", 가격], …] 180일 보관
+  · data/groups.json            인기 상품 + 내 구매 카탈로그를 품목군으로 묶은 랭킹(그룹·순위·가격대)
   · assets/trending-media/<id>.webp   사진 400px WebP(q75) — 링크 깨짐 방지용 자체 보관
 
 예절

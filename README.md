@@ -190,12 +190,13 @@ node tests/trending.js                               # 데이터·화면 계약 
 인기 상품과 내 구매 카탈로그를 **같은 품목군**(생수·청소기·김치냉장고·라면·면·과일·패션·의류…)으로
 묶고, 그 안에서 잘 팔리는 순위로 늘어놓습니다. 화면(`assets/trending.js`)의 기본 보기가 이 랭킹입니다.
 
-- 분류: `scripts/lib/item_groups.py` — 상품명 → 분류 경로 → 스펙 순으로 키워드를 보고 53개 품목군에 넣습니다.
+- 분류: `scripts/lib/item_groups.py` — 상품명 → 분류 경로 → 스펙 순으로 키워드를 보고 54개 품목군에 넣습니다.
   이름만으로 알 수 없는 구매행(숫자·옵션 텍스트 등)은 억지로 추정하지 않고 `확인 필요`로 따로 표시합니다.
 - 순위(`groupRank`): 리뷰 규모 45% + 에누리 HOT 순위 25% + 마켓 판매순위 20% + 평점 10%.
   내 구매 상품은 HOT·마켓 순위가 없어 리뷰·평점만으로 계산합니다. 값이 없으면 0.
 - 산출: `scripts/lib/groups_build.py` → `data/groups.json`(품목군·순위·가격대·가격추이 점)과
-  `data/trending.json` 의 각 상품 `group`·`groupSlug`·`groupRank`·`heat`.
+  `data/trending.json` 의 각 상품 `group`·`groupSlug`·`groupRank`·`heat`. 인기 160개 + 내 구매 302건
+  (같은 이름·같은 가격의 중복 구매행 5건은 한 장으로 묶음) = **457개 상품 · 54개 품목군**.
 - 수집기(`collect_trending.py`)가 하루 수집을 마치면 같은 실행에서 랭킹을 다시 만들어 커밋합니다.
 
 ## 데이터 갱신
