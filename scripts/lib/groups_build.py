@@ -34,7 +34,7 @@ GROUP_CATEGORY = {
     "water": "food", "coffee": "food", "soda": "food", "dairy": "food", "soy": "food",
     "juice": "food", "baby": "food", "noodle": "food", "snack": "food", "bakery": "food",
     "dessert": "food", "canned": "food", "instant-rice": "food", "kimchi": "food",
-    "seaweed": "food", "seafood": "food", "meat": "food", "fruit": "food",
+    "seaweed": "food", "seafood": "food", "meat": "food", "fruit": "food", "nuts": "food",
     "vegetable": "food", "rice": "food", "sauce": "food", "frozen-meal": "food",
     "supplement": "food", "pet": "pet",
     "toilet-paper": "living", "wet-wipes": "living", "detergent": "living",
@@ -181,8 +181,10 @@ def build(snapshot: str | None = None, now: dt.datetime | None = None) -> dict:
             "heatMax": max((x.get("heat") or 0) for x in ordered),
             "items": ordered,
         })
-    # 인기 상품이 있는 품목군 → 상품 수 → 이름 순. (모든 품목군을 그대로 펼친다)
-    groups.sort(key=lambda g: (-g["trending"], -g["count"], -g["heatMax"], g["label"]))
+    # 인기 상품이 있는 품목군 → 그 품목군 1위의 인기 점수 → 상품 수 → 이름 순.
+    # (모든 품목군을 그대로 펼친다)
+    groups.sort(key=lambda g: (-(1 if g["trending"] else 0), -g["heatMax"], -g["trending"],
+                               -g["count"], g["label"]))
 
     totals = {
         "items": len(items),
@@ -206,7 +208,7 @@ def build(snapshot: str | None = None, now: dt.datetime | None = None) -> dict:
             "rank": "품목군 안 순위 = 리뷰 규모 45% + 에누리 HOT 순위 25% + 마켓 판매순위 20% + 평점 10%",
             "note": "내 구매 상품은 HOT·마켓 순위가 없어 리뷰·평점만으로 계산합니다. "
                     "값이 없는 항목은 0으로 계산하고 화면에서 숨깁니다. 동점은 리뷰수 → 평점 → 가격 순.",
-            "groupOrder": "에누리 인기 상품이 있는 품목군 → 상품 수 → 최고 인기 점수 순",
+            "groupOrder": "에누리 인기 상품이 있는 품목군 → 그 품목군 1위의 인기 점수 → 상품 수 순",
         },
         "totals": totals,
         "groups": groups,
