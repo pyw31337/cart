@@ -303,7 +303,7 @@
       var d = state.data || {};
       LC.sheet({
         title: it.title,
-        subtitle: (it.shopName || "") + (it.rank ? " · " + it.shopName + " 인기 " + it.rank + "위" : "") +
+        subtitle: (it.shopName || "") + (it.rank ? " · 인기 " + it.rank + "위" : "") +
           (it.hot ? " · HOT " + it.hot : "") + (it.brand ? " · " + it.brand : ""),
         render: function (body) {
           body.innerHTML =
