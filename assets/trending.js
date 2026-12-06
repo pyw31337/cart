@@ -138,7 +138,6 @@
         state.groups = res[2];
         if (!state.groups || !state.groups.groups || !state.groups.groups.length) {
           state.view = "all";
-          syncView();
         }
         state.loading = false;
         paintChips();
@@ -161,16 +160,36 @@
 
     function paintChips() {
       var d = state.data || {};
-      var cats = d.categories || [];
-      el.cat.innerHTML = '<button type="button" class="chip" data-value="all" aria-pressed="true">전체 <span class="n">' +
-        num(d.count) + "</span></button>" + cats.map(function (c) {
-          return '<button type="button" class="chip" data-value="' + esc(c.code) + '" aria-pressed="false">' +
+      var cats = (d.categories || []).map(function (c) { return { code: c.code, name: c.name, count: c.count }; });
+      var total = d.count;
+      // 품목군 보기에서는 내 구매 상품까지 포함한 수로 칩을 맞춘다(필터 결과와 수가 어긋나지 않게).
+      if (state.view === "groups" && state.groups && state.groups.totals) {
+        total = state.groups.totals.items;
+        var cc = {};
+        (state.groups.groups || []).forEach(function (g) { cc[g.category] = (cc[g.category] || 0) + g.count; });
+        cats.forEach(function (c) { c.count = cc[c.code] || 0; });
+        var names = { coupon: "쿠폰·티켓·서비스", books: "도서·음반", baby: "출산·유아", etc: "기타" };
+        Object.keys(cc).forEach(function (code) {
+          if (!cc[code]) return;
+          var found = false;
+          for (var i = 0; i < cats.length; i++) if (cats[i].code === code) found = true;
+          if (!found) cats.push({ code: code, name: names[code] || code, count: cc[code] });
+        });
+        cats = cats.filter(function (c) { return c.count > 0; }).sort(function (a, b) { return b.count - a.count; });
+      }
+      el.cat.innerHTML = '<button type="button" class="chip" data-value="all" aria-pressed="' +
+        (state.cat === "all" ? "true" : "false") + '">전체 <span class="n">' + num(total) + "</span></button>" +
+        cats.map(function (c) {
+          return '<button type="button" class="chip" data-value="' + esc(c.code) + '" aria-pressed="' +
+            (state.cat === c.code ? "true" : "false") + '">' +
             esc(c.name) + ' <span class="n">' + c.count + "</span></button>";
         }).join("");
       var shops = d.shops || [];
-      el.shop.innerHTML = '<button type="button" class="chip" data-value="all" aria-pressed="true">모든 판매처</button>' +
+      el.shop.innerHTML = '<button type="button" class="chip" data-value="all" aria-pressed="' +
+        (state.shop === "all" ? "true" : "false") + '">모든 판매처</button>' +
         shops.map(function (s) {
-          return '<button type="button" class="chip" data-value="' + esc(s.code) + '" aria-pressed="false">' +
+          return '<button type="button" class="chip" data-value="' + esc(s.code) + '" aria-pressed="' +
+            (state.shop === String(s.code) ? "true" : "false") + '">' +
             esc(s.name) + ' <span class="n">' + s.count + "</span></button>";
         }).join("");
     }
@@ -641,6 +660,10 @@
       var b = e.target.closest(".tr-seg-btn");
       if (!b) return;
       state.view = b.dataset.view;
+      paintChips();
+      if (state.cat !== "all" && !el.cat.querySelector('[data-value="' + state.cat + '"]')) state.cat = "all";
+      if (state.shop !== "all" && !el.shop.querySelector('[data-value="' + state.shop + '"]')) state.shop = "all";
+      paintChips();
       render();
     });
     el.expand.addEventListener("click", function () {
