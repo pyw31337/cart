@@ -1,5 +1,5 @@
 /* 렛츠카트 개인 허브 — hub/hub.css (Phase 4 · 2026-11-30)
-   토큰·기본 컴포넌트는 assets/lc.css 를 그대로 쓰고, 여기에는 앱 셸·5탭·카드·드로어·검색만 둔다.
+   토큰·기본 컴포넌트는 assets/lc.css 를 그대로 쓰고, 여기에는 앱 셸·6탭·카드·드로어·검색만 둔다.
    원칙: 320px 1열 → 768px 2열 → 1280px 3열+사이드, 터치 44px, OS 기본 UI 없음. */
 
 /* ------------------------------------------------------------------ shell */
@@ -483,7 +483,7 @@ body.hub {
   background: rgba(255, 255, 255, .94); backdrop-filter: saturate(180%) blur(14px);
   border-top: 1px solid var(--c-border); padding-bottom: var(--safe-b);
 }
-.tabbar-in { max-width: 720px; margin: 0 auto; display: grid; grid-template-columns: repeat(5, 1fr); }
+.tabbar-in { max-width: 720px; margin: 0 auto; display: grid; grid-template-columns: repeat(6, 1fr); }
 .tabbar button { min-height: 58px; padding: 6px 2px 7px; display: grid; justify-items: center; gap: 2px; color: var(--c-text-3); }
 .tabbar button svg { width: 21px; height: 21px; stroke-width: 1.9; }
 .tabbar button i { font-style: normal; font-size: 10.5px; font-weight: 700; letter-spacing: -.01em; }

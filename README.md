@@ -160,6 +160,30 @@ python3 rivals.py --only ramen,milk             # 일부만
 python3 rivals.py --assemble                    # groups.json 으로 rivals.json 재조립(이미지 보정)
 ```
 
+## 인기 상품 100+ (`data/trending.json` · `scripts/collect_trending.py`)
+
+"잘 팔리는 상품"을 매일 100개 넘게 모아 사진·실제 후기·스펙·판매가·가격추이를 보여 줍니다.
+공개 카탈로그(`index.html` 의 `#trending`)와 개인 허브(`/` 의 **인기** 탭)가 같은 모듈(`assets/trending.js`)을 씁니다.
+
+| 단계 | 원본 | 결과 |
+|---|---|---|
+| 순위 | 에누리 쇼핑베스트 `/m/ajax/main/getBestGoods_v4.jsp?spm_cd=<마켓>` (HOT + G마켓·옥션·11번가·GS SHOP·롯데ON·현대Hmall·동원mall·이랜드몰·LG전자) | 마켓별 판매 순위 1..N |
+| 상세 | `https://mobile.enuri.com/catalog/<model_no>` 의 JSON-LD Product | 판매가·판매처 최저/최고가·판매처 수·평점·리뷰수·실제 후기 4건·스펙 요약·브랜드·분류 |
+| 사진 | 원본 이미지 → 400px WebP(q75) | `assets/trending-media/<id>.webp` (원본 링크 깨짐 대비) |
+| 시계열 | 매일 같은 시간의 그 마켓 판매가 | `data/trending_series.json` (상품별 `[[날짜, 가격]]`, 180일) |
+
+- **D1 쓰기 0행**: 전부 정적 JSON 이라 Pages/GitHub Pages 가 서빙합니다([`docs/d1-write-budget.md`](docs/d1-write-budget.md) §4).
+- 값이 없는 항목(정가·할인율)은 `null` 로 두고 화면에서도 숨깁니다. 원본에 낱개 단위로 잘못 올라온 최저가(판매가의 40% 미만)는 비웁니다.
+- 중간에 끊겨도 이어서 모읍니다(오늘 이미 모은 상품은 다시 받지 않음).
+
+```bash
+python3 scripts/collect_trending.py                 # 오늘 날짜로 150개
+python3 scripts/collect_trending.py --limit 160 --json
+python3 scripts/collect_trending.py --reindex        # 분류 코드만 다시 계산(네트워크 없음)
+python3 scripts/collect_trending.py --commit --push  # 수집 → JSON 갱신 → 커밋·푸시(자동화용)
+node tests/trending.js                               # 데이터·화면 계약 검증 (`npm test` 에 포함)
+```
+
 ## 데이터 갱신
 
 ```bash

@@ -1,5 +1,5 @@
 /* 렛츠카트 개인 허브 — hub/hub.js (Phase 4 · 2026-11-30)
-   5탭(오늘·추적·찾기·원장·인사이트) · 전역 검색(⌘K) · 상품 드로어.
+   6탭(오늘·추적·찾기·인기·원장·인사이트) · 전역 검색(⌘K) · 상품 드로어.
    OS 기본 UI(select·alert·confirm·prompt)는 쓰지 않는다 — LC.sheet/LC.toast/커스텀 칩만 쓴다. */
 (function () {
   "use strict";
@@ -120,8 +120,8 @@
   }
 
   /* ------------------------------------------------------------------ nav */
-  var VIEWS = ["today", "watch", "find", "ledger", "insight"];
-  var HASH = { "": "today", "#": "today", "#today": "today", "#watch": "watch", "#find": "find", "#ledger": "ledger", "#orders": "ledger", "#books": "ledger", "#rebuy": "ledger", "#receipts": "ledger", "#insight": "insight" };
+  var VIEWS = ["today", "watch", "find", "trending", "ledger", "insight"];
+  var HASH = { "": "today", "#": "today", "#today": "today", "#watch": "watch", "#find": "find", "#trending": "trending", "#ledger": "ledger", "#orders": "ledger", "#books": "ledger", "#rebuy": "ledger", "#receipts": "ledger", "#insight": "insight" };
 
   function go(view, opts) {
     if (VIEWS.indexOf(view) < 0) view = "today";
@@ -142,6 +142,7 @@
     if (view === "watch") bootWatch();
     if (view === "ledger") bootLedger(o.sub);
     if (view === "insight") bootInsight();
+    if (view === "trending") bootTrending();
     if (view === "find") setTimeout(function () { var q = $("findQ"); if (q && !q.value) q.focus(); }, 60);
     if (view === "today") loadToday();
     if (THUMBS) THUMBS.prime(document);
@@ -159,6 +160,14 @@
         if (state.view === "ledger") switchLedger(sub);
       }
     });
+  }
+
+  /* ---------------------------------------------------------------- 인기 */
+  function bootTrending() {
+    var host = $("trendMount");
+    if (!host || !window.LCTrending || state.trendingBooted) return;
+    state.trendingBooted = true;
+    window.LCTrending.mount(host, { base: "/", mode: "hub" });
   }
 
   /* ------------------------------------------------------------------ 오늘 */

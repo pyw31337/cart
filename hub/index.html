@@ -18,6 +18,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
   <link rel="stylesheet" href="/assets/lc.css?v=3.4.0" />
   <link rel="stylesheet" href="/hub/hub.css?v=4.0.0" />
+  <link rel="stylesheet" href="/assets/trending.css?v=1.0.0" />
 </head>
 <body class="hub">
 <a class="hub-skip" href="#main">본문으로</a>
@@ -34,6 +35,7 @@
       <button class="hub-tab" role="tab" id="tab-today" data-tab="today" aria-selected="true" aria-controls="view-today"><span data-icon="spark" aria-hidden="true"></span>오늘</button>
       <button class="hub-tab" role="tab" id="tab-watch" data-tab="watch" aria-selected="false" aria-controls="view-watch"><span data-icon="tag" aria-hidden="true"></span>추적 <span class="n" id="nWatch"></span></button>
       <button class="hub-tab" role="tab" id="tab-find" data-tab="find" aria-selected="false" aria-controls="view-find"><span data-icon="search" aria-hidden="true"></span>찾기</button>
+      <button class="hub-tab" role="tab" id="tab-trending" data-tab="trending" aria-selected="false" aria-controls="view-trending"><span data-icon="star" aria-hidden="true"></span>인기</button>
       <button class="hub-tab" role="tab" id="tab-ledger" data-tab="ledger" aria-selected="false" aria-controls="view-ledger"><span data-icon="wallet" aria-hidden="true"></span>원장</button>
       <button class="hub-tab" role="tab" id="tab-insight" data-tab="insight" aria-selected="false" aria-controls="view-insight"><span data-icon="trend" aria-hidden="true"></span>인사이트</button>
     </nav>
@@ -139,6 +141,14 @@
     </div>
 
     <div class="res" id="findResults"></div>
+  </section>
+
+  <!-- ============================================================ 인기 -->
+  <section class="view" id="view-trending" role="tabpanel" aria-labelledby="tab-trending" hidden>
+    <div class="page-head">
+      <div class="grow"><h1>인기</h1><p>마켓별로 잘 팔리는 상품을 매일 모읍니다 · 사진·실제 후기·스펙·가격추이</p></div>
+    </div>
+    <div id="trendMount" data-trending data-manual data-mode="hub"></div>
   </section>
 
   <!-- ============================================================ 원장 -->
@@ -318,6 +328,7 @@
     <button type="button" data-tab="today" aria-selected="true"><span data-icon="spark"></span><i>오늘</i></button>
     <button type="button" data-tab="watch" aria-selected="false"><span data-icon="tag"></span><i>추적</i></button>
     <button type="button" data-tab="find" aria-selected="false"><span data-icon="search"></span><i>찾기</i></button>
+    <button type="button" data-tab="trending" aria-selected="false"><span data-icon="star"></span><i>인기</i></button>
     <button type="button" data-tab="ledger" aria-selected="false"><span data-icon="wallet"></span><i>원장</i></button>
     <button type="button" data-tab="insight" aria-selected="false"><span data-icon="trend"></span><i>인사이트</i></button>
   </div>
@@ -348,6 +359,7 @@
 <script src="/assets/engine/action.js?v=3.4.0"></script>
 <script src="/assets/rivals.js?v=3.4.0"></script>
 <script src="/assets/thumbs.js?v=3.4.0"></script>
+<script src="/assets/trending.js?v=1.0.0"></script>
 <script src="/hub/watch.js?v=4.0.0"></script>
 <script src="/hub/receipt.js?v=4.0.0"></script>
 <script src="/hub/hub.js?v=4.0.0"></script>
