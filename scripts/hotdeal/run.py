@@ -87,6 +87,12 @@ def prune(state: dict) -> None:
 
 
 def collect(source: str, limit: int) -> dict:
+    # 한국 IP 소스는 iMac 이 올린 수집분이 있으면 그것을 먼저 쓴다(클라우드는 직접 못 읽는다).
+    if source in S.KR_SOURCES:
+        imported = C.read_json(DATA / "kr" / f"{source}.json", None)
+        if imported and imported.get("items"):
+            return {"source": source, "status": 200, "items": imported["items"][:limit],
+                    "importedAt": imported.get("collectedAt"), "raw": len(imported["items"])}
     mod = S.load(source)
     try:
         if source == "ppomppu2":
