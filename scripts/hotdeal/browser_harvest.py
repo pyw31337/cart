@@ -227,8 +227,11 @@ def main(argv=None) -> int:
     args = ap.parse_args(argv)
 
     data_dir = Path(args.data_dir).expanduser()
-    want_q = args.sources in ("all", "quasarzone")
-    want_b = args.sources in ("all", "bunjang")
+    picked = {x.strip() for x in args.sources.split(",") if x.strip()}
+    if "all" in picked:
+        picked = {"quasarzone", "bunjang"}
+    want_q = "quasarzone" in picked
+    want_b = "bunjang" in picked
     queries = [q.strip() for q in args.queries.split(",") if q.strip()] or rotate_queries(args.max_queries)
 
     lock = None if args.no_lock else take_lock()

@@ -39,7 +39,7 @@ LOG_DIR = HOME / "lets_ingest_logs"
 STATE = OUT / "imac-state.json"
 LOCK = LOG_DIR / "hotdeal.lock"
 MWH = HOME / "Developer" / "macmini-workflow-handoff"
-VENV_PY = OUT / ".venv" / "bin" / "python"
+VENV_PY = HOME / "Developer" / ".hotdeal-venv" / "bin" / "python"
 QS_EVERY_MIN = 30
 BJ_EVERY_MIN = 180
 BJ_QUERIES = 3
@@ -146,7 +146,7 @@ def main(argv=None) -> int:
             br = sh("git checkout -q -B hotdeal-data origin/hotdeal-data || git checkout -q -B hotdeal-data origin/main", cwd=tmp)
             dest = tmp / "mac-worker" / "hotdeal" / "latest"
             shutil.rmtree(dest, ignore_errors=True)
-            shutil.copytree(OUT, dest, ignore=shutil.ignore_patterns(".venv", "*.log", "__pycache__"))
+            shutil.copytree(OUT, dest, ignore=shutil.ignore_patterns(".venv", "*.log", "__pycache__", "imac-state.json"))
             sh("git add -A mac-worker/hotdeal", cwd=tmp)
             msg = "hotdeal(kr): %s" % datetime.datetime.now().strftime("%Y-%m-%dT%H:%M:%S%z")
             commit = sh("git -c user.name=mac-worker -c user.email=mac-worker@local commit -q -m '%s'" % msg, cwd=tmp)
