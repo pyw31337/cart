@@ -38,7 +38,8 @@ mkdir -p "$HOME/Developer/hotdeal-kr"
 nice -n 10 python3 scripts/hotdeal/kr_collect.py --out "$HOME/Developer/hotdeal-kr" || exit 1
 cd /tmp && rm -rf mwh-data && git clone -q https://github.com/pyw31337/macmini-workflow-handoff.git mwh-data
 cd /tmp/mwh-data
-git checkout -q -B hotdeal-data origin/main
+git fetch -q origin hotdeal-data || true
+git checkout -q -B hotdeal-data origin/hotdeal-data 2>/dev/null || git checkout -q -B hotdeal-data origin/main
 rm -rf mac-worker/hotdeal/latest && mkdir -p mac-worker/hotdeal
 cp -r "$HOME/Developer/hotdeal-kr" mac-worker/hotdeal/latest
 git add -A mac-worker/hotdeal
