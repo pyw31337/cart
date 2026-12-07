@@ -16,6 +16,26 @@ STAMP="$(date -u +'%Y-%m-%d %H:%M UTC')"
 
 python3 scripts/hotdeal/kr_import.py --repo /workspace/repos/macmini-workflow-handoff || true
 python3 scripts/hotdeal/run.py --sources ppomppu,ppomppu2,clien,dealbada --limit 30 --export
+# 한국 IP 수집분이 3시간 안에 들어왔을 때만 합친다(아이맥이 꺼져 있으면 마지막 수집분을 그대로 둔다).
+if python3 - <<'PY'
+import json, sys, datetime
+sys.path.insert(0, 'scripts')
+from hotdeal import common as C
+ok = False
+for src in ('ruliweb', 'algumon', 'eomisae'):
+    d = C.read_json(f'data/hotdeals/kr/{src}.json', None)
+    if not d or not d.get('collectedAt'):
+        continue
+    try:
+        t = datetime.datetime.fromisoformat(d['collectedAt'])
+        ok = ok or (C.now_kst() - t) < datetime.timedelta(hours=3)
+    except Exception:
+        pass
+sys.exit(0 if ok else 1)
+PY
+then
+  python3 scripts/hotdeal/run.py --sources ruliweb,algumon,eomisae --limit 40 --export
+fi
 python3 scripts/hotdeal/run.py --sources quasarzone --export || true
 python3 scripts/hotdeal/enrich.py --pending 20 || true
 python3 - <<'PY'

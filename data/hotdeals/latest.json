@@ -1,7 +1,7 @@
 {
  "ok": true,
  "schema": "letscart.hotdeals.v1",
- "generatedAt": "2026-12-08T06:35:10+09:00",
+ "generatedAt": "2026-12-08T06:35:35+09:00",
  "date": "2026-12-08",
  "sources": {
   "ppomppu": {
@@ -86,16 +86,16 @@
   }
  },
  "stats": {
-  "classified": 138,
-  "coverage": 0.9139,
+  "classified": 148,
+  "coverage": 0.9801,
   "groups": {
-   "fashion": 22,
-   "digital": 14,
-   "etc": 13,
+   "fashion": 23,
+   "digital": 17,
    "gift-card": 12,
    "frozen-meal": 7,
+   "snack": 7,
    "ticket": 6,
-   "snack": 6,
+   "game-sw": 6,
    "soda": 5,
    "beauty": 5,
    "supplement": 5,
@@ -104,14 +104,15 @@
    "service": 4,
    "meat": 3,
    "kitchenware": 3,
+   "etc": 3,
    "sports": 3,
    "home-goods": 3,
    "bakery": 3,
    "seafood": 3,
-   "game-sw": 3,
    "rice": 2,
    "kimchi": 2,
    "baby": 2,
+   "hobby": 2,
    "coffee": 2,
    "shampoo": 2,
    "noodle": 2,
@@ -119,12 +120,12 @@
    "dairy": 1,
    "detergent": 1,
    "toilet-paper": 1,
-   "hobby": 1,
    "kitchen-appliance": 1,
    "tv": 1,
    "dessert": 1,
    "books": 1,
-   "water": 1
+   "water": 1,
+   "instant-rice": 1
   },
   "unclassified": [
    {
@@ -134,46 +135,6 @@
    {
     "id": "d8e30c6bebb38",
     "title": "라방 랜덤"
-   },
-   {
-    "id": "d680805a5586b",
-    "title": "로지텍 G304 X SUPERLIGHT"
-   },
-   {
-    "id": "d42656ef19634",
-    "title": "오뚜기밥 18+18개"
-   },
-   {
-    "id": "d2261d2a7d708",
-    "title": "플레이보이 드로즈 10매세트"
-   },
-   {
-    "id": "d701a5165ce34",
-    "title": "PS5 파이널판타지16 15,800원 무료배송"
-   },
-   {
-    "id": "d5ca384bc073f",
-    "title": "칙촉 168g 2개 / 4,690원 와우무배"
-   },
-   {
-    "id": "d95bfeb694930",
-    "title": "커세어 SF1000 ($119.99)"
-   },
-   {
-    "id": "d169d644c9772",
-    "title": "ns 타이토 오퍼레이션 나이트 스트라이커즈 3.2만"
-   },
-   {
-    "id": "d3390747de6b5",
-    "title": "메탈빌드 하이퍼 메가 바주카 런처 타마시이 한정 / 192,..."
-   },
-   {
-    "id": "d3fd35f27c346",
-    "title": "MSI PRO MP275 E14L IPS 144/일부카드119..."
-   },
-   {
-    "id": "d122d31275932",
-    "title": "PS5 파판 레조넌스, 파판 택틱스 (48800, 33120/..."
    },
    {
     "id": "d87d4cca80a9b",
@@ -8529,10 +8490,10 @@
     }
    ],
    "group": {
-    "slug": "etc",
-    "label": "확인 필요",
-    "emoji": "❓",
-    "score": 0
+    "slug": "digital",
+    "label": "디지털·모바일",
+    "emoji": "📱",
+    "score": 11
    },
    "baseline": {
     "label": null,
@@ -8732,10 +8693,10 @@
     }
    ],
    "group": {
-    "slug": "etc",
-    "label": "확인 필요",
-    "emoji": "❓",
-    "score": 0
+    "slug": "instant-rice",
+    "label": "즉석밥·죽",
+    "emoji": "🍚",
+    "score": 6
    },
    "baseline": {
     "label": null,
@@ -8800,10 +8761,10 @@
     }
    ],
    "group": {
-    "slug": "etc",
-    "label": "확인 필요",
-    "emoji": "❓",
-    "score": 0
+    "slug": "fashion",
+    "label": "패션·의류",
+    "emoji": "👕",
+    "score": 5
    },
    "baseline": {
     "label": null,
@@ -8867,10 +8828,10 @@
     }
    ],
    "group": {
-    "slug": "etc",
-    "label": "확인 필요",
-    "emoji": "❓",
-    "score": 0
+    "slug": "game-sw",
+    "label": "게임 S/W",
+    "emoji": "🎮",
+    "score": 13
    },
    "baseline": {
     "label": null,
@@ -9077,10 +9038,10 @@
     }
    ],
    "group": {
-    "slug": "etc",
-    "label": "확인 필요",
-    "emoji": "❓",
-    "score": 0
+    "slug": "snack",
+    "label": "과자·스낵",
+    "emoji": "🍪",
+    "score": 4
    },
    "baseline": {
     "label": null,
@@ -9279,10 +9240,10 @@
     }
    ],
    "group": {
-    "slug": "etc",
-    "label": "확인 필요",
-    "emoji": "❓",
-    "score": 0
+    "slug": "digital",
+    "label": "디지털·모바일",
+    "emoji": "📱",
+    "score": 5
    },
    "baseline": {
     "label": null,
@@ -9405,10 +9366,10 @@
     }
    ],
    "group": {
-    "slug": "etc",
-    "label": "확인 필요",
-    "emoji": "❓",
-    "score": 0
+    "slug": "game-sw",
+    "label": "게임 S/W",
+    "emoji": "🎮",
+    "score": 5
    },
    "baseline": {
     "label": null,
@@ -9527,10 +9488,10 @@
     }
    ],
    "group": {
-    "slug": "etc",
-    "label": "확인 필요",
-    "emoji": "❓",
-    "score": 0
+    "slug": "hobby",
+    "label": "취미·장난감",
+    "emoji": "🧸",
+    "score": 6
    },
    "baseline": {
     "label": null,
@@ -9651,10 +9612,10 @@
     }
    ],
    "group": {
-    "slug": "etc",
-    "label": "확인 필요",
-    "emoji": "❓",
-    "score": 0
+    "slug": "digital",
+    "label": "디지털·모바일",
+    "emoji": "📱",
+    "score": 10
    },
    "baseline": {
     "label": null,
@@ -9776,10 +9737,10 @@
     }
    ],
    "group": {
-    "slug": "etc",
-    "label": "확인 필요",
-    "emoji": "❓",
-    "score": 0
+    "slug": "game-sw",
+    "label": "게임 S/W",
+    "emoji": "🎮",
+    "score": 5
    },
    "baseline": {
     "label": null,
