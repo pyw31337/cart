@@ -35,7 +35,7 @@ def main(argv=None) -> int:
     if not repo.exists():
         print(json.dumps({"ok": False, "error": f"repo not found: {repo}"}))
         return 1
-    _git(repo, "fetch", "-q", "origin", args.branch)
+    _git(repo, "fetch", "-q", "origin", f"+refs/heads/{args.branch}:refs/remotes/origin/{args.branch}")
     summary = {}
     for src in S.KR_SOURCES:
         path = f"mac-worker/hotdeal/latest/{src}.json"
