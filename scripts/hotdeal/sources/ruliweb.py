@@ -29,8 +29,8 @@ def fetch(limit: int = 35, page: int = 1) -> dict:
         return {"source": "ruliweb", "status": status, "url": url, "items": [], "error": f"HTTP {status}"}
     items = []
     for row in _rows(html):
-        cls = row[:40]
-        if "notice" in cls or "daewon_ad" in cls or "blocktarget" in cls:
+        head = row[:120]
+        if "notice" in head or "daewon_ad" in head:
             continue
         m = re.search(r'<a class="subject_link[^"]*"[^>]*href="([^"]+)"[^>]*>(.*?)</a>', row, re.S)
         if not m:
