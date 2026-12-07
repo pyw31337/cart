@@ -177,6 +177,7 @@
     var off = d.discountPct ? '<span class="off">' + d.discountPct + '% 할인</span>' : '';
     return '' +
       '<article class="hd-row" data-id="' + esc(d.id) + '" tabindex="0" role="button" aria-label="' + esc(d.title) + ' 상세 보기">' +
+        (d.image ? '<span class="hd-thumb"><img src="' + esc(d.image) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"></span>' : '') +
         '<div class="hd-row-main">' +
           '<div class="hd-row-top">' +
             '<span class="hd-market" data-m="' + esc(d.market || 'etc') + '">' + esc(d.marketLabel || '기타') + '</span>' +
