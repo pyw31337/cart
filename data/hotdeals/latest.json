@@ -1,7 +1,7 @@
 {
  "ok": true,
  "schema": "letscart.hotdeals.v1",
- "generatedAt": "2026-12-08T06:35:35+09:00",
+ "generatedAt": "2026-12-08T06:39:59+09:00",
  "date": "2026-12-08",
  "sources": {
   "ppomppu": {
@@ -86,30 +86,30 @@
   }
  },
  "stats": {
-  "classified": 148,
-  "coverage": 0.9801,
+  "classified": 142,
+  "coverage": 0.9861,
   "groups": {
-   "fashion": 23,
+   "fashion": 20,
    "digital": 17,
    "gift-card": 12,
    "frozen-meal": 7,
    "snack": 7,
-   "ticket": 6,
    "game-sw": 6,
    "soda": 5,
    "beauty": 5,
+   "ticket": 5,
    "supplement": 5,
    "vegetable": 5,
    "fruit": 4,
    "service": 4,
    "meat": 3,
    "kitchenware": 3,
-   "etc": 3,
-   "sports": 3,
-   "home-goods": 3,
    "bakery": 3,
    "seafood": 3,
    "rice": 2,
+   "etc": 2,
+   "sports": 2,
+   "home-goods": 2,
    "kimchi": 2,
    "baby": 2,
    "hobby": 2,
@@ -133,19 +133,15 @@
     "title": "라방 랜덤"
    },
    {
-    "id": "d8e30c6bebb38",
-    "title": "라방 랜덤"
-   },
-   {
     "id": "d87d4cca80a9b",
     "title": "연말 감사대전 정보 안내 (클리앙 전용 할인코드,결제할인)"
    }
   ]
  },
  "totals": {
-  "deals": 151,
-  "multiSource": 12,
-  "withImage": 38
+  "deals": 144,
+  "multiSource": 6,
+  "withImage": 35
  },
  "deals": [
   {
@@ -210,7 +206,8 @@
       "p": 46500
      }
     ]
-   }
+   },
+   "primary": true
   },
   {
    "id": "d3618ce213c90",
@@ -280,7 +277,8 @@
       "p": 17468
      }
     ]
-   }
+   },
+   "primary": true
   },
   {
    "id": "d990688d4c5b8",
@@ -352,7 +350,8 @@
       "p": 8500
      }
     ]
-   }
+   },
+   "primary": true
   },
   {
    "id": "d07a26693a457",
@@ -423,7 +422,8 @@
       "p": 7900
      }
     ]
-   }
+   },
+   "primary": true
   },
   {
    "id": "da763433b1f79",
@@ -490,7 +490,8 @@
       "p": 5900
      }
     ]
-   }
+   },
+   "primary": true
   },
   {
    "id": "df7f52acc53b0",
@@ -557,7 +558,8 @@
       "p": 11
      }
     ]
-   }
+   },
+   "primary": true
   },
   {
    "id": "d6095f0f5428d",
@@ -615,7 +617,8 @@
    "baseline": {
     "label": null,
     "days": 0
-   }
+   },
+   "primary": true
   },
   {
    "id": "dd882bc270aba",
@@ -685,7 +688,8 @@
      }
     ]
    },
-   "lastPrice": 46500
+   "lastPrice": 46500,
+   "primary": true
   },
   {
    "id": "dabf41beaa294",
@@ -756,7 +760,8 @@
      }
     ]
    },
-   "lastPrice": 25010
+   "lastPrice": 25010,
+   "primary": true
   },
   {
    "id": "d5edcb89c535b",
@@ -829,7 +834,8 @@
      }
     ]
    },
-   "lastPrice": 23250
+   "lastPrice": 23250,
+   "primary": true
   },
   {
    "id": "dc34bd5df6939",
@@ -901,7 +907,8 @@
      }
     ]
    },
-   "lastPrice": 15980
+   "lastPrice": 15980,
+   "primary": true
   },
   {
    "id": "d7df81f51017c",
@@ -972,7 +979,8 @@
      }
     ]
    },
-   "lastPrice": 14390
+   "lastPrice": 14390,
+   "primary": true
   },
   {
    "id": "df78d081ed806",
@@ -1044,7 +1052,8 @@
      }
     ]
    },
-   "lastPrice": 9710
+   "lastPrice": 9710,
+   "primary": true
   },
   {
    "id": "dee9d27a4f349",
@@ -1115,7 +1124,8 @@
      }
     ]
    },
-   "lastPrice": 7350
+   "lastPrice": 7350,
+   "primary": true
   },
   {
    "id": "dc3699459632b",
@@ -1174,7 +1184,8 @@
     "label": null,
     "days": 0
    },
-   "lastPrice": null
+   "lastPrice": null,
+   "primary": true
   },
   {
    "id": "da5d697879fc3",
@@ -1236,7 +1247,8 @@
     "label": null,
     "days": 0
    },
-   "lastPrice": null
+   "lastPrice": null,
+   "primary": true
   },
   {
    "id": "d522385039471",
@@ -1296,7 +1308,8 @@
     "label": null,
     "days": 0
    },
-   "lastPrice": null
+   "lastPrice": null,
+   "primary": true
   },
   {
    "id": "d1c15b01a9f73",
@@ -1362,7 +1375,8 @@
     "label": null,
     "days": 0
    },
-   "lastPrice": null
+   "lastPrice": null,
+   "primary": true
   },
   {
    "id": "d7cfdfb116b93",
@@ -1424,7 +1438,8 @@
     "label": null,
     "days": 0
    },
-   "lastPrice": null
+   "lastPrice": null,
+   "primary": true
   },
   {
    "id": "d03decad2bcb3",
@@ -1487,7 +1502,8 @@
     "label": null,
     "days": 0
    },
-   "lastPrice": null
+   "lastPrice": null,
+   "primary": true
   },
   {
    "id": "df056d6427ff6",
@@ -1554,7 +1570,8 @@
     "label": null,
     "days": 0
    },
-   "lastPrice": null
+   "lastPrice": null,
+   "primary": true
   },
   {
    "id": "d03fc218b76b6",
@@ -1615,7 +1632,8 @@
     "label": null,
     "days": 0
    },
-   "lastPrice": null
+   "lastPrice": null,
+   "primary": true
   },
   {
    "id": "dffdb660cff44",
@@ -1677,7 +1695,8 @@
     "label": null,
     "days": 0
    },
-   "lastPrice": null
+   "lastPrice": null,
+   "primary": true
   },
   {
    "id": "dfeb3573c91a7",
@@ -1745,7 +1764,8 @@
     "label": null,
     "days": 0
    },
-   "lastPrice": null
+   "lastPrice": null,
+   "primary": true
   },
   {
    "id": "d6b96d5541374",
@@ -1806,7 +1826,8 @@
     "label": null,
     "days": 0
    },
-   "lastPrice": null
+   "lastPrice": null,
+   "primary": true
   },
   {
    "id": "dce1b779d6c29",
@@ -1866,7 +1887,8 @@
     "label": null,
     "days": 0
    },
-   "lastPrice": null
+   "lastPrice": null,
+   "primary": true
   },
   {
    "id": "dbaeba5160ce3",
@@ -1927,7 +1949,8 @@
     "label": null,
     "days": 0
    },
-   "lastPrice": null
+   "lastPrice": null,
+   "primary": true
   },
   {
    "id": "d656ef148d53d",
@@ -1988,7 +2011,8 @@
     "label": null,
     "days": 0
    },
-   "lastPrice": null
+   "lastPrice": null,
+   "primary": true
   },
   {
    "id": "dde48a8ca7e9f",
@@ -2048,7 +2072,8 @@
     "label": null,
     "days": 0
    },
-   "lastPrice": null
+   "lastPrice": null,
+   "primary": true
   },
   {
    "id": "d57b85e4c4fba",
@@ -2111,7 +2136,8 @@
     "label": null,
     "days": 0
    },
-   "lastPrice": null
+   "lastPrice": null,
+   "primary": true
   },
   {
    "id": "de542a0e4a087",
@@ -2174,7 +2200,8 @@
     "label": null,
     "days": 0
    },
-   "lastPrice": null
+   "lastPrice": null,
+   "primary": true
   },
   {
    "id": "d8964e89020eb",
@@ -2238,7 +2265,8 @@
     "label": null,
     "days": 0
    },
-   "lastPrice": null
+   "lastPrice": null,
+   "primary": true
   },
   {
    "id": "d9d954809625c",
@@ -2304,7 +2332,8 @@
     "label": null,
     "days": 0
    },
-   "lastPrice": null
+   "lastPrice": null,
+   "primary": true
   },
   {
    "id": "d96ee7d4793f0",
@@ -2366,7 +2395,8 @@
     "label": null,
     "days": 0
    },
-   "lastPrice": null
+   "lastPrice": null,
+   "primary": true
   },
   {
    "id": "dce0e93c53c4c",
@@ -2428,7 +2458,8 @@
     "label": null,
     "days": 0
    },
-   "lastPrice": null
+   "lastPrice": null,
+   "primary": true
   },
   {
    "id": "dc8dcb01d1c17",
@@ -2489,7 +2520,8 @@
     "label": null,
     "days": 0
    },
-   "lastPrice": null
+   "lastPrice": null,
+   "primary": true
   },
   {
    "id": "da369143c1e4e",
@@ -2553,7 +2585,8 @@
     "label": null,
     "days": 0
    },
-   "lastPrice": null
+   "lastPrice": null,
+   "primary": true
   },
   {
    "id": "d651a4f3f94c0",
@@ -2630,84 +2663,8 @@
      }
     ]
    },
-   "lastPrice": 23890
-  },
-  {
-   "id": "d651a4f3f94c0",
-   "signature": "651a4f3f94c035709be5",
-   "sigs": [
-    "651a4f3f94c035709be5",
-    "a3c07ca857a556cf5c20"
-   ],
-   "market": "etc",
-   "marketLabel": "기타",
-   "title": "무탠다드 릴렉스드 데님 트러커 재킷",
-   "titleRaw": "무탠다드 릴렉스드 데님 트러커 재킷 23,890원",
-   "price": 23890,
-   "listPrice": null,
-   "shipping": null,
-   "url": "https://eomisae.co.kr/214954429",
-   "source": "eomisae",
-   "sourceLabel": "어미새",
-   "sources": [
-    {
-     "source": "eomisae",
-     "label": "어미새",
-     "url": "https://eomisae.co.kr/214954429",
-     "postedAt": null,
-     "price": 23890
-    },
-    {
-     "source": "algumon",
-     "label": "알구몬",
-     "url": "https://www.algumon.com/n/deal/1085713",
-     "postedAt": "2026-12-08T05:47:14",
-     "price": null
-    }
-   ],
-   "postedAt": "2026-12-08T05:47:14",
-   "firstSeen": "2026-12-08T06:26:36+09:00",
-   "author": null,
-   "board": "핫딜",
-   "categoryHint": "패션",
-   "body": "",
-   "image": "https://cdn.algumon.com/image-v2/deal/917879939740676006.jpeg?d=200x200",
-   "tokens": [
-    "데님",
-    "릴렉스드",
-    "무탠다드",
-    "재킷",
-    "트러커"
-   ],
-   "qty": [],
-   "variant": [],
-   "pkey": "txt:d486b3e9c2bbdf60",
-   "lastSeen": "2026-12-08T06:34:28+09:00",
-   "obs": [
-    {
-     "t": "2026-12-08T06:26:36+09:00",
-     "p": 23890
-    }
-   ],
-   "group": {
-    "slug": "fashion",
-    "label": "패션·의류",
-    "emoji": "👕",
-    "score": 4.8
-   },
-   "baseline": {
-    "label": null,
-    "days": 0,
-    "low": 23890,
-    "current": 23890,
-    "hist": [
-     {
-      "t": "2026-12-08T06:26:36+09:00",
-      "p": 23890
-     }
-    ]
-   },
-   "lastPrice": 23890
+   "lastPrice": 23890,
+   "primary": true
   },
   {
    "id": "d8e30c6bebb38",
@@ -2772,72 +2729,8 @@
     "label": null,
     "days": 0
    },
-   "lastPrice": null
-  },
-  {
-   "id": "d8e30c6bebb38",
-   "signature": "8e30c6bebb38f3e6b102",
-   "sigs": [
-    "8e30c6bebb38f3e6b102",
-    "972f51a1e2403df17234"
-   ],
-   "market": "etc",
-   "marketLabel": "기타",
-   "title": "라방 랜덤",
-   "titleRaw": "라방 랜덤",
-   "price": null,
-   "listPrice": null,
-   "shipping": null,
-   "url": "https://www.algumon.com/n/deal/1085712",
-   "source": "algumon",
-   "sourceLabel": "알구몬",
-   "sources": [
-    {
-     "source": "algumon",
-     "label": "알구몬",
-     "url": "https://www.algumon.com/n/deal/1085712",
-     "postedAt": "2026-12-08T05:32:22",
-     "price": null
-    },
-    {
-     "source": "ruliweb",
-     "label": "루리웹",
-     "url": "https://bbs.ruliweb.com/market/board/1020/read/109699?",
-     "postedAt": null,
-     "price": null
-    }
-   ],
-   "postedAt": "2026-12-08T05:32:22",
-   "firstSeen": "2026-12-08T06:34:28+09:00",
-   "author": null,
-   "board": "핫딜 모음",
-   "categoryHint": null,
-   "body": "",
-   "image": null,
-   "tokens": [
-    "라방",
-    "랜덤"
-   ],
-   "qty": [],
-   "variant": [],
-   "pkey": "txt:5bf718ae4a421021",
-   "lastSeen": "2026-12-08T06:34:28+09:00",
-   "obs": [
-    {
-     "t": "2026-12-08T06:34:28+09:00",
-     "p": null
-    }
-   ],
-   "group": {
-    "slug": "etc",
-    "label": "확인 필요",
-    "emoji": "❓",
-    "score": 0
-   },
-   "baseline": {
-    "label": null,
-    "days": 0
-   }
+   "lastPrice": null,
+   "primary": true
   },
   {
    "id": "d7fd84d084f58",
@@ -2913,83 +2806,8 @@
      }
     ]
    },
-   "lastPrice": 28000
-  },
-  {
-   "id": "d7fd84d084f58",
-   "signature": "7fd84d084f5825ee16dd",
-   "sigs": [
-    "6117d3fb134424233c49",
-    "7fd84d084f5825ee16dd"
-   ],
-   "market": "etc",
-   "marketLabel": "기타",
-   "title": "룰루레몬 페이스 브레이커 쇼츠7",
-   "titleRaw": "룰루레몬 페이스 브레이커 쇼츠7 28,000원",
-   "price": 28000,
-   "listPrice": null,
-   "shipping": null,
-   "url": "https://eomisae.co.kr/214950667",
-   "source": "eomisae",
-   "sourceLabel": "어미새",
-   "sources": [
-    {
-     "source": "eomisae",
-     "label": "어미새",
-     "url": "https://eomisae.co.kr/214950667",
-     "postedAt": null,
-     "price": 28000
-    },
-    {
-     "source": "algumon",
-     "label": "알구몬",
-     "url": "https://www.algumon.com/n/deal/1085710",
-     "postedAt": "2026-12-08T04:47:13",
-     "price": null
-    }
-   ],
-   "postedAt": "2026-12-08T04:47:13",
-   "firstSeen": "2026-12-08T06:26:36+09:00",
-   "author": null,
-   "board": "핫딜",
-   "categoryHint": "패션",
-   "body": "",
-   "image": null,
-   "tokens": [
-    "룰루레몬",
-    "브레이커",
-    "쇼츠7",
-    "페이스"
-   ],
-   "qty": [],
-   "variant": [],
-   "pkey": "txt:5eb8c6e2aeefa392",
-   "lastSeen": "2026-12-08T06:34:28+09:00",
-   "obs": [
-    {
-     "t": "2026-12-08T06:26:36+09:00",
-     "p": 28000
-    }
-   ],
-   "group": {
-    "slug": "fashion",
-    "label": "패션·의류",
-    "emoji": "👕",
-    "score": 4
-   },
-   "baseline": {
-    "label": null,
-    "days": 0,
-    "low": 28000,
-    "current": 28000,
-    "hist": [
-     {
-      "t": "2026-12-08T06:26:36+09:00",
-      "p": 28000
-     }
-    ]
-   },
-   "lastPrice": 28000
+   "lastPrice": 28000,
+   "primary": true
   },
   {
    "id": "d7d09eab9018f",
@@ -3052,7 +2870,8 @@
     "label": null,
     "days": 0
    },
-   "lastPrice": null
+   "lastPrice": null,
+   "primary": true
   },
   {
    "id": "d6cb21db99a54",
@@ -3122,77 +2941,8 @@
     "label": null,
     "days": 0
    },
-   "lastPrice": null
-  },
-  {
-   "id": "d6cb21db99a54",
-   "signature": "6cb21db99a54ba1c5a19",
-   "sigs": [
-    "30ef5cdf0d8ef1acca07",
-    "6cb21db99a54ba1c5a19"
-   ],
-   "market": "etc",
-   "marketLabel": "기타",
-   "title": "패스트 앤 프리 러닝 쇼츠 5 라이너",
-   "titleRaw": "패스트 앤 프리 러닝 쇼츠 5 라이너",
-   "price": null,
-   "listPrice": null,
-   "shipping": null,
-   "url": "https://www.algumon.com/n/deal/1085707",
-   "source": "algumon",
-   "sourceLabel": "알구몬",
-   "sources": [
-    {
-     "source": "algumon",
-     "label": "알구몬",
-     "url": "https://www.algumon.com/n/deal/1085707",
-     "postedAt": "2026-12-08T04:02:10",
-     "price": null
-    },
-    {
-     "source": "eomisae",
-     "label": "어미새",
-     "url": "https://eomisae.co.kr/214949147",
-     "postedAt": null,
-     "price": null
-    }
-   ],
-   "postedAt": "2026-12-08T04:02:10",
-   "firstSeen": "2026-12-08T06:26:36+09:00",
-   "author": null,
-   "board": "핫딜 모음",
-   "categoryHint": null,
-   "body": "",
-   "image": null,
-   "tokens": [
-    "5",
-    "라이너",
-    "러닝",
-    "쇼츠",
-    "패스트",
-    "프리"
-   ],
-   "qty": [],
-   "variant": [],
-   "pkey": "txt:8c78cb5bfc398987",
-   "lastSeen": "2026-12-08T06:34:28+09:00",
-   "obs": [
-    {
-     "t": "2026-12-08T06:26:36+09:00",
-     "p": null
-    }
-   ],
-   "group": {
-    "slug": "sports",
-    "label": "스포츠·캠핑",
-    "emoji": "🏕️",
-    "score": 4.0
-   },
-   "baseline": {
-    "label": null,
-    "days": 0
-   },
-   "lastPrice": null
+   "lastPrice": null,
+   "primary": true
   },
   {
    "id": "d6b021ca7023d",
@@ -3267,82 +3017,8 @@
      }
     ]
    },
-   "lastPrice": 29500
-  },
-  {
-   "id": "d6b021ca7023d",
-   "signature": "6b021ca7023d8231460c",
-   "sigs": [
-    "6b021ca7023d8231460c",
-    "9f2bbdac6c5add41554a"
-   ],
-   "market": "etc",
-   "marketLabel": "기타",
-   "title": "한화이글스 스파이더 져지",
-   "titleRaw": "한화이글스 스파이더 져지 29500원",
-   "price": 29500,
-   "listPrice": null,
-   "shipping": null,
-   "url": "https://eomisae.co.kr/214948658",
-   "source": "eomisae",
-   "sourceLabel": "어미새",
-   "sources": [
-    {
-     "source": "eomisae",
-     "label": "어미새",
-     "url": "https://eomisae.co.kr/214948658",
-     "postedAt": null,
-     "price": 29500
-    },
-    {
-     "source": "algumon",
-     "label": "알구몬",
-     "url": "https://www.algumon.com/n/deal/1085705",
-     "postedAt": "2026-12-08T03:47:13",
-     "price": null
-    }
-   ],
-   "postedAt": "2026-12-08T03:47:13",
-   "firstSeen": "2026-12-08T06:26:36+09:00",
-   "author": null,
-   "board": "핫딜",
-   "categoryHint": "패션",
-   "body": "",
-   "image": null,
-   "tokens": [
-    "스파이더",
-    "져지",
-    "한화이글스"
-   ],
-   "qty": [],
-   "variant": [],
-   "pkey": "txt:0d99a3bac3eb3822",
-   "lastSeen": "2026-12-08T06:34:28+09:00",
-   "obs": [
-    {
-     "t": "2026-12-08T06:26:36+09:00",
-     "p": 29500
-    }
-   ],
-   "group": {
-    "slug": "ticket",
-    "label": "공연·체험·이용권",
-    "emoji": "🎟️",
-    "score": 4.0
-   },
-   "baseline": {
-    "label": null,
-    "days": 0,
-    "low": 29500,
-    "current": 29500,
-    "hist": [
-     {
-      "t": "2026-12-08T06:26:36+09:00",
-      "p": 29500
-     }
-    ]
-   },
-   "lastPrice": 29500
+   "lastPrice": 29500,
+   "primary": true
   },
   {
    "id": "dc82669a26dab",
@@ -3404,7 +3080,8 @@
     "label": null,
     "days": 0
    },
-   "lastPrice": null
+   "lastPrice": null,
+   "primary": true
   },
   {
    "id": "d62329cc0bb6f",
@@ -3475,7 +3152,8 @@
      }
     ]
    },
-   "lastPrice": 34280
+   "lastPrice": 34280,
+   "primary": true
   },
   {
    "id": "d1fd3e6481745",
@@ -3544,76 +3222,8 @@
     "label": null,
     "days": 0
    },
-   "lastPrice": null
-  },
-  {
-   "id": "d1fd3e6481745",
-   "signature": "1fd3e64817456fb1bf05",
-   "sigs": [
-    "07f2333ed36c6da8f5c5",
-    "1fd3e64817456fb1bf05"
-   ],
-   "market": "etc",
-   "marketLabel": "기타",
-   "title": "폴로 랄프 로고 릴렉스핏 후디",
-   "titleRaw": "폴로 랄프 로고 릴렉스핏 후디",
-   "price": null,
-   "listPrice": null,
-   "shipping": null,
-   "url": "https://www.algumon.com/n/deal/1085708",
-   "source": "algumon",
-   "sourceLabel": "알구몬",
-   "sources": [
-    {
-     "source": "algumon",
-     "label": "알구몬",
-     "url": "https://www.algumon.com/n/deal/1085708",
-     "postedAt": "2026-12-08T03:17:13",
-     "price": null
-    },
-    {
-     "source": "eomisae",
-     "label": "어미새",
-     "url": "https://eomisae.co.kr/214949746",
-     "postedAt": null,
-     "price": null
-    }
-   ],
-   "postedAt": "2026-12-08T03:17:13",
-   "firstSeen": "2026-12-08T06:26:36+09:00",
-   "author": null,
-   "board": "핫딜 모음",
-   "categoryHint": null,
-   "body": "",
-   "image": "https://cdn.algumon.com/image-v2/deal/917842187645038220.jpeg?d=200x200",
-   "tokens": [
-    "랄프",
-    "로고",
-    "릴렉스핏",
-    "폴로",
-    "후디"
-   ],
-   "qty": [],
-   "variant": [],
-   "pkey": "txt:502eb4f29968a052",
-   "lastSeen": "2026-12-08T06:34:28+09:00",
-   "obs": [
-    {
-     "t": "2026-12-08T06:26:36+09:00",
-     "p": null
-    }
-   ],
-   "group": {
-    "slug": "fashion",
-    "label": "패션·의류",
-    "emoji": "👕",
-    "score": 4
-   },
-   "baseline": {
-    "label": null,
-    "days": 0
-   },
-   "lastPrice": null
+   "lastPrice": null,
+   "primary": true
   },
   {
    "id": "dea3cb7cb5b26",
@@ -3677,7 +3287,8 @@
     "label": null,
     "days": 0
    },
-   "lastPrice": null
+   "lastPrice": null,
+   "primary": true
   },
   {
    "id": "dacd523273ff5",
@@ -3739,69 +3350,8 @@
     "label": null,
     "days": 0
    },
-   "lastPrice": null
-  },
-  {
-   "id": "dacd523273ff5",
-   "signature": "acd523273ff59944bf25",
-   "sigs": [
-    "1c4c4db6a30326673d3c",
-    "acd523273ff59944bf25"
-   ],
-   "market": "etc",
-   "marketLabel": "기타",
-   "title": "샤바스 데일리 거품폭탄 샤워타월 3P",
-   "titleRaw": "샤바스 데일리 거품폭탄 샤워타월 3P",
-   "price": null,
-   "listPrice": null,
-   "shipping": null,
-   "url": "https://www.algumon.com/n/deal/1085704",
-   "source": "algumon",
-   "sourceLabel": "알구몬",
-   "sources": [
-    {
-     "source": "algumon",
-     "label": "알구몬",
-     "url": "https://www.algumon.com/n/deal/1085704",
-     "postedAt": "2026-12-08T02:41:46",
-     "price": null
-    }
-   ],
-   "postedAt": "2026-12-08T02:41:46",
-   "firstSeen": "2026-12-08T06:26:36+09:00",
-   "author": null,
-   "board": "핫딜 모음",
-   "categoryHint": null,
-   "body": "",
-   "image": "https://cdn.algumon.com/image-v2/deal/917833263017568885.jpeg?d=200x200",
-   "tokens": [
-    "3p",
-    "거품폭탄",
-    "데일리",
-    "샤바스",
-    "샤워타월"
-   ],
-   "qty": [],
-   "variant": [],
-   "pkey": "txt:849cba84dd573228",
-   "lastSeen": "2026-12-08T06:34:28+09:00",
-   "obs": [
-    {
-     "t": "2026-12-08T06:26:36+09:00",
-     "p": null
-    }
-   ],
-   "group": {
-    "slug": "home-goods",
-    "label": "생활잡화",
-    "emoji": "🧺",
-    "score": 10
-   },
-   "baseline": {
-    "label": null,
-    "days": 0
-   },
-   "lastPrice": null
+   "lastPrice": null,
+   "primary": true
   },
   {
    "id": "d4fa3c470e02d",
@@ -3870,7 +3420,8 @@
      }
     ]
    },
-   "lastPrice": 2760
+   "lastPrice": 2760,
+   "primary": true
   },
   {
    "id": "d2be1e9bfb154",
@@ -3931,7 +3482,8 @@
     "label": null,
     "days": 0
    },
-   "lastPrice": null
+   "lastPrice": null,
+   "primary": true
   },
   {
    "id": "d6c92f7d62949",
@@ -3992,7 +3544,8 @@
     "label": null,
     "days": 0
    },
-   "lastPrice": null
+   "lastPrice": null,
+   "primary": true
   },
   {
    "id": "d72d476b35847",
@@ -4062,7 +3615,8 @@
      }
     ]
    },
-   "lastPrice": 56014
+   "lastPrice": 56014,
+   "primary": true
   },
   {
    "id": "db96a8a5331f7",
@@ -4121,7 +3675,8 @@
     "label": null,
     "days": 0
    },
-   "lastPrice": null
+   "lastPrice": null,
+   "primary": true
   },
   {
    "id": "d3d7f536533e9",
@@ -4184,7 +3739,8 @@
     "label": null,
     "days": 0
    },
-   "lastPrice": null
+   "lastPrice": null,
+   "primary": true
   },
   {
    "id": "d4af0ffb190a2",
@@ -4251,7 +3807,8 @@
      }
     ]
    },
-   "lastPrice": 46500
+   "lastPrice": 46500,
+   "primary": true
   },
   {
    "id": "df03ba512a6a5",
@@ -4325,7 +3882,8 @@
      }
     ]
    },
-   "lastPrice": 25010
+   "lastPrice": 25010,
+   "primary": true
   },
   {
    "id": "d7c7f49514b1e",
@@ -4398,7 +3956,8 @@
      }
     ]
    },
-   "lastPrice": 20000
+   "lastPrice": 20000,
+   "primary": true
   },
   {
    "id": "dce9f3e34114c",
@@ -4458,7 +4017,8 @@
     "label": null,
     "days": 0
    },
-   "lastPrice": null
+   "lastPrice": null,
+   "primary": true
   },
   {
    "id": "dd9ad1d8e9a6e",
@@ -4521,7 +4081,8 @@
     "label": null,
     "days": 0
    },
-   "lastPrice": null
+   "lastPrice": null,
+   "primary": true
   },
   {
    "id": "d4e80a8c41b2f",
@@ -4586,7 +4147,8 @@
     "label": null,
     "days": 0
    },
-   "lastPrice": null
+   "lastPrice": null,
+   "primary": true
   },
   {
    "id": "dd98de6637e63",
@@ -4659,7 +4221,8 @@
      }
     ]
    },
-   "lastPrice": 144900
+   "lastPrice": 144900,
+   "primary": true
   },
   {
    "id": "dc1b4fd791166",
@@ -4722,7 +4285,8 @@
     "label": null,
     "days": 0
    },
-   "lastPrice": null
+   "lastPrice": null,
+   "primary": true
   },
   {
    "id": "d9ea17d32c79f",
@@ -4793,7 +4357,8 @@
      }
     ]
    },
-   "lastPrice": 19134
+   "lastPrice": 19134,
+   "primary": true
   },
   {
    "id": "d08cc07df2b78",
@@ -4859,7 +4424,8 @@
     "label": null,
     "days": 0
    },
-   "lastPrice": null
+   "lastPrice": null,
+   "primary": true
   },
   {
    "id": "deb02aa4792c1",
@@ -4926,7 +4492,8 @@
    "baseline": {
     "label": null,
     "days": 0
-   }
+   },
+   "primary": true
   },
   {
    "id": "da81fafded583",
@@ -4995,7 +4562,8 @@
      }
     ]
    },
-   "lastPrice": 60000
+   "lastPrice": 60000,
+   "primary": true
   },
   {
    "id": "d00303661f18a",
@@ -5068,7 +4636,8 @@
      }
     ]
    },
-   "lastPrice": 12160
+   "lastPrice": 12160,
+   "primary": true
   },
   {
    "id": "d86201a196137",
@@ -5138,7 +4707,8 @@
      }
     ]
    },
-   "lastPrice": 12
+   "lastPrice": 12,
+   "primary": true
   },
   {
    "id": "df695f9e23eb4",
@@ -5210,7 +4780,8 @@
      }
     ]
    },
-   "lastPrice": 97390
+   "lastPrice": 97390,
+   "primary": true
   },
   {
    "id": "ddc13a66c03b8",
@@ -5277,7 +4848,8 @@
     "label": null,
     "days": 0
    },
-   "lastPrice": null
+   "lastPrice": null,
+   "primary": true
   },
   {
    "id": "d60ccf7ebdd53",
@@ -5345,7 +4917,8 @@
      }
     ]
    },
-   "lastPrice": 15520
+   "lastPrice": 15520,
+   "primary": true
   },
   {
    "id": "dd180710b1a81",
@@ -5415,7 +4988,8 @@
      }
     ]
    },
-   "lastPrice": 17500
+   "lastPrice": 17500,
+   "primary": true
   },
   {
    "id": "d81a322cf21f8",
@@ -5485,7 +5059,8 @@
      }
     ]
    },
-   "lastPrice": 7560
+   "lastPrice": 7560,
+   "primary": true
   },
   {
    "id": "d424495d36495",
@@ -5554,7 +5129,8 @@
      }
     ]
    },
-   "lastPrice": 6980
+   "lastPrice": 6980,
+   "primary": true
   },
   {
    "id": "df71d130207db",
@@ -5627,7 +5203,8 @@
      }
     ]
    },
-   "lastPrice": 11080
+   "lastPrice": 11080,
+   "primary": true
   },
   {
    "id": "dfe6fc93d15df",
@@ -5697,7 +5274,8 @@
      }
     ]
    },
-   "lastPrice": 6960
+   "lastPrice": 6960,
+   "primary": true
   },
   {
    "id": "d639c5a3ee041",
@@ -5770,7 +5348,8 @@
      }
     ]
    },
-   "lastPrice": 10400
+   "lastPrice": 10400,
+   "primary": true
   },
   {
    "id": "de8468b0e786c",
@@ -5838,7 +5417,8 @@
      }
     ]
    },
-   "lastPrice": 19970
+   "lastPrice": 19970,
+   "primary": true
   },
   {
    "id": "d0a0a45325fc8",
@@ -5908,7 +5488,8 @@
      }
     ]
    },
-   "lastPrice": 63900
+   "lastPrice": 63900,
+   "primary": true
   },
   {
    "id": "d12a75f118526",
@@ -5979,7 +5560,8 @@
      }
     ]
    },
-   "lastPrice": 10900
+   "lastPrice": 10900,
+   "primary": true
   },
   {
    "id": "db17b4eb1ea26",
@@ -6050,7 +5632,8 @@
      }
     ]
    },
-   "lastPrice": 8910
+   "lastPrice": 8910,
+   "primary": true
   },
   {
    "id": "df97ad1d1ae74",
@@ -6120,7 +5703,8 @@
      }
     ]
    },
-   "lastPrice": 255360
+   "lastPrice": 255360,
+   "primary": true
   },
   {
    "id": "d649722a21dcf",
@@ -6191,7 +5775,8 @@
      }
     ]
    },
-   "lastPrice": 61403
+   "lastPrice": 61403,
+   "primary": true
   },
   {
    "id": "d6f36ea0443f7",
@@ -6262,7 +5847,8 @@
      }
     ]
    },
-   "lastPrice": 19950
+   "lastPrice": 19950,
+   "primary": true
   },
   {
    "id": "dc0b48971ae22",
@@ -6331,7 +5917,8 @@
      }
     ]
    },
-   "lastPrice": 4900
+   "lastPrice": 4900,
+   "primary": true
   },
   {
    "id": "dd9eb7814b3ba",
@@ -6393,7 +5980,8 @@
     "label": null,
     "days": 0
    },
-   "lastPrice": null
+   "lastPrice": null,
+   "primary": true
   },
   {
    "id": "d596de1836458",
@@ -6461,7 +6049,8 @@
      }
     ]
    },
-   "lastPrice": 4899920
+   "lastPrice": 4899920,
+   "primary": true
   },
   {
    "id": "d2080af64c029",
@@ -6538,7 +6127,8 @@
      }
     ]
    },
-   "lastPrice": 2281970
+   "lastPrice": 2281970,
+   "primary": true
   },
   {
    "id": "dac8d6f11c8f5",
@@ -6610,7 +6200,8 @@
      }
     ]
    },
-   "lastPrice": 847276
+   "lastPrice": 847276,
+   "primary": true
   },
   {
    "id": "d2c04fc2692fb",
@@ -6685,7 +6276,8 @@
      }
     ]
    },
-   "lastPrice": 24810
+   "lastPrice": 24810,
+   "primary": true
   },
   {
    "id": "dfbf7fd356ea5",
@@ -6747,7 +6339,8 @@
     "label": null,
     "days": 0
    },
-   "lastPrice": null
+   "lastPrice": null,
+   "primary": true
   },
   {
    "id": "dc8135746655a",
@@ -6817,7 +6410,8 @@
       "p": 29900
      }
     ]
-   }
+   },
+   "primary": true
   },
   {
    "id": "d83d2f1649295",
@@ -6887,7 +6481,8 @@
       "p": 36267
      }
     ]
-   }
+   },
+   "primary": true
   },
   {
    "id": "d465f118ba4aa",
@@ -6957,7 +6552,8 @@
       "p": 15260
      }
     ]
-   }
+   },
+   "primary": true
   },
   {
    "id": "d9865f5a774d3",
@@ -7026,7 +6622,8 @@
       "p": 8980
      }
     ]
-   }
+   },
+   "primary": true
   },
   {
    "id": "dfe6bd3ce75f5",
@@ -7096,7 +6693,8 @@
       "p": 5740
      }
     ]
-   }
+   },
+   "primary": true
   },
   {
    "id": "d4ce9c5074183",
@@ -7164,7 +6762,8 @@
     "label": null,
     "days": 0
    },
-   "lastPrice": null
+   "lastPrice": null,
+   "primary": true
   },
   {
    "id": "d2629459c6922",
@@ -7231,7 +6830,8 @@
       "p": 46550
      }
     ]
-   }
+   },
+   "primary": true
   },
   {
    "id": "d81b2f52ebe3a",
@@ -7303,7 +6903,8 @@
      }
     ]
    },
-   "lastPrice": 13300
+   "lastPrice": 13300,
+   "primary": true
   },
   {
    "id": "d8183a310b42c",
@@ -7373,7 +6974,8 @@
      }
     ]
    },
-   "lastPrice": 17930
+   "lastPrice": 17930,
+   "primary": true
   },
   {
    "id": "d8144cfc686c4",
@@ -7445,7 +7047,8 @@
      }
     ]
    },
-   "lastPrice": 289788
+   "lastPrice": 289788,
+   "primary": true
   },
   {
    "id": "dc779d8117bb2",
@@ -7513,7 +7116,8 @@
      }
     ]
    },
-   "lastPrice": 49200
+   "lastPrice": 49200,
+   "primary": true
   },
   {
    "id": "d81b94bb2a4e1",
@@ -7586,7 +7190,8 @@
      }
     ]
    },
-   "lastPrice": 36296
+   "lastPrice": 36296,
+   "primary": true
   },
   {
    "id": "d4a964bf2fe6f",
@@ -7659,7 +7264,8 @@
      }
     ]
    },
-   "lastPrice": 34900
+   "lastPrice": 34900,
+   "primary": true
   },
   {
    "id": "d70dcefe50599",
@@ -7736,7 +7342,8 @@
      }
     ]
    },
-   "lastPrice": 15900
+   "lastPrice": 15900,
+   "primary": true
   },
   {
    "id": "ddb0a62fa646c",
@@ -7806,7 +7413,8 @@
      }
     ]
    },
-   "lastPrice": 15000
+   "lastPrice": 15000,
+   "primary": true
   },
   {
    "id": "d615e21d4b459",
@@ -7879,7 +7487,8 @@
      }
     ]
    },
-   "lastPrice": 13730
+   "lastPrice": 13730,
+   "primary": true
   },
   {
    "id": "d2da7a57a8b15",
@@ -7951,7 +7560,8 @@
      }
     ]
    },
-   "lastPrice": 11900
+   "lastPrice": 11900,
+   "primary": true
   },
   {
    "id": "d4c623a8a797f",
@@ -8023,7 +7633,8 @@
      }
     ]
    },
-   "lastPrice": 10900
+   "lastPrice": 10900,
+   "primary": true
   },
   {
    "id": "d78291edf5a87",
@@ -8098,7 +7709,8 @@
      }
     ]
    },
-   "lastPrice": 10900
+   "lastPrice": 10900,
+   "primary": true
   },
   {
    "id": "d2a923deeebe7",
@@ -8169,7 +7781,8 @@
      }
     ]
    },
-   "lastPrice": 9890
+   "lastPrice": 9890,
+   "primary": true
   },
   {
    "id": "d361c40403433",
@@ -8239,7 +7852,8 @@
      }
     ]
    },
-   "lastPrice": 8900
+   "lastPrice": 8900,
+   "primary": true
   },
   {
    "id": "de6d14801cf8e",
@@ -8308,7 +7922,8 @@
      }
     ]
    },
-   "lastPrice": 3480
+   "lastPrice": 3480,
+   "primary": true
   },
   {
    "id": "da937c09001be",
@@ -8372,7 +7987,8 @@
     "label": null,
     "days": 0
    },
-   "lastPrice": null
+   "lastPrice": null,
+   "primary": true
   },
   {
    "id": "d93e2fa102fdb",
@@ -8440,7 +8056,8 @@
       "p": 156756
      }
     ]
-   }
+   },
+   "primary": true
   },
   {
    "id": "d680805a5586b",
@@ -8506,7 +8123,8 @@
       "p": 76300
      }
     ]
-   }
+   },
+   "primary": true
   },
   {
    "id": "d3b693d1904f4",
@@ -8572,7 +8190,8 @@
       "p": 46550
      }
     ]
-   }
+   },
+   "primary": true
   },
   {
    "id": "d463f58c8c636",
@@ -8642,7 +8261,8 @@
       "p": 25760
      }
     ]
-   }
+   },
+   "primary": true
   },
   {
    "id": "d42656ef19634",
@@ -8709,7 +8329,8 @@
       "p": 25160
      }
     ]
-   }
+   },
+   "primary": true
   },
   {
    "id": "d2261d2a7d708",
@@ -8777,7 +8398,8 @@
       "p": 19980
      }
     ]
-   }
+   },
+   "primary": true
   },
   {
    "id": "d701a5165ce34",
@@ -8844,7 +8466,8 @@
       "p": 15800
      }
     ]
-   }
+   },
+   "primary": true
   },
   {
    "id": "db5b96b636a56",
@@ -8914,7 +8537,8 @@
       "p": 8980
      }
     ]
-   }
+   },
+   "primary": true
   },
   {
    "id": "d37b94ad2f26a",
@@ -8982,7 +8606,8 @@
       "p": 8500
      }
     ]
-   }
+   },
+   "primary": true
   },
   {
    "id": "d5ca384bc073f",
@@ -9054,7 +8679,8 @@
       "p": 4690
      }
     ]
-   }
+   },
+   "primary": true
   },
   {
    "id": "d0286e385a52b",
@@ -9120,7 +8746,8 @@
       "p": 3560
      }
     ]
-   }
+   },
+   "primary": true
   },
   {
    "id": "d5d7d23d46287",
@@ -9189,7 +8816,8 @@
       "p": 2870
      }
     ]
-   }
+   },
+   "primary": true
   },
   {
    "id": "d95bfeb694930",
@@ -9248,7 +8876,8 @@
    "baseline": {
     "label": null,
     "days": 0
-   }
+   },
+   "primary": true
   },
   {
    "id": "dcc49ff298237",
@@ -9312,7 +8941,8 @@
    "baseline": {
     "label": null,
     "days": 0
-   }
+   },
+   "primary": true
   },
   {
    "id": "d169d644c9772",
@@ -9374,7 +9004,8 @@
    "baseline": {
     "label": null,
     "days": 0
-   }
+   },
+   "primary": true
   },
   {
    "id": "dc8bf12bd88b6",
@@ -9434,7 +9065,8 @@
    "baseline": {
     "label": null,
     "days": 0
-   }
+   },
+   "primary": true
   },
   {
    "id": "d3390747de6b5",
@@ -9496,7 +9128,8 @@
    "baseline": {
     "label": null,
     "days": 0
-   }
+   },
+   "primary": true
   },
   {
    "id": "dfd288facb5a5",
@@ -9556,7 +9189,8 @@
    "baseline": {
     "label": null,
     "days": 0
-   }
+   },
+   "primary": true
   },
   {
    "id": "d3fd35f27c346",
@@ -9620,7 +9254,8 @@
    "baseline": {
     "label": null,
     "days": 0
-   }
+   },
+   "primary": true
   },
   {
    "id": "df70b4087dd6a",
@@ -9684,7 +9319,8 @@
    "baseline": {
     "label": null,
     "days": 0
-   }
+   },
+   "primary": true
   },
   {
    "id": "d122d31275932",
@@ -9745,7 +9381,8 @@
    "baseline": {
     "label": null,
     "days": 0
-   }
+   },
+   "primary": true
   },
   {
    "id": "dfa41da00b407",
@@ -9810,7 +9447,8 @@
     "label": null,
     "days": 0
    },
-   "lastPrice": null
+   "lastPrice": null,
+   "primary": true
   },
   {
    "id": "d126a2ed1cc9a",
@@ -9870,7 +9508,8 @@
     "label": null,
     "days": 0
    },
-   "lastPrice": null
+   "lastPrice": null,
+   "primary": true
   },
   {
    "id": "dba84af5b9427",
@@ -9931,7 +9570,8 @@
     "label": null,
     "days": 0
    },
-   "lastPrice": null
+   "lastPrice": null,
+   "primary": true
   },
   {
    "id": "d87d4cca80a9b",
@@ -9994,7 +9634,8 @@
    "baseline": {
     "label": null,
     "days": 0
-   }
+   },
+   "primary": true
   },
   {
    "id": "dfde94cd981c1",
@@ -10053,7 +9694,8 @@
     "label": null,
     "days": 0
    },
-   "lastPrice": null
+   "lastPrice": null,
+   "primary": true
   },
   {
    "id": "dd9c264c23b65",
@@ -10131,7 +9773,8 @@
      }
     ]
    },
-   "lastPrice": 1000
+   "lastPrice": 1000,
+   "primary": true
   },
   {
    "id": "d2c825a13568d",
@@ -10194,7 +9837,8 @@
     "label": null,
     "days": 0
    },
-   "lastPrice": null
+   "lastPrice": null,
+   "primary": true
   },
   {
    "id": "df06fbee2dc3a",
@@ -10263,7 +9907,8 @@
      }
     ]
    },
-   "lastPrice": 43610
+   "lastPrice": 43610,
+   "primary": true
   },
   {
    "id": "d7e5a8849e415",
@@ -10329,7 +9974,8 @@
      }
     ]
    },
-   "lastPrice": 2950
+   "lastPrice": 2950,
+   "primary": true
   }
  ]
 }

@@ -41,9 +41,17 @@ def load_state() -> dict:
 
 def today_feed(state: dict) -> list:
     active = []
+    seen_ids = set()
     for sig, d in state["deals"].items():
-        if d.get("lastSeen", "")[:10] >= C.kst_today():
-            active.append(d)
+        if d.get("lastSeen", "")[:10] < C.kst_today():
+            continue
+        # 같은 딜이 여러 출처 서명으로 저장돼도 피드에는 대표 1건만 싣는다.
+        if d.get("primary") is False:
+            continue
+        if d.get("id") in seen_ids:
+            continue
+        seen_ids.add(d.get("id"))
+        active.append(d)
     active.sort(key=lambda d: (d.get("postedAt") or d.get("firstSeen") or ""), reverse=True)
     return active[:MAX_LATEST]
 
@@ -157,6 +165,7 @@ def main(argv=None) -> int:
         for sig in d["sigs"]:
             prev = state["deals"].get(sig)
             if prev:
+                prev["primary"] = (sig == d["signature"])
                 prev["lastSeen"] = now
                 prev["lastPrice"] = d.get("price")
                 prev["sources"] = d.get("sources")
@@ -167,6 +176,7 @@ def main(argv=None) -> int:
                 updated += 1
             else:
                 rec = dict(d)
+                rec["primary"] = (sig == d["signature"])
                 rec["firstSeen"] = now
                 rec["lastSeen"] = now
                 rec["obs"] = [{"t": now, "p": d.get("price")}]
