@@ -561,9 +561,8 @@
       var onlyCatalog = !it.url || it.url === it.catalogUrl;
       LC.sheet({
         title: it.title,
-        subtitle: rankLabel(it) + (it.rank ? " · 인기 " + it.rank + "위" : "") +
-          (it.hot ? " · HOT " + it.hot : "") + groupLine + seenLine +
-          (it.brand ? " · " + it.brand : ""),
+        subtitle: rankLabel(it) + (it.hot ? " · HOT " + it.hot : "") +
+          groupLine + seenLine + (it.brand ? " · " + it.brand : ""),
         render: function (body) {
           body.innerHTML =
             '<div class="tr-hero">' +
