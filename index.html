@@ -1,6 +1,7 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" data-lets-app="cart">
 <head>
+<script src="https://pyw31337.github.io/lets/sdk/lets-auth.js?v=sso2"></script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="color-scheme" content="light only" />
@@ -62,8 +63,8 @@
         <a class="btn btn-ghost btn-sm hide-xs" id="btnLocal" href="local/" rel="noopener" aria-label="내 브라우저에서 시작하기">
           <span data-icon="box" data-icon-class="icon-sm"></span><span class="nowrap">내 브라우저</span>
         </a>
-        <a class="btn btn-ghost btn-sm" id="btnMy" href="my/" rel="noopener">
-          <span data-icon="user" data-icon-class="icon-sm"></span><span class="nowrap">내 기록</span>
+        <a class="btn btn-ghost btn-sm" id="btnMy" href="my/" data-lauth="panel" rel="noopener" title="마이페이지 — 활동·알림·설정">
+          <span data-icon="user" data-icon-class="icon-sm"></span><span class="nowrap">마이페이지</span>
         </a>
         <button type="button" class="btn btn-primary btn-sm" id="btnRequest">
           <span data-icon="plus" data-icon-class="icon-sm"></span><span class="nowrap">관심 상품</span>
