@@ -42,7 +42,7 @@ GROUP_CATEGORY = {
     "dish-soap": "living", "cleaning": "living", "freshener": "living", "mask": "living",
     "kitchenware": "living", "bedding": "interior", "sports": "sports", "auto": "auto",
     "books": "books", "hobby": "pet", "ticket": "coupon", "service": "coupon",
-    "home-goods": "living", "etc": "etc",
+    "home-goods": "living", "stationery": "living", "etc": "etc",
 }
 
 
@@ -61,10 +61,11 @@ def write_json(path: Path, data) -> int:
 
 
 def _classify_trending(it: dict, details: dict | None = None) -> dict:
-    cat = " ".join([it.get("categoryName") or "", it.get("subCategory") or "",
-                    it.get("leaf") or ""])
+    # 대분류('가전/TV'·'식품/유아')는 넓어서 약하게, 중·소분류는 세게 본다(classify 가중치).
+    parts = [x for x in [it.get("categoryName"), it.get("subCategory"), it.get("leaf")] if x]
+    cat = " ".join(parts)
     spec = it.get("specText") or ((details or {}).get(it.get("id"), {}) or {}).get("specText") or ""
-    return classify(name=it.get("title") or "", category=cat,
+    return classify(name=it.get("title") or "", category=cat, category_parts=parts,
                     spec=spec, brand=it.get("brand") or "")
 
 
