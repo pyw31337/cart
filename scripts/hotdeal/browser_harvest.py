@@ -263,9 +263,11 @@ def main(argv=None) -> int:
             locale="ko-KR", user_agent=UA, viewport={"width": 1280, "height": 900},
             java_script_enabled=True, service_workers="block", timezone_id="Asia/Seoul",
         )
-        # 이미지·미디어·폰트·CSS 차단 — 퀘이사존 행은 서버 렌더라 CSS 없이도 읽힌다.
+        # 이미지·미디어·폰트만 차단한다. CSS 는 남긴다 —
+        # 번개장터는 CSS 로딩이 실패하면 "일시적으로 정보를 가져오지 못했습니다" 로 목록이 비었다(2026-12-08 실측:
+        # mobile+css 53개 / mobile-nocss 0개 / desktop+css 53개 / desktop-nocss 0개).
         ctx.route("**/*", lambda route: route.abort() if route.request.resource_type in
-                  ("image", "media", "font", "stylesheet") else route.continue_())
+                  ("image", "media", "font") else route.continue_())
         page = ctx.new_page()
         page.set_default_timeout(30000)
 
