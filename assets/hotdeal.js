@@ -266,7 +266,8 @@
     Object.keys(u.platforms || {}).forEach(function (p) {
       var x = u.platforms[p] || {};
       var label = { joongna: '중고나라', hellomarket: '헬로마켓', bunjang: '번개장터' }[p] || p;
-      rows.push('<div class="hd-used-row"><span>' + esc(label) + (x.error ? ' <span class="n">수집 실패</span>' : '') + '</span>' +
+      var miss = /하베스트/.test(x.error || '') ? '하베스트 없음' : '수집 실패';
+      rows.push('<div class="hd-used-row"><span>' + esc(label) + (x.error ? ' <span class="n">' + miss + '</span>' : '') + '</span>' +
         '<b>' + (x.error ? '—' : won(x.median)) + '</b></div>');
     });
     rows.push('<div class="hd-used-row"><span>통합 중앙값 <span class="n">표본 ' + (u.sample || 0) + '건</span></span><b>' + (u.lowSample ? '표본 부족' : won(u.median)) + '</b></div>');
