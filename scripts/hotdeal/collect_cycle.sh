@@ -34,6 +34,7 @@ C.write_json('data/hotdeals/feed/%s.json' % C.kst_today(),
 C.write_json('data/hotdeals/state.json', st)
 print('exported', len(latest['deals']), 'deals, coverage', latest['stats']['coverage'])
 PY
+node scripts/hotdeal/d1_sync.mjs --write || true
 node scripts/hotdeal/alerts.mjs --write || true
 python3 scripts/hotdeal/watchdog.py --write || true
 
