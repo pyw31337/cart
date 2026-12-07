@@ -309,6 +309,7 @@
       '<section class="hd-d-sec"><h3>중고 시세 <span class="tag">플랫폼별</span></h3>' + usedPanel(d.used) + '</section>' +
       '<section class="hd-d-sec" id="hdAlertSec"><h3>알림</h3>' +
         '<form class="hd-alert-form" id="hdAlertForm"><input id="hdAlertTarget" type="text" inputmode="numeric" value="' + (d.price ? Math.floor(d.price * 0.9) : '') + '" aria-label="목표가" placeholder="목표가(원)" /><button class="hd-primary" type="submit">목표가 알림</button></form>' +
+        '<form class="hd-alert-form" id="hdKeywordForm" style="margin-top:8px"><input id="hdAlertKeyword" type="text" value="' + esc((d.title || '').split(/\s+/).slice(0, 2).join(' ')) + '" aria-label="키워드" placeholder="키워드" /><button class="hd-ghost" type="submit" style="border:1px solid var(--c-border-strong);border-radius:12px">키워드 알림</button></form>' +
         '<div class="hd-alert-list" id="hdAlertList"></div>' +
       '</section>' +
       '<section class="hd-d-sec"><h3>출처</h3><div class="hd-links">' + (links || '<span class="hd-d-note">원문 링크 없음</span>') + '</div>' +
@@ -340,6 +341,16 @@
         renderAlarmList(d);
       });
     }
+    var kform = $('#hdKeywordForm');
+    if (kform) {
+      kform.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var kw = String($('#hdAlertKeyword').value || '').trim();
+        if (kw.length < 2) return;
+        addAlarm({ kind: 'keyword', dealId: d.id, title: kw, target: null, url: d.url });
+        renderAlarmList(d);
+      });
+    }
     renderAlarmList(d);
   }
   function closeDetail() {
@@ -362,7 +373,7 @@
     if (!el) return;
     var mine = S.alarms.filter(function (a) { return a.dealId === d.id; });
     el.innerHTML = mine.length ? mine.map(function (a) {
-      return '<div class="hd-alert-item"><span>' + (a.kind === 'price' ? '목표가 ' + won(a.target) : '키워드') + '</span><button type="button" data-alarm-del="' + esc(a.dealId + '|' + a.kind) + '">해제</button></div>';
+      return '<div class="hd-alert-item"><span>' + (a.kind === 'price' ? '목표가 ' + won(a.target) : '키워드 ' + esc(a.title || '')) + '</span><button type="button" data-alarm-del="' + esc(a.dealId + '|' + a.kind) + '">해제</button></div>';
     }).join('') : '<p class="hd-note">아직 알림이 없습니다. 목표가를 정하면 그 아래로 내려올 때 알려 드립니다.</p>';
   }
   function delAlarm(key) {
