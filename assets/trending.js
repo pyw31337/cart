@@ -50,8 +50,8 @@
     ["price-desc", "가격 높은 순"]
   ];
   var PER_GROUP = 6;
-  var GROUP_RULE = "품목군 안 순위 = 리뷰 규모 45% + 에누리 HOT 순위 25% + 마켓 판매순위 20% + 평점 10%. " +
-    "내 구매 상품은 HOT·마켓 순위가 없어 리뷰·평점만으로 계산하고, 값이 없는 항목은 0으로 둡니다. " +
+  var GROUP_RULE = "품목군 안 순위 = 리뷰 규모 45% + 에누리 HOT 순위 25% + 마켓·카테고리 판매순위 20% + 평점 10%. " +
+    "내 구매 상품은 HOT·판매순위가 없어 리뷰·평점만으로 계산하고, 값이 없는 항목은 0으로 둡니다. " +
     "동점은 리뷰수 → 평점 → 가격 순입니다.";
 
   function mount(root, opts) {
@@ -61,7 +61,7 @@
     var mode = opts.mode || "catalog";
     var metaEl = opts.metaId ? document.getElementById(opts.metaId) : null;
     var state = {
-      data: null, series: {}, groups: null,
+      data: null, series: {}, groups: null, details: null, detailsPromise: null,
       q: "", cat: "all", shop: "all", sort: "rank", view: "groups",
       shown: 24, groupShown: {}, allExpanded: false,
       err: null, loading: true
@@ -124,6 +124,25 @@
         if (!r.ok) throw new Error("HTTP " + r.status);
         return r.json();
       });
+    }
+
+    /* 후기·스펙은 상세 파일에서 처음 상세를 열 때 한 번만 받는다(목록을 가볍게). */
+    function ensureDetails() {
+      if (state.details) return Promise.resolve(state.details);
+      if (!state.detailsPromise) {
+        state.detailsPromise = fetchJson(base + "data/trending_details.json").then(function (r) {
+          state.details = (r && r.items) || {};
+          return state.details;
+        }).catch(function () {
+          state.detailsPromise = null;
+          return {};
+        });
+      }
+      return state.detailsPromise;
+    }
+
+    function detailOf(id) {
+      return (state.details && state.details[id]) || {};
     }
 
     function load() {
@@ -213,12 +232,15 @@
         return true;
       });
       var s = state.sort;
+      var today = (state.data && state.data.date) || "";
       out.sort(function (a, b) {
         if (s === "reviews") return (b.reviewCount || 0) - (a.reviewCount || 0);
         if (s === "rating") return (b.rating || 0) - (a.rating || 0) || (b.reviewCount || 0) - (a.reviewCount || 0);
         if (s === "price-asc") return (a.price || 0) - (b.price || 0);
         if (s === "price-desc") return (b.price || 0) - (a.price || 0);
-        return (a.rank || 99) - (b.rank || 99) || (a.hot || 999) - (b.hot || 999);
+        return (a.lastSeen === today ? 0 : 1) - (b.lastSeen === today ? 0 : 1) ||
+          (a.rank || 99) - (b.rank || 99) || (a.cateRank || 99) - (b.cateRank || 99) ||
+          (a.hot || 999) - (b.hot || 999) || (b.reviewCount || 0) - (a.reviewCount || 0);
       });
       return out;
     }
@@ -246,6 +268,18 @@
       return sparkSvg(pts, vals[vals.length - 1] <= vals[0] ? "down" : "up");
     }
 
+    function seenLabel(it) {
+      var today = (state.data && state.data.date) || "";
+      if (!it.lastSeen || it.lastSeen === today) return "";
+      return ' · <span class="tr-stale">' + esc(it.lastSeen.slice(5)) + " 관측</span>";
+    }
+
+    function rankLabel(it) {
+      if (it.rank) return (it.shopName || "") + " · " + it.rank + "위";
+      if (it.cateRank) return (it.cateName || "카테고리") + " " + it.cateRank + "위";
+      return it.shopName || "";
+    }
+
     function card(it) {
       var img = it.image
         ? '<img src="' + esc(base + it.image) + '" alt="' + esc(it.title) + '" loading="lazy" decoding="async" width="200" height="200" />'
@@ -257,8 +291,7 @@
         '<div class="card-hit">' +
           '<div class="thumb">' + rankTag + img + "</div>" +
           '<div class="card-body">' +
-            '<div class="card-cat">' + shopDot(it.shopName) + "<span>" + esc(it.shopName) +
-              (it.rank ? " · " + it.rank + "위" : "") + "</span></div>" +
+            '<div class="card-cat">' + shopDot(it.shopName) + "<span>" + esc(rankLabel(it)) + seenLabel(it) + "</span></div>" +
             '<h3 class="card-name">' + esc(it.title) + "</h3>" +
             '<div class="card-price"><b class="tnum v">' + num(it.price) + '</b><span class="u">원</span></div>' +
             '<div class="card-rating">' + (it.rating ? star(it.rating) : "") +
@@ -396,9 +429,10 @@
       var list = filtered();
       var d = state.data || {};
       el.count.innerHTML = "<b>" + num(list.length) + "</b>개 상품" +
+        (d.todayCount ? " · 오늘 " + num(d.todayCount) + "개 관측" : "") +
         (state.cat !== "all" ? " · " + esc(catName(state.cat)) : "") +
         (state.shop !== "all" ? " · " + esc(shopName(state.shop)) : "") +
-        '<span class="tr-src"> · 에누리 쇼핑베스트 ' + esc(d.snapshot || "") + "</span>";
+        '<span class="tr-src"> · 에누리 인기 랭킹 ' + esc(d.snapshot || "") + "</span>";
       if (!list.length) {
         el.grid.innerHTML = '<div class="empty" style="grid-column:1/-1"><h3>조건에 맞는 상품이 없습니다</h3><p>검색어나 필터를 바꿔 보세요.</p></div>';
         el.more.innerHTML = "";
@@ -514,10 +548,14 @@
       if (!it || !LC.sheet) return;
       var d = state.data || {};
       var groupLine = it.group ? " · " + it.group + " " + it.groupRank + "위" : "";
+      var seenLine = (it.lastSeen && d.date && it.lastSeen !== d.date)
+        ? " · 마지막 관측 " + it.lastSeen.slice(5) : "";
+      var onlyCatalog = !it.url || it.url === it.catalogUrl;
       LC.sheet({
         title: it.title,
-        subtitle: (it.shopName || "") + (it.rank ? " · 인기 " + it.rank + "위" : "") +
-          (it.hot ? " · HOT " + it.hot : "") + groupLine + (it.brand ? " · " + it.brand : ""),
+        subtitle: rankLabel(it) + (it.rank ? " · 인기 " + it.rank + "위" : "") +
+          (it.hot ? " · HOT " + it.hot : "") + groupLine + seenLine +
+          (it.brand ? " · " + it.brand : ""),
         render: function (body) {
           body.innerHTML =
             '<div class="tr-hero">' +
@@ -528,29 +566,39 @@
                 '<div class="tr-cat">' + esc([it.group, it.categoryName, it.subCategory, it.leaf].filter(Boolean).join(" › ")) + "</div>" +
                 '<div class="tr-price"><b class="tnum">' + num(it.price) + '</b><span>원</span>' +
                   (it.groupRank ? '<em class="tr-badge">' + esc(it.group) + " " + it.groupRank + "위</em>" : "") +
-                  (it.rank ? '<em class="tr-badge tr-badge-plain">' + esc(it.shopName) + " " + it.rank + "위</em>" : "") + "</div>" +
+                  (it.rank ? '<em class="tr-badge tr-badge-plain">' + esc(it.shopName) + " " + it.rank + "위</em>" :
+                    (it.cateRank ? '<em class="tr-badge tr-badge-plain">' + esc(it.cateName || "카테고리") + " " + it.cateRank + "위</em>" : "")) + "</div>" +
                 (it.lowestPrice && it.lowestPrice < it.price
                   ? '<div class="tr-low">판매처 최저 <b>' + won(it.lowestPrice) + "</b>" + (it.offerCount ? " · " + num(it.offerCount) + "곳" : "") + "</div>"
                   : (it.offerCount ? '<div class="tr-low">판매처 ' + num(it.offerCount) + "곳</div>" : "")) +
                 '<div class="tr-rate">' + (it.rating ? star(it.rating) : '<span class="tr-muted">평점 없음</span>') +
                   (it.reviewCount ? '<span class="tr-muted tnum">리뷰 ' + num(it.reviewCount) + "건</span>" : "") + "</div>" +
                 '<div class="tr-cta">' +
-                  '<a class="btn btn-primary btn-sm" href="' + esc(it.url) + '" target="_blank" rel="noopener noreferrer">' +
-                    esc(it.shopName) + "에서 보기 " + icon("external", "icon-sm") + "</a>" +
-                  '<a class="btn btn-ghost btn-sm" href="' + esc(it.catalogUrl) + '" target="_blank" rel="noopener noreferrer">에누리 비교</a>' +
+                  '<a class="btn btn-primary btn-sm" href="' + esc(onlyCatalog ? it.catalogUrl : it.url) + '" target="_blank" rel="noopener noreferrer">' +
+                    (onlyCatalog ? "에누리에서 보기" : esc(it.shopName) + "에서 보기") + " " + icon("external", "icon-sm") + "</a>" +
+                  (onlyCatalog ? "" : '<a class="btn btn-ghost btn-sm" href="' + esc(it.catalogUrl) + '" target="_blank" rel="noopener noreferrer">에누리 비교</a>') +
                 "</div>" +
               "</div>" +
             "</div>" +
             '<section class="tr-sec"><div class="tr-sec-head"><h3>가격 추이</h3><span class="tr-muted">' +
-              (it.shopName ? esc(it.shopName) + " 판매가" : "판매가") + " · 매일 1회</span></div>" + chart(it.id) + "</section>" +
-            '<section class="tr-sec"><div class="tr-sec-head"><h3>구매 후기</h3><span class="tr-muted">' +
-              (it.reviews ? it.reviews.length : 0) + "건 표시 · 에누리 리뷰</span></div>" + reviewsBlock(it) + "</section>" +
-            '<section class="tr-sec"><div class="tr-sec-head"><h3>상품 스펙</h3><span class="tr-muted">' + esc(it.brand || "") + "</span></div>" +
-              specsBlock(it) + "</section>" +
-            '<p class="tr-src-note">출처: ' + esc((d.source && d.source.name) || "에누리 쇼핑베스트") + " · " + esc(d.snapshot || "") +
+              (it.rank ? esc(it.shopName) + " 판매가" : (it.cateRank ? esc(it.cateName || "카테고리") + " 최저가" : "판매가")) + " · 매일 1회</span></div>" + chart(it.id) + "</section>" +
+            '<section class="tr-sec tr-sec-reviews"><div class="tr-sec-head"><h3>구매 후기</h3><span class="tr-muted">불러오는 중…</span></div>' +
+              '<div class="tr-sec-body"><p class="tr-muted">후기·스펙을 불러오는 중…</p></div></section>' +
+            '<section class="tr-sec tr-sec-specs"><div class="tr-sec-head"><h3>상품 스펙</h3><span class="tr-muted">' + esc(it.brand || "") + "</span></div>" +
+              '<div class="tr-sec-body"><p class="tr-muted">불러오는 중…</p></div></section>' +
+            '<p class="tr-src-note">출처: ' + esc((d.source && d.source.name) || "에누리 인기 랭킹") + " · " + esc(d.snapshot || "") +
               " 수집. 사진·후기·스펙은 원본 판매처·에누리 표기 그대로입니다." +
-              (LC.tip ? " " + LC.tip("가격은 그 마켓의 판매가입니다. 정가·할인율은 원본에 없어 표시하지 않습니다.", "가격 기준") : "") +
+              (LC.tip ? " " + LC.tip("가격은 그 판매처의 판매가 또는 에누리 카탈로그 최저가입니다. 정가·할인율은 원본에 없어 표시하지 않습니다.", "가격 기준") : "") +
             "</p>";
+          ensureDetails().then(function () {
+            var det = detailOf(id);
+            var rv = body.querySelector(".tr-sec-reviews .tr-sec-body");
+            var sp = body.querySelector(".tr-sec-specs .tr-sec-body");
+            var rvHead = body.querySelector(".tr-sec-reviews .tr-muted");
+            if (rv) rv.innerHTML = reviewsBlock({ reviews: det.reviews || [] });
+            if (sp) sp.innerHTML = specsBlock({ specs: det.specs || [] });
+            if (rvHead) rvHead.textContent = ((det.reviews || []).length) + "건 표시 · 에누리 리뷰";
+          });
         }
       });
     }

@@ -1,6 +1,6 @@
 name: trending-collect
 
-# 매일 10:30 KST(01:30 UTC) 에누리 쇼핑베스트에서 잘 팔리는 상품 100+ 를 모아
+# 매일 10:30 KST(01:30 UTC) 에누리 마켓·카테고리 인기순에서 잘 팔리는 상품을 모아 누적 카탈로그를 갱신
 # data/trending.json · data/trending_series.json · assets/trending-media/ 를 갱신한다.
 # D1 은 건드리지 않는다(정적 JSON, docs/d1-write-budget.md §4).
 on:
@@ -31,8 +31,8 @@ jobs:
       - name: Pillow
         run: python -m pip install --quiet pillow
 
-      - name: 수집 (160개)
-        run: python scripts/collect_trending.py --limit 160 --json
+      - name: 수집 (누적 갱신 · 새 상품 120)
+        run: python scripts/collect_trending.py --new-limit 120 --json
 
       - uses: actions/setup-node@v4
         with:
@@ -45,7 +45,7 @@ jobs:
         run: |
           git config user.name "letscart-bot"
           git config user.email "pyw31337@gmail.com"
-          git add data/trending.json data/trending_series.json assets/trending-media
+          git add data/trending.json data/trending_details.json data/trending_series.json data/groups.json assets/trending-media
           if git diff --cached --quiet; then
             echo "변경 없음"
           else

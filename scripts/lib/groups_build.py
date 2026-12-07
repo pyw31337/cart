@@ -21,6 +21,7 @@ from item_groups import GROUP_BY_SLUG, assign_ranks, classify, heat, norm
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "data"
 TRENDING = DATA / "trending.json"
+DETAILS = DATA / "trending_details.json"
 CATALOG = DATA / "catalog.json"
 SERIES = DATA / "trending_series.json"
 GROUPS = DATA / "groups.json"
@@ -59,11 +60,12 @@ def write_json(path: Path, data) -> int:
     return len(raw.encode("utf-8"))
 
 
-def _classify_trending(it: dict) -> dict:
+def _classify_trending(it: dict, details: dict | None = None) -> dict:
     cat = " ".join([it.get("categoryName") or "", it.get("subCategory") or "",
                     it.get("leaf") or ""])
+    spec = it.get("specText") or ((details or {}).get(it.get("id"), {}) or {}).get("specText") or ""
     return classify(name=it.get("title") or "", category=cat,
-                    spec=it.get("specText") or "", brand=it.get("brand") or "")
+                    spec=spec, brand=it.get("brand") or "")
 
 
 def _classify_catalog(p: dict) -> dict:
@@ -93,6 +95,8 @@ def _points_from_history(history) -> tuple[list, list]:
 def build(snapshot: str | None = None, now: dt.datetime | None = None) -> dict:
     tr = read_json(TRENDING, {})
     ca = read_json(CATALOG, {})
+    de = read_json(DETAILS, {})
+    details = de.get("items") or {}
     se = read_json(SERIES, {"series": {}})
     series = se.get("series") or {}
     now = now or dt.datetime.now().astimezone()
@@ -102,7 +106,7 @@ def build(snapshot: str | None = None, now: dt.datetime | None = None) -> dict:
 
     # 1) 에누리 인기 상품 (사진은 저장소 상대 경로, 가격추이는 매일 쌓인 시계열)
     for it in tr.get("items") or []:
-        g = _classify_trending(it)
+        g = _classify_trending(it, details)
         pts = (series.get(it.get("id"), {}) or {}).get("points") or []
         pts = [[p[0], p[1]] for p in pts if isinstance(p, list) and len(p) == 2 and p[1]]
         items.append({
@@ -117,7 +121,7 @@ def build(snapshot: str | None = None, now: dt.datetime | None = None) -> dict:
             "group": g["label"], "groupSlug": g["slug"],
             "points": pts[-60:],
             "heat": heat(reviews=it.get("reviewCount"), rating=it.get("rating"),
-                         hot=it.get("hot"), rank=it.get("rank")),
+                         hot=it.get("hot"), rank=it.get("rank") or it.get("cateRank")),
         })
 
     # 2) 내 구매 카탈로그 (사진은 R2 절대 URL, 가격은 내 구매·다나와 기록)
@@ -205,8 +209,9 @@ def build(snapshot: str | None = None, now: dt.datetime | None = None) -> dict:
             "catalog": "data/catalog.json (내 구매·다나와 카탈로그)",
         },
         "policy": {
-            "rank": "품목군 안 순위 = 리뷰 규모 45% + 에누리 HOT 순위 25% + 마켓 판매순위 20% + 평점 10%",
-            "note": "내 구매 상품은 HOT·마켓 순위가 없어 리뷰·평점만으로 계산합니다. "
+            "rank": "품목군 안 순위 = 리뷰 규모 45% + 에누리 HOT 순위 25% + 마켓·카테고리 판매순위 20% + 평점 10%",
+            "note": "내 구매 상품은 HOT·판매순위가 없어 리뷰·평점만으로 계산합니다. "
+                    "카테고리 인기순으로만 들어온 상품은 그 순위를 판매순위로 씁니다. "
                     "값이 없는 항목은 0으로 계산하고 화면에서 숨깁니다. 동점은 리뷰수 → 평점 → 가격 순.",
             "groupOrder": "에누리 인기 상품이 있는 품목군 → 그 품목군 1위의 인기 점수 → 상품 수 순",
         },

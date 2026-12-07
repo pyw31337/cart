@@ -160,29 +160,39 @@ python3 rivals.py --only ramen,milk             # 일부만
 python3 rivals.py --assemble                    # groups.json 으로 rivals.json 재조립(이미지 보정)
 ```
 
-## 인기 상품 100+ (`data/trending.json` · `scripts/collect_trending.py`)
+## 인기 상품 카탈로그 500+ (`data/trending.json` · `scripts/collect_trending.py`)
 
-"잘 팔리는 상품"을 매일 100개 넘게 모아 사진·실제 후기·스펙·판매가·가격추이를 보여 줍니다.
+"잘 팔리는 상품"을 에누리 마켓 랭킹과 카테고리 인기순에서 모아 **누적 카탈로그**로 키웁니다
+(2026-12-07 첫 대량 수집 790개). 사진·실제 후기·스펙·판매가·가격추이를 보여 주며,
+오늘 순위에서 빠진 상품도 지우지 않고 마지막 관측일과 함께 남깁니다.
 공개 카탈로그(`index.html` 의 `#trending`)와 개인 허브(`/` 의 **인기** 탭)가 같은 모듈(`assets/trending.js`)을 씁니다.
 
 | 단계 | 원본 | 결과 |
 |---|---|---|
-| 순위 | 에누리 쇼핑베스트 `/m/ajax/main/getBestGoods_v4.jsp?spm_cd=<마켓>` (HOT + G마켓·옥션·11번가·GS SHOP·롯데ON·현대Hmall·동원mall·이랜드몰·LG전자) | 마켓별 판매 순위 1..N |
+| 마켓 순위 | 에누리 쇼핑베스트 `/m/ajax/main/getBestGoods_v4.jsp?spm_cd=<마켓>` (HOT + G마켓·옥션·11번가·GS SHOP·롯데ON·현대Hmall·동원mall·이랜드몰·LG전자) | 마켓별 판매 순위 1..N |
+| 카테고리 순위 | `https://price.enuri.com/list?category=<코드>` 의 JSON-LD ItemList (카테고리별 판매 인기순 1..40) · 중분류 172개 중 대분류가 고루 섞인 58개를 매일 돌아가며 | 카테고리 인기 순위·최저가·평점·리뷰수 |
 | 상세 | `https://mobile.enuri.com/catalog/<model_no>` 의 JSON-LD Product | 판매가·판매처 최저/최고가·판매처 수·평점·리뷰수·실제 후기 4건·스펙 요약·브랜드·분류 |
 | 사진 | 원본 이미지 → 400px WebP(q75) | `assets/trending-media/<id>.webp` (원본 링크 깨짐 대비) |
-| 시계열 | 매일 같은 시간의 그 마켓 판매가 | `data/trending_series.json` (상품별 `[[날짜, 가격]]`, 180일) |
+| 시계열 | 매일 같은 시간의 그 상품 가격(마켓 판매가 또는 카탈로그 최저가) | `data/trending_series.json` (상품별 `[[날짜, 가격]]`, 180일) |
+| 후기·스펙 | 위 상세의 후기·스펙만 따로 | `data/trending_details.json` (카탈로그 목록을 가볍게 두려고 상세 창에서만 읽음) |
+
+- **다나와(prod.danawa.com)는 이 네트워크에서 Access Denied** 로 막혀 있어 프로빙에서 제외했습니다. 대신 에누리(다나와 가격비교와 같은 카탈로그)의 마켓·카테고리 랭킹을 씁니다.
 
 - **D1 쓰기 0행**: 전부 정적 JSON 이라 Pages/GitHub Pages 가 서빙합니다([`docs/d1-write-budget.md`](docs/d1-write-budget.md) §4).
 - 값이 없는 항목(정가·할인율)은 `null` 로 두고 화면에서도 숨깁니다. 원본에 낱개 단위로 잘못 올라온 최저가(판매가의 40% 미만)는 비웁니다.
-- 중간에 끊겨도 이어서 모읍니다(오늘 이미 모은 상품은 다시 받지 않음).
+- **누적 보존**: 오늘 목록에 없어도 상품을 지우지 않습니다(`lastSeen` 이 마지막 관측일).
+  매일 마켓 랭킹 + 카테고리 10곳을 돌며 가격·순위·평점을 갱신하고 `--new-limit` 만큼 새 상품을 더합니다.
+- 중간에 끊겨도 이어서 모읍니다(남은 후보 목록을 `data/trending.partial.json` 에 남겨 카테고리를 다시 받지 않음).
 
 ```bash
-python3 scripts/collect_trending.py                 # 오늘 날짜로 150개
-python3 scripts/collect_trending.py --limit 160 --json
-python3 scripts/collect_trending.py --reindex        # 분류 코드만 다시 계산(네트워크 없음)
-python3 scripts/collect_trending.py --groups-only    # 품목군 랭킹(data/groups.json)만 다시 생성
-python3 scripts/collect_trending.py --commit --push  # 수집 → JSON 갱신 → 커밋·푸시(자동화용)
-node tests/trending.js                               # 데이터·화면 계약 검증 (`npm test` 에 포함)
+python3 scripts/collect_trending.py                          # 오늘 증분(카테고리 10곳·새 상품 120개)
+python3 scripts/collect_trending.py --categories 58 --new-limit 700   # 첫 대량 수집(하루 1회)
+python3 scripts/collect_trending.py --new-limit 0 --json      # 새 상품 없이 오늘 값만 갱신
+python3 scripts/collect_trending.py --verify                  # 저장된 정적 데이터 자체 검사
+python3 scripts/collect_trending.py --reindex                 # 분류 코드만 다시 계산(네트워크 없음)
+python3 scripts/collect_trending.py --groups-only             # 품목군 랭킹(data/groups.json)만 다시 생성
+python3 scripts/collect_trending.py --commit --push           # 수집 → JSON 갱신 → 커밋·푸시(자동화용)
+node tests/trending.js                                        # 데이터·화면 계약 검증 (`npm test` 에 포함)
 ```
 
 ### 품목군별 랭킹 (`data/groups.json` · `scripts/lib/item_groups.py`)
@@ -192,11 +202,11 @@ node tests/trending.js                               # 데이터·화면 계약 
 
 - 분류: `scripts/lib/item_groups.py` — 상품명 → 분류 경로 → 스펙 순으로 키워드를 보고 54개 품목군에 넣습니다.
   이름만으로 알 수 없는 구매행(숫자·옵션 텍스트 등)은 억지로 추정하지 않고 `확인 필요`로 따로 표시합니다.
-- 순위(`groupRank`): 리뷰 규모 45% + 에누리 HOT 순위 25% + 마켓 판매순위 20% + 평점 10%.
-  내 구매 상품은 HOT·마켓 순위가 없어 리뷰·평점만으로 계산합니다. 값이 없으면 0.
+- 순위(`groupRank`): 리뷰 규모 45% + 에누리 HOT 순위 25% + 마켓·카테고리 판매순위 20% + 평점 10%.
+  내 구매 상품은 HOT·판매순위가 없어 리뷰·평점만으로 계산합니다. 값이 없으면 0.
 - 산출: `scripts/lib/groups_build.py` → `data/groups.json`(품목군·순위·가격대·가격추이 점)과
-  `data/trending.json` 의 각 상품 `group`·`groupSlug`·`groupRank`·`heat`. 인기 160개 + 내 구매 302건
-  (같은 이름·같은 가격의 중복 구매행 5건은 한 장으로 묶음) = **457개 상품 · 54개 품목군**.
+  `data/trending.json` 의 각 상품 `group`·`groupSlug`·`groupRank`·`heat`. 2026-12-07 기준
+  누적 인기 790개 + 내 구매 297개 = **1,087개 상품 · 54개 품목군**(분류 불가 5개는 `확인 필요`).
 - 수집기(`collect_trending.py`)가 하루 수집을 마치면 같은 실행에서 랭킹을 다시 만들어 커밋합니다.
 
 ## 데이터 갱신
