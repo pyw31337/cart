@@ -49,7 +49,15 @@
     ["price-asc", "가격 낮은 순"],
     ["price-desc", "가격 높은 순"]
   ];
-  var PER_GROUP = 6;
+  /* 품목군 한 줄을 화면 폭에 맞춰 꽉 채운다(마지막 카드만 다음 줄에 남는 일이 없게). */
+  function groupColumns() {
+    var w = window.innerWidth;
+    return w >= 1240 ? 5 : w >= 1000 ? 4 : w >= 640 ? 3 : 2;
+  }
+  function perGroup() {
+    var c = groupColumns();
+    return c >= 4 ? c : c * 3;
+  }
   var GROUP_RULE = "품목군 안 순위 = 리뷰 규모 45% + 에누리 HOT 순위 25% + 마켓·카테고리 판매순위 20% + 평점 10%. " +
     "내 구매 상품은 HOT·판매순위가 없어 리뷰·평점만으로 계산하고, 값이 없는 항목은 0으로 둡니다. " +
     "동점은 리뷰수 → 평점 → 가격 순입니다.";
@@ -375,7 +383,7 @@
     }
 
     function groupSection(g, items) {
-      var shown = Math.min(items.length, state.groupShown[g.slug] || PER_GROUP);
+      var shown = Math.min(items.length, state.groupShown[g.slug] || perGroup());
       var cards = items.slice(0, shown).map(function (it) { return groupCard(it, g); }).join("");
       var remain = items.length - shown;
       var tr = items.filter(function (x) { return x.src === "trending"; }).length;
@@ -741,7 +749,7 @@
         var slug = more.dataset.more;
         var g = null;
         ((state.groups && state.groups.groups) || []).forEach(function (x) { if (x.slug === slug) g = x; });
-        state.groupShown[slug] = g ? (g.items || []).length : PER_GROUP;
+        state.groupShown[slug] = g ? (g.items || []).length : perGroup();
         render();
         return;
       }
@@ -808,6 +816,16 @@
     el.more.addEventListener("click", function () {
       state.shown += 24;
       render();
+    });
+
+    var resizeTimer = null;
+    window.addEventListener("resize", function () {
+      if (resizeTimer) clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(function () {
+        if (state.allExpanded) return;
+        state.groupShown = {};
+        if (state.view === "groups") render();
+      }, 180);
     });
 
     load();
