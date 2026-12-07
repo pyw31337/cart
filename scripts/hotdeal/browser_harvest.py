@@ -42,7 +42,7 @@ UA = ("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36")
 
 QS_URL = "https://quasarzone.com/bbs/qb_saleinfo"
-BJ_URL = "https://m.bunjang.co.kr/keywords/%s"
+BJ_URL = "https://m.bunjang.co.kr/keywords/%s"  # 검색어는 반드시 URL 인코딩해서 넣는다
 ROBOTS_CACHE = HARVEST / "robots-cache.json"
 
 
@@ -188,7 +188,9 @@ def harvest_quasarzone(page, deadline: float, log: list) -> dict:
 def harvest_bunjang(page, query: str, deadline: float, log: list) -> dict:
     t0 = time.time()
     q = query.strip()
-    resp = page.goto(BJ_URL % q, wait_until="domcontentloaded", timeout=45000)
+    from urllib.parse import quote
+
+    resp = page.goto(BJ_URL % quote(q), wait_until="domcontentloaded", timeout=45000)
     status = resp.status if resp else 0
     n = wait_rows(page, 'a[href*="/products/"]', min(deadline, time.time() + 22), min_count=4)
     data = {"source": "bunjang", "query": q, "status": status, "listings": [],
