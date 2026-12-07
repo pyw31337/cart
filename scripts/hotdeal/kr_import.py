@@ -20,6 +20,7 @@ from hotdeal import common as C  # noqa: E402
 from hotdeal import sources as S  # noqa: E402
 
 OUT = C.ROOT / "data" / "hotdeals" / "kr"
+HARVEST = C.ROOT / "data" / "hotdeals" / "harvest"
 
 
 def _git(repo: Path, *args) -> str:
@@ -50,7 +51,33 @@ def main(argv=None) -> int:
             continue
         C.write_json(OUT / f"{src}.json", data)
         summary[src] = {"ok": True, "count": data.get("count"), "collectedAt": data.get("collectedAt")}
-    print(json.dumps({"ok": True, "at": C.now_iso(), "sources": summary}, ensure_ascii=False, indent=1))
+    # 브라우저 하베스트(퀘이사존·번개장터) — 아이맥 Playwright 가 올린 latest/harvest/*.json
+    harvest = {}
+    names = _git(repo, "ls-tree", "-r", "--name-only", f"origin/{args.branch}",
+                 "mac-worker/hotdeal/latest/harvest").splitlines()
+    for name in names:
+        base = name.rsplit("/", 1)[-1]
+        if not (base.startswith("quasarzone-") or base.startswith("bunjang-")) or not base.endswith(".json"):
+            continue
+        raw = _git(repo, "show", f"origin/{args.branch}:{name}")
+        if not raw.strip():
+            continue
+        try:
+            data = json.loads(raw)
+        except Exception as e:  # noqa: BLE001
+            harvest[base] = {"ok": False, "error": f"parse {e}"}
+            continue
+        HARVEST.mkdir(parents=True, exist_ok=True)
+        C.write_json(HARVEST / base, data)
+        harvest[base] = {"ok": True, "n": len(data.get("listings") or []), "at": data.get("harvestedAt")}
+        # 같은 검색어의 옛 하베스트는 남기지 않는다(최신 2개만).
+        if base.startswith("bunjang-"):
+            slug = "-".join(base.split("-")[:1] + base.split("-")[1:-1])
+            olds = sorted(HARVEST.glob(slug + "-*.json"))[:-2]
+            for f in olds:
+                f.unlink(missing_ok=True)
+    print(json.dumps({"ok": True, "at": C.now_iso(), "sources": summary, "harvest": harvest},
+                     ensure_ascii=False, indent=1))
     return 0
 
 
