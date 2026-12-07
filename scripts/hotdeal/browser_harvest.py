@@ -143,8 +143,12 @@ def robots_allowed(page, origin: str, path: str, log: list) -> str:
 
 
 def _evaluate(page, fn: str) -> dict:
-    """browser_harvest.js 의 추출 함수를 페이지 안에서 실행한다(단일 출처)."""
+    """browser_harvest.js 의 추출 함수를 페이지 안에서 실행한다(단일 출처).
+
+    파일은 node 스크립트라 첫 줄 shebang(`#!`)이 있다 — 함수 본문에 넣으면 문법 오류가 나므로 뺀다.
+    """
     src = JS_FILE.read_text(encoding="utf-8")
+    src = "\n".join(line for line in src.splitlines() if not line.startswith("#!"))
     return page.evaluate("() => {\n" + src + "\nreturn " + fn + "();\n}")
 
 
