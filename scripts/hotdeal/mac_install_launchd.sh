@@ -6,10 +6,12 @@
 #
 # 하는 일
 #   1) ~/Developer/cart-hotdeal 을 최신으로 맞춘다(공개 저장소, 인증 불필요)
-#   2) 30분마다 scripts/hotdeal/kr_collect.py → ~/Developer/hotdeal-kr/*.json
-#   3) 결과를 비공개 저장소의 `hotdeal-data` 브랜치로 올린다(작업 트리는 /tmp 별도 클론 — 워커 체크아웃을 건드리지 않는다)
-#   4) 로그: ~/lets_ingest_logs/hotdeal-kr.log
+#   2) 매시 :08 · :38 에 `scripts/hotdeal/imac_run.py` 한 번 —
+#      curl 소스(루리웹·알구몬·어미새) → 브라우저 소스(퀘이사존 30분·번개장터 3시간 조건부)
+#      → 비공개 저장소 `hotdeal-data` 브랜치 업로드. 락은 스크립트가 직접 잡는다(fcntl).
+#   3) 로그: ~/lets_ingest_logs/hotdeal-kr.log
 #
+# 왜 :08/:38 인가 — 매시 :25 백업(com.lets.ingest.backup)·:50 뉴스보드 저널리스트와 겹치지 않게.
 # 잠들면 실행되지 않는다. 절전 해제(pmset)는 사용자 승인 사항이라 여기서 하지 않는다.
 set -euo pipefail
 LABEL="com.pyw31337.hotdeal-kr"
@@ -28,23 +30,14 @@ mkdir -p "$HOME/Developer/hotdeal-kr" "$HOME/lets_ingest_logs" "$HOME/Library/La
 
 cat > "$RUNNER" <<'RUN'
 #!/usr/bin/env bash
+# com.pyw31337.hotdeal-kr 이 부르는 얇은 껍데기 — 실제 순서·잠금은 imac_run.py 가 맡는다.
 set -uo pipefail
 export PATH="/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin"
-cd "$HOME/Developer"
+cd "$HOME/Developer" || exit 1
 [ -d cart-hotdeal ] || git clone -q --depth 1 https://github.com/pyw31337/cart.git cart-hotdeal
-cd "$HOME/Developer/cart-hotdeal"
+cd "$HOME/Developer/cart-hotdeal" || exit 1
 git fetch -q --depth 1 origin main && git reset -q --hard origin/main
-mkdir -p "$HOME/Developer/hotdeal-kr"
-nice -n 10 python3 scripts/hotdeal/kr_collect.py --out "$HOME/Developer/hotdeal-kr" || exit 1
-cd /tmp && rm -rf mwh-data && git clone -q https://github.com/pyw31337/macmini-workflow-handoff.git mwh-data
-cd /tmp/mwh-data
-git fetch -q origin hotdeal-data || true
-git checkout -q -B hotdeal-data origin/hotdeal-data 2>/dev/null || git checkout -q -B hotdeal-data origin/main
-rm -rf mac-worker/hotdeal/latest && mkdir -p mac-worker/hotdeal
-cp -r "$HOME/Developer/hotdeal-kr" mac-worker/hotdeal/latest
-git add -A mac-worker/hotdeal
-git -c user.name="mac-worker" -c user.email="mac-worker@local" commit -q -m "hotdeal(kr): $(date +%Y-%m-%dT%H:%M:%S%z)" || exit 0
-git push -q origin hotdeal-data
+exec nice -n 10 python3 scripts/hotdeal/imac_run.py
 RUN
 chmod +x "$RUNNER"
 
@@ -56,15 +49,22 @@ cat > "$PLIST" <<PLIST
   <key>Label</key><string>$LABEL</string>
   <key>ProgramArguments</key>
   <array><string>/bin/bash</string><string>$RUNNER</string></array>
-  <key>StartInterval</key><integer>1800</integer>
+  <key>StartCalendarInterval</key>
+  <array>
+    <dict><key>Minute</key><integer>8</integer></dict>
+    <dict><key>Minute</key><integer>38</integer></dict>
+  </array>
   <key>RunAtLoad</key><true/>
   <key>StandardOutPath</key><string>$LOG</string>
   <key>StandardErrorPath</key><string>$LOG</string>
+  <key>ProcessType</key><string>Background</string>
+  <key>LowPriorityIO</key><true/>
 </dict>
 </plist>
 PLIST
 
+plutil -lint "$PLIST" >/dev/null
 launchctl bootout "gui/$(id -u)" "$PLIST" 2>/dev/null || true
 launchctl bootstrap "gui/$(id -u)" "$PLIST"
 launchctl kickstart -k "gui/$(id -u)/$LABEL" || true
-echo "installed $LABEL — 30분 주기, 로그 $LOG"
+echo "installed $LABEL — 매시 :08/:38 (imac_run.py), 로그 $LOG"
