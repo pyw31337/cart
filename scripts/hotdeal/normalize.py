@@ -1,0 +1,295 @@
+#!/usr/bin/env python3
+"""핫딜 제목·가격·수량 정규화.
+
+핫딜 게시판 제목은 `[마켓] 상품명 (딜가/배송)` 꼴이 대부분이다.
+여기서 마켓 코드, 딜가·정가·배송비, 수량·구성 토큰, 모델 변형 토큰을 뽑아
+중복 병합(dedupe)과 품목군 분류(classify)가 같은 기준을 쓰게 한다.
+
+숫자를 지어내지 않는다 — 제목에 없는 가격·수량은 None 이다.
+"""
+from __future__ import annotations
+
+import hashlib
+import re
+import unicodedata
+
+# ---------------------------------------------------------------- 마켓 별칭
+# (별칭, 코드, 표기)
+MARKETS = [
+    ("쿠팡", "coupang", "쿠팡"),
+    ("네이버쇼핑", "naver", "네이버"),
+    ("네이버", "naver", "네이버"),
+    ("지마켓", "gmarket", "지마켓"),
+    ("G마켓", "gmarket", "지마켓"),
+    ("G9", "gmarket", "지마켓"),
+    ("옥션", "auction", "옥션"),
+    ("11번가", "11st", "11번가"),
+    ("롯데온", "lotteon", "롯데온"),
+    ("롯데마트", "lottemart", "롯데마트"),
+    ("SSG", "ssg", "SSG"),
+    ("이마트", "emart", "이마트"),
+    ("홈플러스", "homeplus", "홈플러스"),
+    ("알리익스프레스", "aliexpress", "알리"),
+    ("알리", "aliexpress", "알리"),
+    ("아마존", "amazon", "아마존"),
+    ("테무", "temu", "테무"),
+    ("쉬인", "shein", "쉬인"),
+    ("카카오톡딜", "kakao", "카카오"),
+    ("카카오 톡딜", "kakao", "카카오"),
+    ("톡딜", "kakao", "카카오"),
+    ("카카오", "kakao", "카카오"),
+    ("토스쇼핑", "toss", "토스"),
+    ("토스", "toss", "토스"),
+    ("오늘의집", "ohou", "오늘의집"),
+    ("무신사", "musinsa", "무신사"),
+    ("컬리", "kurly", "컬리"),
+    ("마켓컬리", "kurly", "컬리"),
+    ("올리브영", "oliveyoung", "올리브영"),
+    ("하이마트", "himart", "하이마트"),
+    ("전자랜드", "etland", "전자랜드"),
+    ("다나와", "danawa", "다나와"),
+    ("에누리", "enuri", "에누리"),
+    ("스팀", "steam", "스팀"),
+    ("에픽", "epic", "에픽"),
+    ("GOG", "gog", "GOG"),
+    ("FANATICAL", "fanatical", "FANATICAL"),
+    ("헬로마켓", "hellomarket", "헬로마켓"),
+    ("번개장터", "bunjang", "번개장터"),
+    ("중고나라", "joongna", "중고나라"),
+    ("당근", "daangn", "당근"),
+    ("NOL", "nol", "NOL"),
+    ("트립닷컴", "trip", "트립닷컴"),
+    ("아고다", "agoda", "아고다"),
+    ("레노버", "lenovo", "레노버"),
+    ("LG전자", "lg", "LG전자"),
+    ("리퍼연구소", "refurb", "리퍼연구소"),
+    ("뉴퍼마켓", "newper", "뉴퍼마켓"),
+    ("이유몰", "eumall", "이유몰"),
+    ("떠리몰", "ddarimall", "떠리몰"),
+    ("대상웰라이프", "dw", "대상웰라이프"),
+]
+MARKET_BY_ALIAS = {a: (c, l) for a, c, l in MARKETS}
+
+# 제목 앞머리에 붙는 [마켓] / [종료] / [품절] 표시
+PREFIX_RE = re.compile(r"^\s*(?:\[([^\]]{1,20})\]|【([^】]{1,20})】)\s*")
+
+STOPWORDS = {
+    "무료", "무배", "무료배송", "배송", "배송비", "최대혜택", "특가", "핫딜", "세일", "할인",
+    "쿠폰", "적립", "카드", "즉시", "오늘만", "한정", "역대가", "최저가", "공구", "공동구매",
+    "마감", "종료", "품절", "재입고", "예약", "예판", "선착순", "이벤트", "증정", "사은품",
+    "원", "개", "팩", "봉", "박스", "세트", "입", "매", "캔", "병", "포", "장", "롤",
+}
+
+# 수량·구성 — 이 토큰이 다르면 같은 상품이라도 다른 딜이다(1개 vs 3개, 1+1 vs 2개).
+QTY_RE = re.compile(
+    r"(\d{1,3}\s*\+\s*\d{1,3}|\d{1,3}\s*(?:개입|개|팩|봉|병|캔|포|장|롤|입|매|박스|묶음|세트|kg|g|ml|l|리터|매입))",
+    re.I,
+)
+
+# 모델 변형 — 브랜드 문맥에서만 의미가 있다(에어프라이어의 '에어' 같은 오인 방지).
+VARIANT_TOKENS = [
+    "미니", "mini", "프로", "pro", "맥스", "max", "울트라", "ultra", "플러스", "plus",
+    "에어", "air", "카본", "carbon", "골드", "실버", "블랙", "화이트", "그린", "핑크",
+    "1세대", "2세대", "3세대", "4세대", "5세대", "se", "fe", "lite", "라이트",
+]
+# 변형 토큰이 앞 단어와 붙어 있을 때만 변형으로 본다(예: '아이폰 13 미니', 'V8 카본').
+VARIANT_CONTEXT = re.compile(
+    r"(?:아이폰|iphone|갤럭시|galaxy|아이패드|ipad|맥북|macbook|에어팟|airpods|버즈|buds|"
+    r"다이슨|dyson|v\d{1,2}|스위치|switch|플스|ps\d|엑박|xbox|픽셀|pixel)\s*"
+    r"(?:\d{1,2}\s*)?(미니|mini|프로|pro|맥스|max|울트라|ultra|플러스|plus|에어|air|카본|carbon|se|fe|lite|라이트)",
+    re.I,
+)
+
+URL_RE = re.compile(r"https?://[^\s\)\]<>\"']+")
+TRACK_PARAM_RE = re.compile(r"^(utm_[a-z]+|aff|affiliate|ref|referrer|source|utm|scid|srsltid|gclid|fbclid)$", re.I)
+
+PRICE_RE = re.compile(r"([0-9][0-9,\.]{1,9})\s*원")
+DOLLAR_RE = re.compile(r"([$¥€])\s*([0-9][0-9,\.]{0,8})")
+
+
+def nfkc(text: str) -> str:
+    """NFC + 전각→반각 + 공백 정리."""
+    if not text:
+        return ""
+    text = unicodedata.normalize("NFKC", text)
+    text = re.sub(r"[\u200b-\u200d\ufeff]", "", text)
+    return re.sub(r"\s+", " ", text).strip()
+
+
+def to_int(s: str):
+    try:
+        return int(re.sub(r"[^0-9]", "", s))
+    except Exception:
+        return None
+
+
+def split_market(title: str):
+    """`[카카오] …` → ("kakao", "카카오", "…"). 마켓 표시가 없으면 (None, None, title)."""
+    t = nfkc(title)
+    m = PREFIX_RE.match(t)
+    if not m:
+        return None, None, t
+    token = (m.group(1) or m.group(2) or "").strip()
+    code, label = MARKET_BY_ALIAS.get(token, (None, None))
+    if not code:
+        # [종료] 처럼 마켓이 아닌 표시는 떼고 다시 한 번 본다
+        rest = t[m.end():].strip()
+        m2 = PREFIX_RE.match(rest)
+        if m2:
+            tok2 = (m2.group(1) or m2.group(2) or "").strip()
+            c2, l2 = MARKET_BY_ALIAS.get(tok2, (None, None))
+            if c2:
+                return c2, l2, rest[m2.end():].strip()
+        return None, None, rest
+    return code, label, t[m.end():].strip()
+
+
+def parse_prices(title: str):
+    """제목에서 (딜가, 정가, 배송비) 를 뽑는다.
+
+    `[마켓] 상품명 34,280원 (38,800원/무료)` → 34280, 38800, 0
+    `(11,900원/무배)` → 11900, None, 0
+    제목에 가격이 하나뿐이면 그것이 딜가다.
+    """
+    t = nfkc(title)
+    paren = re.findall(r"\(([^()]{0,40})\)", t)
+    deal = listp = ship = None
+    for p in paren:
+        prices = [to_int(x) for x in PRICE_RE.findall(p)]
+        prices = [x for x in prices if x]
+        if prices:
+            # 괄호 안 가격은 대개 정가(예: `(38,800원/무료)`).
+            if listp is None:
+                listp = prices[0]
+        if re.search(r"무료|무배", p):
+            ship = 0
+        else:
+            sm = re.search(r"배송비?\s*([0-9,]{3,7})\s*원", p)
+            if sm:
+                ship = to_int(sm.group(1))
+    # 괄호 밖 가격 — 마지막 것이 이 딜의 가격이다(예: `최대혜택 34,280원`).
+    outside = [to_int(x) for x in PRICE_RE.findall(re.sub(r"\([^()]*\)", " ", t))]
+    outside = [x for x in outside if x]
+    if outside:
+        deal = outside[-1]
+    elif listp is not None:
+        deal, listp = listp, None
+    if deal and listp and deal > listp:
+        deal, listp = listp, deal
+    return deal, listp, ship
+
+
+NOTICE_RE = re.compile(
+    r"(최저가\s*시세표|시세표|이용안내|이용규칙|게시판\s*규정|공지사항|^\[?공지\]?|운영자|이벤트\s*공유용|뽐뿌\s*1위)", re.I)
+
+
+def is_notice(title: str) -> bool:
+    """딜이 아닌 공지·시세표 글을 걸러 낸다."""
+    return bool(NOTICE_RE.search(nfkc(title or "")))
+
+
+def clean_title(title: str) -> str:
+    """가격·배송 괄호, 댓글 수, 종료 표시를 걷어낸 제목."""
+    t = nfkc(title)
+    t = PREFIX_RE.sub("", t)
+    t = re.sub(r"\(\s*[0-9][0-9,\.]*\s*원?[^()]{0,20}\)", " ", t)
+    t = re.sub(r"\[\s*(종료|품절|마감)\s*\]", " ", t)
+    t = re.sub(r"\(\s*\d{1,3}\s*\)\s*$", " ", t)
+    t = re.sub(r"#\S+", " ", t)
+    # 제목 안에 섞인 가격·배송 문구(최대혜택 34,280원, 43,610원/무배 …)를 떼낸다.
+    t = re.sub(r"(?:최대\s*)?혜택\s*[0-9][0-9,\.]*\s*원", " ", t)
+    t = re.sub(r"[0-9][0-9,\.]*\s*원\s*/\s*(?:무배|무료|배송비?\s*[0-9,]+원?)", " ", t)
+    t = re.sub(r"[0-9][0-9,\.]*\s*원\s*$", " ", t)
+    t = re.sub(r"\s*/\s*(?:무배|무료)\s*$", " ", t)
+    return re.sub(r"\s+", " ", t).strip(" -·|")
+
+
+def tokens(text: str):
+    """비교용 토큰 — 한글·영숫자 2자 이상, 가격·수량·불용어 제외."""
+    t = nfkc(text).lower()
+    t = re.sub(r"[^\w가-힣+]+", " ", t)
+    out = []
+    for w in t.split():
+        if w.isdigit() and len(w) <= 4:
+            # 수량 맥락이 없는 맨 숫자는 모델명일 수 있어 남긴다(13, 8 등).
+            out.append(w)
+            continue
+        if w in STOPWORDS or len(w) < 2:
+            continue
+        out.append(w)
+    return out
+
+
+def qty_tokens(title: str):
+    """수량·구성 토큰 집합. 예: {'18+18개'}, {'3개'}, {'1+1'}."""
+    t = nfkc(title).lower().replace(" ", "")
+    return {re.sub(r"\s+", "", m.group(1)) for m in QTY_RE.finditer(t)}
+
+
+def variant_tokens(title: str):
+    """브랜드 문맥의 모델 변형 토큰 집합. 예: {'미니'}, {'카본'}."""
+    t = nfkc(title)
+    return {m.group(1).lower() for m in VARIANT_CONTEXT.finditer(t)}
+
+
+def normalize_url(url: str):
+    """제휴·추적 파라미터를 떼고 상품을 가리키는 최소 URL 로 만든다."""
+    if not url:
+        return None
+    from urllib.parse import urlsplit, urlunsplit, parse_qsl, urlencode
+
+    try:
+        p = urlsplit(url.strip())
+    except Exception:
+        return None
+    q = [(k, v) for k, v in parse_qsl(p.query, keep_blank_values=True) if not TRACK_PARAM_RE.match(k)]
+    q.sort()
+    path = re.sub(r"/+", "/", p.path).rstrip("/") or "/"
+    return urlunsplit((p.scheme.lower(), p.netloc.lower(), path, urlencode(q), ""))
+
+
+def product_key(title: str, body: str = "", links=None):
+    """딜 서명의 상품 축 — 본문/제목의 쇼핑몰 상품 URL → 없으면 정규화 제목 해시."""
+    urls = []
+    for u in (links or []):
+        urls.append(u)
+    for blob in (title, body or ""):
+        urls.extend(URL_RE.findall(blob or ""))
+    shop_hosts = ("coupang.com", "smartstore.naver.com", "naver.me", "gmarket.co.kr", "auction.co.kr",
+                  "11st.co.kr", "lotteon.com", "ssg.com", "aliexpress.com", "amazon.", "kakao.com",
+                  "toss.im", "ohou.se", "musinsa.com", "kurly.com", "oliveyoung.co.kr", "temu.com",
+                  "himart.com", "etland.com", "steampowered.com", "epicgames.com", "gog.com")
+    for u in urls:
+        nu = normalize_url(u)
+        if nu and any(h in nu for h in shop_hosts):
+            return "url:" + hashlib.sha1(nu.encode()).hexdigest()[:16]
+    base = " ".join(sorted(set(tokens(clean_title(title)))))
+    if not base:
+        base = nfkc(title)
+    return "txt:" + hashlib.sha1(base.encode()).hexdigest()[:16]
+
+
+def price_bucket(price, size=500):
+    if not price:
+        return 0
+    return int(price) // size
+
+
+def time_bucket(iso_ts: str, hours=12):
+    """ISO 시각 → 시간 버킷(같은 딜이 12시간 안에 다시 올라와도 같은 서명)."""
+    if not iso_ts:
+        return "0"
+    m = re.match(r"(\d{4})-(\d{2})-(\d{2})[T ](\d{2})", iso_ts)
+    if not m:
+        return "0"
+    y, mo, d, h = m.groups()
+    return f"{y}{mo}{d}{(int(h) // hours) * hours:02d}"
+
+
+def signature(market: str, pkey: str, price, posted_at: str) -> str:
+    raw = "|".join([market or "", pkey or "", str(price_bucket(price)), time_bucket(posted_at)])
+    return hashlib.sha1(raw.encode()).hexdigest()[:20]
+
+
+def deal_id(sig: str) -> str:
+    return "d" + sig[:12]

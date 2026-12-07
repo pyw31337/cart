@@ -614,3 +614,10 @@ body.hub {
 @media (max-width: 359px) {
   .hub-kbtn { padding: 0 8px; }
 }
+
+/* ---------------------------------------------------------------- 핫딜 탭 */
+.hd-hub-stats { display: flex; gap: 22px; padding: 4px 0 16px; border-bottom: 1px solid var(--c-border); margin-bottom: 6px; }
+.hd-hub-stats span { font-size: 12px; color: var(--c-text-3); font-weight: 700; }
+.hd-hub-stats b { font-size: 20px; color: var(--c-text); margin-right: 5px; letter-spacing: -.02em; }
+#view-hotdeal .hd-row { padding: 14px 0; }
+#view-hotdeal .hd-drawer, #view-hotdeal .hd-sheet { z-index: 120; }

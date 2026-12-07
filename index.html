@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
   <link rel="stylesheet" href="assets/lc.css?v=3.1.6" />
   <link rel="stylesheet" href="assets/trending.css?v=2.0.4" />
+  <link rel="stylesheet" href="assets/hotdeal.css?v=1.0.0" />
 <!-- brand:brand-2026-12-07 -->
 <link rel="icon" href="./favicon.ico?v=20261208" sizes="any">
 <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16.png?v=20261208">
@@ -50,6 +51,7 @@
         </div>
       </a>
       <nav class="topnav hide-xs" aria-label="바로가기">
+        <a href="#hotdeal">핫딜</a>
         <a href="#rivals">20품목</a>
         <a href="#trending">인기</a>
         <a href="#sample">3초 체험</a>
@@ -88,6 +90,15 @@
       </div>
       <div class="board" id="heroBoard" aria-label="사진으로 보는 단위가격 비교"></div>
     </div>
+  </section>
+
+  <section class="sec shell" id="hotdeal" aria-labelledby="hotdealHead">
+    <div class="sec-head">
+      <h2 id="hotdealHead">지금 뜨는 핫딜</h2>
+      <button type="button" class="info" data-tip="뽐뿌·루리웹·클리앙·퀘이사존·딜바다·알구몬을 모아 같은 딜은 하나로 묶고 출처를 배지로 답니다. 가격은 에누리 최저가, 중고는 플랫폼별 중앙값과 비교합니다." aria-label="핫딜 기준 설명" aria-expanded="false" tabindex="0"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 11v5.5M12 7.8v.1" /></svg></button>
+      <a class="sec-meta" href="hotdeal/">전체 피드 →</a>
+    </div>
+    <div id="hotdealMount" data-hd-base=""></div>
   </section>
 
   <section class="sec shell" id="rivals">
@@ -189,5 +200,7 @@
   <script src="assets/trending.js?v=2.0.5"></script>
   <script src="assets/landing.js?v=3.1.6"></script>
   <script src="assets/catalog.js?v=3.1.6"></script>
+  <script src="assets/hotdeal.js?v=1.0.0"></script>
+  <script>if (window.LetsHotdeal) window.LetsHotdeal.mount(document.getElementById('hotdealMount'), { limit: 8 });</script>
 </body>
 </html>

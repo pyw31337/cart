@@ -16,6 +16,7 @@
   <link rel="stylesheet" href="/assets/lc.css?v=3.4.0" />
   <link rel="stylesheet" href="/hub/hub.css?v=4.0.0" />
   <link rel="stylesheet" href="/assets/trending.css?v=2.0.4" />
+  <link rel="stylesheet" href="/assets/hotdeal.css?v=1.0.0" />
 <!-- brand:brand-2026-12-07 -->
 <link rel="icon" href="../favicon.ico?v=20261208" sizes="any">
 <link rel="icon" type="image/png" sizes="16x16" href="../favicon-16.png?v=20261208">
@@ -56,6 +57,7 @@
       <button class="hub-tab" role="tab" id="tab-today" data-tab="today" aria-selected="true" aria-controls="view-today"><span data-icon="spark" aria-hidden="true"></span>오늘</button>
       <button class="hub-tab" role="tab" id="tab-watch" data-tab="watch" aria-selected="false" aria-controls="view-watch"><span data-icon="tag" aria-hidden="true"></span>추적 <span class="n" id="nWatch"></span></button>
       <button class="hub-tab" role="tab" id="tab-find" data-tab="find" aria-selected="false" aria-controls="view-find"><span data-icon="search" aria-hidden="true"></span>찾기</button>
+      <button class="hub-tab" role="tab" id="tab-hotdeal" data-tab="hotdeal" aria-selected="false" aria-controls="view-hotdeal"><span data-icon="flame" aria-hidden="true"></span>핫딜</button>
       <button class="hub-tab" role="tab" id="tab-trending" data-tab="trending" aria-selected="false" aria-controls="view-trending"><span data-icon="star" aria-hidden="true"></span>인기</button>
       <button class="hub-tab" role="tab" id="tab-ledger" data-tab="ledger" aria-selected="false" aria-controls="view-ledger"><span data-icon="wallet" aria-hidden="true"></span>원장</button>
       <button class="hub-tab" role="tab" id="tab-insight" data-tab="insight" aria-selected="false" aria-controls="view-insight"><span data-icon="trend" aria-hidden="true"></span>인사이트</button>
@@ -165,6 +167,17 @@
   </section>
 
   <!-- ============================================================ 인기 -->
+  <!-- ============================================================ 핫딜 -->
+  <section class="view" id="view-hotdeal" role="tabpanel" aria-labelledby="tab-hotdeal" hidden>
+    <div class="page-head">
+      <div class="grow"><h1>핫딜</h1><p>뽐뿌·루리웹·클리앙·퀘이사존을 한 줄로 — 같은 딜은 하나, 찜과 알림은 내 계정에</p></div>
+      <a class="btn btn-ghost btn-sm" href="/hotdeal/">전체 피드</a>
+    </div>
+    <div class="hd-hub-stats" id="hdHubStats" aria-live="polite"></div>
+    <div id="hdHubMount" data-hd-base="/"><div class="hd-skel"></div><div class="hd-skel"></div></div>
+    <p class="hd-note" style="margin-top:18px">찜 <b id="hdHubLikes">0</b> · 알림 <b id="hdHubAlarms">0</b> — 로그인하면 lets-account 계정에 저장됩니다.</p>
+  </section>
+
   <section class="view" id="view-trending" role="tabpanel" aria-labelledby="tab-trending" hidden>
     <div class="page-head">
       <div class="grow"><h1>인기</h1><p>잘 팔리는 상품과 내 구매 기록을 품목군으로 묶어 순위·가격추이로 비교합니다</p></div>
@@ -349,7 +362,9 @@
     <button type="button" data-tab="today" aria-selected="true"><span data-icon="spark"></span><i>오늘</i></button>
     <button type="button" data-tab="watch" aria-selected="false"><span data-icon="tag"></span><i>추적</i></button>
     <button type="button" data-tab="find" aria-selected="false"><span data-icon="search"></span><i>찾기</i></button>
+    <button type="button" data-tab="hotdeal" aria-selected="false"><span data-icon="flame"></span><i>핫딜</i></button>
     <button type="button" data-tab="trending" aria-selected="false"><span data-icon="star"></span><i>인기</i></button>
+    <button type="button" data-tab="hotdeal" aria-selected="false"><span data-icon="flame"></span><i>핫딜</i></button>
     <button type="button" data-tab="ledger" aria-selected="false"><span data-icon="wallet"></span><i>원장</i></button>
     <button type="button" data-tab="insight" aria-selected="false"><span data-icon="trend"></span><i>인사이트</i></button>
   </div>
@@ -374,6 +389,35 @@
   </div>
 </div>
 
+<!-- 핫딜 상세 드로어 · 계정 시트 -->
+<div class="hd-drawer" id="hdDrawer" hidden>
+  <div class="hd-drawer-bg" data-close="1"></div>
+  <aside class="hd-drawer-panel" role="dialog" aria-modal="true" aria-labelledby="hdDetailTitle">
+    <button type="button" class="hd-drawer-close" data-close="1" aria-label="닫기"><span data-icon="close" aria-hidden="true"></span></button>
+    <div id="hdDetail"></div>
+  </aside>
+</div>
+<div class="hd-sheet" id="hdSheet" hidden>
+  <div class="hd-sheet-bg" data-close="1"></div>
+  <div class="hd-sheet-panel" role="dialog" aria-modal="true" aria-labelledby="hdSheetTitle">
+    <h2 id="hdSheetTitle">내 계정</h2>
+    <p class="hd-sheet-desc">찜과 알림을 계정에 저장합니다. <b>lets-account</b> 통합 로그인을 그대로 씁니다.</p>
+    <form id="hdLoginForm" novalidate>
+      <label for="hdEmail">이메일</label>
+      <input id="hdEmail" name="email" type="email" inputmode="email" autocomplete="username" placeholder="you@example.com" required />
+      <label for="hdPw">비밀번호</label>
+      <input id="hdPw" name="password" type="password" autocomplete="current-password" placeholder="비밀번호" required />
+      <p class="hd-form-err" id="hdLoginErr" role="alert" hidden></p>
+      <button type="submit" class="hd-primary" id="hdLoginBtn">로그인</button>
+    </form>
+    <div class="hd-account" id="hdAccountBox" hidden>
+      <p><b id="hdAccountName">—</b><span id="hdAccountMail"></span></p>
+      <p class="hd-note">찜 <b id="hdLikeCount">0</b>개 · 알림 <b id="hdAlarmCount">0</b>건</p>
+      <button type="button" class="hd-ghost" id="hdLogout">로그아웃</button>
+    </div>
+  </div>
+</div>
+
 <script src="/assets/lc.js?v=3.4.0"></script>
 <script src="/assets/engine/core.js?v=3.4.0"></script>
 <script src="/assets/engine/insights.js?v=3.4.0"></script>
@@ -383,6 +427,7 @@
 <script src="/assets/trending.js?v=2.0.5"></script>
 <script src="/hub/watch.js?v=4.0.0"></script>
 <script src="/hub/receipt.js?v=4.0.0"></script>
-<script src="/hub/hub.js?v=4.0.1"></script>
+<script src="/hub/hub.js?v=4.0.2"></script>
+<script src="/assets/hotdeal.js?v=1.0.0"></script>
 </body>
 </html>

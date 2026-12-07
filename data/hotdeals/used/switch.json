@@ -1,0 +1,72 @@
+{
+ "model": "switch",
+ "days": {
+  "2026-12-08": {
+   "all": {
+    "n": 66,
+    "median": 121728,
+    "p25": 42000,
+    "p75": 242500,
+    "min": 6000,
+    "max": 670000,
+    "lowSample": false,
+    "shown": true
+   },
+   "variants": {
+    "기본": {
+     "n": 57,
+     "median": 100000,
+     "p25": 42000,
+     "p75": 350000,
+     "min": 6000,
+     "max": 900000,
+     "lowSample": false,
+     "shown": true
+    },
+    "oled": {
+     "n": 6,
+     "median": 111728,
+     "p25": 26500,
+     "p75": 236250,
+     "min": 22000,
+     "max": 240000,
+     "lowSample": true,
+     "shown": false
+    },
+    "라이트": {
+     "n": 4,
+     "median": 200000,
+     "p25": 140000,
+     "p75": 207500,
+     "min": 120000,
+     "max": 210000,
+     "lowSample": true,
+     "shown": false
+    },
+    "128gb+라이트": {
+     "n": 1,
+     "median": 170000,
+     "p25": 170000,
+     "p75": 170000,
+     "min": 170000,
+     "max": 170000,
+     "lowSample": true,
+     "shown": false
+    },
+    "256gb": {
+     "n": 1,
+     "median": 890000,
+     "p25": 890000,
+     "p75": 890000,
+     "min": 890000,
+     "max": 890000,
+     "lowSample": true,
+     "shown": false
+    }
+   },
+   "platforms": {}
+  }
+ },
+ "updatedAt": "2026-12-08T06:05:29+09:00",
+ "label": "닌텐도 스위치"
+}

@@ -1,0 +1,149 @@
+#!/usr/bin/env python3
+"""핫딜 품목군 자동 분류 — 기존 렛츠카트 55품목군에 1:1로 매핑한다.
+
+기존 `scripts/lib/item_groups.py` 의 사전·점수식을 그대로 쓰고, 핫딜에만 나오는
+두 갈래(상품권, 게임 S/W)를 보조 품목군으로 더한다. 게시판이 알려 주는 분류
+(딜바다 '식품/건강', 퀘이사존 'PC/하드웨어', 루리웹 '게임S/W')는 카테고리 증거로
+쓰고, 제목 키워드가 더 세다(기존 규칙과 같다).
+
+분류는 점수가 약하면 억지로 넣지 않는다 — `확인 필요`(etc)로 두고 미분류 큐에 남긴다.
+"""
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "lib"))
+import item_groups as IG  # noqa: E402
+
+# 게시판 분류 → 기존 분류 경로에 맞는 말로 바꿔 준다.
+BOARD_CATEGORY_MAP = {
+    "식품/건강": "식품",
+    "생활/식품": "식품",
+    "생활/주방": "주방용품",
+    "생활용품": "생활잡화",
+    "PC/하드웨어": "컴퓨터",
+    "컴퓨터/디지털": "컴퓨터",
+    "노트북/모바일": "노트북/모바일",
+    "가전/TV": "가전",
+    "가전제품": "가전",
+    "패션/의류": "패션의류",
+    "패션잡화": "패션잡화",
+    "뷰티/미용": "뷰티",
+    "스포츠/레저": "스포츠",
+    "취미/게임": "취미",
+    "반려동물/취미": "반려동물",
+    "도서/음반": "도서",
+    "도서/음반/문구": "도서",
+    "상품권/쿠폰": "상품권",
+    "게임/SW": "게임",
+    "게임S/W": "게임",
+    "게임H/W": "게임기",
+    "문화/공연": "공연",
+    "기타": "",
+}
+
+# 핫딜 전용 보조 품목군 — 기존 55개와 겹치지 않는 두 갈래만.
+EXTRA_GROUPS = [
+    {
+        "slug": "gift-card", "label": "상품권·쿠폰", "emoji": "🎟️", "category": "service",
+        "keywords": ["상품권", "문화상품권", "컬쳐랜드", "해피머니", "북앤라이프", "모바일상품권",
+                     "기프트카드", "기프티콘", "쿠폰", "포인트", "네이버페이", "페이백", "캐시백"],
+    },
+    {
+        "slug": "game-sw", "label": "게임 S/W", "emoji": "🎮", "category": "hobby",
+        "keywords": ["스팀", "steam", "에픽게임즈", "epic", "dlc", "게임패스", "플레이스테이션 스토어",
+                     "psn", "닌텐도 e샵", "e숍", "패키지 게임", "얼리액세스", "시즌패스"],
+    },
+]
+EXTRA_BY_SLUG = {g["slug"]: g for g in EXTRA_GROUPS}
+
+GROUP_META = {g[0]: {"slug": g[0], "label": g[1], "emoji": g[2]} for g in IG.GROUPS}
+for g in EXTRA_GROUPS:
+    GROUP_META[g["slug"]] = {"slug": g["slug"], "label": g["label"], "emoji": g["emoji"]}
+
+
+def _extra_hits(text: str):
+    t = " " + (text or "").lower() + " "
+    best = None
+    for g in EXTRA_GROUPS:
+        hits = [k for k in g["keywords"] if k in t]
+        if hits:
+            score = sum(2 + len(k) for k in hits)
+            if not best or score > best[1]:
+                best = (g, score)
+    return best
+
+
+# 핫딜 제목에서만 자주 보이는 말 — 기존 사전에 없어 ‘확인 필요’로 빠지는 것을 잡는다.
+# (슬러그, 키워드) — 기존 55품목군의 슬로그만 쓴다.
+HOTDEAL_HINTS = [
+    ("game-sw", ["스타듀밸리", "디아블로", "무료 게임", "게임 코드", "스팀키", "아바타 무료", "얼리액세스"]),
+    ("digital", ["에어팟", "에어팟프로", "파워뱅크", "보조배터리", "무선이어폰", "스마트워치"]),
+    ("home-goods", ["샤워타월", "타월", "수건", "욕실용품", "수납", "행거", "매트"]),
+    ("frozen-meal", ["닭똥집", "볶음", "만두", "떡볶이", "간편식", "밀키트"]),
+    ("gift-card", ["문화상품권", "상품권", "기프티콘", "포인트 적립"]),
+    ("ticket", ["관람권", "예매", "티켓", "입장권"]),
+    ("service", ["요기패스", "구독", "멤버십", "쿠폰팩"]),
+]
+
+
+def _hint_hits(text: str):
+    t = " " + (text or "").lower() + " "
+    best = None
+    for slug, kws in HOTDEAL_HINTS:
+        hits = [k for k in kws if k.lower() in t]
+        if hits:
+            score = sum(2 + len(k) for k in hits)
+            if not best or score > best[1]:
+                best = (slug, score)
+    return best
+
+
+def classify_deal(deal: dict) -> dict:
+    """deal → {slug,label,emoji,score,extra} (모두 기존 체계의 slug)."""
+    title = deal.get("title") or deal.get("titleRaw") or ""
+    board_cat = deal.get("categoryHint") or ""
+    mapped = BOARD_CATEGORY_MAP.get(board_cat, board_cat)
+    base = IG.classify(name=title, category=mapped or "")
+    extra = _extra_hits(title + " " + board_cat)
+    # 상품권 게시판/키워드는 기존 'ticket(공연·체험·이용권)'보다 상품권이 맞다.
+    if extra and (base["slug"] == "etc" or base["score"] < 6 or extra[0]["slug"] == "gift-card"):
+        g, score = extra
+        return {"slug": g["slug"], "label": g["label"], "emoji": g["emoji"], "score": round(score, 2), "extra": True}
+
+    # 게임 S/W 게시판인데 제목 키워드가 약하면 게임 S/W로 둔다(분류 근거: 게시판).
+    if board_cat in ("게임/SW", "게임S/W") and base["slug"] in ("etc", "digital", "hobby"):
+        g = EXTRA_BY_SLUG["game-sw"]
+        return {"slug": g["slug"], "label": g["label"], "emoji": g["emoji"], "score": 4.0, "extra": True}
+
+    if base["slug"] == "etc" or base["score"] < 3:
+        hint = _hint_hits(title + " " + board_cat)
+        if hint:
+            g = GROUP_META[hint[0]]
+            return {"slug": g["slug"], "label": g["label"], "emoji": g["emoji"], "score": round(hint[1], 2), "extra": hint[0] in EXTRA_BY_SLUG}
+
+    if base["slug"] == "etc" and mapped:
+        # 제목만으로 못 잡았지만 게시판 분류가 있으면 그 분류로 한 번 더 시도한다.
+        base2 = IG.classify(name="", category=mapped)
+        if base2["slug"] != "etc" and base2["score"] >= 1.2:
+            base = base2
+    return {**base, "extra": False}
+
+
+def classify_all(deals: list[dict]) -> dict:
+    counts = {}
+    unclassified = []
+    for d in deals:
+        c = classify_deal(d)
+        d["group"] = {"slug": c["slug"], "label": c["label"], "emoji": c["emoji"], "score": c["score"]}
+        counts[c["slug"]] = counts.get(c["slug"], 0) + 1
+        if c["slug"] == "etc":
+            unclassified.append({"id": d["id"], "title": d["title"]})
+    total = len(deals) or 1
+    return {
+        "classified": len(deals) - len(unclassified),
+        "coverage": round((len(deals) - len(unclassified)) / total, 4),
+        "groups": dict(sorted(counts.items(), key=lambda kv: -kv[1])),
+        "unclassified": unclassified[:50],
+    }

@@ -1,0 +1,152 @@
+{
+ "generatedAt": "2026-12-08T06:05:21+09:00",
+ "models": [
+  {
+   "model": "iphone13",
+   "label": "아이폰 13",
+   "sample": 30,
+   "median": 350000,
+   "lowSample": false,
+   "platforms": {
+    "joongna": {
+     "label": "중고나라",
+     "fetched": 50,
+     "kept": 18,
+     "status": 200,
+     "error": null
+    },
+    "hellomarket": {
+     "label": "헬로마켓",
+     "fetched": 30,
+     "kept": 12,
+     "status": 200,
+     "error": null
+    }
+   }
+  },
+  {
+   "model": "iphone13-mini",
+   "label": "아이폰 13 미니",
+   "sample": 67,
+   "median": 289000,
+   "lowSample": false,
+   "platforms": {
+    "joongna": {
+     "label": "중고나라",
+     "fetched": 50,
+     "kept": 38,
+     "status": 200,
+     "error": null
+    },
+    "hellomarket": {
+     "label": "헬로마켓",
+     "fetched": 30,
+     "kept": 29,
+     "status": 200,
+     "error": null
+    }
+   }
+  },
+  {
+   "model": "iphone15",
+   "label": "아이폰 15",
+   "sample": 69,
+   "median": 590000,
+   "lowSample": false,
+   "platforms": {
+    "joongna": {
+     "label": "중고나라",
+     "fetched": 50,
+     "kept": 41,
+     "status": 200,
+     "error": null
+    },
+    "hellomarket": {
+     "label": "헬로마켓",
+     "fetched": 30,
+     "kept": 28,
+     "status": 200,
+     "error": null
+    }
+   }
+  },
+  {
+   "model": "galaxy-s23",
+   "label": "갤럭시 S23",
+   "sample": 73,
+   "median": 361500,
+   "lowSample": false,
+   "platforms": {
+    "joongna": {
+     "label": "중고나라",
+     "fetched": 50,
+     "kept": 44,
+     "status": 200,
+     "error": null
+    },
+    "hellomarket": {
+     "label": "헬로마켓",
+     "fetched": 30,
+     "kept": 29,
+     "status": 200,
+     "error": null
+    }
+   }
+  },
+  {
+   "model": "switch",
+   "label": "닌텐도 스위치",
+   "sample": 70,
+   "median": 121728,
+   "lowSample": false,
+   "platforms": {
+    "joongna": {
+     "label": "중고나라",
+     "fetched": 50,
+     "kept": 40,
+     "status": 200,
+     "error": null
+    },
+    "hellomarket": {
+     "label": "헬로마켓",
+     "fetched": 30,
+     "kept": 30,
+     "status": 200,
+     "error": null
+    }
+   }
+  },
+  {
+   "model": "airfryer",
+   "label": "에어프라이어",
+   "sample": 79,
+   "median": 34000,
+   "lowSample": false,
+   "platforms": {
+    "joongna": {
+     "label": "중고나라",
+     "fetched": 50,
+     "kept": 50,
+     "status": 200,
+     "error": null
+    },
+    "hellomarket": {
+     "label": "헬로마켓",
+     "fetched": 30,
+     "kept": 29,
+     "status": 200,
+     "error": null
+    }
+   }
+  }
+ ],
+ "platforms": [
+  "joongna",
+  "hellomarket"
+ ],
+ "policy": {
+  "exclude": "부품·액세서리·업자·매입 글 제외",
+  "outlier": "1.5×IQR 트림 후 중앙값",
+  "lowSample": "n<8 이면 표본 부족으로 값 숨김"
+ }
+}

@@ -120,8 +120,8 @@
   }
 
   /* ------------------------------------------------------------------ nav */
-  var VIEWS = ["today", "watch", "find", "trending", "ledger", "insight"];
-  var HASH = { "": "today", "#": "today", "#today": "today", "#watch": "watch", "#find": "find", "#trending": "trending", "#ledger": "ledger", "#orders": "ledger", "#books": "ledger", "#rebuy": "ledger", "#receipts": "ledger", "#insight": "insight" };
+  var VIEWS = ["today", "watch", "find", "hotdeal", "trending", "ledger", "insight"];
+  var HASH = { "": "today", "#": "today", "#today": "today", "#watch": "watch", "#find": "find", "#hotdeal": "hotdeal", "#trending": "trending", "#ledger": "ledger", "#orders": "ledger", "#books": "ledger", "#rebuy": "ledger", "#receipts": "ledger", "#insight": "insight" };
 
   function go(view, opts) {
     if (VIEWS.indexOf(view) < 0) view = "today";
@@ -143,6 +143,7 @@
     if (view === "ledger") bootLedger(o.sub);
     if (view === "insight") bootInsight();
     if (view === "trending") bootTrending();
+    if (view === "hotdeal") bootHotdeal();
     if (view === "find") setTimeout(function () { var q = $("findQ"); if (q && !q.value) q.focus(); }, 60);
     if (view === "today") loadToday();
     if (THUMBS) THUMBS.prime(document);
@@ -168,6 +169,28 @@
     if (!host || !window.LCTrending || state.trendingBooted) return;
     state.trendingBooted = true;
     window.LCTrending.mount(host, { base: "/", mode: "hub" });
+  }
+
+  /* ---------------------------------------------------------------- 핫딜 */
+  function bootHotdeal() {
+    var host = $("hdHubMount");
+    if (!host || !window.LetsHotdeal || state.hotdealBooted) return;
+    state.hotdealBooted = true;
+    window.LetsHotdeal.mount(host, {
+      limit: 14,
+      onReady: function (data) {
+        var st = $("hdHubStats");
+        if (st && data) {
+          var t = data.totals || {};
+          st.innerHTML = '<span><b>' + (t.deals || 0) + '</b>딜</span><span><b>' + (t.multiSource || 0) + '</b>출처 겹침</span><span><b>' +
+            Object.keys(data.sources || {}).filter(function (k) { return data.sources[k].status === 200; }).length + '</b>곳 수집</span>';
+        }
+        var S = window.LetsHotdeal.state;
+        var lk = $("hdHubLikes"), al = $("hdHubAlarms");
+        if (lk) lk.textContent = S.likes.size;
+        if (al) al.textContent = S.alarms.length;
+      }
+    });
   }
 
   /* ------------------------------------------------------------------ 오늘 */

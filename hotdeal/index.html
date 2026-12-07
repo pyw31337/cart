@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="light only" />
+  <meta name="theme-color" content="#f5f6f1" />
+  <title>렛츠카트 · 핫딜</title>
+  <meta name="description" content="뽐뿌·루리웹·클리앙·퀘이사존 핫딜을 한 곳에서. 같은 딜은 하나로 묶고, 에누리 최저가와 중고 시세까지 같이 보여 줍니다." />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="stylesheet" href="../assets/lc.css?v=3.4.0" />
+  <link rel="stylesheet" href="../assets/hotdeal.css?v=1.0.0" />
+<link rel="icon" href="../favicon.ico?v=20261208" sizes="any">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg?v=20261208">
+<meta property="og:title" content="렛츠카트 · 핫딜">
+<meta property="og:description" content="뽐뿌·루리웹·클리앙·퀘이사존 핫딜을 한 곳에서. 같은 딜은 하나로.">
+<meta property="og:url" content="https://pyw31337.github.io/cart/hotdeal/">
+<link rel="manifest" href="../manifest.webmanifest?v=20261208">
+</head>
+<body class="hd-body">
+  <a class="hd-skip" href="#feed">핫딜 목록으로</a>
+
+  <header class="hd-bar">
+    <div class="hd-bar-in">
+      <a class="hd-brand" href="../" aria-label="렛츠카트 홈">
+        <span class="hd-mark" data-icon="cart" aria-hidden="true"></span>
+        <b>렛츠카트</b><span class="hd-sub">핫딜</span>
+      </a>
+      <nav class="hd-nav" aria-label="바로가기">
+        <a href="../">카탈로그</a>
+        <a href="../tracker/">가격 트래커</a>
+        <a href="https://letscart.pages.dev/" rel="noopener">내 허브</a>
+      </nav>
+      <div class="hd-bar-actions">
+        <button type="button" class="hd-ghost" id="hdWho" aria-label="내 계정">내 계정</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="hd-main">
+    <section class="hd-hero">
+      <div class="hd-hero-copy">
+        <p class="hd-eyebrow">HOT DEAL · 여러 곳을 한 번에</p>
+        <h1>지금 뜨는 딜,<br /><span class="hd-hl">출처는 겹쳐도 하나로</span></h1>
+        <p class="hd-hero-desc">뽐뿌·루리웹·클리앙·퀘이사존·딜바다·알구몬을 <b id="hdSrcCount">6</b>곳에서 모아, 같은 딜은 하나로 묶고 출처를 배지로 답니다. 가격은 에누리 최저가와, 중고는 플랫폼별 시세와 비교합니다.</p>
+      </div>
+      <dl class="hd-hero-stats" id="hdStats" aria-live="polite">
+        <div><dt>오늘 딜</dt><dd id="statDeals">—</dd></div>
+        <div><dt>겹친 출처</dt><dd id="statMulti">—</dd></div>
+        <div><dt>마지막 수집</dt><dd id="statAt">—</dd></div>
+      </dl>
+    </section>
+
+    <section class="hd-controls" aria-label="핫딜 필터">
+      <div class="hd-search">
+        <span data-icon="search" aria-hidden="true"></span>
+        <input id="hdQ" type="search" inputmode="search" autocomplete="off" placeholder="상품·브랜드·마켓 검색" aria-label="핫딜 검색" />
+        <button type="button" class="hd-clear" id="hdQClear" aria-label="검색어 지우기"><span data-icon="close" aria-hidden="true"></span></button>
+      </div>
+      <div class="hd-sorts" role="group" aria-label="정렬">
+        <button type="button" class="hd-chip" data-sort="new" aria-pressed="true">최신</button>
+        <button type="button" class="hd-chip" data-sort="price-asc" aria-pressed="false">낮은 가격</button>
+        <button type="button" class="hd-chip" data-sort="discount" aria-pressed="false">할인율</button>
+      </div>
+    </section>
+
+    <section class="hd-filters" aria-label="품목군·출처 필터">
+      <div class="hd-chiprow" id="hdGroups" role="group" aria-label="품목군"></div>
+      <div class="hd-chiprow hd-chiprow--src" id="hdSources" role="group" aria-label="출처"></div>
+    </section>
+
+    <section class="hd-feed" id="feed" aria-live="polite" aria-busy="true">
+      <div class="hd-skel"></div><div class="hd-skel"></div><div class="hd-skel"></div>
+    </section>
+
+    <p class="hd-empty" id="hdEmpty" hidden>조건에 맞는 딜이 없습니다. 필터를 풀어 보세요.</p>
+
+    <section class="hd-about">
+      <h2>어떻게 모으나</h2>
+      <ul>
+        <li><b>수집</b> — 뽐뿌 RSS·클리앙·딜바다는 클라우드에서, 루리웹·알구몬·어미새는 집 아이맥(한국 IP)에서, 퀘이사존은 브라우저 세션에서 읽습니다.</li>
+        <li><b>중복</b> — 상품 링크·제목 토큰·가격 근접으로 같은 딜을 묶습니다. 수량(3개 vs 18+18개)과 모델 변형(V8 vs V8 카본)이 다르면 합치지 않습니다.</li>
+        <li><b>품목군</b> — 렛츠카트 인기 카탈로그와 같은 55개 품목군에 1:1로 붙입니다. 못 붙이면 ‘확인 필요’로 남깁니다.</li>
+        <li><b>가격</b> — 에누리 최저가와 비교하고, 기준선은 실제 관측 기간(관측 N일 / 30일 / 90일)만 말합니다.</li>
+        <li><b>중고</b> — 중고나라·헬로마켓·번개장터의 플랫폼별 중앙값과 표본 수를 함께 보여 줍니다. 표본 &lt; 8은 ‘표본 부족’.</li>
+        <li><b>제외</b> — 에펨코리아·쿨엔조이는 robots 정책상 코드에서도 열지 않고, 당근 검색 경로는 보류했습니다.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="hd-foot">
+    <div><b>렛츠카트</b> — 핫딜 제목·가격·원문 링크만 담습니다. 본문 전문은 복제하지 않습니다.</div>
+    <div><a href="../">카탈로그</a> · <a href="../local/">내 브라우저</a> · <a href="https://github.com/pyw31337/cart/issues" target="_blank" rel="noopener">제안</a></div>
+  </footer>
+
+  <!-- 상세 드로어 -->
+  <div class="hd-drawer" id="hdDrawer" hidden>
+    <div class="hd-drawer-bg" data-close="1"></div>
+    <aside class="hd-drawer-panel" role="dialog" aria-modal="true" aria-labelledby="hdDetailTitle">
+      <button type="button" class="hd-drawer-close" data-close="1" aria-label="닫기"><span data-icon="close" aria-hidden="true"></span></button>
+      <div id="hdDetail"></div>
+    </aside>
+  </div>
+
+  <!-- 계정 시트 -->
+  <div class="hd-sheet" id="hdSheet" hidden>
+    <div class="hd-sheet-bg" data-close="1"></div>
+    <div class="hd-sheet-panel" role="dialog" aria-modal="true" aria-labelledby="hdSheetTitle">
+      <h2 id="hdSheetTitle">내 계정</h2>
+      <p class="hd-sheet-desc">찜과 알림을 계정에 저장합니다. <b>lets-account</b> 통합 로그인을 그대로 씁니다.</p>
+      <form id="hdLoginForm" autocomplete="on" novalidate>
+        <label for="hdEmail">이메일</label>
+        <input id="hdEmail" name="email" type="email" inputmode="email" autocomplete="username" placeholder="you@example.com" required />
+        <label for="hdPw">비밀번호</label>
+        <input id="hdPw" name="password" type="password" autocomplete="current-password" placeholder="비밀번호" required />
+        <p class="hd-form-err" id="hdLoginErr" role="alert" hidden></p>
+        <button type="submit" class="hd-primary" id="hdLoginBtn">로그인</button>
+      </form>
+      <div class="hd-account" id="hdAccountBox" hidden>
+        <p><b id="hdAccountName">—</b><span id="hdAccountMail"></span></p>
+        <p class="hd-note">찜 <b id="hdLikeCount">0</b>개 · 알림 <b id="hdAlarmCount">0</b>건</p>
+        <button type="button" class="hd-ghost" id="hdLogout">로그아웃</button>
+      </div>
+      <p class="hd-note">로그인 없이도 찜은 이 브라우저에 저장됩니다. 계정에 저장하면 다른 기기에서도 보입니다.</p>
+    </div>
+  </div>
+
+  <script src="../assets/lc.js?v=3.4.0"></script>
+  <script src="../assets/hotdeal.js?v=1.0.0"></script>
+</body>
+</html>

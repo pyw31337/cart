@@ -1,0 +1,209 @@
+#!/usr/bin/env python3
+"""핫딜 수집 실행기 — 수집 → 중복 병합 → 분류 → 정적 JSON.
+
+    python3 scripts/hotdeal/run.py --sources ppomppu,clien,dealbada --export --stats
+    python3 scripts/hotdeal/run.py --sources all --export
+    python3 scripts/hotdeal/run.py --list
+
+- 쓰기: `data/hotdeals/latest.json` · `feed/YYYY-MM-DD.json` · `state.json` · `sources.json`
+- D1 쓰기는 없다(반영은 `scripts/d1_diff.py` 계열이 따로 한다).
+- 한 소스가 실패해도 나머지는 계속 간다. 소스별 마지막 성공 시각을 남겨 watchdog 이 읽는다.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+import traceback
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
+from hotdeal import common as C  # noqa: E402
+from hotdeal import dedupe, classify, sources as S  # noqa: E402
+
+DATA = C.ROOT / "data" / "hotdeals"
+MAX_KEEP_DAYS = 3
+MAX_LATEST = 400
+
+# 실행 위치별 소스 묶음 — 클라우드 예약작업은 자기 것만, iMac 은 한국 IP 소스만 돌린다.
+MODE_SOURCES = {
+    "cloud": S.CLOUD_SOURCES,
+    "kr": S.KR_SOURCES,
+    "browser": S.BROWSER_SOURCES,
+    "all": S.CLOUD_SOURCES + S.KR_SOURCES,
+}
+
+
+def load_state() -> dict:
+    return C.read_json(DATA / "state.json", {"deals": {}, "health": {}, "version": 1}) or {"deals": {}, "health": {}}
+
+
+def today_feed(state: dict) -> list:
+    active = []
+    for sig, d in state["deals"].items():
+        if d.get("lastSeen", "")[:10] >= C.kst_today():
+            active.append(d)
+    active.sort(key=lambda d: (d.get("postedAt") or d.get("firstSeen") or ""), reverse=True)
+    return active[:MAX_LATEST]
+
+
+def export(state: dict) -> dict:
+    deals = today_feed(state)
+    stats = classify.classify_all(deals)
+    # 정렬용 파생 값
+    for d in deals:
+        if d.get("price") and d.get("listPrice") and d["listPrice"] > d["price"]:
+            d["discountPct"] = round((1 - d["price"] / d["listPrice"]) * 100)
+        else:
+            d.pop("discountPct", None)
+    latest = {
+        "ok": True,
+        "schema": "letscart.hotdeals.v1",
+        "generatedAt": C.now_iso(),
+        "date": C.kst_today(),
+        "sources": state.get("health", {}),
+        "stats": stats,
+        "totals": {
+            "deals": len(deals),
+            "multiSource": sum(1 for d in deals if len(d.get("sources") or []) > 1),
+            "withImage": sum(1 for d in deals if d.get("image")),
+        },
+        "deals": deals,
+    }
+    return latest
+
+
+def prune(state: dict) -> None:
+    cutoff = (C.now_kst().replace(hour=0, minute=0, second=0, microsecond=0) - __import__("datetime").timedelta(days=MAX_KEEP_DAYS)).strftime("%Y-%m-%d")
+    keep = {}
+    for sig, d in state["deals"].items():
+        if (d.get("lastSeen") or d.get("firstSeen") or "")[:10] >= cutoff:
+            # 관측 이력은 최근 48점만
+            if d.get("obs") and len(d["obs"]) > 48:
+                d["obs"] = d["obs"][-48:]
+            keep[sig] = d
+    state["deals"] = keep
+
+
+def collect(source: str, limit: int) -> dict:
+    mod = S.load(source)
+    try:
+        if source == "ppomppu2":
+            res = mod.fetch("ppomppu2", limit=limit)
+        else:
+            res = mod.fetch(limit=limit)
+    except TypeError:
+        res = mod.fetch()
+    except Exception as e:
+        res = {"source": source, "status": 0, "items": [], "error": f"{type(e).__name__}: {e}"}
+    return res
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--sources", default="cloud", help="쉼표 목록 또는 cloud|kr|browser|all")
+    ap.add_argument("--limit", type=int, default=20)
+    ap.add_argument("--export", action="store_true")
+    ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--stats", action="store_true")
+    ap.add_argument("--list", action="store_true")
+    args = ap.parse_args(argv)
+
+    if args.list:
+        print("cloud:", ",".join(S.CLOUD_SOURCES))
+        print("kr   :", ",".join(S.KR_SOURCES))
+        print("browser:", ",".join(S.BROWSER_SOURCES))
+        return 0
+
+    names = MODE_SOURCES.get(args.sources) if args.sources in MODE_SOURCES else [s.strip() for s in args.sources.split(",") if s.strip()]
+    state = load_state()
+    state.setdefault("deals", {})
+    state.setdefault("health", {})
+    report = {}
+    raw_items = []
+    for src in names:
+        res = collect(src, args.limit)
+        health = state["health"].get(src, {})
+        now = C.now_iso()
+        ok = res.get("status") == 200 and res.get("items")
+        health.update({
+            "source": src,
+            "label": S.SOURCE_LABEL.get(src, src),
+            "lastRun": now,
+            "status": res.get("status"),
+            "count": len(res.get("items") or []),
+            "error": res.get("error"),
+        })
+        if ok:
+            health["lastSuccess"] = now
+            health["fails"] = 0
+        else:
+            health["fails"] = int(health.get("fails") or 0) + 1
+        state["health"][src] = health
+        report[src] = {"status": res.get("status"), "count": len(res.get("items") or []), "error": res.get("error")}
+        raw_items.extend(res.get("items") or [])
+
+    deals, dstats = dedupe.cluster(raw_items)
+    now = C.now_iso()
+    new_count = updated = 0
+    for d in deals:
+        for sig in d["sigs"]:
+            prev = state["deals"].get(sig)
+            if prev:
+                prev["lastSeen"] = now
+                prev["lastPrice"] = d.get("price")
+                prev["sources"] = d.get("sources")
+                prev["url"] = prev.get("url") or d.get("url")
+                obs = prev.setdefault("obs", [])
+                if not obs or obs[-1].get("p") != d.get("price"):
+                    obs.append({"t": now, "p": d.get("price")})
+                updated += 1
+            else:
+                rec = dict(d)
+                rec["firstSeen"] = now
+                rec["lastSeen"] = now
+                rec["obs"] = [{"t": now, "p": d.get("price")}]
+                state["deals"][sig] = rec
+                new_count += 1
+    prune(state)
+
+    out = {
+        "runAt": now,
+        "sources": report,
+        "raw": dstats["raw"],
+        "deals": dstats["deals"],
+        "new": new_count,
+        "merged": dstats["merged"],
+        "mergeRate": dstats["mergeRate"],
+    }
+    if args.stats:
+        out["bySource"] = dstats["bySource"]
+        out["multiSource"] = dstats["multiSource"]
+        print(json.dumps(out, ensure_ascii=False, indent=1))
+    else:
+        print(f"[hotdeal] sources={len(names)} raw={dstats['raw']} deals={dstats['deals']} "
+              f"new={new_count} merged={dstats['merged']} ({dstats['mergeRate']:.0%})")
+
+    if args.dry_run:
+        return 0
+
+    if args.export:
+        latest = export(state)
+        C.write_json(DATA / "latest.json", latest)
+        C.write_json(DATA / "feed" / f"{C.kst_today()}.json", {
+            "date": C.kst_today(), "generatedAt": latest["generatedAt"], "deals": latest["deals"],
+        })
+        C.write_json(DATA / "state.json", state)
+        C.write_json(DATA / "sources.json", state["health"])
+        print(f"[hotdeal] exported {len(latest['deals'])} deals → data/hotdeals/latest.json "
+              f"(coverage {latest['stats']['coverage']:.1%})")
+    return 0
+
+
+if __name__ == "__main__":
+    try:
+        sys.exit(main())
+    except Exception:
+        traceback.print_exc()
+        sys.exit(1)
