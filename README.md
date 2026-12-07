@@ -24,6 +24,9 @@ assets/rivals.js      라이벌 단위가격·스펙·가격추이 비교 컴포
 assets/thumbs.js      사진 없는 품목에 렛츠바이 letsbuy-thumbs R2 사진을 이름 해시로 이어 붙이는 공용 리졸버
 assets/landing.js     `/` 히어로 보드·라이벌 스트립·샘플 구매이력 체험
 data/rivals.json      자주 사는 20품목 × (내 상품 + 라이벌 2종) 다나와 실측 데이터
+data/hotdeals/        핫딜 피드·중고 시세 정적 JSON (latest·feed·used·state·sources)
+hotdeal/              공개 핫딜 피드 (/hotdeal/) — 필터·중복 출처 배지·상세(가격 추이·중고 시세)
+assets/hotdeal.*      핫딜 피드 모듈(카탈로그 섹션·허브 7번째 탭과 공용)
 assets/catalog.js     카탈로그 렌더·검색·필터·상세 드로어
 data/catalog.json     공개 카탈로그 데이터 (letscart/src/export_web.py 생성)
 hub/                  개인 허브 (Access 필수) — 5탭·전역 검색·상품 드로어·PWA
@@ -45,6 +48,22 @@ functions/            Cloudflare Pages Functions
   thumbs/[[path]].js  R2 `letscart-media` 사진 서빙 (/thumbs/t/<hash>.webp, /thumbs/has?h=…) — PUT 은 Access JWT 또는 X-Thumb-Key 필요
 tracker/              기존 4개 플랫폼 가격 트래커 (data.json 은 루트에 유지)
 ```
+
+## 핫딜·중고시세 (2026-12-08)
+
+뽐뿌·루리웹·클리앙·퀘이사존·딜바다·알구몬을 모아 같은 딜은 하나로 묶고 출처를 배지로 답니다.
+가격은 에누리 최저가와, 중고는 중고나라·헬로마켓·번개장터의 플랫폼별 중앙값(표본 n·IQR 트림)과 비교합니다.
+
+| 요소 | 내용 |
+|---|---|
+| 화면 | 공개 `/hotdeal/` · 카탈로그 상단 섹션 · 개인 허브 7번째 탭(찜·알림) |
+| 수집 | 클라우드(뽐뿌 RSS·클리앙·딜바다) + 집 iMac 한국 IP(루리웹·알구몬·어미새) + 브라우저 하베스트(퀘이사존·번개장터) |
+| 처리 | 정규화 → 3단 중복 병합(서명·Jaccard·수량/변형 가드) → 기존 55품목군 분류(실측 98.5%) → 에누리 매칭 → 중고 시세 |
+| 저장 | `data/hotdeals/*.json` 정적 JSON(피드 정본) · D1 `deal`·`used_price`·`hotdeal_like`·`hotdeal_alarm`(`docs/hotdeal-schema.sql`) |
+| 알림 | `scripts/hotdeal/alerts.mjs`(목표가 24h·키워드 30분 묶음) → `alert_event` → 기존 푸시·메일 스크립트 |
+| 실행 | `bash scripts/hotdeal/collect_cycle.sh` (수집→내보내기→알림→감시→커밋), 한국 IP 는 iMac `kr_collect.py` |
+
+구조·한계·허용 범위는 `docs/HOTDEAL_ROADMAP.md` 가 정본입니다.
 
 ## 라임리 연동 피드 (`data/limery.json` · `letscart.limery.v1`)
 
