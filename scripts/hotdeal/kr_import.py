@@ -53,8 +53,9 @@ def main(argv=None) -> int:
         summary[src] = {"ok": True, "count": data.get("count"), "collectedAt": data.get("collectedAt")}
     # 브라우저 하베스트(퀘이사존·번개장터) — 아이맥 Playwright 가 올린 latest/harvest/*.json
     harvest = {}
-    names = _git(repo, "ls-tree", "-r", "--name-only", f"origin/{args.branch}",
-                 "mac-worker/hotdeal/latest/harvest").splitlines()
+    names = _git(repo, "-c", "core.quotepath=false", "ls-tree", "-r", "--name-only",
+                 f"origin/{args.branch}", "mac-worker/hotdeal/latest/harvest").splitlines()
+    names = [n.strip().strip('"') for n in names]
     for name in names:
         base = name.rsplit("/", 1)[-1]
         if not (base.startswith("quasarzone-") or base.startswith("bunjang-")) or not base.endswith(".json"):
