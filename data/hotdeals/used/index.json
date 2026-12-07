@@ -1,17 +1,141 @@
 {
- "generatedAt": "2026-12-08T06:19:00+09:00",
+ "generatedAt": "2026-12-08T06:29:55+09:00",
  "models": [
   {
-   "model": "switch",
-   "label": "닌텐도 스위치",
-   "sample": 87,
-   "median": 110000,
+   "model": "iphone13",
+   "label": "아이폰 13",
+   "sample": 28,
+   "median": 350000,
    "lowSample": false,
    "platforms": {
     "joongna": {
      "label": "중고나라",
      "fetched": 50,
-     "kept": 32,
+     "kept": 17,
+     "status": 200,
+     "error": null
+    },
+    "hellomarket": {
+     "label": "헬로마켓",
+     "fetched": 30,
+     "kept": 11,
+     "status": 200,
+     "error": null
+    },
+    "bunjang": {
+     "label": "번개장터",
+     "fetched": 0,
+     "kept": 0,
+     "status": 0,
+     "error": "하베스트 없음 — 브라우저(한국 exit)에서 수집해야 합니다(scripts/hotdeal/browser_harvest.js 참고)"
+    }
+   },
+   "observedAt": "2026-12-08T06:29:57+09:00"
+  },
+  {
+   "model": "iphone13-mini",
+   "label": "아이폰 13 미니",
+   "sample": 50,
+   "median": 268000,
+   "lowSample": false,
+   "platforms": {
+    "joongna": {
+     "label": "중고나라",
+     "fetched": 50,
+     "kept": 22,
+     "status": 200,
+     "error": null
+    },
+    "hellomarket": {
+     "label": "헬로마켓",
+     "fetched": 30,
+     "kept": 28,
+     "status": 200,
+     "error": null
+    },
+    "bunjang": {
+     "label": "번개장터",
+     "fetched": 0,
+     "kept": 0,
+     "status": 0,
+     "error": "하베스트 없음 — 브라우저(한국 exit)에서 수집해야 합니다(scripts/hotdeal/browser_harvest.js 참고)"
+    }
+   },
+   "observedAt": "2026-12-08T06:29:59+09:00"
+  },
+  {
+   "model": "iphone15",
+   "label": "아이폰 15",
+   "sample": 64,
+   "median": 500000,
+   "lowSample": false,
+   "platforms": {
+    "joongna": {
+     "label": "중고나라",
+     "fetched": 50,
+     "kept": 41,
+     "status": 200,
+     "error": null
+    },
+    "hellomarket": {
+     "label": "헬로마켓",
+     "fetched": 30,
+     "kept": 23,
+     "status": 200,
+     "error": null
+    },
+    "bunjang": {
+     "label": "번개장터",
+     "fetched": 0,
+     "kept": 0,
+     "status": 0,
+     "error": "하베스트 없음 — 브라우저(한국 exit)에서 수집해야 합니다(scripts/hotdeal/browser_harvest.js 참고)"
+    }
+   },
+   "observedAt": "2026-12-08T06:30:01+09:00"
+  },
+  {
+   "model": "galaxy-s23",
+   "label": "갤럭시 S23",
+   "sample": 72,
+   "median": 365500,
+   "lowSample": false,
+   "platforms": {
+    "joongna": {
+     "label": "중고나라",
+     "fetched": 50,
+     "kept": 43,
+     "status": 200,
+     "error": null
+    },
+    "hellomarket": {
+     "label": "헬로마켓",
+     "fetched": 30,
+     "kept": 29,
+     "status": 200,
+     "error": null
+    },
+    "bunjang": {
+     "label": "번개장터",
+     "fetched": 0,
+     "kept": 0,
+     "status": 0,
+     "error": "하베스트 없음 — 브라우저(한국 exit)에서 수집해야 합니다(scripts/hotdeal/browser_harvest.js 참고)"
+    }
+   },
+   "observedAt": "2026-12-08T06:30:03+09:00"
+  },
+  {
+   "model": "switch",
+   "label": "닌텐도 스위치",
+   "sample": 79,
+   "median": 98000,
+   "lowSample": false,
+   "platforms": {
+    "joongna": {
+     "label": "중고나라",
+     "fetched": 50,
+     "kept": 27,
      "status": 200,
      "error": null
     },
@@ -25,11 +149,12 @@
     "bunjang": {
      "label": "번개장터",
      "fetched": 38,
-     "kept": 25,
+     "kept": 22,
      "status": 200,
      "error": null
     }
-   }
+   },
+   "observedAt": "2026-12-08T06:30:05+09:00"
   },
   {
    "model": "airfryer",
@@ -59,7 +184,70 @@
      "status": 200,
      "error": null
     }
-   }
+   },
+   "observedAt": "2026-12-08T06:30:07+09:00"
+  },
+  {
+   "model": "dyson-v8",
+   "label": "다이슨 V8",
+   "sample": 15,
+   "median": 42500,
+   "lowSample": false,
+   "platforms": {
+    "joongna": {
+     "label": "중고나라",
+     "fetched": 50,
+     "kept": 10,
+     "status": 200,
+     "error": null
+    },
+    "hellomarket": {
+     "label": "헬로마켓",
+     "fetched": 20,
+     "kept": 5,
+     "status": 200,
+     "error": null
+    },
+    "bunjang": {
+     "label": "번개장터",
+     "fetched": 0,
+     "kept": 0,
+     "status": 0,
+     "error": "하베스트 없음 — 브라우저(한국 exit)에서 수집해야 합니다(scripts/hotdeal/browser_harvest.js 참고)"
+    }
+   },
+   "observedAt": "2026-12-08T06:30:08+09:00"
+  },
+  {
+   "model": "macbook-air-m1",
+   "label": "맥북 에어 M1",
+   "sample": 50,
+   "median": 555000,
+   "lowSample": false,
+   "platforms": {
+    "joongna": {
+     "label": "중고나라",
+     "fetched": 50,
+     "kept": 40,
+     "status": 200,
+     "error": null
+    },
+    "hellomarket": {
+     "label": "헬로마켓",
+     "fetched": 11,
+     "kept": 10,
+     "status": 200,
+     "error": null
+    },
+    "bunjang": {
+     "label": "번개장터",
+     "fetched": 0,
+     "kept": 0,
+     "status": 0,
+     "error": "하베스트 없음 — 브라우저(한국 exit)에서 수집해야 합니다(scripts/hotdeal/browser_harvest.js 참고)"
+    }
+   },
+   "observedAt": "2026-12-08T06:30:10+09:00"
   }
  ],
  "platforms": [

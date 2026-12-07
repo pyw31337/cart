@@ -25,7 +25,7 @@ PLATFORMS = {
 # 중고 매물에서 뺄 말 — 부품·액세서리·업자·매입 글
 EXCLUDE = [
     "케이스", "필름", "강화유리", "액정보호", "보호필름", "케이블", "충전기", "어댑터",
-    "부품", "수리", "액정", "배터리교체", "키캡", "조이콘", "게임팩", "하우징", "거치대",
+    "부품", "수리", "액정", "배터리", "헤드", "흡입구", "브러시", "롤러", "연장관", "호스", "먼지통", "구성품", "필터", "키캡", "조이콘", "게임팩", "하우징", "거치대",
     "게임칩", "게임 팩", "게임팩", "칩 판매", "타이틀", "조이콘", "프로콘", "정품독", "충전기",
     "용기", "바스켓", "키트", "피규어", "매입", "삽니다", "구합니다", "대량", "업체", "도매", "당일발송", "최저가매입", "폰매입",
     "파손폰", "고장폰", "불량폰", "부품용", "메인보드", "리퍼", "광고", "AD ", "임대", "렌탈",
@@ -219,6 +219,8 @@ def _days_ago(n: int) -> str:
 def run(models=None, platforms=None, pages: int = 1, export: bool = True) -> dict:
     models = models or MODELS
     platforms = platforms or ["joongna", "hellomarket"]
+    prev = C.read_json(DATA / "index.json", {}) or {}
+    prev_models = {m["model"]: m for m in prev.get("models", [])}
     index = {"generatedAt": C.now_iso(), "models": [], "platforms": platforms, "policy": {
         "exclude": "부품·액세서리·업자·매입 글 제외",
         "outlier": "1.5×IQR 트림 후 중앙값",
@@ -232,11 +234,12 @@ def run(models=None, platforms=None, pages: int = 1, export: bool = True) -> dic
         if export:
             hist = append_history(m["key"], C.kst_today(), snap)
             C.write_json(history_path(m["key"]), hist)
-        index["models"].append({
+        prev_models[m["key"]] = {
             "model": m["key"], "label": m["label"], "sample": snap["sample"],
             "median": snap["all"].get("median"), "lowSample": snap["all"].get("lowSample"),
-            "platforms": snap["platforms"],
-        })
+            "platforms": snap["platforms"], "observedAt": snap["observedAt"],
+        }
+    index["models"] = [prev_models[m["key"]] for m in MODELS if m["key"] in prev_models]
     if export:
         C.write_json(DATA / "index.json", index)
     return {"index": index, "snapshots": results}
