@@ -188,7 +188,7 @@
         (d.image ? '<span class="hd-thumb"><img src="' + esc(d.image) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"></span>' : '') +
         '<div class="hd-row-main">' +
           '<div class="hd-row-top">' +
-            '<span class="hd-market" data-m="' + esc(d.market || 'etc') + '">' + esc(d.marketLabel || '기타') + '</span>' +
+            ((d.marketLabel && d.marketLabel !== '기타') ? '<span class="hd-market" data-m="' + esc(d.market || 'etc') + '">' + esc(d.marketLabel) + '</span>' : '') +
             (compact ? '' : '<span class="hd-row-meta">' + meta.join('') + '</span>') +
           '</div>' +
           '<h3 class="hd-row-title">' + esc(d.title) + '</h3>' +
