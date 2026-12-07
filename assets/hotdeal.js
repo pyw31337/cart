@@ -110,8 +110,16 @@
     return location.pathname.indexOf('/hotdeal/') >= 0 ? '../data/hotdeals/latest.json' : 'data/hotdeals/latest.json';
   }
 
+  function dataUrl() {
+    // 허브(letscart.pages.dev)는 배포 시점의 정적 사본을 갖는다 → 공개 정본(GitHub Pages)을 직접 읽어 늘 최신으로.
+    if (/(^|\.)letscart\.pages\.dev$/.test(location.hostname)) {
+      return 'https://pyw31337.github.io/cart/data/hotdeals/latest.json?t=' + Date.now();
+    }
+    return dataPath();
+  }
+
   function load() {
-    return fetch(dataPath(), { cache: 'no-cache' })
+    return fetch(dataUrl(), { cache: 'no-cache' })
       .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
       .then(function (j) {
         S.data = j;
