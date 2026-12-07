@@ -153,6 +153,12 @@ def main(argv=None) -> int:
             push = sh("git push -q origin hotdeal-data", cwd=tmp, timeout=120)
             report["steps"]["push"] = {"rc": push.returncode, "sec": round(time.time() - t, 1),
                                        "committed": commit.returncode == 0, "err": (push.stderr or "")[-200:]}
+            if push.returncode != 0:
+                # 업로드가 실패하면 클라우드 피드는 이전 하베스트로 남는다 — 성공으로 보고하지 않는다.
+                report["ok"] = False
+                state["lastPushOk"] = False
+            else:
+                state["lastPushOk"] = True
     except Exception as e:  # noqa: BLE001
         report["ok"] = False
         report["error"] = "%s: %s" % (type(e).__name__, str(e)[:200])
