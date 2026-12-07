@@ -147,7 +147,11 @@
     });
     if (S.sort === 'price-asc') list.sort(function (a, b) { return (a.price || 1e12) - (b.price || 1e12); });
     else if (S.sort === 'discount') list.sort(function (a, b) { return (b.discountPct || 0) - (a.discountPct || 0); });
-    else list.sort(function (a, b) { return String(b.postedAt || b.firstSeen || '').localeCompare(String(a.postedAt || a.firstSeen || '')); });
+    else list.sort(function (a, b) {
+      var pa = a.price == null ? 1 : 0, pb = b.price == null ? 1 : 0;   // 가격 없는 딜은 뒤로
+      if (pa !== pb) return pa - pb;
+      return String(b.postedAt || b.firstSeen || '').localeCompare(String(a.postedAt || a.firstSeen || ''));
+    });
     return list;
   }
 

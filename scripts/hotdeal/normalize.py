@@ -180,12 +180,24 @@ def parse_prices(title: str):
 
 
 NOTICE_RE = re.compile(
-    r"(최저가\s*시세표|시세표|이용안내|이용규칙|게시판\s*규정|공지사항|^\[?공지\]?|운영자|이벤트\s*공유용|뽐뿌\s*1위)", re.I)
+    r"(최저가\s*시세표|시세표|이용안내|이용규칙|게시판\s*규정|공지사항|^\[?공지\]?|운영자|이벤트\s*공유용|뽐뿌\s*1위|정보\s*안내)", re.I)
 
 
 def is_notice(title: str) -> bool:
     """딜이 아닌 공지·시세표 글을 걸러 낸다."""
     return bool(NOTICE_RE.search(nfkc(title or "")))
+
+
+def is_noise(title: str) -> bool:
+    """업자·대리점 광고 글(전화번호·카톡 아이디·대괄호 도배)을 걸러 낸다."""
+    t = nfkc(title or "")
+    if re.search(r"\b0\d{1,2}-\d{3,4}-\d{4}\b", t):
+        return True
+    if re.search(r"(카카오톡|카톡)\s*@", t):
+        return True
+    if t.count("[") >= 3 and len(t) > 90:
+        return True
+    return False
 
 
 def clean_title(title: str) -> str:

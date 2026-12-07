@@ -117,7 +117,8 @@ class UnionFind:
 
 
 def cluster(items: list[dict]) -> tuple[list[dict], dict]:
-    recs = [prep(i) for i in items if not N.is_notice(i.get("title") or "")]
+    recs = [prep(i) for i in items
+            if not N.is_notice(i.get("title") or "") and not N.is_noise(i.get("title") or "")]
     uf = UnionFind(len(recs))
     # 블로킹: 토큰 하나를 공유하는 후보끼리만 비교(수백 건이면 충분).
     buckets: dict[str, list[int]] = {}
@@ -145,11 +146,13 @@ def cluster(items: list[dict]) -> tuple[list[dict], dict]:
         rep = members[0]
         sources = []
         seen = set()
+        seen_label = set()
         for m in members:
             key = (m["source"], m["url"])
-            if key in seen:
+            if key in seen or m["sourceLabel"] in seen_label:
                 continue
             seen.add(key)
+            seen_label.add(m["sourceLabel"])
             sources.append({
                 "source": m["source"], "label": m["sourceLabel"], "url": m["url"],
                 "postedAt": m["postedAt"], "price": m["price"],
@@ -188,7 +191,7 @@ def cluster(items: list[dict]) -> tuple[list[dict], dict]:
         "deals": len(deals),
         "merged": merged_pairs,
         "mergeRate": round(merged_pairs / len(recs), 3) if recs else 0,
-        "multiSource": sum(1 for d in deals if len(d["sources"]) > 1),
+        "multiSource": sum(1 for d in deals if len({x["label"] for x in d["sources"]}) > 1),
         "bySource": dict(Counter(r["source"] for r in recs)),
     }
     return deals, stats

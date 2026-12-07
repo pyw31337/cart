@@ -121,6 +121,9 @@ def baseline_label(deal: dict) -> dict:
         days = 0
     low = min(prices)
     cur = prices[-1]
+    if days < 1 or len([p for p in prices if p]) < 2:
+        return {"label": None, "days": days, "low": low, "current": cur,
+                "hist": [{"t": o.get("t"), "p": o.get("p")} for o in obs[-30:]]}
     if days >= 90:
         scope = "90일"
     elif days >= 30:
