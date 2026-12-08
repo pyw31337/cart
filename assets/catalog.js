@@ -347,11 +347,25 @@
   function heartIcon() {
     return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.2s-7.4-4.6-9.2-9.1C1.2 7.6 3.4 4.6 6.6 4.6c2 0 3.6 1.1 4.4 2.7.8-1.6 2.4-2.7 4.4-2.7 3.2 0 5.4 3 4.8 6.5-1.8 4.5-9.2 9.1-9.2 9.1z"/></svg>';
   }
+  var TUP = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 21V9l4.2-6 1.3 1a3 3 0 0 1 1 2.3V9h4.2a2 2 0 0 1 2 2.4l-1.2 7A2.2 2.2 0 0 1 16.3 20H7Z"/><path d="M3 9h4v12H3z"/></svg>';
+  var TDN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3v12l-4.2 6-1.3-1a3 3 0 0 1-1-2.3V15H6.3a2 2 0 0 1-2-2.4l1.2-7A2.2 2.2 0 0 1 7.7 4H17Z"/><path d="M21 15h-4V3h4z"/></svg>';
+  function prefBar(p) {
+    var tags = [];
+    if (p.group) tags.push('품목군:' + p.group);
+    if (p.brand) tags.push('브랜드:' + p.brand);
+    if (p.price != null) tags.push('가격대:' + (p.price < 10000 ? '1만원 미만' : p.price < 30000 ? '1~3만원' : p.price < 50000 ? '3~5만원' : p.price < 100000 ? '5~10만원' : p.price < 300000 ? '10~30만원' : '30만원 이상'));
+    return '<span class="lc-pref lc-pref-card" data-re="' + LC.esc('p:' + p.id) + '" data-lets-title="' + LC.esc(p.name) + '" data-lets-tags="' + LC.esc(tags.join(',')) + '" data-lets-url="https://pyw31337.github.io/cart/#catalog" role="group" aria-label="취향 표시 — 추천해요·별로예요">' +
+      '<button type="button" class="lc-pref-b up" data-re-val="1" aria-pressed="false" aria-label="추천해요" title="추천해요 — 내 취향으로 배워 맞춤 추천에 씁니다">' + TUP + '</button>' +
+      '<button type="button" class="lc-pref-b down" data-re-val="-1" aria-pressed="false" aria-label="별로예요" title="별로예요 — 맞춤 추천에서 줄입니다">' + TDN + '</button></span>';
+  }
+  /* 카드 위 좋아요(♥)와 취향 표시(👍/👎) — 하트는 모으기, 따봉은 추천 학습 */
   function likeBtn(p, imgSrc) {
-    return '<button type="button" class="lc-like" data-lets-like="' + LC.esc('p:' + p.id) + '"' +
+    return '<div class="lc-acts">' +
+      '<button type="button" class="lc-like" data-lets-like="' + LC.esc('p:' + p.id) + '"' +
       ' data-lets-title="' + LC.esc(p.name) + '" data-lets-image="' + LC.esc(imgSrc || '') + '"' +
       ' data-lets-url="https://pyw31337.github.io/cart/#catalog" aria-pressed="false"' +
-      ' aria-label="좋아요 — ' + LC.esc(p.name) + '">' + heartIcon() + '</button>';
+      ' aria-label="좋아요 — ' + LC.esc(p.name) + '" title="좋아요 — 마이페이지에 모읍니다">' + heartIcon() + '</button>' +
+      prefBar(p) + '</div>';
   }
 
   function card(p) {

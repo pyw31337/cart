@@ -724,3 +724,24 @@ a:hover { text-decoration: underline; text-underline-offset: 2px; }
 /* 상품 상세 — ♥ 좋아요(모으기)와 👍👎 취향 표시를 나란히 */
 .detail-acts{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0 2px}
 .detail-acts .k{font-size:11.5px;color:var(--c-text-3,#8a8f98)}
+
+/* 카드 위 좋아요(♥)와 취향 표시(👍/👎) — 카드 그림 오른쪽 위에 세로로 쌓는다.
+   하트는 마이페이지에 모으는 좋아요, 따봉은 취향(추천해요·별로예요) */
+.thumb{position:relative}
+.lc-acts{position:absolute;top:6px;right:6px;z-index:3;display:flex;flex-direction:column;align-items:center;gap:4px}
+.lc-acts .lc-like{position:static;top:auto;right:auto;width:30px;height:30px;border:0;border-radius:50%;
+  background:rgba(255,255,255,.9);backdrop-filter:blur(6px);display:grid;place-items:center;cursor:pointer;color:#7c827a;
+  box-shadow:0 2px 8px rgba(17,19,21,.08);transition:transform .12s,color .12s,background .12s}
+.lc-acts .lc-like:hover{background:#fff;color:#e0407a}
+.lc-acts .lc-like:active{transform:scale(.9)}
+.lc-acts .lc-like svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8}
+.lc-acts .lc-like.on{color:#e0407a;background:#fff}
+.lc-acts .lc-like.on svg{fill:#e0407a;stroke:#e0407a}
+.lc-pref-card{display:flex;flex-direction:column;align-items:center;gap:0;padding:2px;border-radius:999px;background:rgba(255,255,255,.9);backdrop-filter:blur(6px);box-shadow:0 2px 8px rgba(17,19,21,.08)}
+.lc-pref-card .lc-pref-b{width:26px;height:26px;display:grid;place-items:center;border:0;border-radius:50%;background:transparent;color:#9aa09a;cursor:pointer}
+.lc-pref-card .lc-pref-b svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8}
+.lc-pref-card .lc-pref-b.up.on{color:#2563eb}
+.lc-pref-card .lc-pref-b.up.on svg{fill:currentColor}
+.lc-pref-card .lc-pref-b.down.on{color:#8a5a46}
+.lc-pref-card .lc-pref-b.down.on svg{fill:currentColor}
+@media(max-width:520px){ .lc-acts{gap:3px} .lc-acts .lc-like{width:28px;height:28px} .lc-pref-card .lc-pref-b{width:24px;height:24px} }

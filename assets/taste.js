@@ -387,12 +387,12 @@
       '<div class="recs">' + ps.map(function (p) {
         var img = mediaOf(p);
         return '<article class="rec"><div class="rimg">' + (img ? '<img src="' + esc(img) + '" alt="" loading="lazy">' : '<span class="ph">□</span>') + heartBtn("p:" + p.id, p.name, img, productUrl(p)) + "</div>" +
-          '<h3 class="rname">' + esc(p.name) + "</h3><div class=\"rprice\">" + num(p.price) + "<small>원</small></div><div class=\"rmeta\">" + esc(p.group || "기타") + "</div></article>";
+          '<h3 class="rname">' + esc(p.name) + "</h3><div class=\"rprice\">" + num(p.price) + "<small>원</small></div><div class=\"rmeta\">" + esc(p.group || "기타") + '</div><div class="rfoot">' + prefBar("p:" + p.id, p.name, productTags(p)) + "</div></article>";
       }).join("") + "</div></section>" +
       '<section class="tsec"><div class="tsec-h"><h2>최신 핫딜</h2><span class="hint">♥는 모으기 · 👍👎는 취향</span></div>' +
       '<div class="tdeals">' + ds.map(function (d) {
         return '<article class="tdeal"><div class="td-main"><div class="td-top">' + (d.group && d.group.label ? '<span class="td-group">' + esc((d.group.emoji || "") + " " + d.group.label) + "</span>" : "") + (d.marketLabel ? "<span>" + esc(d.marketLabel) + "</span>" : "") + "</div><h3>" + esc(d.title) + "</h3></div>" +
-          '<div class="td-price"><b>' + won(d.price) + "</b></div>" + heartBtn("d:" + d.id, d.title, d.image || "", dealUrl(d), "t-like") + "</article>";
+          '<div class="td-price"><b>' + won(d.price) + "</b></div>" + '<div class="td-foot">' + heartBtn("d:" + d.id, d.title, d.image || "", dealUrl(d), "t-like") + prefBar("d:" + d.id, d.title, dealTags(d)) + "</div></article>";
       }).join("") + "</div></section>";
   }
 
