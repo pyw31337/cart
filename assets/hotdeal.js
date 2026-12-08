@@ -399,12 +399,46 @@
     if (on) S.likes.add(id); else S.likes.delete(id);
     saveLikesLocal();
     apiSend('/api/private/hotdeal', 'POST', { kind: on ? 'like' : 'unlike', dealId: id });
+    pushAccountLike(id, on);
     $$('[data-like="' + CSS.escape(id) + '"]').forEach(function (b) {
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
       b.innerHTML = on ? HEART_ON : HEART;
       if (b.classList.contains('hd-d-act')) b.innerHTML = (on ? HEART_ON : HEART) + ' 찜';
     });
     updateAccountCounts();
+  }
+
+  /* ---- 렛츠 통합 계정(좋아요 = 찜) ----
+     찜은 이 기기에 그대로 저장하고, 로그인 상태면 lets-account 반응(app:cart, d:<id>)에도 남겨
+     취향 화면과 다른 기기가 이어받게 한다. */
+  function sdk() { return window.LetsAuth || null; }
+  function dealById(id) { return S.deals.filter(function (x) { return x.id === id; })[0] || null; }
+  function pushAccountLike(id, on) {
+    var A = sdk(); if (!A || !A.token) return;
+    var d = dealById(id);
+    if (!d) return;
+    try {
+      A.setReaction('d:' + id, on ? 1 : 0, {
+        title: d.title,
+        subtitle: [(d.group && d.group.label) || '', d.marketLabel || ''].filter(Boolean).join(' · '),
+        image_url: d.image || '',
+        target_url: 'https://pyw31337.github.io/cart/hotdeal/#' + encodeURIComponent(id)
+      });
+    } catch (e) { /* 오프라인 */ }
+  }
+  function mergeAccountLikes() {
+    var A = sdk(); if (!A || !A.token || !A.reactions) return;
+    var changed = false;
+    Object.keys(A.reactions).forEach(function (k) {
+      if (k.indexOf('cart:d:') !== 0) return;
+      var id = k.slice(7);
+      if (A.reactions[k].value === 1 && !S.likes.has(id)) { S.likes.add(id); changed = true; }
+    });
+    if (changed) { saveLikesLocal(); renderFeed(); updateAccountCounts(); }
+    var flag = 'lc.hotdeal.acct-merged';
+    try { if (localStorage.getItem(flag)) return; } catch (e) { return; }
+    S.likes.forEach(function (id) { if (dealById(id)) pushAccountLike(id, true); });
+    try { localStorage.setItem(flag, '1'); } catch (e) { /* 무시 */ }
   }
 
   /* ------------------------------------------------------------ 계정 UI */
@@ -559,6 +593,10 @@
       renderFeed();
       renderAccount();
       if (S.isHub && S.token) syncAccount();
+      mergeAccountLikes();
+      var A = sdk();
+      if (A) { A.on('ready', mergeAccountLikes); A.on('auth', mergeAccountLikes); }
+      document.addEventListener('lets:reactions', mergeAccountLikes);
       if (location.hash && location.hash.length > 2) {
         var id = decodeURIComponent(location.hash.slice(1));
         if (S.deals.some(function (d) { return d.id === id; })) openDetail(id);

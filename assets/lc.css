@@ -126,6 +126,7 @@ a:hover { text-decoration: underline; text-underline-offset: 2px; }
 .btn-dark:hover { background: var(--c-ink-2); }
 .btn-ghost { background: var(--c-surface); color: var(--c-text-2); border-color: var(--c-border); }
 .btn-ghost:hover { background: var(--c-subtle); border-color: var(--c-border-strong); }
+.btn[data-lets-like].on { background: var(--c-pink-weak, #ffe9ef); border-color: var(--c-pink, #f0335f); color: var(--c-pink, #f0335f); }
 .btn-quiet { background: transparent; color: var(--c-text-2); }
 .btn-quiet:hover { background: var(--c-hover); }
 .btn-sm { height: 32px; padding: 0 12px; font-size: 12.5px; border-radius: 10px; }

@@ -341,10 +341,21 @@
       : "";
   }
 
+  function heartIcon() {
+    return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.2s-7.4-4.6-9.2-9.1C1.2 7.6 3.4 4.6 6.6 4.6c2 0 3.6 1.1 4.4 2.7.8-1.6 2.4-2.7 4.4-2.7 3.2 0 5.4 3 4.8 6.5-1.8 4.5-9.2 9.1-9.2 9.1z"/></svg>';
+  }
+  function likeBtn(p, imgSrc) {
+    return '<button type="button" class="lc-like" data-lets-like="' + LC.esc('p:' + p.id) + '"' +
+      ' data-lets-title="' + LC.esc(p.name) + '" data-lets-image="' + LC.esc(imgSrc || '') + '"' +
+      ' data-lets-url="https://pyw31337.github.io/cart/#catalog" aria-pressed="false"' +
+      ' aria-label="좋아요 — ' + LC.esc(p.name) + '">' + heartIcon() + '</button>';
+  }
+
   function card(p) {
     var price = priceOf(p);
+    var imgSrc = p.media ? LC.mediaUrl(state.mediaBase, p.media) : "";
     var img = p.media
-      ? '<img src="' + LC.esc(LC.mediaUrl(state.mediaBase, p.media)) + '" alt="' + LC.esc(p.name) +
+      ? '<img src="' + LC.esc(imgSrc) + '" alt="' + LC.esc(p.name) +
         '" loading="lazy" decoding="async" width="240" height="240" onerror="this.style.display=\'none\';this.parentNode.classList.add(\'noimg\')" />'
       : "";
     var badges = [];
@@ -362,7 +373,7 @@
     return '<article class="card" data-id="' + LC.esc(p.id) + '" tabindex="0" role="button" aria-label="' +
       LC.esc(p.name) + ' 상세 보기">' +
       '<div class="card-hit">' +
-        '<div class="thumb"' + (p.media || !THUMBS ? "" : THUMBS.attr([p.danawaName, p.name])) + ">" + (img || LC.placeholder("box")) + "</div>" +
+        '<div class="thumb"' + (p.media || !THUMBS ? "" : THUMBS.attr([p.danawaName, p.name])) + ">" + (img || LC.placeholder("box")) + likeBtn(p, imgSrc) + "</div>" +
         '<div class="card-body">' +
           '<h3 class="card-name">' + LC.text(p.name) + "</h3>" +
           '<div class="card-price"><b class="tnum v">' + LC.num(price) + "</b><span class=\"u\">원</span></div>" +

@@ -944,6 +944,7 @@
       '<div class="dr-sec" id="drOffers"><h3>판매처 <span class="hint" id="drOffersHint"></span></h3><div id="drOffersBody"><div class="sk sk-line" style="width:70%"></div></div></div>' +
       '<div class="dr-sec" id="drHistory"></div>' +
       '<div class="dr-actions">' +
+      (it.productId ? '<button type="button" class="btn btn-ghost" data-lets-like="' + LC.esc('p:' + it.productId) + '" data-lets-title="' + LC.esc(it.title || '') + '" data-lets-url="' + LC.esc(it.url || 'https://pyw31337.github.io/cart/') + '" data-lets-image="' + LC.esc(it.image || it.img || '') + '" aria-pressed="false" aria-label="좋아요">♥ 좋아요</button>' : '') +
       (it.url ? '<a class="btn btn-primary" href="' + LC.esc(it.url) + '" target="_blank" rel="noopener">상품 페이지 ↗</a>' : "") +
       (it.watchId ? '<button type="button" class="btn btn-ghost" data-dract="watch-edit">목표가 수정</button>' :
         (it.productId || it.offerId || it.url) ? '<button type="button" class="btn btn-ghost" data-dract="watch-add">추적에 추가</button>' : "") +
