@@ -223,6 +223,9 @@ def parse_gmarket(body: str) -> dict | None:
             cand = L[back]
             if cand.startswith("선택") or cand.startswith("옵션") or not cand:
                 continue
+            # 옵션·속성 행(예: '색상:공통 + 사이즈:공통|스타일:공통')을 상품명으로 잡지 않는다
+            if re.match(r"^(색상|사이즈|스타일|구성|맛|옵션|선택)\s*[:|]", cand) or cand.count("|") >= 2:
+                continue
             name = cand
             break
         amount = int(mm.group(1).replace(",", "")); qty = int(mm.group(2))
@@ -512,21 +515,22 @@ def ingest(db_path: Path, orders: list[dict], src: str, period: tuple[str, str])
                 total = sum(i.get("paid_krw") or 0 for i in o["items"])
             prev = conn.execute("SELECT paid_total_krw, status, line_count, raw_json, order_date "
                                 "FROM orders WHERE order_id=?", (o["order_id"],)).fetchone()
-            if prev and (prev[0], prev[1], prev[2], prev[3], prev[4]) == (total, o.get("status") or "paid",
-                                                                          len(o["items"]), raw, o.get("order_date")):
+            same = bool(prev) and (prev[0], prev[1], prev[2], prev[3], prev[4]) == (
+                total, o.get("status") or "paid", len(o["items"]), raw, o.get("order_date"))
+            if same:
                 stats["orders_unchanged"] = stats.get("orders_unchanged", 0) + 1
-                continue
-            conn.execute("""INSERT OR REPLACE INTO orders
+            else:
+                conn.execute("""INSERT OR REPLACE INTO orders
                 (order_id, market_code, order_no, order_date, order_datetime, year_month, status,
                  status_detail, paid_total_krw, line_count, source, source_file, collected_at, raw_json)
                 VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
-                         (o["order_id"], o["market_code"], o.get("order_no"), o.get("order_date"),
-                          o.get("order_datetime"), ym, o.get("status") or "paid",
-                          o.get("pay_method"), total, len(o["items"]), "email", src, now, raw))
-            if o["order_id"] in existing:
-                stats["orders_updated"] += 1
-            else:
-                stats["orders_new"] += 1
+                             (o["order_id"], o["market_code"], o.get("order_no"), o.get("order_date"),
+                              o.get("order_datetime"), ym, o.get("status") or "paid",
+                              o.get("pay_method"), total, len(o["items"]), "email", src, now, raw))
+                if o["order_id"] in existing:
+                    stats["orders_updated"] += 1
+                else:
+                    stats["orders_new"] += 1
             have = {r[0] for r in conn.execute("select item_id from order_items where order_id=?",
                                                (o["order_id"],))}
             for i, it in enumerate(o["items"]):
