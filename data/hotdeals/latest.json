@@ -1,117 +1,117 @@
 {
  "ok": true,
  "schema": "letscart.hotdeals.v1",
- "generatedAt": "2026-12-08T18:08:02+09:00",
+ "generatedAt": "2026-12-08T18:36:17+09:00",
  "date": "2026-12-08",
  "sources": {
   "ppomppu": {
    "source": "ppomppu",
    "label": "뽐뿌",
-   "lastRun": "2026-12-08T18:05:47+09:00",
+   "lastRun": "2026-12-08T18:34:21+09:00",
    "status": 200,
    "count": 15,
    "error": null,
-   "lastSuccess": "2026-12-08T18:05:47+09:00",
+   "lastSuccess": "2026-12-08T18:34:21+09:00",
    "fails": 0
   },
   "ppomppu2": {
    "source": "ppomppu2",
    "label": "뽐뿌(휴대폰)",
-   "lastRun": "2026-12-08T18:05:48+09:00",
+   "lastRun": "2026-12-08T18:34:21+09:00",
    "status": 200,
    "count": 15,
    "error": null,
-   "lastSuccess": "2026-12-08T18:05:48+09:00",
+   "lastSuccess": "2026-12-08T18:34:21+09:00",
    "fails": 0
   },
   "clien": {
    "source": "clien",
    "label": "클리앙",
-   "lastRun": "2026-12-08T18:05:49+09:00",
+   "lastRun": "2026-12-08T18:34:22+09:00",
    "status": 200,
    "count": 13,
    "error": null,
-   "lastSuccess": "2026-12-08T18:05:49+09:00",
+   "lastSuccess": "2026-12-08T18:34:22+09:00",
    "fails": 0
   },
   "dealbada": {
    "source": "dealbada",
    "label": "딜바다",
-   "lastRun": "2026-12-08T18:05:51+09:00",
+   "lastRun": "2026-12-08T18:35:35+09:00",
    "status": 200,
    "count": 14,
    "error": null,
-   "lastSuccess": "2026-12-08T18:05:51+09:00",
+   "lastSuccess": "2026-12-08T18:35:35+09:00",
    "fails": 0
   },
   "quasarzone": {
    "source": "quasarzone",
    "label": "퀘이사존",
-   "lastRun": "2026-12-08T18:05:53+09:00",
+   "lastRun": "2026-12-08T18:35:37+09:00",
    "status": 200,
    "count": 19,
    "error": null,
-   "lastSuccess": "2026-12-08T18:05:53+09:00",
+   "lastSuccess": "2026-12-08T18:35:37+09:00",
    "fails": 0
   },
   "ruliweb": {
    "source": "ruliweb",
    "label": "루리웹",
-   "lastRun": "2026-12-08T18:05:52+09:00",
+   "lastRun": "2026-12-08T18:35:36+09:00",
    "status": 200,
    "count": 32,
    "error": null,
    "fails": 0,
-   "lastSuccess": "2026-12-08T18:05:52+09:00"
+   "lastSuccess": "2026-12-08T18:35:36+09:00"
   },
   "algumon": {
    "source": "algumon",
    "label": "알구몬",
-   "lastRun": "2026-12-08T18:05:52+09:00",
+   "lastRun": "2026-12-08T18:35:36+09:00",
    "status": 200,
    "count": 20,
    "error": null,
    "fails": 0,
-   "lastSuccess": "2026-12-08T18:05:52+09:00"
+   "lastSuccess": "2026-12-08T18:35:36+09:00"
   },
   "eomisae": {
    "source": "eomisae",
    "label": "어미새",
-   "lastRun": "2026-12-08T18:05:52+09:00",
+   "lastRun": "2026-12-08T18:35:36+09:00",
    "status": 200,
    "count": 35,
    "error": null,
    "fails": 0,
-   "lastSuccess": "2026-12-08T18:05:52+09:00"
+   "lastSuccess": "2026-12-08T18:35:36+09:00"
   }
  },
  "stats": {
-  "classified": 337,
-  "coverage": 0.8425,
+  "classified": 334,
+  "coverage": 0.835,
   "groups": {
-   "etc": 63,
-   "fashion": 49,
-   "meat": 27,
-   "digital": 21,
-   "fruit": 17,
-   "seafood": 16,
-   "beauty": 15,
-   "soda": 14,
-   "supplement": 14,
+   "etc": 66,
+   "fashion": 53,
+   "meat": 25,
+   "digital": 23,
+   "fruit": 19,
+   "beauty": 16,
+   "soda": 15,
+   "seafood": 14,
    "rice": 13,
-   "sauce": 13,
-   "bakery": 11,
+   "sauce": 12,
+   "vacuum": 11,
+   "supplement": 11,
    "frozen-meal": 11,
-   "vegetable": 10,
    "snack": 10,
-   "vacuum": 10,
-   "dessert": 7,
-   "dairy": 7,
+   "vegetable": 9,
+   "bakery": 9,
+   "dessert": 8,
    "kitchen-appliance": 6,
-   "coffee": 4,
+   "coffee": 5,
+   "dairy": 5,
+   "kimchi": 4,
    "shampoo": 4,
    "noodle": 4,
-   "wet-wipes": 4,
    "bedding": 4,
    "home-goods": 4,
    "sports": 4,
@@ -120,28 +120,47 @@
    "canned": 4,
    "kimchi-fridge": 3,
    "air-care": 3,
-   "kimchi": 2,
    "tv": 2,
+   "wet-wipes": 2,
    "ticket": 2,
    "dish-soap": 2,
    "hobby": 2,
-   "oral": 2,
-   "freshener": 2,
    "detergent": 1,
    "game-sw": 1,
    "instant-rice": 1,
    "kitchenware": 1,
    "pet": 1,
-   "service": 1
+   "service": 1,
+   "oral": 1
   },
   "unclassified": [
+   {
+    "id": "d9e6363d320d7",
+    "title": "앞머리 볼륨 스타일링 올인원 5P+헤어롤3종+뿌리집게"
+   },
+   {
+    "id": "ddfdee3c2b5ac",
+    "title": "씽크웨이 토체프 101 108키 에그 저소음리니어"
+   },
    {
     "id": "d45a314458989",
     "title": "앞머리 볼륨 스타일링 올인원 5P+헤어롤3종+뿌리집게"
    },
    {
+    "id": "d9f78e6c11595",
+    "title": "디스이즈네버댓 겨울 할인"
+   },
+   {
+    "id": "dd6b2fb6d2e9b",
+    "title": "영암 GAP인증 햇대봉 홍시 소과 5kg"
+   },
+   {
     "id": "d93365335e417",
     "title": "GAP인증 영암 햇대봉 홍시 소과 5kg"
+   },
+   {
+    "id": "de0e1c8ea320d",
+    "title": "통 갈매기살 1kg"
    },
    {
     "id": "d0a91317e49c8",
@@ -314,35 +333,418 @@
    {
     "id": "daf810905ffc4",
     "title": "어그 타스만 웨더 하이브리드 블랙"
-   },
-   {
-    "id": "d5840cf2526e2",
-    "title": "스테온 미끄럼방지 EVA 욕실화, 280mm, 그레이, 2개, 7900원, 무배"
-   },
-   {
-    "id": "db1be849f863d",
-    "title": "신세계푸드 백년교동 짬뽕 짜장 4인분 1.3KG"
-   },
-   {
-    "id": "dace144bdf866",
-    "title": "신세계푸드 백년교동 짬뽕 짜장 4인분 1.3KG"
-   },
-   {
-    "id": "d6c89a3ed78bd",
-    "title": "지누스 연말결산 창고 대방출!!!"
-   },
-   {
-    "id": "ddd091573116a",
-    "title": "맥반석 구운란 30구+30구 대란 총 60구"
    }
   ]
  },
  "totals": {
   "deals": 400,
-  "multiSource": 16,
-  "withImage": 219
+  "multiSource": 13,
+  "withImage": 221
  },
  "deals": [
+  {
+   "id": "d6464b10a47a4",
+   "signature": "6464b10a47a46e406d0e",
+   "sigs": [
+    "6464b10a47a46e406d0e"
+   ],
+   "market": "etc",
+   "marketLabel": "기타",
+   "title": "몽벨 트레킹 선글라스 실버",
+   "titleRaw": "몽벨 트레킹 선글라스 실버",
+   "price": null,
+   "listPrice": null,
+   "shipping": null,
+   "url": "https://eomisae.co.kr/215015243",
+   "source": "eomisae",
+   "sourceLabel": "어미새",
+   "sources": [
+    {
+     "source": "eomisae",
+     "label": "어미새",
+     "url": "https://eomisae.co.kr/215015243",
+     "postedAt": null,
+     "price": null
+    }
+   ],
+   "postedAt": null,
+   "firstSeen": "2026-12-08T18:35:36+09:00",
+   "author": null,
+   "board": "핫딜",
+   "categoryHint": "패션",
+   "body": "",
+   "image": null,
+   "tokens": [
+    "몽벨",
+    "선글라스",
+    "실버",
+    "트레킹"
+   ],
+   "qty": [],
+   "variant": [],
+   "pkey": "txt:bd4c4c3eedd66695",
+   "primary": true,
+   "lastSeen": "2026-12-08T18:35:36+09:00",
+   "obs": [
+    {
+     "t": "2026-12-08T18:35:36+09:00",
+     "p": null
+    }
+   ],
+   "group": {
+    "slug": "fashion",
+    "label": "패션·의류",
+    "emoji": "👕",
+    "score": 0.8
+   },
+   "baseline": {
+    "label": null,
+    "days": 0
+   }
+  },
+  {
+   "id": "d4d256f04a136",
+   "signature": "4d256f04a13693891659",
+   "sigs": [
+    "4d256f04a13693891659"
+   ],
+   "market": "etc",
+   "marketLabel": "기타",
+   "title": "분 뒤 전체 공개로 전환 (미달 조건 : 레벨,30일 이내 결제 인증)",
+   "titleRaw": "분 뒤 전체 공개로 전환 (미달 조건 : 레벨,30일 이내 결제 인증)",
+   "price": null,
+   "listPrice": null,
+   "shipping": null,
+   "url": "https://eomisae.co.kr/215002878",
+   "source": "eomisae",
+   "sourceLabel": "어미새",
+   "sources": [
+    {
+     "source": "eomisae",
+     "label": "어미새",
+     "url": "https://eomisae.co.kr/215002878",
+     "postedAt": null,
+     "price": null
+    }
+   ],
+   "postedAt": null,
+   "firstSeen": "2026-12-08T18:35:36+09:00",
+   "author": null,
+   "board": "핫딜",
+   "categoryHint": "패션",
+   "body": "",
+   "image": null,
+   "tokens": [
+    "30일",
+    "결제",
+    "공개로",
+    "레벨",
+    "미달",
+    "이내",
+    "인증",
+    "전체",
+    "전환",
+    "조건"
+   ],
+   "qty": [],
+   "variant": [],
+   "pkey": "txt:ddc024d8f002af3c",
+   "primary": true,
+   "lastSeen": "2026-12-08T18:35:36+09:00",
+   "obs": [
+    {
+     "t": "2026-12-08T18:35:36+09:00",
+     "p": null
+    }
+   ],
+   "group": {
+    "slug": "fashion",
+    "label": "패션·의류",
+    "emoji": "👕",
+    "score": 0.8
+   },
+   "baseline": {
+    "label": null,
+    "days": 0
+   }
+  },
+  {
+   "id": "d8742b4405c86",
+   "signature": "8742b4405c869a19bbf9",
+   "sigs": [
+    "8742b4405c869a19bbf9"
+   ],
+   "market": "etc",
+   "marketLabel": "기타",
+   "title": "신세계몰 룰루레몬 / 라이선트 투 트레인 쇼...",
+   "titleRaw": "신세계몰 룰루레몬 / 라이선트 투 트레인 쇼...",
+   "price": null,
+   "listPrice": null,
+   "shipping": null,
+   "url": "https://eomisae.co.kr/215051411",
+   "source": "eomisae",
+   "sourceLabel": "어미새",
+   "sources": [
+    {
+     "source": "eomisae",
+     "label": "어미새",
+     "url": "https://eomisae.co.kr/215051411",
+     "postedAt": null,
+     "price": null
+    }
+   ],
+   "postedAt": null,
+   "firstSeen": "2026-12-08T18:35:36+09:00",
+   "author": null,
+   "board": "핫딜",
+   "categoryHint": "패션",
+   "body": "",
+   "image": null,
+   "tokens": [
+    "라이선트",
+    "룰루레몬",
+    "신세계몰",
+    "트레인"
+   ],
+   "qty": [],
+   "variant": [],
+   "pkey": "txt:0dc7329a9bb580af",
+   "primary": true,
+   "lastSeen": "2026-12-08T18:35:36+09:00",
+   "obs": [
+    {
+     "t": "2026-12-08T18:35:36+09:00",
+     "p": null
+    }
+   ],
+   "group": {
+    "slug": "fashion",
+    "label": "패션·의류",
+    "emoji": "👕",
+    "score": 0.8
+   },
+   "baseline": {
+    "label": null,
+    "days": 0
+   }
+  },
+  {
+   "id": "de9ea7e315f57",
+   "signature": "e9ea7e315f57f44fa945",
+   "sigs": [
+    "e9ea7e315f57f44fa945"
+   ],
+   "market": "lotteon",
+   "marketLabel": "롯데온",
+   "title": "고당도 감귤 3kg/5kg/10kg",
+   "titleRaw": "[롯데온] 고당도 감귤 3kg/5kg/10kg (9,090원/무배)",
+   "price": 9090,
+   "listPrice": null,
+   "shipping": 0,
+   "url": "https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=754961",
+   "source": "ppomppu",
+   "sourceLabel": "뽐뿌",
+   "sources": [
+    {
+     "source": "ppomppu",
+     "label": "뽐뿌",
+     "url": "https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=754961",
+     "postedAt": "2026-12-08T18:28:52+09:00",
+     "price": 9090
+    }
+   ],
+   "postedAt": "2026-12-08T18:28:52+09:00",
+   "firstSeen": "2026-12-08T18:35:35+09:00",
+   "author": "Ff456",
+   "board": "핫딜",
+   "categoryHint": null,
+   "body": "겨울에는 역시 귤 까먹는 게 제일 만만한 간식이죠.고당도 감귤이고 산지직송으로 보내주는 제품이네요.첫 구매 쿠폰 적용하면 9,090원까지 나옵니다.",
+   "image": null,
+   "tokens": [
+    "10kg",
+    "3kg",
+    "5kg",
+    "감귤",
+    "고당도"
+   ],
+   "qty": [
+    "10kg",
+    "3kg",
+    "5kg"
+   ],
+   "variant": [],
+   "pkey": "txt:4801c90671f852d0",
+   "primary": true,
+   "lastSeen": "2026-12-08T18:35:35+09:00",
+   "obs": [
+    {
+     "t": "2026-12-08T18:35:35+09:00",
+     "p": 9090
+    }
+   ],
+   "group": {
+    "slug": "fruit",
+    "label": "과일",
+    "emoji": "🍎",
+    "score": 4.0
+   },
+   "baseline": {
+    "label": null,
+    "days": 0,
+    "low": 9090,
+    "current": 9090,
+    "hist": [
+     {
+      "t": "2026-12-08T18:35:35+09:00",
+      "p": 9090
+     }
+    ]
+   }
+  },
+  {
+   "id": "da3d8d112ce18",
+   "signature": "a3d8d112ce18e8c311b7",
+   "sigs": [
+    "a3d8d112ce18e8c311b7"
+   ],
+   "market": "gmarket",
+   "marketLabel": "지마켓",
+   "title": "이클립스 페퍼민트 34g Tin 8개",
+   "titleRaw": "[지마켓] 이클립스 페퍼민트 34g Tin 8개 (11,700원/무료)",
+   "price": 11700,
+   "listPrice": null,
+   "shipping": 0,
+   "url": "https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=754960",
+   "source": "ppomppu",
+   "sourceLabel": "뽐뿌",
+   "sources": [
+    {
+     "source": "ppomppu",
+     "label": "뽐뿌",
+     "url": "https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=754960",
+     "postedAt": "2026-12-08T18:27:31+09:00",
+     "price": 11700
+    }
+   ],
+   "postedAt": "2026-12-08T18:27:31+09:00",
+   "firstSeen": "2026-12-08T18:35:35+09:00",
+   "author": "모리키",
+   "board": "핫딜",
+   "categoryHint": null,
+   "body": "결제할인 받으시면 됩니다",
+   "image": null,
+   "tokens": [
+    "34g",
+    "8개",
+    "tin",
+    "이클립스",
+    "페퍼민트"
+   ],
+   "qty": [
+    "34g",
+    "8개"
+   ],
+   "variant": [],
+   "pkey": "txt:e0429d42d56eb5bb",
+   "primary": true,
+   "lastSeen": "2026-12-08T18:35:35+09:00",
+   "obs": [
+    {
+     "t": "2026-12-08T18:35:35+09:00",
+     "p": 11700
+    }
+   ],
+   "group": {
+    "slug": "beauty",
+    "label": "뷰티·화장품",
+    "emoji": "💄",
+    "score": 3.0
+   },
+   "baseline": {
+    "label": null,
+    "days": 0,
+    "low": 11700,
+    "current": 11700,
+    "hist": [
+     {
+      "t": "2026-12-08T18:35:35+09:00",
+      "p": 11700
+     }
+    ]
+   }
+  },
+  {
+   "id": "df6ebce1412ba",
+   "signature": "f6ebce1412ba89528f8b",
+   "sigs": [
+    "f6ebce1412ba89528f8b"
+   ],
+   "market": "gmarket",
+   "marketLabel": "지마켓",
+   "title": "에코백스 윈봇 미니2 로봇 창문 청소기 MINI2 (카할 )",
+   "titleRaw": "[G마켓] 에코백스 윈봇 미니2 로봇 창문 청소기 MINI2 (카할190,640원 / 무료)",
+   "price": 190640,
+   "listPrice": null,
+   "shipping": 0,
+   "url": "https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=754959",
+   "source": "ppomppu",
+   "sourceLabel": "뽐뿌",
+   "sources": [
+    {
+     "source": "ppomppu",
+     "label": "뽐뿌",
+     "url": "https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=754959",
+     "postedAt": "2026-12-08T18:12:08+09:00",
+     "price": 190640
+    }
+   ],
+   "postedAt": "2026-12-08T18:12:08+09:00",
+   "firstSeen": "2026-12-08T18:35:35+09:00",
+   "author": "구구오",
+   "board": "핫딜",
+   "categoryHint": null,
+   "body": "링크에서 디지털 쿠폰 받아야합니다https://m.gmarket.co.kr/n/showroom/181직접 닦기엔 위험한 바깥쪽 청소할 때 유용하고에코백스건데 동선 멍청하지 않고 스...",
+   "image": null,
+   "tokens": [
+    "mini2",
+    "로봇",
+    "미니2",
+    "에코백스",
+    "윈봇",
+    "창문",
+    "청소기",
+    "카할"
+   ],
+   "qty": [],
+   "variant": [],
+   "pkey": "url:d03a3eb3069792be",
+   "primary": true,
+   "lastSeen": "2026-12-08T18:35:35+09:00",
+   "obs": [
+    {
+     "t": "2026-12-08T18:35:35+09:00",
+     "p": 190640
+    }
+   ],
+   "group": {
+    "slug": "vacuum",
+    "label": "청소기",
+    "emoji": "🧹",
+    "score": 5.0
+   },
+   "baseline": {
+    "label": null,
+    "days": 0,
+    "low": 190640,
+    "current": 190640,
+    "hist": [
+     {
+      "t": "2026-12-08T18:35:35+09:00",
+      "p": 190640
+     }
+    ]
+   }
+  },
   {
    "id": "d2f2ed14f7c35",
    "signature": "2f2ed14f7c35a8e6e072",
@@ -387,7 +789,7 @@
    "variant": [],
    "pkey": "txt:e9c3daa7813d1c73",
    "primary": true,
-   "lastSeen": "2026-12-08T18:05:52+09:00",
+   "lastSeen": "2026-12-08T18:35:36+09:00",
    "obs": [
     {
      "t": "2026-12-08T18:05:52+09:00",
@@ -403,7 +805,8 @@
    "baseline": {
     "label": null,
     "days": 0
-   }
+   },
+   "lastPrice": null
   },
   {
    "id": "d5d4f61c0ce27",
@@ -448,7 +851,7 @@
    "variant": [],
    "pkey": "txt:1ebdec6e302d8f88",
    "primary": true,
-   "lastSeen": "2026-12-08T18:05:52+09:00",
+   "lastSeen": "2026-12-08T18:35:36+09:00",
    "obs": [
     {
      "t": "2026-12-08T18:05:52+09:00",
@@ -460,6 +863,509 @@
     "label": "패션·의류",
     "emoji": "👕",
     "score": 0.8
+   },
+   "baseline": {
+    "label": null,
+    "days": 0
+   },
+   "lastPrice": null
+  },
+  {
+   "id": "d0b443895a34d",
+   "signature": "0b443895a34dde51dc0c",
+   "sigs": [
+    "0b443895a34dde51dc0c"
+   ],
+   "market": "etc",
+   "marketLabel": "기타",
+   "title": "펩시 제로슈거 라임향 500ml 20펫",
+   "titleRaw": "펩시 제로슈거 라임향 500ml 20펫",
+   "price": null,
+   "listPrice": null,
+   "shipping": null,
+   "url": "https://www.algumon.com/n/deal/1086130",
+   "source": "algumon",
+   "sourceLabel": "알구몬",
+   "sources": [
+    {
+     "source": "algumon",
+     "label": "알구몬",
+     "url": "https://www.algumon.com/n/deal/1086130",
+     "postedAt": "2026-12-08T18:05:50",
+     "price": null
+    }
+   ],
+   "postedAt": "2026-12-08T18:05:50",
+   "firstSeen": "2026-12-08T18:35:36+09:00",
+   "author": null,
+   "board": "핫딜 모음",
+   "categoryHint": null,
+   "body": "",
+   "image": null,
+   "tokens": [
+    "20펫",
+    "500ml",
+    "라임향",
+    "제로슈거",
+    "펩시"
+   ],
+   "qty": [
+    "500ml"
+   ],
+   "variant": [],
+   "pkey": "txt:2331be295d4a17b9",
+   "primary": true,
+   "lastSeen": "2026-12-08T18:35:36+09:00",
+   "obs": [
+    {
+     "t": "2026-12-08T18:35:36+09:00",
+     "p": null
+    }
+   ],
+   "group": {
+    "slug": "soda",
+    "label": "탄산·음료",
+    "emoji": "🥤",
+    "score": 4.0
+   },
+   "baseline": {
+    "label": null,
+    "days": 0
+   }
+  },
+  {
+   "id": "d62691d63b675",
+   "signature": "62691d63b675d093036a",
+   "sigs": [
+    "62691d63b675d093036a"
+   ],
+   "market": "etc",
+   "marketLabel": "기타",
+   "title": "미소 고기가득 일주일 고기반찬 7종 2kg",
+   "titleRaw": "미소 고기가득 일주일 고기반찬 7종 2kg",
+   "price": null,
+   "listPrice": null,
+   "shipping": null,
+   "url": "https://www.algumon.com/n/deal/1086129",
+   "source": "algumon",
+   "sourceLabel": "알구몬",
+   "sources": [
+    {
+     "source": "algumon",
+     "label": "알구몬",
+     "url": "https://www.algumon.com/n/deal/1086129",
+     "postedAt": "2026-12-08T18:05:40",
+     "price": null
+    }
+   ],
+   "postedAt": "2026-12-08T18:05:40",
+   "firstSeen": "2026-12-08T18:35:36+09:00",
+   "author": null,
+   "board": "핫딜 모음",
+   "categoryHint": null,
+   "body": "",
+   "image": "https://cdn.algumon.com/image-v2/deal/918065771376700119.jpeg?d=200x200",
+   "tokens": [
+    "2kg",
+    "7종",
+    "고기가득",
+    "고기반찬",
+    "미소",
+    "일주일"
+   ],
+   "qty": [
+    "2kg"
+   ],
+   "variant": [],
+   "pkey": "txt:910f3fd23388d098",
+   "primary": true,
+   "lastSeen": "2026-12-08T18:35:36+09:00",
+   "obs": [
+    {
+     "t": "2026-12-08T18:35:36+09:00",
+     "p": null
+    }
+   ],
+   "group": {
+    "slug": "kimchi",
+    "label": "김치·반찬",
+    "emoji": "🥬",
+    "score": 4.0
+   },
+   "baseline": {
+    "label": null,
+    "days": 0
+   }
+  },
+  {
+   "id": "d9e6363d320d7",
+   "signature": "9e6363d320d70b75933e",
+   "sigs": [
+    "9e6363d320d70b75933e"
+   ],
+   "market": "etc",
+   "marketLabel": "기타",
+   "title": "앞머리 볼륨 스타일링 올인원 5P+헤어롤3종+뿌리집게",
+   "titleRaw": "앞머리 볼륨 스타일링 올인원 5P+헤어롤3종+뿌리집게",
+   "price": null,
+   "listPrice": null,
+   "shipping": null,
+   "url": "https://www.algumon.com/n/deal/1086128",
+   "source": "algumon",
+   "sourceLabel": "알구몬",
+   "sources": [
+    {
+     "source": "algumon",
+     "label": "알구몬",
+     "url": "https://www.algumon.com/n/deal/1086128",
+     "postedAt": "2026-12-08T18:05:39",
+     "price": null
+    }
+   ],
+   "postedAt": "2026-12-08T18:05:39",
+   "firstSeen": "2026-12-08T18:35:36+09:00",
+   "author": null,
+   "board": "핫딜 모음",
+   "categoryHint": null,
+   "body": "",
+   "image": "https://cdn.algumon.com/image-v2/deal/918065770491703157.jpeg?d=200x200",
+   "tokens": [
+    "5p+헤어롤3종+뿌리집게",
+    "볼륨",
+    "스타일링",
+    "앞머리",
+    "올인원"
+   ],
+   "qty": [],
+   "variant": [],
+   "pkey": "txt:8fc63f7f60091148",
+   "primary": true,
+   "lastSeen": "2026-12-08T18:35:36+09:00",
+   "obs": [
+    {
+     "t": "2026-12-08T18:35:36+09:00",
+     "p": null
+    }
+   ],
+   "group": {
+    "slug": "etc",
+    "label": "확인 필요",
+    "emoji": "❓",
+    "score": 0
+   },
+   "baseline": {
+    "label": null,
+    "days": 0
+   }
+  },
+  {
+   "id": "d3ba80a233ea0",
+   "signature": "3ba80a233ea0d1d7efb2",
+   "sigs": [
+    "3ba80a233ea0d1d7efb2"
+   ],
+   "market": "etc",
+   "marketLabel": "기타",
+   "title": "앱코 AF108PRO ABKO x SOAI 콜라보 3모드 기계식 키보드",
+   "titleRaw": "앱코 AF108PRO ABKO x SOAI 콜라보 3모드 기계식 키보드",
+   "price": null,
+   "listPrice": null,
+   "shipping": null,
+   "url": "https://www.algumon.com/n/deal/1086127",
+   "source": "algumon",
+   "sourceLabel": "알구몬",
+   "sources": [
+    {
+     "source": "algumon",
+     "label": "알구몬",
+     "url": "https://www.algumon.com/n/deal/1086127",
+     "postedAt": "2026-12-08T18:05:39",
+     "price": null
+    }
+   ],
+   "postedAt": "2026-12-08T18:05:39",
+   "firstSeen": "2026-12-08T18:35:36+09:00",
+   "author": null,
+   "board": "핫딜 모음",
+   "categoryHint": null,
+   "body": "",
+   "image": "https://cdn.algumon.com/image-v2/deal/918065769678005109.jpeg?d=200x200",
+   "tokens": [
+    "3모드",
+    "abko",
+    "af108pro",
+    "soai",
+    "기계식",
+    "앱코",
+    "콜라보",
+    "키보드"
+   ],
+   "qty": [],
+   "variant": [],
+   "pkey": "txt:d2bc662b4c026143",
+   "primary": true,
+   "lastSeen": "2026-12-08T18:35:36+09:00",
+   "obs": [
+    {
+     "t": "2026-12-08T18:35:36+09:00",
+     "p": null
+    }
+   ],
+   "group": {
+    "slug": "digital",
+    "label": "디지털·모바일",
+    "emoji": "📱",
+    "score": 5.0
+   },
+   "baseline": {
+    "label": null,
+    "days": 0
+   }
+  },
+  {
+   "id": "dff059938f101",
+   "signature": "ff059938f1015a879374",
+   "sigs": [
+    "ff059938f1015a879374"
+   ],
+   "market": "etc",
+   "marketLabel": "기타",
+   "title": "노지 조생감귤 산지직송 중대과 5kg",
+   "titleRaw": "노지 조생감귤 산지직송 중대과 5kg",
+   "price": null,
+   "listPrice": null,
+   "shipping": null,
+   "url": "https://www.algumon.com/n/deal/1086126",
+   "source": "algumon",
+   "sourceLabel": "알구몬",
+   "sources": [
+    {
+     "source": "algumon",
+     "label": "알구몬",
+     "url": "https://www.algumon.com/n/deal/1086126",
+     "postedAt": "2026-12-08T18:05:39",
+     "price": null
+    }
+   ],
+   "postedAt": "2026-12-08T18:05:39",
+   "firstSeen": "2026-12-08T18:35:36+09:00",
+   "author": null,
+   "board": "핫딜 모음",
+   "categoryHint": null,
+   "body": "",
+   "image": "https://cdn.algumon.com/image-v2/deal/918065768813979682.jpeg?d=200x200",
+   "tokens": [
+    "5kg",
+    "노지",
+    "산지직송",
+    "조생감귤",
+    "중대과"
+   ],
+   "qty": [
+    "5kg"
+   ],
+   "variant": [],
+   "pkey": "txt:7447b910a3dc247f",
+   "primary": true,
+   "lastSeen": "2026-12-08T18:35:36+09:00",
+   "obs": [
+    {
+     "t": "2026-12-08T18:35:36+09:00",
+     "p": null
+    }
+   ],
+   "group": {
+    "slug": "fruit",
+    "label": "과일",
+    "emoji": "🍎",
+    "score": 4.0
+   },
+   "baseline": {
+    "label": null,
+    "days": 0
+   }
+  },
+  {
+   "id": "d82ce51cbab72",
+   "signature": "82ce51cbab72bdea1c69",
+   "sigs": [
+    "82ce51cbab72bdea1c69"
+   ],
+   "market": "etc",
+   "marketLabel": "기타",
+   "title": "한돈 국내산 한돈 목살 냉장",
+   "titleRaw": "한돈 국내산 한돈 목살 냉장",
+   "price": null,
+   "listPrice": null,
+   "shipping": null,
+   "url": "https://www.algumon.com/n/deal/1086125",
+   "source": "algumon",
+   "sourceLabel": "알구몬",
+   "sources": [
+    {
+     "source": "algumon",
+     "label": "알구몬",
+     "url": "https://www.algumon.com/n/deal/1086125",
+     "postedAt": "2026-12-08T18:05:39",
+     "price": null
+    }
+   ],
+   "postedAt": "2026-12-08T18:05:39",
+   "firstSeen": "2026-12-08T18:35:36+09:00",
+   "author": null,
+   "board": "핫딜 모음",
+   "categoryHint": null,
+   "body": "",
+   "image": "https://cdn.algumon.com/image-v2/deal/918065767677322664.jpeg?d=200x200",
+   "tokens": [
+    "국내산",
+    "냉장",
+    "목살",
+    "한돈"
+   ],
+   "qty": [],
+   "variant": [],
+   "pkey": "txt:6d1c2b8bd2e25104",
+   "primary": true,
+   "lastSeen": "2026-12-08T18:35:36+09:00",
+   "obs": [
+    {
+     "t": "2026-12-08T18:35:36+09:00",
+     "p": null
+    }
+   ],
+   "group": {
+    "slug": "meat",
+    "label": "정육·계란",
+    "emoji": "🥩",
+    "score": 8.0
+   },
+   "baseline": {
+    "label": null,
+    "days": 0
+   }
+  },
+  {
+   "id": "da305fc1dc2f3",
+   "signature": "a305fc1dc2f361860c08",
+   "sigs": [
+    "a305fc1dc2f361860c08"
+   ],
+   "market": "etc",
+   "marketLabel": "기타",
+   "title": "연두 육수한포 멸치디포리 20p, 80g, 1개",
+   "titleRaw": "연두 육수한포 멸치디포리 20p, 80g, 1개",
+   "price": null,
+   "listPrice": null,
+   "shipping": null,
+   "url": "https://www.algumon.com/n/deal/1086124",
+   "source": "algumon",
+   "sourceLabel": "알구몬",
+   "sources": [
+    {
+     "source": "algumon",
+     "label": "알구몬",
+     "url": "https://www.algumon.com/n/deal/1086124",
+     "postedAt": "2026-12-08T18:05:04",
+     "price": null
+    }
+   ],
+   "postedAt": "2026-12-08T18:05:04",
+   "firstSeen": "2026-12-08T18:35:36+09:00",
+   "author": null,
+   "board": "핫딜 모음",
+   "categoryHint": null,
+   "body": "",
+   "image": "https://cdn.algumon.com/image-v2/deal/918065622449115892.jpeg?d=200x200",
+   "tokens": [
+    "1개",
+    "20p",
+    "80g",
+    "멸치디포리",
+    "연두",
+    "육수한포"
+   ],
+   "qty": [
+    "1개",
+    "80g"
+   ],
+   "variant": [],
+   "pkey": "txt:4ecfd815ce471db3",
+   "primary": true,
+   "lastSeen": "2026-12-08T18:35:36+09:00",
+   "obs": [
+    {
+     "t": "2026-12-08T18:35:36+09:00",
+     "p": null
+    }
+   ],
+   "group": {
+    "slug": "seafood",
+    "label": "수산·건어물",
+    "emoji": "🐟",
+    "score": 4.0
+   },
+   "baseline": {
+    "label": null,
+    "days": 0
+   }
+  },
+  {
+   "id": "ddfdee3c2b5ac",
+   "signature": "dfdee3c2b5ac21aa6b05",
+   "sigs": [
+    "dfdee3c2b5ac21aa6b05"
+   ],
+   "market": "etc",
+   "marketLabel": "기타",
+   "title": "씽크웨이 토체프 101 108키 에그 저소음리니어",
+   "titleRaw": "씽크웨이 토체프 101 108키 에그 저소음리니어",
+   "price": null,
+   "listPrice": null,
+   "shipping": null,
+   "url": "https://www.algumon.com/n/deal/1086123",
+   "source": "algumon",
+   "sourceLabel": "알구몬",
+   "sources": [
+    {
+     "source": "algumon",
+     "label": "알구몬",
+     "url": "https://www.algumon.com/n/deal/1086123",
+     "postedAt": "2026-12-08T18:05:02",
+     "price": null
+    }
+   ],
+   "postedAt": "2026-12-08T18:05:02",
+   "firstSeen": "2026-12-08T18:35:36+09:00",
+   "author": null,
+   "board": "핫딜 모음",
+   "categoryHint": null,
+   "body": "",
+   "image": "https://cdn.algumon.com/image-v2/deal/918065615662731900.jpeg?d=200x200",
+   "tokens": [
+    "101",
+    "108키",
+    "씽크웨이",
+    "에그",
+    "저소음리니어",
+    "토체프"
+   ],
+   "qty": [],
+   "variant": [],
+   "pkey": "txt:06f325706f7f81b4",
+   "primary": true,
+   "lastSeen": "2026-12-08T18:35:36+09:00",
+   "obs": [
+    {
+     "t": "2026-12-08T18:35:36+09:00",
+     "p": null
+    }
+   ],
+   "group": {
+    "slug": "etc",
+    "label": "확인 필요",
+    "emoji": "❓",
+    "score": 0
    },
    "baseline": {
     "label": null,
@@ -511,7 +1417,7 @@
    "variant": [],
    "pkey": "txt:f25cbc0798891591",
    "primary": true,
-   "lastSeen": "2026-12-08T18:05:51+09:00",
+   "lastSeen": "2026-12-08T18:35:35+09:00",
    "obs": [
     {
      "t": "2026-12-08T18:05:51+09:00",
@@ -535,7 +1441,8 @@
       "p": 15400
      }
     ]
-   }
+   },
+   "lastPrice": 15400
   },
   {
    "id": "dd3069d5593a1",
@@ -582,7 +1489,7 @@
    "variant": [],
    "pkey": "txt:7447b910a3dc247f",
    "primary": true,
-   "lastSeen": "2026-12-08T18:05:51+09:00",
+   "lastSeen": "2026-12-08T18:35:35+09:00",
    "obs": [
     {
      "t": "2026-12-08T18:05:51+09:00",
@@ -606,7 +1513,8 @@
       "p": 6930
      }
     ]
-   }
+   },
+   "lastPrice": 6930
   },
   {
    "id": "df5323849296a",
@@ -654,7 +1562,7 @@
    "variant": [],
    "pkey": "txt:d2bc662b4c026143",
    "primary": true,
-   "lastSeen": "2026-12-08T18:05:51+09:00",
+   "lastSeen": "2026-12-08T18:35:35+09:00",
    "obs": [
     {
      "t": "2026-12-08T18:05:51+09:00",
@@ -678,6 +1586,130 @@
       "p": 61900
      }
     ]
+   },
+   "lastPrice": 61900
+  },
+  {
+   "id": "dfc6597bf71db",
+   "signature": "fc6597bf71db5c020a69",
+   "sigs": [
+    "fc6597bf71db5c020a69"
+   ],
+   "market": "etc",
+   "marketLabel": "기타",
+   "title": "누들핏 김치사발면맛 37.5g",
+   "titleRaw": "누들핏 김치사발면맛 37.5g",
+   "price": null,
+   "listPrice": null,
+   "shipping": null,
+   "url": "https://www.algumon.com/n/deal/1086122",
+   "source": "algumon",
+   "sourceLabel": "알구몬",
+   "sources": [
+    {
+     "source": "algumon",
+     "label": "알구몬",
+     "url": "https://www.algumon.com/n/deal/1086122",
+     "postedAt": "2026-12-08T18:02:04",
+     "price": null
+    }
+   ],
+   "postedAt": "2026-12-08T18:02:04",
+   "firstSeen": "2026-12-08T18:35:36+09:00",
+   "author": null,
+   "board": "핫딜 모음",
+   "categoryHint": null,
+   "body": "",
+   "image": "https://cdn.algumon.com/image-v2/deal/918064867419869877.jpeg?d=200x200",
+   "tokens": [
+    "37",
+    "5g",
+    "김치사발면맛",
+    "누들핏"
+   ],
+   "qty": [
+    "5g"
+   ],
+   "variant": [],
+   "pkey": "txt:5141bbb4b2c53459",
+   "primary": true,
+   "lastSeen": "2026-12-08T18:35:36+09:00",
+   "obs": [
+    {
+     "t": "2026-12-08T18:35:36+09:00",
+     "p": null
+    }
+   ],
+   "group": {
+    "slug": "kimchi",
+    "label": "김치·반찬",
+    "emoji": "🥬",
+    "score": 4.0
+   },
+   "baseline": {
+    "label": null,
+    "days": 0
+   }
+  },
+  {
+   "id": "dc9173893af36",
+   "signature": "c9173893af36ad90a259",
+   "sigs": [
+    "c9173893af36ad90a259"
+   ],
+   "market": "etc",
+   "marketLabel": "기타",
+   "title": "독거미 AULA F87Pro V2 저소음솜사탕",
+   "titleRaw": "독거미 AULA F87Pro V2 저소음솜사탕",
+   "price": null,
+   "listPrice": null,
+   "shipping": null,
+   "url": "https://www.algumon.com/n/deal/1086121",
+   "source": "algumon",
+   "sourceLabel": "알구몬",
+   "sources": [
+    {
+     "source": "algumon",
+     "label": "알구몬",
+     "url": "https://www.algumon.com/n/deal/1086121",
+     "postedAt": "2026-12-08T18:02:02",
+     "price": null
+    }
+   ],
+   "postedAt": "2026-12-08T18:02:02",
+   "firstSeen": "2026-12-08T18:35:36+09:00",
+   "author": null,
+   "board": "핫딜 모음",
+   "categoryHint": null,
+   "body": "",
+   "image": "https://cdn.algumon.com/image-v2/deal/918064860528631552.jpeg?d=200x200",
+   "tokens": [
+    "aula",
+    "f87pro",
+    "v2",
+    "독거미",
+    "저소음솜사탕"
+   ],
+   "qty": [],
+   "variant": [],
+   "pkey": "txt:03a68e3f1743be13",
+   "primary": true,
+   "lastSeen": "2026-12-08T18:35:36+09:00",
+   "obs": [
+    {
+     "t": "2026-12-08T18:35:36+09:00",
+     "p": null
+    }
+   ],
+   "group": {
+    "slug": "dessert",
+    "label": "초콜릿·디저트",
+    "emoji": "🍫",
+    "score": 4.0
+   },
+   "baseline": {
+    "label": null,
+    "days": 0
    }
   },
   {
@@ -723,7 +1755,7 @@
    "variant": [],
    "pkey": "txt:8fc63f7f60091148",
    "primary": true,
-   "lastSeen": "2026-12-08T18:05:51+09:00",
+   "lastSeen": "2026-12-08T18:35:35+09:00",
    "obs": [
     {
      "t": "2026-12-08T18:05:51+09:00",
@@ -747,7 +1779,8 @@
       "p": 3800
      }
     ]
-   }
+   },
+   "lastPrice": 3800
   },
   {
    "id": "db7ebe9e21eb5",
@@ -795,7 +1828,7 @@
    "variant": [],
    "pkey": "txt:910f3fd23388d098",
    "primary": true,
-   "lastSeen": "2026-12-08T18:05:51+09:00",
+   "lastSeen": "2026-12-08T18:35:35+09:00",
    "obs": [
     {
      "t": "2026-12-08T18:05:51+09:00",
@@ -819,6 +1852,265 @@
       "p": 33210
      }
     ]
+   },
+   "lastPrice": 33210
+  },
+  {
+   "id": "d9f78e6c11595",
+   "signature": "9f78e6c11595a867c4da",
+   "sigs": [
+    "5c852223c2fb649b62c4",
+    "9f78e6c11595a867c4da"
+   ],
+   "market": "etc",
+   "marketLabel": "기타",
+   "title": "디스이즈네버댓 겨울 할인",
+   "titleRaw": "디스이즈네버댓 겨울 할인",
+   "price": null,
+   "listPrice": null,
+   "shipping": null,
+   "url": "https://www.algumon.com/n/deal/1086120",
+   "source": "algumon",
+   "sourceLabel": "알구몬",
+   "sources": [
+    {
+     "source": "algumon",
+     "label": "알구몬",
+     "url": "https://www.algumon.com/n/deal/1086120",
+     "postedAt": "2026-12-08T18:01:08",
+     "price": null
+    },
+    {
+     "source": "eomisae",
+     "label": "어미새",
+     "url": "https://eomisae.co.kr/215053568",
+     "postedAt": null,
+     "price": null
+    }
+   ],
+   "postedAt": "2026-12-08T18:01:08",
+   "firstSeen": "2026-12-08T18:35:36+09:00",
+   "author": null,
+   "board": "핫딜 모음",
+   "categoryHint": null,
+   "body": "",
+   "image": "https://cdn.algumon.com/image-v2/deal/918064630920277867.jpeg?d=200x200",
+   "tokens": [
+    "겨울",
+    "디스이즈네버댓"
+   ],
+   "qty": [],
+   "variant": [],
+   "pkey": "txt:29cc7d5b7a1a960c",
+   "primary": true,
+   "lastSeen": "2026-12-08T18:35:36+09:00",
+   "obs": [
+    {
+     "t": "2026-12-08T18:35:36+09:00",
+     "p": null
+    }
+   ],
+   "group": {
+    "slug": "etc",
+    "label": "확인 필요",
+    "emoji": "❓",
+    "score": 0
+   },
+   "baseline": {
+    "label": null,
+    "days": 0
+   }
+  },
+  {
+   "id": "d949a5a425373",
+   "signature": "949a5a425373ed8997b8",
+   "sigs": [
+    "949a5a425373ed8997b8"
+   ],
+   "market": "etc",
+   "marketLabel": "기타",
+   "title": "청정원 순창 저당 초고추장 290g(튜브) X 5개",
+   "titleRaw": "청정원 순창 저당 초고추장 290g(튜브) X 5개",
+   "price": null,
+   "listPrice": null,
+   "shipping": null,
+   "url": "https://www.algumon.com/n/deal/1086119",
+   "source": "algumon",
+   "sourceLabel": "알구몬",
+   "sources": [
+    {
+     "source": "algumon",
+     "label": "알구몬",
+     "url": "https://www.algumon.com/n/deal/1086119",
+     "postedAt": "2026-12-08T18:00:41",
+     "price": null
+    }
+   ],
+   "postedAt": "2026-12-08T18:00:41",
+   "firstSeen": "2026-12-08T18:35:36+09:00",
+   "author": null,
+   "board": "핫딜 모음",
+   "categoryHint": null,
+   "body": "",
+   "image": "https://cdn.algumon.com/image-v2/deal/918064519913826387.jpeg?d=200x200",
+   "tokens": [
+    "290g",
+    "5개",
+    "순창",
+    "저당",
+    "청정원",
+    "초고추장",
+    "튜브"
+   ],
+   "qty": [
+    "290g",
+    "5개"
+   ],
+   "variant": [],
+   "pkey": "txt:ff2bfa18e998807a",
+   "primary": true,
+   "lastSeen": "2026-12-08T18:35:36+09:00",
+   "obs": [
+    {
+     "t": "2026-12-08T18:35:36+09:00",
+     "p": null
+    }
+   ],
+   "group": {
+    "slug": "sauce",
+    "label": "조미료·소스",
+    "emoji": "🧂",
+    "score": 5.0
+   },
+   "baseline": {
+    "label": null,
+    "days": 0
+   }
+  },
+  {
+   "id": "d492893fa5715",
+   "signature": "492893fa5715c414df18",
+   "sigs": [
+    "492893fa5715c414df18"
+   ],
+   "market": "etc",
+   "marketLabel": "기타",
+   "title": "맥심 카누 다크 / 마일드 미니 240T",
+   "titleRaw": "맥심 카누 다크 / 마일드 미니 240T",
+   "price": null,
+   "listPrice": null,
+   "shipping": null,
+   "url": "https://www.algumon.com/n/deal/1086118",
+   "source": "algumon",
+   "sourceLabel": "알구몬",
+   "sources": [
+    {
+     "source": "algumon",
+     "label": "알구몬",
+     "url": "https://www.algumon.com/n/deal/1086118",
+     "postedAt": "2026-12-08T18:00:41",
+     "price": null
+    }
+   ],
+   "postedAt": "2026-12-08T18:00:41",
+   "firstSeen": "2026-12-08T18:35:36+09:00",
+   "author": null,
+   "board": "핫딜 모음",
+   "categoryHint": null,
+   "body": "",
+   "image": "https://cdn.algumon.com/image-v2/deal/918064519079160880.jpeg?d=200x200",
+   "tokens": [
+    "240t",
+    "다크",
+    "마일드",
+    "맥심",
+    "미니",
+    "카누"
+   ],
+   "qty": [],
+   "variant": [],
+   "pkey": "txt:0e911a35fc1a6624",
+   "primary": true,
+   "lastSeen": "2026-12-08T18:35:36+09:00",
+   "obs": [
+    {
+     "t": "2026-12-08T18:35:36+09:00",
+     "p": null
+    }
+   ],
+   "group": {
+    "slug": "coffee",
+    "label": "커피·차",
+    "emoji": "☕",
+    "score": 8.0
+   },
+   "baseline": {
+    "label": null,
+    "days": 0
+   }
+  },
+  {
+   "id": "dd6b2fb6d2e9b",
+   "signature": "d6b2fb6d2e9ba299e6b8",
+   "sigs": [
+    "d6b2fb6d2e9ba299e6b8"
+   ],
+   "market": "etc",
+   "marketLabel": "기타",
+   "title": "영암 GAP인증 햇대봉 홍시 소과 5kg",
+   "titleRaw": "영암 GAP인증 햇대봉 홍시 소과 5kg",
+   "price": null,
+   "listPrice": null,
+   "shipping": null,
+   "url": "https://www.algumon.com/n/deal/1086117",
+   "source": "algumon",
+   "sourceLabel": "알구몬",
+   "sources": [
+    {
+     "source": "algumon",
+     "label": "알구몬",
+     "url": "https://www.algumon.com/n/deal/1086117",
+     "postedAt": "2026-12-08T18:00:41",
+     "price": null
+    }
+   ],
+   "postedAt": "2026-12-08T18:00:41",
+   "firstSeen": "2026-12-08T18:35:36+09:00",
+   "author": null,
+   "board": "핫딜 모음",
+   "categoryHint": null,
+   "body": "",
+   "image": "https://cdn.algumon.com/image-v2/deal/918064509524535690.jpeg?d=200x200",
+   "tokens": [
+    "5kg",
+    "gap인증",
+    "소과",
+    "영암",
+    "햇대봉",
+    "홍시"
+   ],
+   "qty": [
+    "5kg"
+   ],
+   "variant": [],
+   "pkey": "txt:0901dd3af1c6a062",
+   "primary": true,
+   "lastSeen": "2026-12-08T18:35:36+09:00",
+   "obs": [
+    {
+     "t": "2026-12-08T18:35:36+09:00",
+     "p": null
+    }
+   ],
+   "group": {
+    "slug": "etc",
+    "label": "확인 필요",
+    "emoji": "❓",
+    "score": 0
+   },
+   "baseline": {
+    "label": null,
+    "days": 0
    }
   },
   {
@@ -865,7 +2157,7 @@
    "variant": [],
    "pkey": "txt:bf2156f2216e9ffa",
    "primary": true,
-   "lastSeen": "2026-12-08T18:05:51+09:00",
+   "lastSeen": "2026-12-08T18:35:35+09:00",
    "obs": [
     {
      "t": "2026-12-08T18:05:51+09:00",
@@ -889,7 +2181,8 @@
       "p": 317965
      }
     ]
-   }
+   },
+   "lastPrice": 317965
   },
   {
    "id": "d93365335e417",
@@ -937,7 +2230,7 @@
    "variant": [],
    "pkey": "txt:0901dd3af1c6a062",
    "primary": true,
-   "lastSeen": "2026-12-08T18:05:51+09:00",
+   "lastSeen": "2026-12-08T18:35:35+09:00",
    "obs": [
     {
      "t": "2026-12-08T18:05:51+09:00",
@@ -961,7 +2254,8 @@
       "p": 6930
      }
     ]
-   }
+   },
+   "lastPrice": 6930
   },
   {
    "id": "d045ebc3a7cb0",
@@ -1007,7 +2301,7 @@
    "variant": [],
    "pkey": "txt:0e911a35fc1a6624",
    "primary": true,
-   "lastSeen": "2026-12-08T18:05:51+09:00",
+   "lastSeen": "2026-12-08T18:35:35+09:00",
    "obs": [
     {
      "t": "2026-12-08T18:05:51+09:00",
@@ -1031,7 +2325,8 @@
       "p": 35920
      }
     ]
-   }
+   },
+   "lastPrice": 35920
   },
   {
    "id": "d211dad14fe95",
@@ -1081,7 +2376,7 @@
    "variant": [],
    "pkey": "txt:ff2bfa18e998807a",
    "primary": true,
-   "lastSeen": "2026-12-08T18:05:51+09:00",
+   "lastSeen": "2026-12-08T18:35:35+09:00",
    "obs": [
     {
      "t": "2026-12-08T18:05:51+09:00",
@@ -1105,6 +2400,201 @@
       "p": 9900
      }
     ]
+   },
+   "lastPrice": 9900
+  },
+  {
+   "id": "d5868a3323a77",
+   "signature": "5868a3323a771c9eedb3",
+   "sigs": [
+    "5868a3323a771c9eedb3"
+   ],
+   "market": "etc",
+   "marketLabel": "기타",
+   "title": "씽크웨이 토체프 101 108키 유무선 키보드 코튼캔디 포치드 에그 저소음리니어",
+   "titleRaw": "씽크웨이 토체프 101 108키 유무선 키보드 코튼캔디 포치드 에그 저소음리니어",
+   "price": null,
+   "listPrice": null,
+   "shipping": null,
+   "url": "https://www.algumon.com/n/deal/1086115",
+   "source": "algumon",
+   "sourceLabel": "알구몬",
+   "sources": [
+    {
+     "source": "algumon",
+     "label": "알구몬",
+     "url": "https://www.algumon.com/n/deal/1086115",
+     "postedAt": "2026-12-08T17:55:39",
+     "price": null
+    }
+   ],
+   "postedAt": "2026-12-08T17:55:39",
+   "firstSeen": "2026-12-08T18:35:36+09:00",
+   "author": null,
+   "board": "핫딜 모음",
+   "categoryHint": null,
+   "body": "",
+   "image": "https://cdn.algumon.com/image-v2/deal/918063253234017894.jpeg?d=200x200",
+   "tokens": [
+    "101",
+    "108키",
+    "씽크웨이",
+    "에그",
+    "유무선",
+    "저소음리니어",
+    "코튼캔디",
+    "키보드",
+    "토체프",
+    "포치드"
+   ],
+   "qty": [],
+   "variant": [],
+   "pkey": "txt:dfbc3ebd9b81da5a",
+   "primary": true,
+   "lastSeen": "2026-12-08T18:35:36+09:00",
+   "obs": [
+    {
+     "t": "2026-12-08T18:35:36+09:00",
+     "p": null
+    }
+   ],
+   "group": {
+    "slug": "digital",
+    "label": "디지털·모바일",
+    "emoji": "📱",
+    "score": 5.0
+   },
+   "baseline": {
+    "label": null,
+    "days": 0
+   }
+  },
+  {
+   "id": "d284c337a3410",
+   "signature": "284c337a341036415056",
+   "sigs": [
+    "284c337a341036415056"
+   ],
+   "market": "etc",
+   "marketLabel": "기타",
+   "title": "국내산 꿀호박 밤고구마 크기랜덤 3kg",
+   "titleRaw": "국내산 꿀호박 밤고구마 크기랜덤 3kg",
+   "price": null,
+   "listPrice": null,
+   "shipping": null,
+   "url": "https://www.algumon.com/n/deal/1086114",
+   "source": "algumon",
+   "sourceLabel": "알구몬",
+   "sources": [
+    {
+     "source": "algumon",
+     "label": "알구몬",
+     "url": "https://www.algumon.com/n/deal/1086114",
+     "postedAt": "2026-12-08T17:55:39",
+     "price": null
+    }
+   ],
+   "postedAt": "2026-12-08T17:55:39",
+   "firstSeen": "2026-12-08T18:35:36+09:00",
+   "author": null,
+   "board": "핫딜 모음",
+   "categoryHint": null,
+   "body": "",
+   "image": "https://cdn.algumon.com/image-v2/deal/918063251107505228.jpeg?d=200x200",
+   "tokens": [
+    "3kg",
+    "국내산",
+    "꿀호박",
+    "밤고구마",
+    "크기랜덤"
+   ],
+   "qty": [
+    "3kg"
+   ],
+   "variant": [],
+   "pkey": "txt:2521dd91f59e9e0c",
+   "primary": true,
+   "lastSeen": "2026-12-08T18:35:36+09:00",
+   "obs": [
+    {
+     "t": "2026-12-08T18:35:36+09:00",
+     "p": null
+    }
+   ],
+   "group": {
+    "slug": "vegetable",
+    "label": "채소·버섯",
+    "emoji": "🥕",
+    "score": 5.0
+   },
+   "baseline": {
+    "label": null,
+    "days": 0
+   }
+  },
+  {
+   "id": "d86053dc4f757",
+   "signature": "86053dc4f75711ee185c",
+   "sigs": [
+    "86053dc4f75711ee185c"
+   ],
+   "market": "etc",
+   "marketLabel": "기타",
+   "title": "빈츠,칙촉 빈츠 204g 2곽+칙촉 168g 4곽",
+   "titleRaw": "빈츠,칙촉 빈츠 204g 2곽+칙촉 168g 4곽",
+   "price": null,
+   "listPrice": null,
+   "shipping": null,
+   "url": "https://www.algumon.com/n/deal/1086113",
+   "source": "algumon",
+   "sourceLabel": "알구몬",
+   "sources": [
+    {
+     "source": "algumon",
+     "label": "알구몬",
+     "url": "https://www.algumon.com/n/deal/1086113",
+     "postedAt": "2026-12-08T17:55:39",
+     "price": null
+    }
+   ],
+   "postedAt": "2026-12-08T17:55:39",
+   "firstSeen": "2026-12-08T18:35:36+09:00",
+   "author": null,
+   "board": "핫딜 모음",
+   "categoryHint": null,
+   "body": "",
+   "image": "https://cdn.algumon.com/image-v2/deal/918063252474849603.jpeg?d=200x200",
+   "tokens": [
+    "168g",
+    "204g",
+    "2곽+칙촉",
+    "4곽",
+    "빈츠",
+    "칙촉"
+   ],
+   "qty": [
+    "168g",
+    "204g"
+   ],
+   "variant": [],
+   "pkey": "txt:e18a98ffeb8257c1",
+   "primary": true,
+   "lastSeen": "2026-12-08T18:35:36+09:00",
+   "obs": [
+    {
+     "t": "2026-12-08T18:35:36+09:00",
+     "p": null
+    }
+   ],
+   "group": {
+    "slug": "snack",
+    "label": "과자·스낵",
+    "emoji": "🍪",
+    "score": 4
+   },
+   "baseline": {
+    "label": null,
+    "days": 0
    }
   },
   {
@@ -1152,7 +2642,7 @@
    "variant": [],
    "pkey": "txt:2521dd91f59e9e0c",
    "primary": true,
-   "lastSeen": "2026-12-08T18:05:51+09:00",
+   "lastSeen": "2026-12-08T18:35:35+09:00",
    "obs": [
     {
      "t": "2026-12-08T18:05:51+09:00",
@@ -1176,6 +2666,69 @@
       "p": 6930
      }
     ]
+   },
+   "lastPrice": 6930
+  },
+  {
+   "id": "de0e1c8ea320d",
+   "signature": "e0e1c8ea320de8854e85",
+   "sigs": [
+    "e0e1c8ea320de8854e85"
+   ],
+   "market": "etc",
+   "marketLabel": "기타",
+   "title": "통 갈매기살 1kg",
+   "titleRaw": "통 갈매기살 1kg(500gx2팩)",
+   "price": null,
+   "listPrice": null,
+   "shipping": null,
+   "url": "https://www.algumon.com/n/deal/1086112",
+   "source": "algumon",
+   "sourceLabel": "알구몬",
+   "sources": [
+    {
+     "source": "algumon",
+     "label": "알구몬",
+     "url": "https://www.algumon.com/n/deal/1086112",
+     "postedAt": "2026-12-08T17:53:04",
+     "price": null
+    }
+   ],
+   "postedAt": "2026-12-08T17:53:04",
+   "firstSeen": "2026-12-08T18:35:36+09:00",
+   "author": null,
+   "board": "핫딜 모음",
+   "categoryHint": null,
+   "body": "",
+   "image": "https://cdn.algumon.com/image-v2/deal/918062602143389237.jpeg?d=200x200",
+   "tokens": [
+    "1kg",
+    "갈매기살"
+   ],
+   "qty": [
+    "1kg",
+    "2팩",
+    "500g"
+   ],
+   "variant": [],
+   "pkey": "txt:9e6b6794d70e22c0",
+   "primary": true,
+   "lastSeen": "2026-12-08T18:35:36+09:00",
+   "obs": [
+    {
+     "t": "2026-12-08T18:35:36+09:00",
+     "p": null
+    }
+   ],
+   "group": {
+    "slug": "etc",
+    "label": "확인 필요",
+    "emoji": "❓",
+    "score": 0
+   },
+   "baseline": {
+    "label": null,
+    "days": 0
    }
   },
   {
@@ -1224,7 +2777,7 @@
    "variant": [],
    "pkey": "txt:f4cd7a974a963a7d",
    "primary": true,
-   "lastSeen": "2026-12-08T18:05:51+09:00",
+   "lastSeen": "2026-12-08T18:35:35+09:00",
    "obs": [
     {
      "t": "2026-12-08T18:05:51+09:00",
@@ -1246,6 +2799,83 @@
      {
       "t": "2026-12-08T18:05:51+09:00",
       "p": 15340
+     }
+    ]
+   },
+   "lastPrice": 15340
+  },
+  {
+   "id": "d86f2e9fcc990",
+   "signature": "86f2e9fcc99036fb9c88",
+   "sigs": [
+    "71d4b138f35999efa8d6",
+    "86f2e9fcc99036fb9c88"
+   ],
+   "market": "etc",
+   "marketLabel": "기타",
+   "title": "미나브 캐시미어 울 블랜드 맥코트",
+   "titleRaw": "미나브 캐시미어 울 블랜드 맥코트 169,000원",
+   "price": 169000,
+   "listPrice": null,
+   "shipping": null,
+   "url": "https://eomisae.co.kr/215052908",
+   "source": "eomisae",
+   "sourceLabel": "어미새",
+   "sources": [
+    {
+     "source": "eomisae",
+     "label": "어미새",
+     "url": "https://eomisae.co.kr/215052908",
+     "postedAt": null,
+     "price": 169000
+    },
+    {
+     "source": "algumon",
+     "label": "알구몬",
+     "url": "https://www.algumon.com/n/deal/1086111",
+     "postedAt": "2026-12-08T17:51:06",
+     "price": null
+    }
+   ],
+   "postedAt": "2026-12-08T17:51:06",
+   "firstSeen": "2026-12-08T18:35:36+09:00",
+   "author": null,
+   "board": "핫딜",
+   "categoryHint": "패션",
+   "body": "",
+   "image": "https://cdn.algumon.com/image-v2/deal/918062105747941748.jpeg?d=200x200",
+   "tokens": [
+    "맥코트",
+    "미나브",
+    "블랜드",
+    "캐시미어"
+   ],
+   "qty": [],
+   "variant": [],
+   "pkey": "txt:878f6f71f174969e",
+   "primary": true,
+   "lastSeen": "2026-12-08T18:35:36+09:00",
+   "obs": [
+    {
+     "t": "2026-12-08T18:35:36+09:00",
+     "p": 169000
+    }
+   ],
+   "group": {
+    "slug": "fashion",
+    "label": "패션·의류",
+    "emoji": "👕",
+    "score": 4.8
+   },
+   "baseline": {
+    "label": null,
+    "days": 0,
+    "low": 169000,
+    "current": 169000,
+    "hist": [
+     {
+      "t": "2026-12-08T18:35:36+09:00",
+      "p": 169000
      }
     ]
    }
@@ -1298,7 +2928,7 @@
    "variant": [],
    "pkey": "url:6e7eba819ec82494",
    "primary": true,
-   "lastSeen": "2026-12-08T18:05:51+09:00",
+   "lastSeen": "2026-12-08T18:35:35+09:00",
    "obs": [
     {
      "t": "2026-12-08T18:05:51+09:00",
@@ -1322,6 +2952,66 @@
       "p": 48900
      }
     ]
+   },
+   "lastPrice": 48900
+  },
+  {
+   "id": "d53e2419e3d30",
+   "signature": "53e2419e3d30f6ec3eab",
+   "sigs": [
+    "53e2419e3d30f6ec3eab"
+   ],
+   "market": "etc",
+   "marketLabel": "기타",
+   "title": "9800X3D RTX5080 완본체",
+   "titleRaw": "9800X3D RTX5080 완본체",
+   "price": null,
+   "listPrice": null,
+   "shipping": null,
+   "url": "https://www.algumon.com/n/deal/1086109",
+   "source": "algumon",
+   "sourceLabel": "알구몬",
+   "sources": [
+    {
+     "source": "algumon",
+     "label": "알구몬",
+     "url": "https://www.algumon.com/n/deal/1086109",
+     "postedAt": "2026-12-08T17:45:49",
+     "price": null
+    }
+   ],
+   "postedAt": "2026-12-08T17:45:49",
+   "firstSeen": "2026-12-08T18:35:36+09:00",
+   "author": null,
+   "board": "핫딜 모음",
+   "categoryHint": null,
+   "body": "",
+   "image": null,
+   "tokens": [
+    "9800x3d",
+    "rtx5080",
+    "완본체"
+   ],
+   "qty": [],
+   "variant": [],
+   "pkey": "txt:e1c0c0f8a9d77d42",
+   "primary": true,
+   "lastSeen": "2026-12-08T18:35:36+09:00",
+   "obs": [
+    {
+     "t": "2026-12-08T18:35:36+09:00",
+     "p": null
+    }
+   ],
+   "group": {
+    "slug": "digital",
+    "label": "디지털·모바일",
+    "emoji": "📱",
+    "score": 5.0
+   },
+   "baseline": {
+    "label": null,
+    "days": 0
    }
   },
   {
@@ -1369,7 +3059,7 @@
    "variant": [],
    "pkey": "txt:dd42db5888cd8b31",
    "primary": true,
-   "lastSeen": "2026-12-08T18:05:51+09:00",
+   "lastSeen": "2026-12-08T18:35:35+09:00",
    "obs": [
     {
      "t": "2026-12-08T18:05:51+09:00",
@@ -1393,7 +3083,8 @@
       "p": 38900
      }
     ]
-   }
+   },
+   "lastPrice": 38900
   },
   {
    "id": "dad4f62518afd",
@@ -1718,7 +3409,7 @@
    "variant": [],
    "pkey": "txt:a226d978bb3058e2",
    "primary": true,
-   "lastSeen": "2026-12-08T18:05:52+09:00",
+   "lastSeen": "2026-12-08T18:35:36+09:00",
    "obs": [
     {
      "t": "2026-12-08T17:35:02+09:00",
@@ -1786,7 +3477,7 @@
    "variant": [],
    "pkey": "txt:17683ae39904e128",
    "primary": true,
-   "lastSeen": "2026-12-08T18:05:52+09:00",
+   "lastSeen": "2026-12-08T18:35:36+09:00",
    "obs": [
     {
      "t": "2026-12-08T17:35:02+09:00",
@@ -3021,13 +4712,6 @@
    "sourceLabel": "알구몬",
    "sources": [
     {
-     "source": "algumon",
-     "label": "알구몬",
-     "url": "https://www.algumon.com/n/deal/1086089",
-     "postedAt": "2026-12-08T17:16:05",
-     "price": null
-    },
-    {
      "source": "eomisae",
      "label": "어미새",
      "url": "https://eomisae.co.kr/215048380",
@@ -3054,13 +4738,14 @@
    "variant": [],
    "pkey": "txt:9591f83b94144c0b",
    "primary": true,
-   "lastSeen": "2026-12-08T18:05:52+09:00",
+   "lastSeen": "2026-12-08T18:35:36+09:00",
    "obs": [
     {
      "t": "2026-12-08T18:05:52+09:00",
      "p": null
     }
    ],
+   "lastPrice": null,
    "group": {
     "slug": "shampoo",
     "label": "샴푸·바디",
@@ -3319,7 +5004,7 @@
    "variant": [],
    "pkey": "txt:436374b941e463b2",
    "primary": true,
-   "lastSeen": "2026-12-08T18:05:51+09:00",
+   "lastSeen": "2026-12-08T18:35:35+09:00",
    "obs": [
     {
      "t": "2026-12-08T17:34:59+09:00",
@@ -3436,13 +5121,6 @@
    "sourceLabel": "알구몬",
    "sources": [
     {
-     "source": "algumon",
-     "label": "알구몬",
-     "url": "https://www.algumon.com/n/deal/1086086",
-     "postedAt": "2026-12-08T17:11:08",
-     "price": null
-    },
-    {
      "source": "eomisae",
      "label": "어미새",
      "url": "https://eomisae.co.kr/215047720",
@@ -3469,13 +5147,14 @@
    "variant": [],
    "pkey": "txt:06dd0c548d035111",
    "primary": true,
-   "lastSeen": "2026-12-08T18:05:52+09:00",
+   "lastSeen": "2026-12-08T18:35:36+09:00",
    "obs": [
     {
      "t": "2026-12-08T18:05:52+09:00",
      "p": null
     }
    ],
+   "lastPrice": null,
    "group": {
     "slug": "etc",
     "label": "확인 필요",
@@ -5262,7 +6941,7 @@
    "variant": [],
    "pkey": "txt:1839d05647d8b348",
    "primary": true,
-   "lastSeen": "2026-12-08T18:05:52+09:00",
+   "lastSeen": "2026-12-08T18:35:36+09:00",
    "obs": [
     {
      "t": "2026-12-08T17:04:39+09:00",
@@ -5335,7 +7014,7 @@
    "variant": [],
    "pkey": "txt:f82ef27ffda4407c",
    "primary": true,
-   "lastSeen": "2026-12-08T18:05:52+09:00",
+   "lastSeen": "2026-12-08T18:35:36+09:00",
    "obs": [
     {
      "t": "2026-12-08T17:04:39+09:00",
@@ -5408,7 +7087,7 @@
    "variant": [],
    "pkey": "txt:514597c27ae66b4f",
    "primary": true,
-   "lastSeen": "2026-12-08T18:05:52+09:00",
+   "lastSeen": "2026-12-08T18:35:36+09:00",
    "obs": [
     {
      "t": "2026-12-08T17:04:39+09:00",
@@ -5478,7 +7157,7 @@
    "variant": [],
    "pkey": "txt:30adb1de7fb1e83d",
    "primary": true,
-   "lastSeen": "2026-12-08T18:05:52+09:00",
+   "lastSeen": "2026-12-08T18:35:36+09:00",
    "obs": [
     {
      "t": "2026-12-08T17:04:39+09:00",
@@ -5542,7 +7221,7 @@
    "variant": [],
    "pkey": "txt:2b9fe62364b3e458",
    "primary": true,
-   "lastSeen": "2026-12-08T18:05:52+09:00",
+   "lastSeen": "2026-12-08T18:35:36+09:00",
    "obs": [
     {
      "t": "2026-12-08T17:04:39+09:00",
@@ -5734,7 +7413,7 @@
    "variant": [],
    "pkey": "txt:762aba54f9e31eb3",
    "primary": true,
-   "lastSeen": "2026-12-08T18:05:52+09:00",
+   "lastSeen": "2026-12-08T18:35:36+09:00",
    "obs": [
     {
      "t": "2026-12-08T17:04:39+09:00",
@@ -6032,13 +7711,6 @@
      "url": "https://eomisae.co.kr/215047012",
      "postedAt": null,
      "price": 17920
-    },
-    {
-     "source": "algumon",
-     "label": "알구몬",
-     "url": "https://www.algumon.com/n/deal/1086090",
-     "postedAt": "2026-12-08T17:18:45",
-     "price": null
     }
    ],
    "postedAt": "2026-12-08T17:00:35",
@@ -6060,7 +7732,7 @@
    "variant": [],
    "pkey": "txt:29f2cfd92484346f",
    "primary": true,
-   "lastSeen": "2026-12-08T18:05:52+09:00",
+   "lastSeen": "2026-12-08T18:35:36+09:00",
    "obs": [
     {
      "t": "2026-12-08T17:35:02+09:00",
@@ -8229,7 +9901,7 @@
    "variant": [],
    "pkey": "txt:b5805f853f96ba30",
    "primary": true,
-   "lastSeen": "2026-12-08T18:05:52+09:00",
+   "lastSeen": "2026-12-08T18:35:36+09:00",
    "obs": [
     {
      "t": "2026-12-08T17:04:39+09:00",
@@ -8831,7 +10503,7 @@
    "variant": [],
    "pkey": "txt:29fe5c74d70f414f",
    "primary": true,
-   "lastSeen": "2026-12-08T18:05:52+09:00",
+   "lastSeen": "2026-12-08T18:35:36+09:00",
    "obs": [
     {
      "t": "2026-12-08T15:42:55+09:00",
@@ -9102,7 +10774,7 @@
    "variant": [],
    "pkey": "txt:474297cf87f98980",
    "primary": true,
-   "lastSeen": "2026-12-08T18:05:52+09:00",
+   "lastSeen": "2026-12-08T18:35:36+09:00",
    "obs": [
     {
      "t": "2026-12-08T15:42:55+09:00",
@@ -9168,7 +10840,7 @@
    "variant": [],
    "pkey": "txt:8c566f2bcd659f8e",
    "primary": true,
-   "lastSeen": "2026-12-08T18:05:52+09:00",
+   "lastSeen": "2026-12-08T18:35:36+09:00",
    "obs": [
     {
      "t": "2026-12-08T15:42:55+09:00",
@@ -9903,7 +11575,7 @@
    "variant": [],
    "pkey": "txt:bd9425055ec0b0ea",
    "primary": true,
-   "lastSeen": "2026-12-08T18:05:52+09:00",
+   "lastSeen": "2026-12-08T18:35:36+09:00",
    "obs": [
     {
      "t": "2026-12-08T15:42:55+09:00",
@@ -10439,7 +12111,7 @@
    "variant": [],
    "pkey": "txt:9e6e7c1f953dd6e1",
    "primary": true,
-   "lastSeen": "2026-12-08T18:05:51+09:00",
+   "lastSeen": "2026-12-08T18:35:35+09:00",
    "obs": [
     {
      "t": "2026-12-08T15:15:55+09:00",
@@ -10649,7 +12321,7 @@
    "variant": [],
    "pkey": "txt:638024c9400ab050",
    "primary": true,
-   "lastSeen": "2026-12-08T18:05:51+09:00",
+   "lastSeen": "2026-12-08T18:35:35+09:00",
    "obs": [
     {
      "t": "2026-12-08T15:15:55+09:00",
@@ -12233,7 +13905,7 @@
    "variant": [],
    "pkey": "txt:bd7d31e8ef29bb0b",
    "primary": true,
-   "lastSeen": "2026-12-08T18:05:52+09:00",
+   "lastSeen": "2026-12-08T18:35:36+09:00",
    "obs": [
     {
      "t": "2026-12-08T14:42:14+09:00",
@@ -12370,7 +14042,7 @@
    "variant": [],
    "pkey": "txt:2f1685a115a7c132",
    "primary": true,
-   "lastSeen": "2026-12-08T18:05:52+09:00",
+   "lastSeen": "2026-12-08T18:35:36+09:00",
    "obs": [
     {
      "t": "2026-12-08T14:42:14+09:00",
@@ -13479,7 +15151,7 @@
    "variant": [],
    "pkey": "txt:18bc1bdb45b5495f",
    "primary": true,
-   "lastSeen": "2026-12-08T18:05:52+09:00",
+   "lastSeen": "2026-12-08T18:35:36+09:00",
    "obs": [
     {
      "t": "2026-12-08T14:13:10+09:00",
@@ -17137,7 +18809,7 @@
    "variant": [],
    "pkey": "txt:ac90406b89c88c9e",
    "primary": true,
-   "lastSeen": "2026-12-08T18:05:52+09:00",
+   "lastSeen": "2026-12-08T18:35:36+09:00",
    "obs": [
     {
      "t": "2026-12-08T13:12:16+09:00",
@@ -18523,7 +20195,7 @@
    "variant": [],
    "pkey": "txt:7a7b95c73daec6d7",
    "primary": true,
-   "lastSeen": "2026-12-08T18:05:52+09:00",
+   "lastSeen": "2026-12-08T18:35:36+09:00",
    "obs": [
     {
      "t": "2026-12-08T12:42:34+09:00",
@@ -21163,7 +22835,7 @@
    "variant": [],
    "pkey": "txt:0d87ca18ffed4d5b",
    "primary": true,
-   "lastSeen": "2026-12-08T18:05:51+09:00",
+   "lastSeen": "2026-12-08T18:35:35+09:00",
    "obs": [
     {
      "t": "2026-12-08T12:12:21+09:00",
@@ -22398,7 +24070,7 @@
    "variant": [],
    "pkey": "txt:e1a45c5e9d36e393",
    "primary": true,
-   "lastSeen": "2026-12-08T18:05:51+09:00",
+   "lastSeen": "2026-12-08T18:35:35+09:00",
    "obs": [
     {
      "t": "2026-12-08T11:42:40+09:00",
@@ -23968,13 +25640,6 @@
      "url": "https://bbs.ruliweb.com/market/board/1020/read/109704?",
      "postedAt": null,
      "price": 61313
-    },
-    {
-     "source": "algumon",
-     "label": "알구몬",
-     "url": "https://www.algumon.com/n/deal/1086101",
-     "postedAt": "2026-12-08T17:38:04",
-     "price": null
     }
    ],
    "postedAt": null,
@@ -23996,7 +25661,7 @@
    "variant": [],
    "pkey": "txt:6527c2c6b1157a59",
    "primary": true,
-   "lastSeen": "2026-12-08T18:05:52+09:00",
+   "lastSeen": "2026-12-08T18:35:36+09:00",
    "obs": [
     {
      "t": "2026-12-08T11:12:43+09:00",
@@ -25291,1725 +26956,6 @@
    "baseline": {
     "label": null,
     "days": 0
-   }
-  },
-  {
-   "id": "df117398ef359",
-   "signature": "f117398ef3599e1b381f",
-   "sigs": [
-    "f117398ef3599e1b381f"
-   ],
-   "market": "etc",
-   "marketLabel": "기타",
-   "title": "SKT 유심 단독 개통 (체감가 마이너스~월 1.5만 / 무료배송)",
-   "titleRaw": "[폰사와] SKT 유심 단독 개통 (체감가 마이너스~월 1.5만 / 무료배송)",
-   "price": null,
-   "listPrice": null,
-   "shipping": 0,
-   "url": "https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=754818",
-   "source": "ppomppu",
-   "sourceLabel": "뽐뿌",
-   "sources": [
-    {
-     "source": "algumon",
-     "label": "알구몬",
-     "url": "https://www.algumon.com/n/deal/1085833",
-     "postedAt": "2026-12-08T11:11:47",
-     "price": null
-    }
-   ],
-   "postedAt": "2026-12-08T11:07:21+09:00",
-   "firstSeen": "2026-12-08T11:12:42+09:00",
-   "author": "단지빵",
-   "board": "핫딜",
-   "categoryHint": null,
-   "body": "SK텔레콤 통신망 전용 유심 단독 개통 프로모션입니다. 사용 패턴에 따라 크게 두 가지 조건 중 선택할 수 있어 회선 유지나 고데이터 요금제가 필요한 분들에게 괜찮은 조건입니다.1...",
-   "image": null,
-   "tokens": [
-    "1",
-    "5만",
-    "skt",
-    "개통",
-    "단독",
-    "마이너스",
-    "유심",
-    "체감가"
-   ],
-   "qty": [],
-   "variant": [],
-   "pkey": "txt:06a4f7de3b9b2c73",
-   "primary": true,
-   "lastSeen": "2026-12-08T11:42:41+09:00",
-   "obs": [
-    {
-     "t": "2026-12-08T11:12:42+09:00",
-     "p": null
-    }
-   ],
-   "group": {
-    "slug": "etc",
-    "label": "확인 필요",
-    "emoji": "❓",
-    "score": 0
-   },
-   "baseline": {
-    "label": null,
-    "days": 0
-   },
-   "lastPrice": null
-  },
-  {
-   "id": "d70b0741f281a",
-   "signature": "70b0741f281abf0410a0",
-   "sigs": [
-    "70b0741f281abf0410a0"
-   ],
-   "market": "etc",
-   "marketLabel": "기타",
-   "title": "매운 직화 무뼈닭발",
-   "titleRaw": "매운 직화 무뼈닭발",
-   "price": null,
-   "listPrice": null,
-   "shipping": null,
-   "url": "https://www.algumon.com/n/deal/1085825",
-   "source": "algumon",
-   "sourceLabel": "알구몬",
-   "sources": [
-    {
-     "source": "algumon",
-     "label": "알구몬",
-     "url": "https://www.algumon.com/n/deal/1085825",
-     "postedAt": "2026-12-08T11:07:21",
-     "price": null
-    }
-   ],
-   "postedAt": "2026-12-08T11:07:21",
-   "firstSeen": "2026-12-08T11:12:43+09:00",
-   "author": null,
-   "board": "핫딜 모음",
-   "categoryHint": null,
-   "body": "",
-   "image": "https://cdn.algumon.com/image-v2/deal/917960499729213266.jpeg?d=200x200",
-   "tokens": [
-    "매운",
-    "무뼈닭발",
-    "직화"
-   ],
-   "qty": [],
-   "variant": [],
-   "pkey": "txt:b32c652fd7062d60",
-   "primary": true,
-   "lastSeen": "2026-12-08T11:12:43+09:00",
-   "obs": [
-    {
-     "t": "2026-12-08T11:12:43+09:00",
-     "p": null
-    }
-   ],
-   "group": {
-    "slug": "meat",
-    "label": "정육·계란",
-    "emoji": "🥩",
-    "score": 4.0
-   },
-   "baseline": {
-    "label": null,
-    "days": 0
-   }
-  },
-  {
-   "id": "de5fc91d7fb91",
-   "signature": "e5fc91d7fb91669df94b",
-   "sigs": [
-    "e5fc91d7fb91669df94b"
-   ],
-   "market": "etc",
-   "marketLabel": "기타",
-   "title": "보이는 물티슈 베이지 100매 10팩",
-   "titleRaw": "보이는 물티슈 베이지 100매 10팩",
-   "price": null,
-   "listPrice": null,
-   "shipping": null,
-   "url": "https://www.algumon.com/n/deal/1085823",
-   "source": "algumon",
-   "sourceLabel": "알구몬",
-   "sources": [
-    {
-     "source": "algumon",
-     "label": "알구몬",
-     "url": "https://www.algumon.com/n/deal/1085823",
-     "postedAt": "2026-12-08T11:06:46",
-     "price": null
-    }
-   ],
-   "postedAt": "2026-12-08T11:06:46",
-   "firstSeen": "2026-12-08T11:12:43+09:00",
-   "author": null,
-   "board": "핫딜 모음",
-   "categoryHint": null,
-   "body": "",
-   "image": "https://cdn.algumon.com/image-v2/deal/917960352928574826.jpeg?d=200x200",
-   "tokens": [
-    "100매",
-    "10팩",
-    "물티슈",
-    "베이지",
-    "보이는"
-   ],
-   "qty": [
-    "100매",
-    "10팩"
-   ],
-   "variant": [],
-   "pkey": "txt:c4befdf2d66205f3",
-   "primary": true,
-   "lastSeen": "2026-12-08T11:12:43+09:00",
-   "obs": [
-    {
-     "t": "2026-12-08T11:12:43+09:00",
-     "p": null
-    }
-   ],
-   "group": {
-    "slug": "wet-wipes",
-    "label": "물티슈",
-    "emoji": "💦",
-    "score": 5.0
-   },
-   "baseline": {
-    "label": null,
-    "days": 0
-   }
-  },
-  {
-   "id": "d7ab8b260aa42",
-   "signature": "7ab8b260aa42cd15f1fd",
-   "sigs": [
-    "7ab8b260aa42cd15f1fd"
-   ],
-   "market": "etc",
-   "marketLabel": "기타",
-   "title": "제주 성이시돌 목장 우유스틱 홀리데이 에디션 1개 (네멤)",
-   "titleRaw": "제주 성이시돌 목장 우유스틱 홀리데이 에디션 1개 (네멤)",
-   "price": null,
-   "listPrice": null,
-   "shipping": null,
-   "url": "https://www.algumon.com/n/deal/1085822",
-   "source": "algumon",
-   "sourceLabel": "알구몬",
-   "sources": [
-    {
-     "source": "algumon",
-     "label": "알구몬",
-     "url": "https://www.algumon.com/n/deal/1085822",
-     "postedAt": "2026-12-08T11:06:46",
-     "price": null
-    }
-   ],
-   "postedAt": "2026-12-08T11:06:46",
-   "firstSeen": "2026-12-08T11:12:43+09:00",
-   "author": null,
-   "board": "핫딜 모음",
-   "categoryHint": null,
-   "body": "",
-   "image": "https://cdn.algumon.com/image-v2/deal/917960353834542477.jpeg?d=200x200",
-   "tokens": [
-    "1개",
-    "네멤",
-    "목장",
-    "성이시돌",
-    "에디션",
-    "우유스틱",
-    "제주",
-    "홀리데이"
-   ],
-   "qty": [
-    "1개"
-   ],
-   "variant": [],
-   "pkey": "txt:0f9b114ae4817076",
-   "primary": true,
-   "lastSeen": "2026-12-08T11:12:43+09:00",
-   "obs": [
-    {
-     "t": "2026-12-08T11:12:43+09:00",
-     "p": null
-    }
-   ],
-   "group": {
-    "slug": "dairy",
-    "label": "우유·유제품",
-    "emoji": "🥛",
-    "score": 4.0
-   },
-   "baseline": {
-    "label": null,
-    "days": 0
-   }
-  },
-  {
-   "id": "d0b981c81c425",
-   "signature": "0b981c81c42555d49073",
-   "sigs": [
-    "0b981c81c42555d49073"
-   ],
-   "market": "etc",
-   "marketLabel": "기타",
-   "title": "저당 프로틴 그래놀라 300g",
-   "titleRaw": "저당 프로틴 그래놀라 300g",
-   "price": null,
-   "listPrice": null,
-   "shipping": null,
-   "url": "https://www.algumon.com/n/deal/1085821",
-   "source": "algumon",
-   "sourceLabel": "알구몬",
-   "sources": [
-    {
-     "source": "algumon",
-     "label": "알구몬",
-     "url": "https://www.algumon.com/n/deal/1085821",
-     "postedAt": "2026-12-08T11:06:46",
-     "price": null
-    }
-   ],
-   "postedAt": "2026-12-08T11:06:46",
-   "firstSeen": "2026-12-08T11:12:43+09:00",
-   "author": null,
-   "board": "핫딜 모음",
-   "categoryHint": null,
-   "body": "",
-   "image": "https://cdn.algumon.com/image-v2/deal/917960352030993443.jpeg?d=200x200",
-   "tokens": [
-    "300g",
-    "그래놀라",
-    "저당",
-    "프로틴"
-   ],
-   "qty": [
-    "300g"
-   ],
-   "variant": [],
-   "pkey": "txt:3d89c3e4b4ba936c",
-   "primary": true,
-   "lastSeen": "2026-12-08T11:12:43+09:00",
-   "obs": [
-    {
-     "t": "2026-12-08T11:12:43+09:00",
-     "p": null
-    }
-   ],
-   "group": {
-    "slug": "bakery",
-    "label": "빵·시리얼",
-    "emoji": "🥐",
-    "score": 6.0
-   },
-   "baseline": {
-    "label": null,
-    "days": 0
-   }
-  },
-  {
-   "id": "d5225a6c075b2",
-   "signature": "5225a6c075b2c001de72",
-   "sigs": [
-    "5225a6c075b2c001de72"
-   ],
-   "market": "etc",
-   "marketLabel": "기타",
-   "title": "그린너트 자색 고구마칩 300g 2세트",
-   "titleRaw": "그린너트 자색 고구마칩 300g 2세트",
-   "price": null,
-   "listPrice": null,
-   "shipping": null,
-   "url": "https://www.algumon.com/n/deal/1085820",
-   "source": "algumon",
-   "sourceLabel": "알구몬",
-   "sources": [
-    {
-     "source": "algumon",
-     "label": "알구몬",
-     "url": "https://www.algumon.com/n/deal/1085820",
-     "postedAt": "2026-12-08T11:06:46",
-     "price": null
-    }
-   ],
-   "postedAt": "2026-12-08T11:06:46",
-   "firstSeen": "2026-12-08T11:12:43+09:00",
-   "author": null,
-   "board": "핫딜 모음",
-   "categoryHint": null,
-   "body": "",
-   "image": "https://cdn.algumon.com/image-v2/deal/917960350034501764.jpeg?d=200x200",
-   "tokens": [
-    "2세트",
-    "300g",
-    "고구마칩",
-    "그린너트",
-    "자색"
-   ],
-   "qty": [
-    "2세트",
-    "300g"
-   ],
-   "variant": [],
-   "pkey": "txt:1bbfb9b6e38720f8",
-   "primary": true,
-   "lastSeen": "2026-12-08T11:12:43+09:00",
-   "obs": [
-    {
-     "t": "2026-12-08T11:12:43+09:00",
-     "p": null
-    }
-   ],
-   "group": {
-    "slug": "vegetable",
-    "label": "채소·버섯",
-    "emoji": "🥕",
-    "score": 5.0
-   },
-   "baseline": {
-    "label": null,
-    "days": 0
-   }
-  },
-  {
-   "id": "da175c476944a",
-   "signature": "a175c476944aac00ac54",
-   "sigs": [
-    "a175c476944aac00ac54"
-   ],
-   "market": "etc",
-   "marketLabel": "기타",
-   "title": "영광 법성포 굴비 20미 1.2kg 이상",
-   "titleRaw": "영광 법성포 굴비 20미 1.2kg 이상",
-   "price": null,
-   "listPrice": null,
-   "shipping": null,
-   "url": "https://www.algumon.com/n/deal/1085819",
-   "source": "algumon",
-   "sourceLabel": "알구몬",
-   "sources": [
-    {
-     "source": "algumon",
-     "label": "알구몬",
-     "url": "https://www.algumon.com/n/deal/1085819",
-     "postedAt": "2026-12-08T11:06:46",
-     "price": null
-    }
-   ],
-   "postedAt": "2026-12-08T11:06:46",
-   "firstSeen": "2026-12-08T11:12:43+09:00",
-   "author": null,
-   "board": "핫딜 모음",
-   "categoryHint": null,
-   "body": "",
-   "image": "https://cdn.algumon.com/image-v2/deal/917960351192130962.jpeg?d=200x200",
-   "tokens": [
-    "1",
-    "20미",
-    "2kg",
-    "굴비",
-    "법성포",
-    "영광",
-    "이상"
-   ],
-   "qty": [
-    "2kg"
-   ],
-   "variant": [],
-   "pkey": "txt:2cbd6edcf66c36b9",
-   "primary": true,
-   "lastSeen": "2026-12-08T11:12:43+09:00",
-   "obs": [
-    {
-     "t": "2026-12-08T11:12:43+09:00",
-     "p": null
-    }
-   ],
-   "group": {
-    "slug": "seafood",
-    "label": "수산·건어물",
-    "emoji": "🐟",
-    "score": 4.0
-   },
-   "baseline": {
-    "label": null,
-    "days": 0
-   }
-  },
-  {
-   "id": "d9ed21ec65ba4",
-   "signature": "9ed21ec65ba41a9ba6e6",
-   "sigs": [
-    "9ed21ec65ba41a9ba6e6"
-   ],
-   "market": "11st",
-   "marketLabel": "11번가",
-   "title": "그린너트 자색 고구마칩 300g 2세트",
-   "titleRaw": "[11번가] 그린너트 자색 고구마칩 300g 2세트 (9,920원/무료)",
-   "price": 9920,
-   "listPrice": null,
-   "shipping": 0,
-   "url": "https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=754817",
-   "source": "ppomppu",
-   "sourceLabel": "뽐뿌",
-   "sources": [
-    {
-     "source": "ppomppu",
-     "label": "뽐뿌",
-     "url": "https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=754817",
-     "postedAt": "2026-12-08T11:06:18+09:00",
-     "price": 9920
-    }
-   ],
-   "postedAt": "2026-12-08T11:06:18+09:00",
-   "firstSeen": "2026-12-08T11:12:42+09:00",
-   "author": "씹어보니고무",
-   "board": "핫딜",
-   "categoryHint": null,
-   "body": "자색고구마 함량 92.6% 지퍼백 포장입니다보통 박스째 대용량으로 파는건240g짜리 4천원 초중반쯤 하는거 같은데300g 2세트 4천원 후반대면 맛보기용으로 괜찮은 가격대인거 같습...",
-   "image": null,
-   "tokens": [
-    "2세트",
-    "300g",
-    "고구마칩",
-    "그린너트",
-    "자색"
-   ],
-   "qty": [
-    "2세트",
-    "300g"
-   ],
-   "variant": [],
-   "pkey": "txt:1bbfb9b6e38720f8",
-   "primary": true,
-   "lastSeen": "2026-12-08T11:12:42+09:00",
-   "obs": [
-    {
-     "t": "2026-12-08T11:12:42+09:00",
-     "p": 9920
-    }
-   ],
-   "group": {
-    "slug": "vegetable",
-    "label": "채소·버섯",
-    "emoji": "🥕",
-    "score": 5.0
-   },
-   "baseline": {
-    "label": null,
-    "days": 0,
-    "low": 9920,
-    "current": 9920,
-    "hist": [
-     {
-      "t": "2026-12-08T11:12:42+09:00",
-      "p": 9920
-     }
-    ]
-   }
-  },
-  {
-   "id": "db58382eaf4f2",
-   "signature": "b58382eaf4f2c32792aa",
-   "sigs": [
-    "b58382eaf4f2c32792aa"
-   ],
-   "market": "etc",
-   "marketLabel": "기타",
-   "title": "영광 법성포 굴비 20미 1.2kg 이상",
-   "titleRaw": "[남도장터] 영광 법성포 굴비 20미 1.2kg 이상 (17,100원/무료배송)",
-   "price": 17100,
-   "listPrice": null,
-   "shipping": 0,
-   "url": "https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=754816",
-   "source": "ppomppu",
-   "sourceLabel": "뽐뿌",
-   "sources": [
-    {
-     "source": "ppomppu",
-     "label": "뽐뿌",
-     "url": "https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=754816",
-     "postedAt": "2026-12-08T11:05:13+09:00",
-     "price": 17100
-    }
-   ],
-   "postedAt": "2026-12-08T11:05:13+09:00",
-   "firstSeen": "2026-12-08T11:12:42+09:00",
-   "author": "시나브로12",
-   "board": "핫딜",
-   "categoryHint": null,
-   "body": "한 마리씩 개별 진공포장되어 있어 냉동실에 보관해 두고밥반찬으로 구워 먹기 좋아요쿠폰 적용 시 마리당 855원꼴입니다",
-   "image": null,
-   "tokens": [
-    "1",
-    "20미",
-    "2kg",
-    "굴비",
-    "법성포",
-    "영광",
-    "이상"
-   ],
-   "qty": [
-    "2kg"
-   ],
-   "variant": [],
-   "pkey": "txt:2cbd6edcf66c36b9",
-   "primary": true,
-   "lastSeen": "2026-12-08T11:12:42+09:00",
-   "obs": [
-    {
-     "t": "2026-12-08T11:12:42+09:00",
-     "p": 17100
-    }
-   ],
-   "group": {
-    "slug": "seafood",
-    "label": "수산·건어물",
-    "emoji": "🐟",
-    "score": 4.0
-   },
-   "baseline": {
-    "label": null,
-    "days": 0,
-    "low": 17100,
-    "current": 17100,
-    "hist": [
-     {
-      "t": "2026-12-08T11:12:42+09:00",
-      "p": 17100
-     }
-    ]
-   }
-  },
-  {
-   "id": "dd48a5dff45c4",
-   "signature": "d48a5dff45c4b39c5d42",
-   "sigs": [
-    "d48a5dff45c4b39c5d42"
-   ],
-   "market": "toss",
-   "marketLabel": "토스",
-   "title": "저당 프로틴 그래놀라 300g 2개",
-   "titleRaw": "[토스쇼핑] 저당 프로틴 그래놀라 300g 2개 (10,000원/무배)",
-   "price": 10000,
-   "listPrice": null,
-   "shipping": 0,
-   "url": "https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=754815",
-   "source": "ppomppu",
-   "sourceLabel": "뽐뿌",
-   "sources": [
-    {
-     "source": "ppomppu",
-     "label": "뽐뿌",
-     "url": "https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=754815",
-     "postedAt": "2026-12-08T11:04:37+09:00",
-     "price": 10000
-    }
-   ],
-   "postedAt": "2026-12-08T11:04:37+09:00",
-   "firstSeen": "2026-12-08T11:12:42+09:00",
-   "author": "zed852456",
-   "board": "핫딜",
-   "categoryHint": null,
-   "body": "요거트에 넣어먹으면 맛있습니다최종가 10,000원 나와요선착순특가 입니다",
-   "image": null,
-   "tokens": [
-    "2개",
-    "300g",
-    "그래놀라",
-    "저당",
-    "프로틴"
-   ],
-   "qty": [
-    "2개",
-    "300g"
-   ],
-   "variant": [],
-   "pkey": "txt:188291778a6d68c6",
-   "primary": true,
-   "lastSeen": "2026-12-08T11:12:42+09:00",
-   "obs": [
-    {
-     "t": "2026-12-08T11:12:42+09:00",
-     "p": 10000
-    }
-   ],
-   "group": {
-    "slug": "bakery",
-    "label": "빵·시리얼",
-    "emoji": "🥐",
-    "score": 6.0
-   },
-   "baseline": {
-    "label": null,
-    "days": 0,
-    "low": 10000,
-    "current": 10000,
-    "hist": [
-     {
-      "t": "2026-12-08T11:12:42+09:00",
-      "p": 10000
-     }
-    ]
-   }
-  },
-  {
-   "id": "d2446e558ed50",
-   "signature": "2446e558ed509634ecea",
-   "sigs": [
-    "2446e558ed509634ecea"
-   ],
-   "market": "naver",
-   "marketLabel": "네이버",
-   "title": "보이는 물티슈 베이지 100매 10팩",
-   "titleRaw": "[네이버] 보이는 물티슈 베이지 100매 10팩 (8,900원/무료배송)",
-   "price": 8900,
-   "listPrice": null,
-   "shipping": 0,
-   "url": "https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=754814",
-   "source": "ppomppu",
-   "sourceLabel": "뽐뿌",
-   "sources": [
-    {
-     "source": "ppomppu",
-     "label": "뽐뿌",
-     "url": "https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=754814",
-     "postedAt": "2026-12-08T11:04:11+09:00",
-     "price": 8900
-    }
-   ],
-   "postedAt": "2026-12-08T11:04:11+09:00",
-   "firstSeen": "2026-12-08T11:12:42+09:00",
-   "author": "우리네인생",
-   "board": "핫딜",
-   "categoryHint": null,
-   "body": "보이는 물티슈 100매 5+5 구성으로 최종가 8,900원 팩당 890원 나오네요잔여량 확인 가능한 패키지에 캡형 엠보싱 저자극 물티슈입니다",
-   "image": null,
-   "tokens": [
-    "100매",
-    "10팩",
-    "물티슈",
-    "베이지",
-    "보이는"
-   ],
-   "qty": [
-    "100매",
-    "10팩"
-   ],
-   "variant": [],
-   "pkey": "txt:c4befdf2d66205f3",
-   "primary": true,
-   "lastSeen": "2026-12-08T11:12:42+09:00",
-   "obs": [
-    {
-     "t": "2026-12-08T11:12:42+09:00",
-     "p": 8900
-    }
-   ],
-   "group": {
-    "slug": "wet-wipes",
-    "label": "물티슈",
-    "emoji": "💦",
-    "score": 5.0
-   },
-   "baseline": {
-    "label": null,
-    "days": 0,
-    "low": 8900,
-    "current": 8900,
-    "hist": [
-     {
-      "t": "2026-12-08T11:12:42+09:00",
-      "p": 8900
-     }
-    ]
-   }
-  },
-  {
-   "id": "da8914d108719",
-   "signature": "a8914d1087194fc0fad4",
-   "sigs": [
-    "a8914d1087194fc0fad4"
-   ],
-   "market": "naver",
-   "marketLabel": "네이버",
-   "title": "제주 성이시돌 목장 우유스틱 홀리데이 에디션 1개 (네멤 )",
-   "titleRaw": "[네이버] 제주 성이시돌 목장 우유스틱 홀리데이 에디션 1개 (네멤 8,330원/무료)",
-   "price": 8330,
-   "listPrice": null,
-   "shipping": 0,
-   "url": "https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=754813",
-   "source": "ppomppu",
-   "sourceLabel": "뽐뿌",
-   "sources": [
-    {
-     "source": "ppomppu",
-     "label": "뽐뿌",
-     "url": "https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=754813",
-     "postedAt": "2026-12-08T11:03:17+09:00",
-     "price": 8330
-    }
-   ],
-   "postedAt": "2026-12-08T11:03:17+09:00",
-   "firstSeen": "2026-12-08T11:12:42+09:00",
-   "author": "앙증쪼꼬",
-   "board": "핫딜",
-   "categoryHint": null,
-   "body": "바삭하면서 고소한게 맛있더라구요라이브 행사하네요3바원 이상 구매시 카라멜 2개 증정 있습니다",
-   "image": null,
-   "tokens": [
-    "1개",
-    "네멤",
-    "목장",
-    "성이시돌",
-    "에디션",
-    "우유스틱",
-    "제주",
-    "홀리데이"
-   ],
-   "qty": [
-    "1개"
-   ],
-   "variant": [],
-   "pkey": "txt:0f9b114ae4817076",
-   "primary": true,
-   "lastSeen": "2026-12-08T11:12:42+09:00",
-   "obs": [
-    {
-     "t": "2026-12-08T11:12:42+09:00",
-     "p": 8330
-    }
-   ],
-   "group": {
-    "slug": "dairy",
-    "label": "우유·유제품",
-    "emoji": "🥛",
-    "score": 4.0
-   },
-   "baseline": {
-    "label": null,
-    "days": 0,
-    "low": 8330,
-    "current": 8330,
-    "hist": [
-     {
-      "t": "2026-12-08T11:12:42+09:00",
-      "p": 8330
-     }
-    ]
-   }
-  },
-  {
-   "id": "d96872294554f",
-   "signature": "96872294554fd875e05b",
-   "sigs": [
-    "96872294554fd875e05b"
-   ],
-   "market": "etc",
-   "marketLabel": "기타",
-   "title": "기꼬만 혼쯔유",
-   "titleRaw": "기꼬만 혼쯔유",
-   "price": null,
-   "listPrice": null,
-   "shipping": null,
-   "url": "https://www.algumon.com/n/deal/1085818",
-   "source": "algumon",
-   "sourceLabel": "알구몬",
-   "sources": [
-    {
-     "source": "algumon",
-     "label": "알구몬",
-     "url": "https://www.algumon.com/n/deal/1085818",
-     "postedAt": "2026-12-08T11:02:29",
-     "price": null
-    }
-   ],
-   "postedAt": "2026-12-08T11:02:29",
-   "firstSeen": "2026-12-08T11:12:43+09:00",
-   "author": null,
-   "board": "핫딜 모음",
-   "categoryHint": null,
-   "body": "",
-   "image": "https://cdn.algumon.com/image-v2/deal/917959243346421585.jpeg?d=200x200",
-   "tokens": [
-    "기꼬만",
-    "혼쯔유"
-   ],
-   "qty": [],
-   "variant": [],
-   "pkey": "txt:8943728102cf6897",
-   "primary": true,
-   "lastSeen": "2026-12-08T11:12:43+09:00",
-   "obs": [
-    {
-     "t": "2026-12-08T11:12:43+09:00",
-     "p": null
-    }
-   ],
-   "group": {
-    "slug": "etc",
-    "label": "확인 필요",
-    "emoji": "❓",
-    "score": 0
-   },
-   "baseline": {
-    "label": null,
-    "days": 0
-   }
-  },
-  {
-   "id": "d2fe00fb1798f",
-   "signature": "2fe00fb1798f6a7e047a",
-   "sigs": [
-    "2fe00fb1798f6a7e047a",
-    "3c3a3bb1c11f0b7417f8"
-   ],
-   "market": "etc",
-   "marketLabel": "기타",
-   "title": "삼양 칙키피 프로틴팝콩 체험딜",
-   "titleRaw": "삼양 칙키피 프로틴팝콩 체험딜",
-   "price": null,
-   "listPrice": null,
-   "shipping": null,
-   "url": "https://www.algumon.com/n/deal/1085817",
-   "source": "algumon",
-   "sourceLabel": "알구몬",
-   "sources": [
-    {
-     "source": "algumon",
-     "label": "알구몬",
-     "url": "https://www.algumon.com/n/deal/1085817",
-     "postedAt": "2026-12-08T11:02:28",
-     "price": null
-    },
-    {
-     "source": "eomisae",
-     "label": "어미새",
-     "url": "https://eomisae.co.kr/214985310",
-     "postedAt": null,
-     "price": null
-    }
-   ],
-   "postedAt": "2026-12-08T11:02:28",
-   "firstSeen": "2026-12-08T11:12:43+09:00",
-   "author": null,
-   "board": "핫딜 모음",
-   "categoryHint": null,
-   "body": "",
-   "image": "https://cdn.algumon.com/image-v2/deal/917959242469812594.jpeg?d=200x200",
-   "tokens": [
-    "삼양",
-    "체험딜",
-    "칙키피",
-    "프로틴팝콩"
-   ],
-   "qty": [],
-   "variant": [],
-   "pkey": "txt:199b2a9335a31bc3",
-   "primary": true,
-   "lastSeen": "2026-12-08T11:12:43+09:00",
-   "obs": [
-    {
-     "t": "2026-12-08T11:12:43+09:00",
-     "p": null
-    }
-   ],
-   "group": {
-    "slug": "supplement",
-    "label": "건강식품·영양제",
-    "emoji": "💊",
-    "score": 5.0
-   },
-   "baseline": {
-    "label": null,
-    "days": 0
-   }
-  },
-  {
-   "id": "da164767f4e92",
-   "signature": "a164767f4e92f4a484a7",
-   "sigs": [
-    "a164767f4e92f4a484a7"
-   ],
-   "market": "etc",
-   "marketLabel": "기타",
-   "title": "족발",
-   "titleRaw": "족발",
-   "price": null,
-   "listPrice": null,
-   "shipping": null,
-   "url": "https://www.algumon.com/n/deal/1085816",
-   "source": "algumon",
-   "sourceLabel": "알구몬",
-   "sources": [
-    {
-     "source": "algumon",
-     "label": "알구몬",
-     "url": "https://www.algumon.com/n/deal/1085816",
-     "postedAt": "2026-12-08T11:02:28",
-     "price": null
-    }
-   ],
-   "postedAt": "2026-12-08T11:02:28",
-   "firstSeen": "2026-12-08T11:12:43+09:00",
-   "author": null,
-   "board": "핫딜 모음",
-   "categoryHint": null,
-   "body": "",
-   "image": "https://cdn.algumon.com/image-v2/deal/917959241605786196.jpeg?d=200x200",
-   "tokens": [
-    "족발"
-   ],
-   "qty": [],
-   "variant": [],
-   "pkey": "txt:247b4adb0a7610ad",
-   "primary": true,
-   "lastSeen": "2026-12-08T11:12:43+09:00",
-   "obs": [
-    {
-     "t": "2026-12-08T11:12:43+09:00",
-     "p": null
-    }
-   ],
-   "group": {
-    "slug": "meat",
-    "label": "정육·계란",
-    "emoji": "🥩",
-    "score": 4.0
-   },
-   "baseline": {
-    "label": null,
-    "days": 0
-   }
-  },
-  {
-   "id": "dd991ba90809b",
-   "signature": "d991ba90809b85847cda",
-   "sigs": [
-    "d991ba90809b85847cda"
-   ],
-   "market": "etc",
-   "marketLabel": "기타",
-   "title": "아임비타 멀티비타민 이뮨샷",
-   "titleRaw": "아임비타 멀티비타민 이뮨샷",
-   "price": null,
-   "listPrice": null,
-   "shipping": null,
-   "url": "https://www.algumon.com/n/deal/1085815",
-   "source": "algumon",
-   "sourceLabel": "알구몬",
-   "sources": [
-    {
-     "source": "algumon",
-     "label": "알구몬",
-     "url": "https://www.algumon.com/n/deal/1085815",
-     "postedAt": "2026-12-08T11:02:26",
-     "price": null
-    }
-   ],
-   "postedAt": "2026-12-08T11:02:26",
-   "firstSeen": "2026-12-08T11:12:43+09:00",
-   "author": null,
-   "board": "핫딜 모음",
-   "categoryHint": null,
-   "body": "",
-   "image": null,
-   "tokens": [
-    "멀티비타민",
-    "아임비타",
-    "이뮨샷"
-   ],
-   "qty": [],
-   "variant": [],
-   "pkey": "txt:5fae9d4ff44ab859",
-   "primary": true,
-   "lastSeen": "2026-12-08T11:12:43+09:00",
-   "obs": [
-    {
-     "t": "2026-12-08T11:12:43+09:00",
-     "p": null
-    }
-   ],
-   "group": {
-    "slug": "supplement",
-    "label": "건강식품·영양제",
-    "emoji": "💊",
-    "score": 99
-   },
-   "baseline": {
-    "label": null,
-    "days": 0
-   }
-  },
-  {
-   "id": "d2361d0c91581",
-   "signature": "2361d0c9158115e378df",
-   "sigs": [
-    "2361d0c9158115e378df",
-    "344f4ee56ec77cf61ced"
-   ],
-   "market": "naver",
-   "marketLabel": "네이버",
-   "title": "프링글스 5+5 골라담기 10개",
-   "titleRaw": "[네이버] 프링글스 5+5 골라담기 10개 (16,900원 / 무료배송) (1)",
-   "price": 16900,
-   "listPrice": null,
-   "shipping": 0,
-   "url": "https://bbs.ruliweb.com/market/board/1020/read/109705?",
-   "source": "ruliweb",
-   "sourceLabel": "루리웹",
-   "sources": [
-    {
-     "source": "ruliweb",
-     "label": "루리웹",
-     "url": "https://bbs.ruliweb.com/market/board/1020/read/109705?",
-     "postedAt": null,
-     "price": 16900
-    }
-   ],
-   "postedAt": "2026-12-08T11:02:25",
-   "firstSeen": "2026-12-08T11:12:43+09:00",
-   "author": null,
-   "board": "핫딜/예판",
-   "categoryHint": null,
-   "body": "",
-   "image": null,
-   "tokens": [
-    "10개",
-    "5+5",
-    "골라담기",
-    "프링글스"
-   ],
-   "qty": [
-    "10개",
-    "5+5"
-   ],
-   "variant": [],
-   "pkey": "txt:2aff1ee632310ae2",
-   "primary": true,
-   "lastSeen": "2026-12-08T11:42:41+09:00",
-   "obs": [
-    {
-     "t": "2026-12-08T11:12:43+09:00",
-     "p": 16900
-    }
-   ],
-   "group": {
-    "slug": "snack",
-    "label": "과자·스낵",
-    "emoji": "🍪",
-    "score": 6.0
-   },
-   "baseline": {
-    "label": null,
-    "days": 0,
-    "low": 16900,
-    "current": 16900,
-    "hist": [
-     {
-      "t": "2026-12-08T11:12:43+09:00",
-      "p": 16900
-     }
-    ]
-   },
-   "lastPrice": 16900
-  },
-  {
-   "id": "d3188ee4a941f",
-   "signature": "3188ee4a941f5f7105ef",
-   "sigs": [
-    "3188ee4a941f5f7105ef"
-   ],
-   "market": "etc",
-   "marketLabel": "기타",
-   "title": "영화관 버터구이 오징어다리",
-   "titleRaw": "영화관 버터구이 오징어다리",
-   "price": null,
-   "listPrice": null,
-   "shipping": null,
-   "url": "https://www.algumon.com/n/deal/1085813",
-   "source": "algumon",
-   "sourceLabel": "알구몬",
-   "sources": [
-    {
-     "source": "algumon",
-     "label": "알구몬",
-     "url": "https://www.algumon.com/n/deal/1085813",
-     "postedAt": "2026-12-08T11:02:21",
-     "price": null
-    }
-   ],
-   "postedAt": "2026-12-08T11:02:21",
-   "firstSeen": "2026-12-08T11:12:43+09:00",
-   "author": null,
-   "board": "핫딜 모음",
-   "categoryHint": null,
-   "body": "",
-   "image": "https://cdn.algumon.com/image-v2/deal/917959240422991724.jpeg?d=200x200",
-   "tokens": [
-    "버터구이",
-    "영화관",
-    "오징어다리"
-   ],
-   "qty": [],
-   "variant": [],
-   "pkey": "txt:7e8d70c483c49871",
-   "primary": true,
-   "lastSeen": "2026-12-08T11:12:43+09:00",
-   "obs": [
-    {
-     "t": "2026-12-08T11:12:43+09:00",
-     "p": null
-    }
-   ],
-   "group": {
-    "slug": "seafood",
-    "label": "수산·건어물",
-    "emoji": "🐟",
-    "score": 5.0
-   },
-   "baseline": {
-    "label": null,
-    "days": 0
-   }
-  },
-  {
-   "id": "d7f12b274faec",
-   "signature": "7f12b274faec0240fca7",
-   "sigs": [
-    "7f12b274faec0240fca7"
-   ],
-   "market": "etc",
-   "marketLabel": "기타",
-   "title": "AMD 라이젠7-5세대 7800X3D 라파엘 멀티팩 현금몰",
-   "titleRaw": "AMD 라이젠7-5세대 7800X3D 라파엘 멀티팩 현금몰",
-   "price": null,
-   "listPrice": null,
-   "shipping": null,
-   "url": "https://www.algumon.com/n/deal/1085812",
-   "source": "algumon",
-   "sourceLabel": "알구몬",
-   "sources": [
-    {
-     "source": "algumon",
-     "label": "알구몬",
-     "url": "https://www.algumon.com/n/deal/1085812",
-     "postedAt": "2026-12-08T11:01:57",
-     "price": null
-    }
-   ],
-   "postedAt": "2026-12-08T11:01:57",
-   "firstSeen": "2026-12-08T11:12:43+09:00",
-   "author": null,
-   "board": "핫딜 모음",
-   "categoryHint": null,
-   "body": "",
-   "image": "https://cdn.algumon.com/image-v2/deal/917959141504527216.webp?d=200x200",
-   "tokens": [
-    "5세대",
-    "7800x3d",
-    "amd",
-    "라이젠7",
-    "라파엘",
-    "멀티팩",
-    "현금몰"
-   ],
-   "qty": [],
-   "variant": [],
-   "pkey": "txt:66e4829f65e62ce2",
-   "primary": true,
-   "lastSeen": "2026-12-08T11:12:43+09:00",
-   "obs": [
-    {
-     "t": "2026-12-08T11:12:43+09:00",
-     "p": null
-    }
-   ],
-   "group": {
-    "slug": "digital",
-    "label": "디지털·모바일",
-    "emoji": "📱",
-    "score": 5.0
-   },
-   "baseline": {
-    "label": null,
-    "days": 0
-   }
-  },
-  {
-   "id": "d10b3b2ee32d7",
-   "signature": "10b3b2ee32d7c97d5511",
-   "sigs": [
-    "10b3b2ee32d7c97d5511"
-   ],
-   "market": "etc",
-   "marketLabel": "기타",
-   "title": "노비타 실속형 리모컨 방수비데 BD-SH660 자석식 탈부착",
-   "titleRaw": "노비타 실속형 리모컨 방수비데 BD-SH660 자석식 탈부착",
-   "price": null,
-   "listPrice": null,
-   "shipping": null,
-   "url": "https://www.algumon.com/n/deal/1085811",
-   "source": "algumon",
-   "sourceLabel": "알구몬",
-   "sources": [
-    {
-     "source": "algumon",
-     "label": "알구몬",
-     "url": "https://www.algumon.com/n/deal/1085811",
-     "postedAt": "2026-12-08T11:01:53",
-     "price": null
-    }
-   ],
-   "postedAt": "2026-12-08T11:01:53",
-   "firstSeen": "2026-12-08T11:12:43+09:00",
-   "author": null,
-   "board": "핫딜 모음",
-   "categoryHint": null,
-   "body": "",
-   "image": "https://cdn.algumon.com/image-v2/deal/917959095723696735.jpeg?d=200x200",
-   "tokens": [
-    "bd",
-    "sh660",
-    "노비타",
-    "리모컨",
-    "방수비데",
-    "실속형",
-    "자석식",
-    "탈부착"
-   ],
-   "qty": [],
-   "variant": [],
-   "pkey": "txt:dd0c5531bbcbc24b",
-   "primary": true,
-   "lastSeen": "2026-12-08T11:12:43+09:00",
-   "obs": [
-    {
-     "t": "2026-12-08T11:12:43+09:00",
-     "p": null
-    }
-   ],
-   "group": {
-    "slug": "oral",
-    "label": "구강·욕실",
-    "emoji": "🪥",
-    "score": 4.0
-   },
-   "baseline": {
-    "label": null,
-    "days": 0
-   }
-  },
-  {
-   "id": "d7cef85c23157",
-   "signature": "7cef85c23157bf1f8dc8",
-   "sigs": [
-    "7cef85c23157bf1f8dc8"
-   ],
-   "market": "etc",
-   "marketLabel": "기타",
-   "title": "해표 엑스트라 올리브유 900ml 2병+키친타올 (카카오페이 적용가)",
-   "titleRaw": "해표 엑스트라 올리브유 900ml 2병+키친타올 (카카오페이 적용가)",
-   "price": null,
-   "listPrice": null,
-   "shipping": null,
-   "url": "https://www.algumon.com/n/deal/1085810",
-   "source": "algumon",
-   "sourceLabel": "알구몬",
-   "sources": [
-    {
-     "source": "algumon",
-     "label": "알구몬",
-     "url": "https://www.algumon.com/n/deal/1085810",
-     "postedAt": "2026-12-08T11:01:53",
-     "price": null
-    }
-   ],
-   "postedAt": "2026-12-08T11:01:53",
-   "firstSeen": "2026-12-08T11:12:43+09:00",
-   "author": null,
-   "board": "핫딜 모음",
-   "categoryHint": null,
-   "body": "",
-   "image": "https://cdn.algumon.com/image-v2/deal/917959093559436569.jpeg?d=200x200",
-   "tokens": [
-    "2병+키친타올",
-    "900ml",
-    "엑스트라",
-    "올리브유",
-    "적용가",
-    "카카오페이",
-    "해표"
-   ],
-   "qty": [
-    "2병",
-    "900ml"
-   ],
-   "variant": [],
-   "pkey": "txt:fd0bddf8365f7ab9",
-   "primary": true,
-   "lastSeen": "2026-12-08T11:12:43+09:00",
-   "obs": [
-    {
-     "t": "2026-12-08T11:12:43+09:00",
-     "p": null
-    }
-   ],
-   "group": {
-    "slug": "sauce",
-    "label": "조미료·소스",
-    "emoji": "🧂",
-    "score": 6.0
-   },
-   "baseline": {
-    "label": null,
-    "days": 0
-   }
-  },
-  {
-   "id": "d8bc75faf453d",
-   "signature": "8bc75faf453d90175fd3",
-   "sigs": [
-    "8bc75faf453d90175fd3"
-   ],
-   "market": "etc",
-   "marketLabel": "기타",
-   "title": "그린팩토리 프리미엄 디퓨저 200ml 1+1 (네멤무배)",
-   "titleRaw": "그린팩토리 프리미엄 디퓨저 200ml 1+1 (네멤무배)",
-   "price": null,
-   "listPrice": null,
-   "shipping": 0,
-   "url": "https://www.algumon.com/n/deal/1085809",
-   "source": "algumon",
-   "sourceLabel": "알구몬",
-   "sources": [
-    {
-     "source": "algumon",
-     "label": "알구몬",
-     "url": "https://www.algumon.com/n/deal/1085809",
-     "postedAt": "2026-12-08T11:01:53",
-     "price": null
-    }
-   ],
-   "postedAt": "2026-12-08T11:01:53",
-   "firstSeen": "2026-12-08T11:12:43+09:00",
-   "author": null,
-   "board": "핫딜 모음",
-   "categoryHint": null,
-   "body": "",
-   "image": "https://cdn.algumon.com/image-v2/deal/917959092099817534.jpeg?d=200x200",
-   "tokens": [
-    "1+1",
-    "200ml",
-    "그린팩토리",
-    "네멤무배",
-    "디퓨저",
-    "프리미엄"
-   ],
-   "qty": [
-    "1+1",
-    "200ml"
-   ],
-   "variant": [],
-   "pkey": "txt:0aa17cdfe0338a7c",
-   "primary": true,
-   "lastSeen": "2026-12-08T11:12:43+09:00",
-   "obs": [
-    {
-     "t": "2026-12-08T11:12:43+09:00",
-     "p": null
-    }
-   ],
-   "group": {
-    "slug": "freshener",
-    "label": "탈취·방향·제습",
-    "emoji": "🌿",
-    "score": 5.0
-   },
-   "baseline": {
-    "label": null,
-    "days": 0
-   }
-  },
-  {
-   "id": "dd1e9b876e451",
-   "signature": "d1e9b876e451c13880d8",
-   "sigs": [
-    "d1e9b876e451c13880d8"
-   ],
-   "market": "etc",
-   "marketLabel": "기타",
-   "title": "한우 투뿔 국내산 한우 갈비살",
-   "titleRaw": "한우 투뿔 국내산 한우 갈비살",
-   "price": null,
-   "listPrice": null,
-   "shipping": null,
-   "url": "https://www.algumon.com/n/deal/1085808",
-   "source": "algumon",
-   "sourceLabel": "알구몬",
-   "sources": [
-    {
-     "source": "algumon",
-     "label": "알구몬",
-     "url": "https://www.algumon.com/n/deal/1085808",
-     "postedAt": "2026-12-08T11:01:46",
-     "price": null
-    }
-   ],
-   "postedAt": "2026-12-08T11:01:46",
-   "firstSeen": "2026-12-08T11:12:43+09:00",
-   "author": null,
-   "board": "핫딜 모음",
-   "categoryHint": null,
-   "body": "",
-   "image": "https://cdn.algumon.com/image-v2/deal/917959094549293275.jpeg?d=200x200",
-   "tokens": [
-    "갈비살",
-    "국내산",
-    "투뿔",
-    "한우"
-   ],
-   "qty": [],
-   "variant": [],
-   "pkey": "txt:f500608bee83e31b",
-   "primary": true,
-   "lastSeen": "2026-12-08T11:12:43+09:00",
-   "obs": [
-    {
-     "t": "2026-12-08T11:12:43+09:00",
-     "p": null
-    }
-   ],
-   "group": {
-    "slug": "meat",
-    "label": "정육·계란",
-    "emoji": "🥩",
-    "score": 8.0
-   },
-   "baseline": {
-    "label": null,
-    "days": 0
-   }
-  },
-  {
-   "id": "dfa27d247a393",
-   "signature": "fa27d247a39395969320",
-   "sigs": [
-    "fa27d247a39395969320"
-   ],
-   "market": "naver",
-   "marketLabel": "네이버",
-   "title": "그린팩토리 프리미엄 디퓨저 200ml 1+1",
-   "titleRaw": "[네이버] 그린팩토리 프리미엄 디퓨저 200ml 1+1 (9,900원/네멤무배)",
-   "price": 9900,
-   "listPrice": null,
-   "shipping": 0,
-   "url": "https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=754812",
-   "source": "ppomppu",
-   "sourceLabel": "뽐뿌",
-   "sources": [
-    {
-     "source": "ppomppu",
-     "label": "뽐뿌",
-     "url": "https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=754812",
-     "postedAt": "2026-12-08T11:01:38+09:00",
-     "price": 9900
-    }
-   ],
-   "postedAt": "2026-12-08T11:01:38+09:00",
-   "firstSeen": "2026-12-08T11:12:42+09:00",
-   "author": "gopoit",
-   "board": "핫딜",
-   "categoryHint": null,
-   "body": "그린팩토리 디퓨저 200ml 2개 구성으로 쿠폰 적용하면 9,900원 나옵니다개당 4,950원꼴이고 블랙체리, 프레쉬다우니 등 6가지 향 중 골라담을 수 있습니다네이버 멤버십 무료...",
-   "image": null,
-   "tokens": [
-    "1+1",
-    "200ml",
-    "그린팩토리",
-    "디퓨저",
-    "프리미엄"
-   ],
-   "qty": [
-    "1+1",
-    "200ml"
-   ],
-   "variant": [],
-   "pkey": "txt:97dcb75cbf947c6c",
-   "primary": true,
-   "lastSeen": "2026-12-08T11:12:42+09:00",
-   "obs": [
-    {
-     "t": "2026-12-08T11:12:42+09:00",
-     "p": 9900
-    }
-   ],
-   "group": {
-    "slug": "freshener",
-    "label": "탈취·방향·제습",
-    "emoji": "🌿",
-    "score": 5.0
-   },
-   "baseline": {
-    "label": null,
-    "days": 0,
-    "low": 9900,
-    "current": 9900,
-    "hist": [
-     {
-      "t": "2026-12-08T11:12:42+09:00",
-      "p": 9900
-     }
-    ]
-   }
-  },
-  {
-   "id": "de51bd59d39db",
-   "signature": "e51bd59d39dba82a3e5a",
-   "sigs": [
-    "e51bd59d39dba82a3e5a"
-   ],
-   "market": "naver",
-   "marketLabel": "네이버",
-   "title": "블랙모어스 프로바이오틱스 플러스 100억 유산균 4병",
-   "titleRaw": "[네이버] 블랙모어스 프로바이오틱스 플러스 100억 유산균 4병 (39,900원 / 무료)",
-   "price": 39900,
-   "listPrice": null,
-   "shipping": 0,
-   "url": "https://www.dealbada.com/bbs/board.php?bo_table=deal_domestic&wr_id=573226&page=1",
-   "source": "dealbada",
-   "sourceLabel": "딜바다",
-   "sources": [
-    {
-     "source": "dealbada",
-     "label": "딜바다",
-     "url": "https://www.dealbada.com/bbs/board.php?bo_table=deal_domestic&wr_id=573226&page=1",
-     "postedAt": "2026-12-08T11:01:00+09:00",
-     "price": 39900
-    }
-   ],
-   "postedAt": "2026-12-08T11:01:00+09:00",
-   "firstSeen": "2026-12-08T11:12:42+09:00",
-   "author": "삼보리",
-   "board": "국내핫딜",
-   "categoryHint": "식품/건강",
-   "body": "",
-   "image": "http://cdn.dealbada.com/data/editor/2612/386645d8afc109dfdc0597fbc5022359_1796695283_9716.jpg",
-   "tokens": [
-    "100억",
-    "4병",
-    "블랙모어스",
-    "유산균",
-    "프로바이오틱스",
-    "플러스"
-   ],
-   "qty": [
-    "4병"
-   ],
-   "variant": [],
-   "pkey": "txt:30676301b9d0a66a",
-   "primary": true,
-   "lastSeen": "2026-12-08T18:05:51+09:00",
-   "obs": [
-    {
-     "t": "2026-12-08T11:12:42+09:00",
-     "p": 39900
-    }
-   ],
-   "group": {
-    "slug": "supplement",
-    "label": "건강식품·영양제",
-    "emoji": "💊",
-    "score": 5.0
-   },
-   "baseline": {
-    "label": null,
-    "days": 0,
-    "low": 39900,
-    "current": 39900,
-    "hist": [
-     {
-      "t": "2026-12-08T11:12:42+09:00",
-      "p": 39900
-     }
-    ]
-   },
-   "lastPrice": 39900
-  },
-  {
-   "id": "d0e90fbe8578e",
-   "signature": "0e90fbe8578ee45761b2",
-   "sigs": [
-    "0e90fbe8578ee45761b2"
-   ],
-   "market": "lotteon",
-   "marketLabel": "롯데온",
-   "title": "해표 엑스트라 올리브유 900ml 2병+키친타올 (카카오페이 적용가 )",
-   "titleRaw": "[롯데온] 해표 엑스트라 올리브유 900ml 2병+키친타올 (카카오페이 적용가 19,570원/무료)",
-   "price": 19570,
-   "listPrice": null,
-   "shipping": 0,
-   "url": "https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=754811",
-   "source": "ppomppu",
-   "sourceLabel": "뽐뿌",
-   "sources": [
-    {
-     "source": "ppomppu",
-     "label": "뽐뿌",
-     "url": "https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=754811",
-     "postedAt": "2026-12-08T10:59:58+09:00",
-     "price": 19570
-    }
-   ],
-   "postedAt": "2026-12-08T10:59:58+09:00",
-   "firstSeen": "2026-12-08T11:12:42+09:00",
-   "author": "cocovance",
-   "board": "핫딜",
-   "categoryHint": null,
-   "body": "해표 엑스트라 올리브유 900ml 2병 + 키친타올 세트가 19,570원입니다카카오페이 결제 시 적용되는 가격이며 개당 9,785원이고 키친타올도 증정한다고 하네요스페인산 엑스트라...",
-   "image": null,
-   "tokens": [
-    "2병+키친타올",
-    "900ml",
-    "엑스트라",
-    "올리브유",
-    "적용가",
-    "카카오페이",
-    "해표"
-   ],
-   "qty": [
-    "2병",
-    "900ml"
-   ],
-   "variant": [],
-   "pkey": "txt:fd0bddf8365f7ab9",
-   "primary": true,
-   "lastSeen": "2026-12-08T11:12:42+09:00",
-   "obs": [
-    {
-     "t": "2026-12-08T11:12:42+09:00",
-     "p": 19570
-    }
-   ],
-   "group": {
-    "slug": "sauce",
-    "label": "조미료·소스",
-    "emoji": "🧂",
-    "score": 6.0
-   },
-   "baseline": {
-    "label": null,
-    "days": 0,
-    "low": 19570,
-    "current": 19570,
-    "hist": [
-     {
-      "t": "2026-12-08T11:12:42+09:00",
-      "p": 19570
-     }
-    ]
    }
   }
  ]
