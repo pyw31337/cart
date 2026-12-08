@@ -25,7 +25,7 @@
 /* 취향 막대 */
 .tbars { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 34px; margin-top: 18px; }
 @media (max-width: 720px) { .tbars { grid-template-columns: minmax(0, 1fr); } }
-.tbar { display: grid; grid-template-columns: 92px minmax(0, 1fr) 38px; align-items: center; gap: 12px; padding: 9px 0; border-bottom: 1px dashed var(--c-border, #e3e6db); }
+.tbar { display: grid; grid-template-columns: 132px minmax(0, 1fr) 38px; align-items: center; gap: 12px; padding: 9px 0; border-bottom: 1px dashed var(--c-border, #e3e6db); }
 .tbar .k { font-size: 12.5px; font-weight: 800; color: var(--c-text, #111315); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .tbar .t { height: 8px; border-radius: 99px; background: var(--c-subtle, #f1f3ec); overflow: hidden; }
 .tbar .t i { display: block; height: 100%; border-radius: 99px; background: var(--c-ink, #111315); }

@@ -248,7 +248,7 @@
     return '<div class="tbars">' + top.map(function (x, i) {
       var l = labelOf(x.f);
       var pct = Math.round(x.share * 100);
-      return '<div class="tbar"><span class="k" title="' + esc(l.kindLabel) + '">' + esc(l.label) + "</span>" +
+      return '<div class="tbar"><span class="k" title="' + esc(l.kindLabel) + '">' + esc(l.kindLabel) + " · " + esc(l.label) + "</span>" +
         '<span class="t"><i class="' + (i < 3 ? "lime" : "") + '" style="width:' + Math.max(8, Math.round(x.w / max * 100)) + '%"></i></span>' +
         '<span class="p">' + pct + "%</span></div>";
     }).join("") + "</div>";
