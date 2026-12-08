@@ -67,7 +67,7 @@
 .hd-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .hd-mini .hd-thumb, .hd-hub .hd-thumb { display: none; }
 .hd-row-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-.hd-market { font-size: 11.5px; font-weight: 800; color: var(--c-ink); background: var(--c-subtle); border-radius: 6px; padding: 3px 7px; letter-spacing: -.01em; }
+.hd-market { font-size: 11.5px; font-weight: 800; color: var(--c-text); background: var(--c-subtle); border-radius: 6px; padding: 3px 7px; letter-spacing: -.01em; }
 .hd-market[data-m="coupang"] { background: #ffe9ef; color: #b01e31; }
 .hd-market[data-m="naver"] { background: #e7fbe7; color: #136b13; }
 .hd-market[data-m="gmarket"], .hd-market[data-m="auction"], .hd-market[data-m="11st"] { background: #ffeede; color: #8a4b00; }
@@ -178,3 +178,11 @@
   .hd-price b { font-size: 17px; }
   .hd-chip { padding: 8px 11px; font-size: 12px; }
 }
+
+/* 다크 모드 — 마켓 칩(쿠팡·네이버·G마켓·카카오)의 파스텔 바탕을 어둡게, 글자는 밝게 */
+html[data-theme="dark"] .hd-market[data-m="coupang"] { background: #2C161C; color: #FF8FA8; }
+html[data-theme="dark"] .hd-market[data-m="naver"] { background: #10251A; color: #6FD39A; }
+html[data-theme="dark"] .hd-market[data-m="gmarket"],
+html[data-theme="dark"] .hd-market[data-m="auction"],
+html[data-theme="dark"] .hd-market[data-m="11st"] { background: #2A1E12; color: #F0B36A; }
+html[data-theme="dark"] .hd-market[data-m="kakao"] { background: #2A2410; color: #E6C95C; }
