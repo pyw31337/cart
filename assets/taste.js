@@ -198,7 +198,9 @@
     S.signed = signed;
 
     if (!signed) {
-      root.innerHTML = guestHTML("로그인하면 좋아요가 쌓이고, 취향에 맞는 상품·핫딜을 골라 드립니다.");
+      var gsum = $("#tasteSummary");
+      if (gsum) gsum.innerHTML = "<b>로그인 전</b> · 좋아요 0개";
+      root.innerHTML = guestHTML("로그인하면 좋아요가 쌓이고, 취향에 맞는 상품·핫딜을 골라 드립니다.") + sectionPopular();
       return;
     }
     var rows = (A.reactions && Object.keys(A.reactions).length)
@@ -212,6 +214,8 @@
     rows.forEach(function (r) { likedIds[String(r.item)] = 1; });
 
     if (!likedRows.length) {
+      var nsum = $("#tasteSummary");
+      if (nsum) nsum.innerHTML = "<b>좋아요 0개</b> · 인기 상품부터";
       root.innerHTML = guestHTML("아직 좋아요가 없습니다. 상품 카드나 핫딜의 ♥를 눌러 보세요.") +
         sectionPopular();
       return;
