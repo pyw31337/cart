@@ -1,17 +1,17 @@
 {
- "generatedAt": "2026-12-08T14:44:17+09:00",
+ "generatedAt": "2026-12-08T18:42:02+09:00",
  "models": [
   {
    "model": "iphone13",
    "label": "아이폰 13",
-   "sample": 43,
-   "median": 360000,
+   "sample": 40,
+   "median": 350000,
    "lowSample": false,
    "platforms": {
     "joongna": {
      "label": "중고나라",
      "fetched": 50,
-     "kept": 12,
+     "kept": 9,
      "status": 200,
      "error": null
     },
@@ -30,19 +30,19 @@
      "error": null
     }
    },
-   "observedAt": "2026-12-08T14:44:19+09:00"
+   "observedAt": "2026-12-08T18:42:04+09:00"
   },
   {
    "model": "iphone13-mini",
    "label": "아이폰 13 미니",
-   "sample": 51,
-   "median": 270000,
+   "sample": 50,
+   "median": 280000,
    "lowSample": false,
    "platforms": {
     "joongna": {
      "label": "중고나라",
      "fetched": 50,
-     "kept": 23,
+     "kept": 22,
      "status": 200,
      "error": null
     },
@@ -61,26 +61,26 @@
      "error": "하베스트 없음 — 브라우저(한국 exit)에서 수집해야 합니다(scripts/hotdeal/browser_harvest.js 참고)"
     }
    },
-   "observedAt": "2026-12-08T14:44:21+09:00"
+   "observedAt": "2026-12-08T18:42:06+09:00"
   },
   {
    "model": "iphone15",
    "label": "아이폰 15",
-   "sample": 58,
-   "median": 600000,
+   "sample": 49,
+   "median": 680000,
    "lowSample": false,
    "platforms": {
     "joongna": {
      "label": "중고나라",
      "fetched": 50,
-     "kept": 35,
+     "kept": 28,
      "status": 200,
      "error": null
     },
     "hellomarket": {
      "label": "헬로마켓",
      "fetched": 30,
-     "kept": 23,
+     "kept": 21,
      "status": 200,
      "error": null
     },
@@ -92,19 +92,19 @@
      "error": "하베스트 없음 — 브라우저(한국 exit)에서 수집해야 합니다(scripts/hotdeal/browser_harvest.js 참고)"
     }
    },
-   "observedAt": "2026-12-08T14:44:23+09:00"
+   "observedAt": "2026-12-08T18:42:09+09:00"
   },
   {
    "model": "galaxy-s23",
    "label": "갤럭시 S23",
-   "sample": 72,
-   "median": 350000,
+   "sample": 71,
+   "median": 354500,
    "lowSample": false,
    "platforms": {
     "joongna": {
      "label": "중고나라",
      "fetched": 50,
-     "kept": 44,
+     "kept": 43,
      "status": 200,
      "error": null
     },
@@ -123,19 +123,19 @@
      "error": "하베스트 없음 — 브라우저(한국 exit)에서 수집해야 합니다(scripts/hotdeal/browser_harvest.js 참고)"
     }
    },
-   "observedAt": "2026-12-08T14:44:24+09:00"
+   "observedAt": "2026-12-08T18:42:11+09:00"
   },
   {
    "model": "switch",
    "label": "닌텐도 스위치",
-   "sample": 110,
-   "median": 47000,
+   "sample": 108,
+   "median": 58000,
    "lowSample": false,
    "platforms": {
     "joongna": {
      "label": "중고나라",
      "fetched": 50,
-     "kept": 47,
+     "kept": 37,
      "status": 200,
      "error": null
     },
@@ -149,18 +149,18 @@
     "bunjang": {
      "label": "번개장터",
      "fetched": 53,
-     "kept": 33,
+     "kept": 41,
      "status": 200,
      "error": null
     }
    },
-   "observedAt": "2026-12-08T14:44:26+09:00"
+   "observedAt": "2026-12-08T18:42:13+09:00"
   },
   {
    "model": "airfryer",
    "label": "에어프라이어",
-   "sample": 122,
-   "median": 40000,
+   "sample": 124,
+   "median": 45000,
    "lowSample": false,
    "platforms": {
     "joongna": {
@@ -180,12 +180,12 @@
     "bunjang": {
      "label": "번개장터",
      "fetched": 53,
-     "kept": 44,
+     "kept": 46,
      "status": 200,
      "error": null
     }
    },
-   "observedAt": "2026-12-08T14:44:28+09:00"
+   "observedAt": "2026-12-08T18:42:15+09:00"
   },
   {
    "model": "dyson-v8",
@@ -216,19 +216,19 @@
      "error": null
     }
    },
-   "observedAt": "2026-12-08T14:44:29+09:00"
+   "observedAt": "2026-12-08T18:42:17+09:00"
   },
   {
    "model": "macbook-air-m1",
    "label": "맥북 에어 M1",
-   "sample": 82,
+   "sample": 83,
    "median": 550000,
    "lowSample": false,
    "platforms": {
     "joongna": {
      "label": "중고나라",
      "fetched": 50,
-     "kept": 40,
+     "kept": 41,
      "status": 200,
      "error": null
     },
@@ -247,7 +247,7 @@
      "error": null
     }
    },
-   "observedAt": "2026-12-08T14:44:31+09:00"
+   "observedAt": "2026-12-08T18:42:19+09:00"
   }
  ],
  "platforms": [
