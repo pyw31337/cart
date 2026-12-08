@@ -105,7 +105,7 @@
 .loadmore { text-align: center; margin-top: 14px; }
 .notice { font-size: 11.5px; color: var(--c-text-3); line-height: 1.6; }
 .notice b { color: var(--c-text-2); }
-.userpill { display: inline-flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 700;
+.userpill { justify-content:center; line-height:1; display: inline-flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 700;
   color: var(--c-text-2); background: var(--c-subtle); border: 1px solid var(--c-border);
   border-radius: var(--r-pill); padding: 5px 10px; max-width: 46vw; }
 .userpill span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -330,7 +330,7 @@
 .sw.on { background: #84F000; }
 .sw.on i { transform: translateX(19px); }
 .wk-chips { display: flex; gap: 6px; flex-wrap: wrap; margin: 6px 0 10px; }
-.wk-chips button { height: 30px; padding: 0 11px; border-radius: 99px; border: 1px solid var(--c-border);
+.wk-chips button { display:inline-flex; align-items:center; justify-content:center; line-height:1; min-height:30px; padding: 0 11px; border-radius: 99px; border: 1px solid var(--c-border);
   font-size: 11.5px; font-weight: 700; color: var(--c-text-2); background: var(--c-surface); }
 .wk-chips button[aria-pressed="true"] { background: var(--c-text); color: #fff; border-color: var(--c-text); }
 .wk-btns { display: flex; gap: 6px; flex-wrap: wrap; }
@@ -386,7 +386,7 @@
 .rcp-in.num { text-align: right; font-variant-numeric: tabular-nums; }
 .rcp-in:focus { outline: 2px solid #1f6feb; outline-offset: 1px; }
 .rcp-chips { display: flex; flex-wrap: wrap; gap: 6px; }
-.rcp-chips button { border: 1px solid var(--c-line, #d9dbd2); background:var(--lds-surface-1); border-radius: 999px; padding: 6px 11px; font: inherit; font-size: 12.5px; font-weight: 700; color: var(--c-text-2, #555); cursor: pointer; }
+.rcp-chips button { display:inline-flex; align-items:center; justify-content:center; line-height:1; border: 1px solid var(--c-line, #d9dbd2); background:var(--lds-surface-1); border-radius: 999px; padding: 6px 11px; font: inherit; font-size: 12.5px; font-weight: 700; color: var(--c-text-2, #555); cursor: pointer; }
 .rcp-chips button[aria-checked="true"] { background: #1b1d18; color: #fff; border-color: #1b1d18; }
 .rcp-sum { font-size: 12px; font-weight: 700; color: var(--c-text-3); margin: 6px 0 10px; }
 .rcp-sum.warn { color: #b4441a; }
@@ -407,7 +407,7 @@
 .rcp-item:hover { border-color: #c9ccc0; }
 .rcp-item-main { display: flex; align-items: center; gap: 6px; font-size: 13.5px; }
 .rcp-item-sub { font-size: 11.5px; color: var(--c-text-3); font-weight: 600; }
-.rcp-badge { font-size: 10.5px; font-weight: 800; padding: 2px 6px; border-radius: 999px; }
+.rcp-badge { display:inline-flex; align-items:center; justify-content:center; line-height:1; font-size: 10.5px; font-weight: 800; padding: 2px 6px; border-radius: 999px; }
 .rcp-badge.draft { background: #fdf1d8; color: #8a5a00; }
 .rcp-badge.ok { background: #e6f4ea; color: #1c6b3a; }
 .rcp-empty { font-size: 12.5px; color: var(--c-text-3); font-weight: 600; }
