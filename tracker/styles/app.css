@@ -614,7 +614,7 @@ input:focus-visible {
 
 /* Chart */
 .chart-wrap {
-  background: #fcfcfd;
+  background:var(--lds-canvas-1);
   border: 1px solid var(--color-border-default);
   border-radius: var(--radius-md);
   padding: 10px 11px 8px;

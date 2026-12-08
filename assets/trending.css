@@ -24,10 +24,10 @@
   font: inherit; font-size: 12px; font-weight: 800; letter-spacing: -.01em; cursor: pointer;
 }
 .tr-seg-btn .icon { width: 14px; height: 14px; }
-.tr-seg-btn[aria-pressed="true"] { background: var(--c-ink); color: #fff; }
+.tr-seg-btn[aria-pressed="true"] { background: var(--c-ink-surface); color: #fff; }
 .tr-expand {
   margin-left: auto; min-height: 34px; padding: 7px 12px; border-radius: 999px;
-  border: 1px solid var(--c-border); background: #fff; color: var(--c-text-2);
+  border: 1px solid var(--c-border); background:var(--lds-surface-1); color: var(--c-text-2);
   font: inherit; font-size: 11.5px; font-weight: 800; cursor: pointer;
 }
 .tr-expand[aria-pressed="true"] { background: var(--c-subtle); border-color: var(--c-border-strong); }
@@ -69,9 +69,9 @@
   position: absolute; top: 8px; right: 8px; z-index: 1;
   font-size: 9.5px; font-weight: 900; letter-spacing: -.01em;
   padding: 3px 6px; border-radius: 7px; line-height: 1.2;
-  background: var(--c-ink); color: var(--c-lime);
+  background: var(--c-ink-surface); color: var(--c-lime);
 }
-.tr-origin.is-buy { background: #fff; color: #b3173c; border: 1px solid #ffd3de; }
+.tr-origin.is-buy { background:var(--lds-surface-1); color: #b3173c; border: 1px solid #ffd3de; }
 .tr-gcard .card-name { min-height: 2.6em; }
 .tr-noprice { font-size: 11px; font-weight: 800; color: var(--c-text-3); }
 .tr-noprice-lg { font-size: 14px; font-weight: 800; color: var(--c-text-3); }
@@ -95,7 +95,7 @@
 .tr-card .thumb { overflow: hidden; }
 .tr-rank {
   position: absolute; top: 8px; left: 8px; z-index: 1;
-  background: var(--c-ink); color: var(--c-lime);
+  background: var(--c-ink-surface); color: var(--c-lime);
   font-size: 10.5px; font-weight: 800; letter-spacing: -.01em;
   padding: 3px 7px; border-radius: 8px; line-height: 1.2;
 }
@@ -113,7 +113,7 @@
 
 /* ---------------------------------------------------------------- 상세 시트 */
 .tr-hero { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 12px; margin-bottom: 6px; }
-.tr-hero-img { background: #fff; border: 1px solid var(--c-border); border-radius: 16px; overflow: hidden; aspect-ratio: 1/1; }
+.tr-hero-img { background:var(--lds-surface-1); border: 1px solid var(--c-border); border-radius: 16px; overflow: hidden; aspect-ratio: 1/1; }
 .tr-hero-img img { width: 100%; height: 100%; object-fit: contain; }
 .tr-hero-body { min-width: 0; }
 .tr-cat { font-size: 10.5px; font-weight: 700; color: var(--c-text-3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -146,7 +146,7 @@
 .tr-chart-note .up { color: var(--c-pink); font-weight: 800; }
 
 .tr-rv { display: grid; gap: 8px; }
-.tr-rv-row { background: #fff; border: 1px solid var(--c-border); border-radius: 14px; padding: 10px 12px; }
+.tr-rv-row { background:var(--lds-surface-1); border: 1px solid var(--c-border); border-radius: 14px; padding: 10px 12px; }
 .tr-rv-top { display: flex; align-items: center; gap: 8px; font-size: 10.5px; }
 .tr-rv-top .star { color: var(--c-lime-text); }
 .tr-rv-text { margin: 6px 0 0; font-size: 12.5px; line-height: 1.62; color: var(--c-text-2, #4A4F4A); white-space: pre-line; word-break: break-word; }
@@ -159,7 +159,7 @@
 .tr-offers { display: grid; gap: 6px; }
 .tr-offer {
   display: flex; align-items: center; gap: 10px; padding: 10px 12px;
-  background: #fff; border: 1px solid var(--c-border); border-radius: 12px;
+  background:var(--lds-surface-1); border: 1px solid var(--c-border); border-radius: 12px;
   text-decoration: none; color: inherit; font-size: 12px; font-weight: 700;
 }
 .tr-offer span:first-child { color: var(--c-text-3); font-size: 11px; }

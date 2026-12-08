@@ -1,6 +1,6 @@
 /* Coupang Price Tracker Design Tokens (TDS & SEED Inspired) */
 :root {
-  color-scheme: light only;
+  color-scheme: light;
 
   /* Typography */
   --font-sans: 'Pretendard Variable', 'Pretendard', 'Noto Sans KR', sans-serif;
@@ -73,4 +73,33 @@
   :root {
     --gutter: 24px;
   }
+}
+
+
+/* ---------- 다크 모드 (피클 앱 기준: 바탕 #121212 · 서피스 #1C1C1E · 본문 #F4F4F5) ---------- */
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --color-bg-canvas: #121212;
+  --color-bg-surface: #1C1C1E;
+  --color-bg-subtle: #242426;
+  --color-bg-hover: #2C2C2E;
+  --color-bg-pressed: #333335;
+  --color-border-default: #2E2E31;
+  --color-border-strong: #3A3A3D;
+  --color-text-primary: #F4F4F5;
+  --color-text-secondary: #C4C4CA;
+  --color-text-tertiary: #94949C;
+  --color-text-inverse: #121212;
+  --color-brand: #4E8FF7;
+  --color-brand-hover: #6BA3FF;
+  --color-brand-weak: #16233A;
+  --color-success: #37C99B;
+  --color-success-text: #6EDDBA;
+  --color-success-weak: #0E2A22;
+  --color-warning: #E6A34C;
+  --color-warning-text: #F0BE72;
+  --color-warning-weak: #2A2214;
+  --color-danger: #FF7B72;
+  --color-danger-text: #FF9A92;
+  --color-danger-weak: #2C1615;
 }
