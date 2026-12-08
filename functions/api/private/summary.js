@@ -28,7 +28,8 @@ export async function onRequestGet(context) {
     const db = env.DB;
     if (!db) return fail(new Error('D1 binding missing'));
 
-    const [ledger, orders, items, match, alerts, collection] = await db.batch([
+    const monthStart = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 8) + '01';
+    const [ledger, orders, items, match, alerts, collection, monthOrders, monthLedger] = await db.batch([
       db.prepare(`SELECT market_code, COUNT(*) AS rows, SUM(amount_krw) AS total,
                          MIN(tx_date) AS first, MAX(tx_date) AS last
                   FROM ledger_shopping GROUP BY market_code`),
@@ -49,6 +50,11 @@ export async function onRequestGet(context) {
                   LEFT JOIN danawa_specs s ON s.product_id = a.match_product_id
                   ORDER BY CASE WHEN a.next_expected IS NULL THEN 1 ELSE 0 END, a.next_expected ASC`),
       db.prepare(`SELECT * FROM market_collection_status ORDER BY market_code`),
+      // 이번 달 지출은 D1 orders(실주문) 기준으로 센다 — 가계부 원장(ledger_shopping)은 수집이 멈추면 0원이 된다
+      db.prepare(`SELECT COUNT(*) AS n, SUM(paid_total_krw) AS total, MIN(order_date) AS first, MAX(order_date) AS last
+                  FROM orders WHERE order_date >= ?`).bind(monthStart),
+      db.prepare(`SELECT COUNT(*) AS n, SUM(amount_krw) AS total, MAX(tx_date) AS last
+                  FROM ledger_shopping WHERE tx_date >= ?`).bind(monthStart),
     ]);
 
     const lo = orders.results || [];
@@ -125,6 +131,20 @@ export async function onRequestGet(context) {
         firstLedger: (ledger.results || []).map((r) => r.first).filter(Boolean).sort()[0] || null,
         lastLedger: (ledger.results || []).map((r) => r.last).filter(Boolean).sort().pop() || null,
       },
+      month: (() => {
+        const mo = (monthOrders.results && monthOrders.results[0]) || {};
+        const ml = (monthLedger.results && monthLedger.results[0]) || {};
+        return {
+          from: monthStart,
+          orders: mo.n || 0,
+          orderSum: mo.total || 0,
+          firstOrder: mo.first || null,
+          lastOrder: mo.last || null,
+          ledgerRows: ml.n || 0,
+          ledgerSum: ml.total || 0,
+          ledgerLast: ml.last || null,
+        };
+      })(),
       markets,
       due: due.slice(0, 8),
       savings: savings.slice(0, 8),

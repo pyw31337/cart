@@ -55,6 +55,7 @@ body.hub {
 }
 
 .hub-bar-actions { margin-left: auto; display: flex; align-items: center; gap: 6px; }
+[hidden] { display: none !important; }
 .hub-kbtn {
   height: 40px; min-width: 40px; padding: 0 10px; border-radius: 999px;
   background: rgba(255, 255, 255, .08); color: #fff; display: inline-flex; align-items: center; justify-content: center; gap: 7px;

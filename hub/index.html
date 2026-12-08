@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko" data-lets-app="cart">
 <head>
-<script>window.LETS_SEARCH={more:'?q={q}'};</script>
+<script>window.LETS_SEARCH={more:'?q={q}',hide:'#btnSearch'};</script>
 <script src="https://pyw31337.github.io/lets/sdk/lets-auth.js?v=dark1"></script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
   <link rel="stylesheet" href="/assets/lc.css?v=3.4.0" />
-  <link rel="stylesheet" href="/hub/hub.css?v=4.0.1" />
+  <link rel="stylesheet" href="/hub/hub.css?v=4.0.2" />
   <link rel="stylesheet" href="/assets/trending.css?v=2.0.4" />
   <link rel="stylesheet" href="/assets/hotdeal.css?v=1.3.0" />
 <!-- brand:brand-2026-12-07 -->
@@ -69,7 +69,7 @@
       <button class="hub-kbtn wide" type="button" id="btnSearch" aria-label="전역 검색 열기">
         <span data-icon="search" aria-hidden="true"></span><span class="lbl">검색</span><kbd>⌘K</kbd>
       </button>
-      <button class="hub-who" type="button" id="btnWho" aria-label="내 계정">나</button>
+      <button class="hub-who" type="button" id="btnWho" aria-label="내 계정" hidden>나</button>
     </div>
   </div>
 </header>
@@ -443,7 +443,7 @@
 <script src="/assets/trending.js?v=2.0.5"></script>
 <script src="/hub/watch.js?v=4.0.0"></script>
 <script src="/hub/receipt.js?v=4.0.0"></script>
-<script src="/hub/hub.js?v=4.0.2"></script>
+<script src="/hub/hub.js?v=4.0.3"></script>
 <script src="/assets/hotdeal.js?v=1.3.1"></script>
 </body>
 </html>

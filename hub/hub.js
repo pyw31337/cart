@@ -249,11 +249,6 @@
     if (!state.rebuy) jobs.push(api("rebuy").then(function (d) { state.rebuy = d; }));
     if (!state.watches) jobs.push(api("watch").then(function (d) { state.watches = d; }));
     if (!state.recentOrders) jobs.push(api("orders", { limit: 8 }).then(function (d) { state.recentOrders = d; }));
-    if (!state.month) {
-      var k = kstParts();
-      var from = k.y + "-" + String(k.m).padStart(2, "0") + "-01";
-      jobs.push(api("ledger", { from: from, limit: 1 }).then(function (d) { state.month = { sum: d.sum, total: d.total, from: from }; }).catch(function () { state.month = { sum: null, total: null, from: from }; }));
-    }
     if (!jobs.length) { renderToday(); return Promise.resolve(); }
     return Promise.all(jobs).then(function () {
       renderToday();
@@ -356,9 +351,22 @@
       '<span class="task-side"><span class="task-price">' + LC.won(o.total) + "</span><span class=\"task-delta flat\">보기</span></span></button>";
   }
 
+  /* 이번 달 지출 — 원천은 D1 orders(실주문). 가계부 원장(ledger_shopping)은 수집이 멈추면 0원이 되므로
+     보조 값으로만 쓴다. (summary.month: orderSum/orders/ledgerSum/ledgerRows/ledgerLast) */
+  function monthData() {
+    var m = state.summary && state.summary.month;
+    if (m) {
+      return {
+        sum: m.orderSum, total: m.orders, from: m.from, last: m.lastOrder,
+        ledgerSum: m.ledgerSum, ledgerRows: m.ledgerRows, ledgerLast: m.ledgerLast
+      };
+    }
+    return state.month || {};
+  }
+
   function renderToday() {
     var k = kstParts();
-    var m = state.month || {};
+    var m = monthData();
     var dEl = $("heroDate");
     if (dEl) dEl.textContent = k.m + "월 " + k.d + "일 " + k.wd + "요일";
 
@@ -446,20 +454,26 @@
     var box = $("monthBox");
     if (!box) return;
     var s = state.summary;
-    var m = state.month;
+    var m = monthData();
     if (!s) { box.innerHTML = skeleton(1); return; }
     var t = s.totals || {};
     var hint = $("monthHint");
-    if (hint) hint.textContent = m && m.from ? m.from.slice(5, 7) + "월" : "";
+    if (hint) hint.textContent = m && m.from ? Number(m.from.slice(5, 7)) + "월" : "";
+    var orderSum = m && m.sum != null ? LC.compact(m.sum) + "원" : "–";
+    var orderN = m && m.total != null ? LC.num(m.total) : "–";
+    var foot = m && m.from
+      ? (LC.date(m.from) + "~" + (m.last ? LC.date(m.last) : "오늘") + " · D1 주문 기준")
+      : "D1 주문 기준";
+    if (m && m.ledgerLast) foot += " · 가계부 최근 " + LC.date(m.ledgerLast);
+    else foot += " · 가계부 원장 12월분 없음";
     box.innerHTML =
       '<div class="mini-kpis">' +
-      '<div class="mini-kpi"><b class="tnum">' + (m && m.sum != null ? LC.compact(m.sum) + "원" : "–") + "</b><span>이번 달 온라인 지출</span></div>" +
-      '<div class="mini-kpi"><b class="tnum">' + (m && m.total != null ? LC.num(m.total) : "–") + "</b><span>이번 달 지출 건</span></div>" +
+      '<div class="mini-kpi"><b class="tnum">' + orderSum + "</b><span>이번 달 온라인 주문</span></div>" +
+      '<div class="mini-kpi"><b class="tnum">' + orderN + "</b><span>이번 달 주문 건</span></div>" +
       '<div class="mini-kpi"><b class="tnum">' + LC.num(t.orders) + "</b><span>전체 실주문</span></div>" +
       '<div class="mini-kpi"><b class="tnum">' + (t.matchPct != null ? t.matchPct + "%" : "–") + "</b><span>가계부 대조</span></div>" +
       "</div>" +
-      '<p style="margin:10px 2px 0;font-size:11px;font-weight:600;color:var(--c-text-3)">' +
-      LC.date(t.firstLedger) + " ~ " + LC.date(t.lastLedger) + " · 가계부 " + LC.num(t.ledgerRows) + "행</p>";
+      '<p style="margin:10px 2px 0;font-size:11px;font-weight:600;color:var(--c-text-3)">' + foot + "</p>";
   }
 
   function renderSavings() {
@@ -1216,7 +1230,11 @@
     });
     $("btnSearch").addEventListener("click", openPalette);
     document.addEventListener("keydown", function (e) {
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") { e.preventDefault(); pal.open ? closePalette() : openPalette(); }
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        // 공용 SDK 통합 바가 붙어 있으면 ⌘K 전역 검색은 SDK가 맡는다(같은 키로 두 겹 열리지 않게)
+        if (document.querySelector("[data-lets-account]")) return;
+        e.preventDefault(); pal.open ? closePalette() : openPalette();
+      }
       else if (e.key === "Escape") { closeDrawer(); closePalette(); }
     });
   }
@@ -1464,6 +1482,11 @@
   }
 
   function bindMisc() {
+    // SDK 통합 바가 안 붙으면(스크립트 실패·오프라인) 허브 자체 계정 버튼을 되살린다
+    setTimeout(function () {
+      var w = $("btnWho");
+      if (w && !document.querySelector("[data-lets-account]")) w.hidden = false;
+    }, 2500);
     var dr = $("drawer");
     if (dr) dr.addEventListener("click", function (e) { if (e.target === dr || e.target.classList.contains("scrim")) closeDrawer(); });
     var who = $("btnWho");
