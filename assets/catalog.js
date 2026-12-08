@@ -195,7 +195,8 @@
 
     document.getElementById("btnFilter").addEventListener("click", openFilter);
     document.getElementById("btnRequest").addEventListener("click", function () { openRequest(null); });
-    document.getElementById("btnMy").addEventListener("click", function (e) {
+    const myBtn = document.getElementById("btnMy");   /* 우측 [마이페이지]는 통합 로그인 SDK 가 그린다 */
+    if (myBtn) myBtn.addEventListener("click", function (e) {
       if (location.hostname.endsWith("github.io")) {
         e.preventDefault();
         LC.sheet({
