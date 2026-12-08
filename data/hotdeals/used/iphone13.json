@@ -3,95 +3,65 @@
  "days": {
   "2026-12-08": {
    "all": {
-    "n": 27,
-    "median": 350000,
-    "p25": 300000,
+    "n": 39,
+    "median": 335000,
+    "p25": 200000,
     "p75": 405000,
-    "min": 151000,
-    "max": 560000,
+    "min": 11000,
+    "max": 590000,
     "lowSample": false,
     "shown": true
    },
    "variants": {
-    "프로": {
-     "n": 3,
-     "median": 400000,
-     "p25": 335000,
-     "p75": 450000,
-     "min": 335000,
-     "max": 450000,
-     "lowSample": true,
-     "shown": false
-    },
-    "512gb": {
-     "n": 1,
-     "median": 430000,
-     "p25": 430000,
-     "p75": 430000,
-     "min": 430000,
-     "max": 430000,
-     "lowSample": true,
-     "shown": false
-    },
-    "프로맥스": {
-     "n": 2,
-     "median": 455000,
-     "p25": 350000,
-     "p75": 560000,
-     "min": 350000,
-     "max": 560000,
-     "lowSample": true,
-     "shown": false
-    },
     "128gb": {
      "n": 10,
-     "median": 305000,
+     "median": 260000,
      "p25": 198500,
-     "p75": 353000,
+     "p75": 322500,
      "min": 160000,
-     "max": 388000,
+     "max": 345000,
      "lowSample": false,
      "shown": true
     },
     "기본": {
-     "n": 3,
-     "median": 300000,
-     "p25": 7000,
-     "p75": 350000,
-     "min": 7000,
-     "max": 350000,
-     "lowSample": true,
-     "shown": false
+     "n": 8,
+     "median": 159500,
+     "p25": 65000,
+     "p75": 327500,
+     "min": 11000,
+     "max": 400000,
+     "lowSample": false,
+     "shown": true
     },
-    "512gb+프로": {
+    "64gb": {
      "n": 1,
-     "median": 350000,
-     "p25": 350000,
-     "p75": 350000,
-     "min": 350000,
-     "max": 350000,
+     "median": 130000,
+     "p25": 130000,
+     "p75": 130000,
+     "min": 130000,
+     "max": 130000,
      "lowSample": true,
      "shown": false
     },
     "256gb": {
-     "n": 3,
-     "median": 411000,
-     "p25": 342000,
-     "p75": 434000,
-     "min": 342000,
-     "max": 434000,
+     "n": 5,
+     "median": 430000,
+     "p25": 318000,
+     "p75": 450000,
+     "min": 210000,
+     "max": 450000,
      "lowSample": true,
      "shown": false
     },
-    "64gb": {
-     "n": 1,
-     "median": 151000,
-     "p25": 151000,
-     "p75": 151000,
-     "min": 151000,
-     "max": 151000,
-     "lowSample": true,
-     "shown": false
+    "프로": {
+     "n": 9,
+     "median": 400000,
+     "p25": 212500,
+     "p75": 590000,
+     "min": 50000,
+     "max": 790000,
+     "lowSample": false,
+     "shown": true
     },
     "256gb+프로": {
      "n": 2,
@@ -104,12 +74,22 @@
      "shown": false
     },
     "128gb+프로맥스": {
-     "n": 1,
-     "median": 550000,
-     "p25": 550000,
+     "n": 2,
+     "median": 477500,
+     "p25": 405000,
      "p75": 550000,
-     "min": 550000,
+     "min": 405000,
      "max": 550000,
+     "lowSample": true,
+     "shown": false
+    },
+    "프로맥스": {
+     "n": 3,
+     "median": 890000,
+     "p25": 560000,
+     "p75": 1090000,
+     "min": 560000,
+     "max": 1090000,
      "lowSample": true,
      "shown": false
     },
@@ -122,11 +102,21 @@
      "max": 405000,
      "lowSample": true,
      "shown": false
+    },
+    "512gb+프로": {
+     "n": 1,
+     "median": 400000,
+     "p25": 400000,
+     "p75": 400000,
+     "min": 400000,
+     "max": 400000,
+     "lowSample": true,
+     "shown": false
     }
    },
    "platforms": {}
   }
  },
- "updatedAt": "2026-12-08T06:29:57+09:00",
+ "updatedAt": "2026-12-08T10:47:41+09:00",
  "label": "아이폰 13"
 }
