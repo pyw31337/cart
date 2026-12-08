@@ -97,6 +97,8 @@ a:hover { text-decoration: underline; text-underline-offset: 2px; }
 }
 .topbar-in { display: flex; align-items: center; gap: var(--s3); min-height: var(--header-h); }
 .brand { display: flex; align-items: center; gap: 9px; min-width: 0; }
+/* LDS v5.3 §16 — 로고 좌측 배경 없는 파비콘 오브제 */
+.brand-sym { width: 22px; height: 22px; object-fit: contain; flex: none; }
 .brand-mark {
   width: 34px; height: 34px; border-radius: 11px; flex: 0 0 auto;
   background: var(--c-ink);
