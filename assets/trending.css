@@ -33,7 +33,7 @@
 .tr-expand[aria-pressed="true"] { background: var(--c-subtle); border-color: var(--c-border-strong); }
 .tr-rule { display: inline-flex; align-items: center; }
 
-.tr-jump { margin: 0 0 10px; padding-bottom: 2px; }
+.tr-jump { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 10px; padding-bottom: 2px; overflow: visible; }
 .tr-jump .chip { flex: 0 0 auto; gap: 4px; }
 .tr-jump-chip .jump-e { font-size: 12px; line-height: 1; }
 

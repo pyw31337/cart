@@ -254,13 +254,13 @@ a:hover { text-decoration: underline; text-underline-offset: 2px; }
   place-items: center; flex: 0 0 auto; }
 .search.has-value .search-clear { display: grid; }
 .chiprow {
-  display: flex; gap: 6px; overflow-x: auto; padding: 10px 0 2px; scrollbar-width: none;
-  -webkit-overflow-scrolling: touch; scroll-snap-type: x proximity;
+  display: flex; flex-wrap: wrap; gap: 8px; overflow: visible; padding: 10px 0 2px;
 }
 .chiprow::-webkit-scrollbar { display: none; }
+/* 칩 선택은 배경으로(LDS v5 §5) — 위 .chip[aria-pressed] 규칙이 이미 배경을 채운다. */
 .chip {
   display: inline-flex; align-items: center; gap: 5px; flex: 0 0 auto;
-  height: 32px; padding: 0 12px; border-radius: var(--r-pill);
+  min-height: 36px; padding: 0 14px; border-radius: var(--r-pill);
   background: var(--c-surface); border: 1px solid var(--c-border);
   font-size: 12px; font-weight: 700; color: var(--c-text-2); white-space: nowrap;
   scroll-snap-align: start;

@@ -357,18 +357,32 @@
   </footer>
 </main>
 
-<!-- 하단 탭바 (모바일) -->
+<!-- 하단 탭바 (모바일) — LDS v5 §7: 최대 5개. 6번째부터는 5번째 '더보기' 시트로 -->
 <nav class="tabbar" id="tabbar" aria-label="하단 메뉴">
   <div class="tabbar-in">
     <button type="button" data-tab="today" aria-selected="true"><span data-icon="spark"></span><i>오늘</i></button>
     <button type="button" data-tab="watch" aria-selected="false"><span data-icon="tag"></span><i>추적</i></button>
     <button type="button" data-tab="find" aria-selected="false"><span data-icon="search"></span><i>찾기</i></button>
     <button type="button" data-tab="hotdeal" aria-selected="false"><span data-icon="flame"></span><i>핫딜</i></button>
-    <button type="button" data-tab="trending" aria-selected="false"><span data-icon="star"></span><i>인기</i></button>
-    <button type="button" data-tab="ledger" aria-selected="false"><span data-icon="wallet"></span><i>원장</i></button>
-    <button type="button" data-tab="insight" aria-selected="false"><span data-icon="trend"></span><i>인사이트</i></button>
+    <button type="button" data-more="1" aria-selected="false" aria-expanded="false" aria-controls="tabSheet"><span data-icon="more"></span><i>더보기</i></button>
   </div>
 </nav>
+
+<!-- 더보기 시트: 탭바에 담지 않은 메뉴 -->
+<div class="tab-sheet" id="tabSheet" hidden>
+  <div class="tab-sheet__scrim" data-tsheet-close></div>
+  <div class="tab-sheet__panel" role="dialog" aria-modal="true" aria-label="더보기 메뉴">
+    <div class="tab-sheet__grip"></div>
+    <div class="tab-sheet__list">
+      <button type="button" data-tab="trending" aria-selected="false"><span data-icon="star"></span><i>인기</i><em>많이 찾는 품목·상품</em></button>
+      <button type="button" data-tab="ledger" aria-selected="false"><span data-icon="wallet"></span><i>원장</i><em>주문·장부·재구매</em></button>
+      <button type="button" data-tab="insight" aria-selected="false"><span data-icon="trend"></span><i>인사이트</i><em>지출·단가 흐름</em></button>
+      <a href="/cart/"><span data-icon="cart"></span><i>공개 카탈로그</i><em>렛츠카트 전체 상품</em></a>
+      <a href="/hotdeal/"><span data-icon="flame"></span><i>핫딜 보드</i><em>실시간 딜 모음</em></a>
+    </div>
+    <button type="button" class="tab-sheet__close" data-tsheet-close>닫기</button>
+  </div>
+</div>
 
 <!-- 상품 드로어 -->
 <div class="hub-drawer" id="drawer" hidden role="dialog" aria-modal="true" aria-labelledby="drTitle">
@@ -419,6 +433,7 @@
 </div>
 
 <script src="/assets/lc.js?v=3.4.1"></script>
+<script src="/assets/brand.js?v=20261208"></script>
 <script src="/assets/engine/core.js?v=3.4.0"></script>
 <script src="/assets/engine/insights.js?v=3.4.0"></script>
 <script src="/assets/engine/action.js?v=3.4.0"></script>

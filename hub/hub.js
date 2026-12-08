@@ -49,6 +49,12 @@
     for (var i = 0; i < ms.length; i++) if (ms[i].code === code) return ms[i].name;
     return MARKET_FALLBACK[code] || code || "–";
   }
+  /* 마켓 이름 옆에 심볼 (LDS v5 §8). 공룡 이름만 있으면 어느 마켓인지 한눈에 안 들어온다. */
+  function mkBadge(code, name) {
+    var label = name || marketName(code);
+    if (window.LCBrand && LCBrand.key(code)) return LCBrand.badge(code, { name: label, size: 16 });
+    return LC.text(label);
+  }
   function marketColor(code) {
     var ms = (state.summary && state.summary.markets) || [];
     for (var i = 0; i < ms.length; i++) if (ms[i].code === code) return ms[i].color;
@@ -131,6 +137,10 @@
       var on = b.dataset.tab === view;
       b.setAttribute("aria-selected", on ? "true" : "false");
     });
+    /* 탭바 5개 상한: 인기·원장·인사이트는 '더보기' 안에 있다. 열려 있으면 닫고 상태를 맞춘다. */
+    var moreBtn = document.querySelector("[data-more]");
+    if (moreBtn) moreBtn.setAttribute("aria-selected", MORE_VIEWS.indexOf(view) >= 0 ? "true" : "false");
+    closeTabSheet();
     VIEWS.forEach(function (v) {
       var el = $("view-" + v);
       if (el) el.hidden = v !== view;
@@ -149,10 +159,42 @@
     if (THUMBS) THUMBS.prime(document);
   }
 
+  var MORE_VIEWS = ["trending", "ledger", "insight"];
+
+  function closeTabSheet() {
+    var sheet = $("tabSheet");
+    if (!sheet || sheet.hidden) return;
+    sheet.hidden = true;
+    var mb = document.querySelector("[data-more]");
+    if (mb) { mb.setAttribute("aria-expanded", "false"); }
+  }
+
+  function bindTabSheet() {
+    var sheet = $("tabSheet");
+    var moreBtn = document.querySelector("[data-more]");
+    if (!sheet || !moreBtn) return;
+    moreBtn.addEventListener("click", function () {
+      var open = sheet.hidden;
+      sheet.hidden = !open;
+      moreBtn.setAttribute("aria-expanded", open ? "true" : "false");
+      if (open) {
+        var first = sheet.querySelector("button, a");
+        if (first) first.focus({ preventScroll: true });
+      }
+    });
+    sheet.querySelectorAll("[data-tsheet-close]").forEach(function (el) {
+      el.addEventListener("click", closeTabSheet);
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") closeTabSheet();
+    });
+  }
+
   function bindNav() {
     document.querySelectorAll("[data-tab]").forEach(function (b) {
       b.addEventListener("click", function () { go(b.dataset.tab, { smooth: true }); });
     });
+    bindTabSheet();
     window.addEventListener("hashchange", function () {
       var v = HASH[location.hash] || "today";
       if (v !== state.view) go(v, { keepHash: true });
@@ -309,7 +351,7 @@
     var o = t.o;
     return '<button type="button" class="task" data-task="order" data-id="' + LC.esc(o.id) + '">' +
       '<span class="task-thumb">' + LC.icon("box", "icon-sm") + "</span>" +
-      '<span class="task-main"><span class="task-t"><b>' + LC.text(marketName(o.market)) + " 주문 " + (o.lineCount || 0) + "건" + '</b><span class="chip-reason ship">배송</span></span>' +
+      '<span class="task-main"><span class="task-t"><b>' + mkBadge(o.market) + " 주문 " + (o.lineCount || 0) + "건" + '</b><span class="chip-reason ship">배송</span></span>' +
       '<span class="task-s"><span>' + LC.esc(o.detail || o.status || "진행 중") + "</span><span class=\"dot\">·</span><span>" + LC.date(o.date) + "</span></span></span>" +
       '<span class="task-side"><span class="task-price">' + LC.won(o.total) + "</span><span class=\"task-delta flat\">보기</span></span></button>";
   }
@@ -684,7 +726,7 @@
         var more = (x.items || []).length > 1 ? " 외 " + (x.items.length - 1) + "건" : "";
         return '<div class="ocard">' +
           '<button type="button" class="ocard-head" data-order="' + LC.esc(x.id) + '" aria-expanded="' + (open ? "true" : "false") + '">' +
-            '<span><span class="ocard-meta"><span class="mk"><i class="dot" style="--dot:' + LC.esc(x.color) + '"></i>' + LC.text(marketName(x.market)) + "</span>" +
+            '<span><span class="ocard-meta"><span class="mk">' + mkBadge(x.market) + "</span>" +
             "<span>" + LC.date(x.date).slice(5) + "</span>" +
             (matched ? '<span class="match-badge on">가계부 대조</span>' : "") + "</span>" +
             '<span class="ocard-title">' + LC.text(name + more) + "</span></span>" +
@@ -740,7 +782,7 @@
           return '<button type="button" class="lrow" data-book="' + LC.esc(r.id) + '">' +
             '<span class="lrow-d">' + LC.shortDate(r.date) + "</span>" +
             '<span><span class="lrow-t">' + LC.text(r.item || r.market) + "</span>" +
-            '<span class="lrow-s"><i class="dot" style="width:7px;height:7px;border-radius:50%;background:' + LC.esc(r.color) + ';display:inline-block"></i>' + LC.esc(marketName(r.market)) +
+            '<span class="lrow-s">' + mkBadge(r.market) +
             (r.order ? ' · <span class="match-badge on">대조</span>' : "") + (r.category ? " · " + LC.esc(r.category) : "") + "</span></span>" +
             '<span class="lrow-a">' + LC.won(r.amount) + "</span></button>";
         }).join("")

@@ -13,12 +13,15 @@
     "11st": "11st", lotteon: "lotteon", ohou: "ohou", ssg: "ssg", auction: "auction",
     megamart: "megamart", baemin: "baemin", danawa: "danawa", enuri: "enuri"
   };
+  /* 공용 풀(lets)의 정규화 심볼을 먼저 쓰고, 실패하면 저장소 로컬 파일로 폴백한다. */
+  var POOL = "https://pyw31337.github.io/lets/assets/shared/brands/";
   function logoHtml(code, name, size) {
     var f = MARKET_LOGO[code] || MARKET_LOGO[String(name || "").toLowerCase()];
     if (!f) return "";
     var px = size || 16;
-    return '<img class="mkt-logo" src="assets/logos/' + f + '.webp" alt="" width="' + px + '" height="' + px +
-      '" loading="lazy" style="width:' + px + "px;height:" + px + 'px" />';
+    return '<img class="mkt-logo" src="' + POOL + f + '/symbol.png" alt="" width="' + px + '" height="' + px +
+      '" loading="lazy" decoding="async" style="width:' + px + "px;height:" + px + 'px;border-radius:4px;object-fit:contain"' +
+      ' onerror="this.onerror=null;this.src=\'assets/logos/' + f + ".webp\'" + ' />';
   }
   function actionOf(p) {
     if (!ACT) return null;

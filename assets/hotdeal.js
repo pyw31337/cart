@@ -169,7 +169,8 @@
     if (!srcs.length) srcs = [{ label: d.sourceLabel || d.source }];
     return srcs.map(function (s) {
       var multi = srcs.length > 1;
-      return '<span class="hd-src-badge' + (multi ? '' : ' hd-src-badge--solo') + '">' + esc(s.label) + '</span>';
+      var mark = window.LCBrand ? window.LCBrand.symbol(s.key || s.label, 14, 'hd-src-mark') : '';
+      return '<span class="hd-src-badge' + (multi ? '' : ' hd-src-badge--solo') + '">' + mark + esc(s.label) + '</span>';
     }).join('');
   }
 
@@ -226,7 +227,8 @@
     if (sEl) {
       sEl.innerHTML = '<button type="button" class="hd-chip" data-source="all" aria-pressed="' + (S.source === 'all') + '">출처 전체</button>' +
         sources().map(function (s) {
-          return '<button type="button" class="hd-chip" data-source="' + esc(s.label) + '" aria-pressed="' + (S.source === s.label) + '">' + esc(s.label) + ' <span class="n">' + s.n + '</span></button>';
+          var mk = window.LCBrand ? window.LCBrand.symbol(s.label, 15, 'hd-chip-mark') : '';
+          return '<button type="button" class="hd-chip hd-chip--src" data-source="' + esc(s.label) + '" aria-pressed="' + (S.source === s.label) + '">' + mk + esc(s.label) + ' <span class="n">' + s.n + '</span></button>';
         }).join('');
     }
   }

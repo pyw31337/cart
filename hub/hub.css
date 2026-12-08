@@ -483,21 +483,44 @@ body.hub {
   background: rgba(255, 255, 255, .94); backdrop-filter: saturate(180%) blur(14px);
   border-top: 1px solid var(--c-border); padding-bottom: var(--safe-b);
 }
-.tabbar-in { max-width: 720px; margin: 0 auto; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); }
-.tabbar button { min-height: 58px; padding: 6px 1px 7px; display: grid; justify-items: center; gap: 2px; color: var(--c-text-3); min-width: 0; }
+.tabbar-in { max-width: 720px; margin: 0 auto; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.tabbar button { min-height: 58px; padding: 6px 2px 7px; display: grid; justify-items: center; gap: 2px; color: var(--c-text-3); min-width: 0; }
+.tabbar button i { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tabbar button[aria-selected="true"][data-more] { color: var(--c-text); }
 .tabbar button svg { width: 21px; height: 21px; stroke-width: 1.9; }
 .tabbar button i { font-style: normal; font-size: 10.5px; font-weight: 700; letter-spacing: -.02em; white-space: nowrap; }
 .tabbar button[aria-selected="true"] { color: var(--c-text); }
 .tabbar button[aria-selected="true"] svg { color: var(--c-text); }
 .tabbar button[aria-selected="true"] i { font-weight: 800; }
 .tabbar button .dot { position: absolute; margin: -3px 0 0 15px; width: 6px; height: 6px; border-radius: 50%; background: var(--c-lime); }
-@media (min-width: 900px) { .tabbar { display: none; } }
-/* 7탭을 320px에서도 한 줄에 유지 — 좌우 여백을 줄이고 라벨을 살짝 축소 */
+@media (min-width: 900px) { .tabbar, .tab-sheet { display: none !important; } }
+/* 320px 에서도 5칸이 한 줄에 유지되도록 좌우 여백만 줄인다 */
 @media (max-width: 379px) {
   .tabbar button { padding: 6px 0 7px; }
-  .tabbar button svg { width: 20px; height: 20px; }
-  .tabbar button i { font-size: 9.8px; letter-spacing: -.03em; }
+  .tabbar button i { letter-spacing: -.03em; }
 }
+
+/* 더보기 시트 — 탭바 5개 상한(LDS v5 §7)에서 밀려난 메뉴 */
+.tab-sheet { position: fixed; inset: 0; z-index: 60; }
+.tab-sheet__scrim { position: absolute; inset: 0; background: rgba(16, 18, 22, .42); }
+.tab-sheet__panel {
+  position: absolute; left: 0; right: 0; bottom: 0; background: #fff;
+  border-radius: 18px 18px 0 0; padding: 8px 12px calc(12px + var(--safe-b, 0px));
+  box-shadow: 0 -12px 40px rgba(16, 18, 22, .18);
+}
+.tab-sheet__grip { width: 40px; height: 4px; border-radius: 2px; background: #e3e3df; margin: 4px auto 10px; }
+.tab-sheet__list { display: grid; gap: 2px; }
+.tab-sheet__list > * {
+  display: grid; grid-template-columns: 34px minmax(0, 1fr); grid-template-rows: auto auto;
+  column-gap: 10px; align-items: center; width: 100%; min-height: 56px; padding: 8px 10px;
+  border-radius: 12px; text-align: left; color: var(--c-text); text-decoration: none;
+}
+.tab-sheet__list > *:active, .tab-sheet__list > *:hover { background: var(--c-subtle, #f5f6f8); }
+.tab-sheet__list > * svg { grid-row: 1 / span 2; width: 22px; height: 22px; color: var(--c-text-2); }
+.tab-sheet__list > * i { font-style: normal; font-size: 14px; font-weight: 700; }
+.tab-sheet__list > * em { font-style: normal; font-size: 11.5px; font-weight: 500; color: var(--c-text-3); }
+.tab-sheet__close { width: 100%; min-height: 48px; margin-top: 6px; border-radius: 12px; background: var(--c-subtle, #f5f6f8); font-size: 14px; font-weight: 700; }
+
 
 /* 오프라인 배너 */
 .offline-bar {
