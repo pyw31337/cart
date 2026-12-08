@@ -483,15 +483,21 @@ body.hub {
   background: rgba(255, 255, 255, .94); backdrop-filter: saturate(180%) blur(14px);
   border-top: 1px solid var(--c-border); padding-bottom: var(--safe-b);
 }
-.tabbar-in { max-width: 720px; margin: 0 auto; display: grid; grid-template-columns: repeat(6, 1fr); }
-.tabbar button { min-height: 58px; padding: 6px 2px 7px; display: grid; justify-items: center; gap: 2px; color: var(--c-text-3); }
+.tabbar-in { max-width: 720px; margin: 0 auto; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); }
+.tabbar button { min-height: 58px; padding: 6px 1px 7px; display: grid; justify-items: center; gap: 2px; color: var(--c-text-3); min-width: 0; }
 .tabbar button svg { width: 21px; height: 21px; stroke-width: 1.9; }
-.tabbar button i { font-style: normal; font-size: 10.5px; font-weight: 700; letter-spacing: -.01em; }
+.tabbar button i { font-style: normal; font-size: 10.5px; font-weight: 700; letter-spacing: -.02em; white-space: nowrap; }
 .tabbar button[aria-selected="true"] { color: var(--c-text); }
 .tabbar button[aria-selected="true"] svg { color: var(--c-text); }
 .tabbar button[aria-selected="true"] i { font-weight: 800; }
 .tabbar button .dot { position: absolute; margin: -3px 0 0 15px; width: 6px; height: 6px; border-radius: 50%; background: var(--c-lime); }
 @media (min-width: 900px) { .tabbar { display: none; } }
+/* 7탭을 320px에서도 한 줄에 유지 — 좌우 여백을 줄이고 라벨을 살짝 축소 */
+@media (max-width: 379px) {
+  .tabbar button { padding: 6px 0 7px; }
+  .tabbar button svg { width: 20px; height: 20px; }
+  .tabbar button i { font-size: 9.8px; letter-spacing: -.03em; }
+}
 
 /* 오프라인 배너 */
 .offline-bar {
