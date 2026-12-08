@@ -2,7 +2,7 @@
 """Publish a source-backed LetsCart observability ledger."""
 from __future__ import annotations
 import json
-from datetime import datetime, timezone
+from datetime import datetime, timezone, timedelta
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -13,7 +13,7 @@ if not isinstance(items, list) or not items:
     raise RuntimeError("LetsCart data.json has no tracked items")
 ids = [item.get("id") for item in items]
 duplicate_ids = len(ids) - len({item for item in ids if item})
-today = now.astimezone().date().isoformat()
+today = now.astimezone(timezone(timedelta(hours=9))).date().isoformat()
 increment = sum(1 for item in items if item.get("liveDate") == today)
 stats = catalog.get("stats") or {}
 payload = {
