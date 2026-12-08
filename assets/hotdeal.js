@@ -1,6 +1,6 @@
-/* 렛츠카트 핫딜 — 피드·필터·상세(가격 추이·중고 시세)·찜·알림.
+/* 렛츠카트 핫딜 — 피드·필터·상세(가격 추이·중고 시세)·좋아요(♥)·알림.
    데이터는 정적 JSON(data/hotdeals/latest.json)만 읽는다.
-   찜·알림은 브라우저에 먼저 저장하고, 허브(letscart.pages.dev)에서는 D1 에도 남긴다. */
+   좋아요(♥)·알림은 브라우저에 먼저 저장하고, 로그인하면 렛츠 통합 계정(/me/likes)에도 남긴다. */
 (function () {
   'use strict';
 
@@ -197,7 +197,7 @@
         '</div>' +
         '<div class="hd-row-right">' +
           '<div class="hd-price">' + price + was + off + '</div>' +
-          '<button type="button" class="hd-like" data-like="' + esc(d.id) + '" aria-pressed="' + (liked ? 'true' : 'false') + '" aria-label="찜">' + (liked ? HEART_ON : HEART) + '</button>' +
+          '<button type="button" class="hd-like" data-like="' + esc(d.id) + '" aria-pressed="' + (liked ? 'true' : 'false') + '" aria-label="좋아요" title="좋아요 — 마이페이지에 모읍니다">' + (liked ? HEART_ON : HEART) + '</button>' +
         '</div>' +
       '</article>';
   }
@@ -298,7 +298,7 @@
         '<div class="hd-d-price"><b>' + won(d.price) + '</b>' + (d.listPrice > d.price ? '<span class="was">' + won(d.listPrice) + '</span>' : '') + '</div>' +
         '<div class="hd-d-ship">' + (d.shipping === 0 ? '배송비 무료' : d.shipping ? '배송비 ' + won(d.shipping) : '배송비 정보 없음') + (d.discountPct ? ' · ' + d.discountPct + '% 할인' : '') + '</div>' +
         '<div class="hd-d-actions">' +
-          '<button type="button" class="hd-d-act" data-like="' + esc(d.id) + '" aria-pressed="' + (liked ? 'true' : 'false') + '">' + (liked ? HEART_ON : HEART) + ' 찜</button>' +
+          '<button type="button" class="hd-d-act" data-like="' + esc(d.id) + '" aria-pressed="' + (liked ? 'true' : 'false') + '">' + (liked ? HEART_ON : HEART) + ' 좋아요</button>' +
           '<button type="button" class="hd-d-act" id="hdAlertToggle" aria-pressed="false">' + '🔔 가격·키워드 알림</button>' +
           (d.url ? '<a class="hd-d-act hd-d-act--link" href="' + esc(d.url) + '" target="_blank" rel="noopener">원문 열기</a>' : '') +
         '</div>' +
@@ -362,7 +362,7 @@
     document.body.style.overflow = '';
   }
 
-  /* ------------------------------------------------------------ 찜·알림 */
+  /* ------------------------------------------------------------ 좋아요(♥)·알림 */
   function addAlarm(a) {
     a.createdAt = new Date().toISOString();
     S.alarms = S.alarms.filter(function (x) { return !(x.kind === a.kind && x.dealId === a.dealId); });
@@ -405,14 +405,15 @@
     $$('[data-like="' + CSS.escape(id) + '"]').forEach(function (b) {
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
       b.innerHTML = on ? HEART_ON : HEART;
-      if (b.classList.contains('hd-d-act')) b.innerHTML = (on ? HEART_ON : HEART) + ' 찜';
+      if (b.classList.contains('hd-d-act')) b.innerHTML = (on ? HEART_ON : HEART) + ' 좋아요';
     });
     updateAccountCounts();
   }
 
-  /* ---- 렛츠 통합 계정(좋아요 = 찜) ----
-     찜은 이 기기에 그대로 저장하고, 로그인 상태면 lets-account 반응(app:cart, d:<id>)에도 남겨
-     취향 화면과 다른 기기가 이어받게 한다. */
+  /* ---- 렛츠 통합 계정 좋아요(♥) ----
+     좋아요는 이 기기에 그대로 저장하고, 로그인 상태면 lets-account 좋아요(app:cart, d:<id>),
+     곧 bookmarks(/me/likes)에도 남겨 마이페이지·다른 기기가 이어받게 한다.
+     취향 학습(👍/👎)은 따로 표시하며 좋아요와 섞지 않는다. */
   function sdk() { return window.LetsAuth || null; }
   function dealById(id) { return S.deals.filter(function (x) { return x.id === id; })[0] || null; }
   function pushAccountLike(id, on) {
@@ -420,7 +421,7 @@
     var d = dealById(id);
     if (!d) return;
     try {
-      A.setReaction('d:' + id, on ? 1 : 0, {
+      A.setLike('d:' + id, on ? 1 : 0, {
         title: d.title,
         subtitle: [(d.group && d.group.label) || '', d.marketLabel || ''].filter(Boolean).join(' · '),
         image_url: d.image || '',
@@ -429,12 +430,12 @@
     } catch (e) { /* 오프라인 */ }
   }
   function mergeAccountLikes() {
-    var A = sdk(); if (!A || !A.token || !A.reactions) return;
+    var A = sdk(); if (!A || !A.token || !A.likes) return;
     var changed = false;
-    Object.keys(A.reactions).forEach(function (k) {
+    Object.keys(A.likes).forEach(function (k) {
       if (k.indexOf('cart:d:') !== 0) return;
       var id = k.slice(7);
-      if (A.reactions[k].value === 1 && !S.likes.has(id)) { S.likes.add(id); changed = true; }
+      if (!S.likes.has(id)) { S.likes.add(id); changed = true; }
     });
     if (changed) { saveLikesLocal(); renderFeed(); updateAccountCounts(); }
     var flag = 'lc.hotdeal.acct-merged';

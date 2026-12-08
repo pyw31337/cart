@@ -89,3 +89,22 @@
 
 .tnote { margin-top: 26px; font-size: 11.5px; line-height: 1.7; color: var(--c-text-3, #7c827a); }
 .tnote a { color: var(--c-lime-text, #3f6b00); font-weight: 700; }
+
+/* 취향 표시(👍/👎) — 좋아요(♥)와 다른 버튼. 하트는 모으기, 따봉은 취향 학습 */
+.lc-pref{display:inline-flex;align-items:center;gap:2px}
+.lc-pref-b{width:30px;height:30px;display:grid;place-items:center;border:0;border-radius:50%;background:transparent;color:var(--c-text-3,#8a8f98);cursor:pointer;transition:background .16s,color .16s}
+.lc-pref-b svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8}
+.lc-pref-b:hover{background:var(--c-hover,rgba(0,0,0,.05));color:var(--c-text,#1a1d21)}
+.lc-pref-b.up.on{color:var(--c-blue,#2563eb)}
+.lc-pref-b.up.on svg{fill:currentColor}
+.lc-pref-b.down.on{color:#8a5a46}
+.lc-pref-b.down.on svg{fill:currentColor}
+.rfoot{display:flex;justify-content:flex-end;margin-top:6px}
+.td-foot{display:flex;align-items:center;gap:6px}
+.td-foot .t-like{position:static}
+.tneg{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:14px;font-size:11.5px;color:var(--c-text-3,#8a8f98)}
+.tneg .k{font-weight:800;margin-right:2px}
+.tneg .chip{display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:99px;background:rgba(138,90,70,.1);color:#8a5a46;font-weight:700}
+.tsec-h .hint a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.detail-acts{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0 2px}
+.detail-acts .k{font-size:11.5px;color:var(--c-text-3,#8a8f98)}

@@ -1,7 +1,9 @@
 /* 렛츠카트 — 내 취향 (taste.js)
-   좋아요(렛츠 통합 계정 D1 반응, app:cart)를 품목군·가격대·마켓·브랜드로 겹쳐
-   취향 프로필을 만들고, 왜 추천하는지 이유를 붙여 상품·핫딜을 골라 준다.
-   계산은 브라우저에서 한다 — 서버는 좋아요만 저장해 무료 한도 안에서 돈다. */
+   두 신호를 나눠 쓴다.
+     · ♥ 좋아요  — 마이페이지에 모으는 목록(렛츠 계정 bookmarks, /me/likes). 취향 계산에 넣지 않는다.
+     · 👍 추천해요 · 👎 별로예요 — 취향 표시(렛츠 계정 reactions, /me/preferences).
+   취향 표시의 품목군·가격대·마켓·브랜드를 겹쳐 프로필을 만들고, 이유를 붙여 상품·핫딜을 골라 준다.
+   계산은 브라우저에서 한다 — 서버는 표시만 저장해 무료 한도 안에서 돈다. */
 (function () {
   "use strict";
 
@@ -11,9 +13,10 @@
   var esc = function (s) { return LC && LC.esc ? LC.esc(s) : String(s == null ? "" : s); };
 
   var KIND_W = { group: 1.0, brand: 0.62, market: 0.5, price: 0.45, discount: 0.3, type: 0.15 };
+  var DOWN_W = 1.5;   // 별로예요는 같은 축에서 1.5배로 덜어낸다
   var KIND_LABEL = { group: "품목군", brand: "브랜드", market: "마켓", price: "가격대", discount: "할인", type: "종류" };
 
-  var S = { catalog: null, products: [], deals: [], reactions: [], likes: 0, ready: false, signed: false };
+  var S = { catalog: null, products: [], deals: [], prefs: [], likes: 0, ready: false, signed: false };
 
   function num(n) { return LC && LC.num ? LC.num(n) : Number(n || 0).toLocaleString("ko-KR"); }
 
@@ -108,32 +111,38 @@
   function dealUrl(d) { return "https://pyw31337.github.io/cart/hotdeal/#" + encodeURIComponent(d.id); }
 
   /* ---------------------------------------------------------------- 취향 */
-  function compute(likedRows) {
-    var counts = new Map(), total = likedRows.length;
-    likedRows.forEach(function (row) {
+  function compute(rows) {
+    var counts = new Map(), total = rows.length, up = 0, down = 0;
+    rows.forEach(function (row) {
+      var sign = row.value === -1 ? -1 : 1;
+      if (sign === -1) down++; else up++;
       row.facets.forEach(function (f) {
-        var c = counts.get(f) || { n: 0 };
+        var c = counts.get(f) || { n: 0, up: 0, down: 0, score: 0 };
         c.n += 1;
+        if (sign === 1) c.up += 1; else c.down += 1;
         counts.set(f, c);
       });
     });
     var weights = [];
     counts.forEach(function (c, f) {
       var kind = f.split(":")[0];
-      var share = c.n / Math.max(1, total);
-      var w = share * (KIND_W[kind] || 0.3) + (c.n >= 2 ? 0.04 : 0);
-      if (w > 0.02) weights.push({ f: f, w: w, share: share, n: c.n, kind: kind });
+      var base = (KIND_W[kind] || 0.3);
+      var share = c.up / Math.max(1, total);
+      var w = c.up * base - c.down * base * DOWN_W;
+      if (Math.abs(w) > 0.05) weights.push({ f: f, w: w, share: share, n: c.n, up: c.up, down: c.down, kind: kind });
     });
     weights.sort(function (a, b) { return b.w - a.w; });
+    var posSum = weights.reduce(function (m, x) { return x.w > 0 ? m + x.w : m; }, 0) || 1;
+    weights.forEach(function (x) { x.share = x.w > 0 ? x.w / posSum : 0; });
     var wmap = {};
     weights.forEach(function (x) { wmap[x.f] = x.w; });
-    return { weights: weights, wmap: wmap, counts: counts, total: total };
+    return { weights: weights, pos: weights.filter(function (x) { return x.w > 0; }), neg: weights.filter(function (x) { return x.w < 0; }), wmap: wmap, counts: counts, total: total, up: up, down: down };
   }
 
   function sentence(t, likedRows) {
     if (!t.total) return "";
     var top = function (kind, n) {
-      return t.weights.filter(function (x) { return x.kind === kind; }).slice(0, n).map(function (x) { return x.f.slice(x.f.indexOf(":") + 1); });
+      return t.pos.filter(function (x) { return x.kind === kind; }).slice(0, n).map(function (x) { return x.f.slice(x.f.indexOf(":") + 1); });
     };
     var groups = top("group", 2), brands = top("brand", 1), prices = top("price", 1), markets = top("market", 1);
     var parts = [];
@@ -141,9 +150,9 @@
     if (brands.length) parts.push(brands[0] + "에 끌립니다");
     if (prices.length) parts.push(prices[0] + "대를 삽니다");
     if (markets.length) parts.push(markets[0] + "에서 자주 담습니다");
-    var dealShare = likedRows.filter(function (r) { return r.kind === "d"; }).length / t.total;
+    var dealShare = (likedRows || []).filter(function (r) { return r.kind === "d"; }).length / Math.max(1, t.total);
     if (dealShare >= 0.4) parts.push("핫딜을 놓치지 않습니다");
-    return parts.length ? parts.join(", ") + "." : "좋아요를 조금 더 모으면 취향이 또렷해집니다.";
+    return parts.length ? parts.join(", ") + "." : "추천해요·별로예요를 조금 더 누르면 취향이 또렷해집니다.";
   }
 
   function scoreCandidate(facets, wmap) {
@@ -193,6 +202,28 @@
 
   /* ---------------------------------------------------------------- 아이콘 */
   var HEART = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.2s-7.4-4.6-9.2-9.1C1.2 7.6 3.4 4.6 6.6 4.6c2 0 3.6 1.1 4.4 2.7.8-1.6 2.4-2.7 4.4-2.7 3.2 0 5.4 3 4.8 6.5-1.8 4.5-9.2 9.1-9.2 9.1z"/></svg>';
+  var TUP = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 21V9l4.2-6 1.3 1a3 3 0 0 1 1 2.3V9h4.2a2 2 0 0 1 2 2.4l-1.2 7A2.2 2.2 0 0 1 16.3 20H7Z"/><path d="M3 9h4v12H3z"/></svg>';
+  var TDN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3v12l-4.2 6-1.3-1a3 3 0 0 1-1-2.3V15H6.3a2 2 0 0 1-2-2.4l1.2-7A2.2 2.2 0 0 1 7.7 4H17Z"/><path d="M21 15h-4V3h4z"/></svg>';
+  /* 취향 표시(👍/👎) — 좋아요와 다른 버튼. 누른 기록이 추천을 배운다 */
+  function prefBar(id, title, tags) {
+    return '<span class="lc-pref" data-re="' + esc(id) + '" data-lets-title="' + esc(title) + '" data-lets-tags="' + esc((tags || []).join(",")) + '" role="group" aria-label="취향 표시 — 추천해요·별로예요">' +
+      '<button type="button" class="lc-pref-b up" data-re-val="1" aria-pressed="false" aria-label="추천해요" title="추천해요 — 내 취향으로 배워 맞춤 추천에 씁니다">' + TUP + "</button>" +
+      '<button type="button" class="lc-pref-b down" data-re-val="-1" aria-pressed="false" aria-label="별로예요" title="별로예요 — 맞춤 추천에서 줄입니다">' + TDN + "</button></span>";
+  }
+  function productTags(p) {
+    var t = [];
+    if (p.group) t.push("품목군:" + p.group);
+    if (p.brand) t.push("브랜드:" + p.brand);
+    if (p.price != null) t.push("가격대:" + priceBand(p.price));
+    return t;
+  }
+  function dealTags(d) {
+    var t = [];
+    if (d.group && d.group.label) t.push("품목군:" + d.group.label);
+    if (d.marketLabel) t.push("마켓:" + d.marketLabel);
+    if (d.price != null) t.push("가격대:" + priceBand(d.price));
+    return t;
+  }
   function heartBtn(id, title, image, url, cls) {
     return '<button type="button" class="' + (cls || "lc-like") + '" data-lets-like="' + esc(id) + '"' +
       ' data-lets-title="' + esc(title) + '" data-lets-image="' + esc(image || "") + '"' +
@@ -209,36 +240,68 @@
     if (!signed) {
       var gsum = $("#tasteSummary");
       if (gsum) gsum.innerHTML = "<b>로그인 전</b> · 좋아요 0개";
-      root.innerHTML = guestHTML("로그인하면 좋아요가 쌓이고, 취향에 맞는 상품·핫딜을 골라 드립니다.") + sectionPopular();
+      root.innerHTML = guestHTML("로그인하면 좋아요(♥)와 취향 표시(👍/👎)가 계정에 쌓입니다.") + sectionPopular();
       return;
     }
-    var rows = (A.reactions && Object.keys(A.reactions).length)
-      ? Object.keys(A.reactions).filter(function (k) { return k.indexOf("cart:") === 0 && A.reactions[k].value === 1; })
-        .map(function (k) { var m = A.reactions[k].meta || {}; return Object.assign({ item: k.slice(5) }, m); })
+    var rows = (A.prefs && Object.keys(A.prefs).length)
+      ? Object.keys(A.prefs).filter(function (k) { return k.indexOf("cart:") === 0 && (A.prefs[k].value === 1 || A.prefs[k].value === -1); })
+        .map(function (k) {
+          var m = A.prefs[k].meta || {};
+          return Object.assign({ item: k.slice(5), value: A.prefs[k].value, tags: A.prefs[k].tags }, m);
+        })
       : [];
-    S.reactions = rows;
-    var likedRows = rows.map(findLiked).filter(Boolean);
-    S.likes = likedRows.length;
-    var likedIds = {};
-    rows.forEach(function (r) { likedIds[String(r.item)] = 1; });
+    S.prefs = rows;
+    var prefRows = rows.map(function (r) { var f = findLiked(r); if (f) f.value = r.value; return f; }).filter(Boolean);
+    var likeRows = (A.likes && Object.keys(A.likes).length)
+      ? Object.keys(A.likes).filter(function (k) { return k.indexOf("cart:") === 0; })
+        .map(function (k) { return Object.assign({ item: k.slice(5) }, A.likes[k]); }).map(findLiked).filter(Boolean)
+      : [];
+    S.likes = likeRows.length;
+    var seenIds = {};
+    rows.forEach(function (r) { seenIds[String(r.item)] = 1; });
+    likeRows.forEach(function (r) { seenIds[String(r.kind === "p" ? "p:" + r.obj.id : "d:" + r.obj.id)] = 1; });
 
-    if (!likedRows.length) {
-      var nsum = $("#tasteSummary");
-      if (nsum) nsum.innerHTML = "<b>좋아요 0개</b> · 인기 상품부터";
-      root.innerHTML = guestHTML("아직 좋아요가 없습니다. 상품 카드나 핫딜의 ♥를 눌러 보세요.") +
+    var tally = $(".tally");
+    if (tally) tally.innerHTML = "<b>♥ " + num(S.likes) + "</b>개 좋아요";
+    var sum = $("#tasteSummary");
+    if (sum) sum.innerHTML = "<b>♥ " + num(S.likes) + "</b>개 좋아요 · 취향 <b>" + prefRows.filter(function (r) { return r.value === 1; }).length + "👍 " + prefRows.filter(function (r) { return r.value === -1; }).length + "👎</b>";
+
+    if (!prefRows.length) {
+      root.innerHTML = guestHTML("아직 취향 표시가 없습니다. 상품 카드·상세의 👍/👎으로 알려 주세요.") +
+        (likeRows.length ? '<section class="tsec"><div class="tsec-h"><h2>♥ 좋아요로 모은 것</h2><span class="hint">' + num(likeRows.length) + '개</span></div>' + likedHTML(likeRows) + "</section>" : "") +
         sectionPopular();
       return;
     }
-    var t = compute(likedRows);
-    var sp = sentence(t, likedRows);
-    var sum = $("#tasteSummary");
-    if (sum) sum.innerHTML = "<b>" + num(t.total) + "개 좋아요</b>로 만든 취향";
+    var t = compute(prefRows);
+    var sp = sentence(t, prefRows);
 
     root.innerHTML = '<div class="taste-sentence">' + sentenceHTML(sp) + "</div>" +
-      '<section class="tsec"><div class="tsec-h"><h2>취향 요소</h2><span class="hint">' + num(t.weights.length) + "개 축</span></div>" + barsHTML(t) + "</section>" +
-      '<section class="tsec"><div class="tsec-h"><h2>오늘의 맞춤 상품</h2><span class="hint">' + dayKey().replace(/-/g, ".") + ' · 매일 0시 새로 골라집니다</span></div>' + recProductsHTML(recommendProducts(t, likedIds)) + "</section>" +
-      '<section class="tsec"><div class="tsec-h"><h2>오늘의 맞춤 핫딜</h2><span class="hint">' + num(S.deals.length) + "개 딜 · 매일 0시 갱신</span></div>" + recDealsHTML(recommendDeals(t, likedIds)) + "</section>" +
-      '<p class="tnote">좋아요는 렛츠 통합 계정에 저장됩니다. ♥를 누르거나 취소하면 이 화면이 바로 다시 계산됩니다. 좋아요 데이터는 <a href="https://lets-account.pages.dev" target="_blank" rel="noopener">lets-account</a>에만 쌓입니다.</p>';
+      '<section class="tsec"><div class="tsec-h"><h2>취향 요소</h2><span class="hint">' + num(t.pos.length) + "개 축</span></div>" + barsHTML(t) + negHTML(t) + "</section>" +
+      '<section class="tsec"><div class="tsec-h"><h2>오늘의 맞춤 상품</h2><span class="hint">' + dayKey().replace(/-/g, ".") + ' · 매일 0시 새로 골라집니다</span></div>' + recProductsHTML(recommendProducts(t, seenIds)) + "</section>" +
+      '<section class="tsec"><div class="tsec-h"><h2>오늘의 맞춤 핫딜</h2><span class="hint">' + num(S.deals.length) + "개 딜 · 매일 0시 갱신</span></div>" + recDealsHTML(recommendDeals(t, seenIds)) + "</section>" +
+      (likeRows.length ? '<section class="tsec"><div class="tsec-h"><h2>♥ 좋아요로 모은 것</h2><span class="hint"><a href="https://pyw31337.github.io/lets/me.html">마이페이지에서 전체 보기</a></span></div>' + likedHTML(likeRows) + "</section>" : "") +
+      '<p class="tnote">♥ 좋아요는 <a href="https://pyw31337.github.io/lets/me.html">마이페이지</a>에 모으는 목록, 👍👎 취향 표시는 맞춤 추천에만 쓰입니다(공개하지 않습니다). 누르거나 취소하면 이 화면이 바로 다시 계산됩니다.</p>';
+  }
+
+  /* 취향에 안 맞는 결 — 추천에서 덜어낸 축 */
+  function negHTML(t) {
+    if (!t.neg.length) return "";
+    return '<div class="tneg"><span class="k">덜 보여 줄 결</span>' + t.neg.slice(0, 8).map(function (x) {
+      return '<span class="chip">' + esc(labelOf(x.f).label) + "</span>";
+    }).join("") + "</div>";
+  }
+
+  /* 좋아요로 모은 목록 — 하트만 있고 취향 축은 건드리지 않는다 */
+  function likedHTML(rows) {
+    if (!rows.length) return '<p class="tempty">아직 좋아요한 것이 없습니다. ♥를 누르면 여기 모입니다.</p>';
+    return '<div class="recs">' + rows.slice(0, 12).map(function (r) {
+      var id = r.kind === "p" ? "p:" + r.obj.id : "d:" + r.obj.id;
+      var img = r.image || "";
+      return '<article class="rec">' +
+        '<div class="rimg">' + (img ? '<img src="' + esc(img) + '" alt="" loading="lazy" onerror="this.style.display=\'none\'">' : '<span class="ph">□</span>') + heartBtn(id, r.title, img, r.url) + "</div>" +
+        '<h3 class="rname">' + esc(r.title) + "</h3>" +
+        '<div class="rmeta">' + esc(r.kind === "p" ? (r.obj.group || "상품") : "핫딜") + "</div></article>";
+    }).join("") + "</div>";
   }
 
   function sentenceHTML(sp) {
@@ -252,7 +315,7 @@
   }
 
   function barsHTML(t) {
-    var top = t.weights.slice(0, 10);
+    var top = (t.pos || t.weights).slice(0, 10);
     var max = top.length ? top[0].w : 1;
     return '<div class="tbars">' + top.map(function (x, i) {
       var l = labelOf(x.f);
@@ -271,7 +334,7 @@
   }
 
   function recProductsHTML(list) {
-    if (!list.length) return '<p class="tempty">추천할 상품을 찾지 못했습니다. 좋아요를 몇 개 더 눌러 보세요.</p>';
+    if (!list.length) return '<p class="tempty">추천할 상품을 찾지 못했습니다. 👍/👎 취향 표시를 몇 개 더 남겨 보세요.</p>';
     return '<div class="recs">' + list.map(function (x) {
       var p = x.p;
       var img = mediaOf(p);
@@ -281,7 +344,7 @@
         '<h3 class="rname">' + esc(p.name) + "</h3>" +
         '<div class="rprice">' + num(p.price) + "<small>원</small></div>" +
         '<div class="rmeta">' + esc(p.group || "기타") + (p.brand ? " · " + esc(p.brand) : "") + "</div>" +
-        reasonsHTML(x.reasons) + "</article>";
+        reasonsHTML(x.reasons) + '<div class="rfoot">' + prefBar(id, p.name, productTags(p)) + "</div></article>";
     }).join("") + "</div>";
   }
 
@@ -296,7 +359,7 @@
           (d.marketLabel ? "<span>" + esc(d.marketLabel) + "</span>" : "") +
         "</div><h3>" + esc(d.title) + "</h3>" + reasonsHTML(x.reasons) + "</div>" +
         '<div class="td-price"><b>' + won(d.price) + "</b>" + (d.listPrice && d.listPrice > d.price ? '<span class="was">' + won(d.listPrice) + "</span>" : "") + (d.discountPct ? '<span class="off">' + d.discountPct + "% 할인</span>" : "") + "</div>" +
-        heartBtn(id, d.title, d.image || "", dealUrl(d), "t-like") + "</article>";
+        '<div class="td-foot">' + heartBtn(id, d.title, d.image || "", dealUrl(d), "t-like") + prefBar(id, d.title, dealTags(d)) + "</div></article>";
     }).join("") + "</div>";
   }
 
@@ -314,7 +377,7 @@
 
   function guestHTML(msg) {
     var login = A ? '<button type="button" class="tcta" data-lauth="login">로그인하고 취향 만들기</button>' : "";
-    return '<div class="tempty"><h3>좋아요로 취향을 만듭니다</h3><p>' + esc(msg) + " 좋아요는 품목군·가격대·마켓·브랜드 가중치로 바뀌고, 그 위에 이유가 붙은 추천이 붙습니다.</p>" + login + "</div>";
+    return '<div class="tempty"><h3>취향 표시로 취향을 만듭니다</h3><p>' + esc(msg) + " <b>♥ 좋아요</b>는 마이페이지에 모으는 목록이고, <b>👍 추천해요 · 👎 별로예요</b>가 품목군·가격대·마켓·브랜드 가중치가 되어 이유가 붙은 추천을 만듭니다.</p>" + login + "</div>";
   }
 
   function sectionPopular() {
@@ -326,7 +389,7 @@
         return '<article class="rec"><div class="rimg">' + (img ? '<img src="' + esc(img) + '" alt="" loading="lazy">' : '<span class="ph">□</span>') + heartBtn("p:" + p.id, p.name, img, productUrl(p)) + "</div>" +
           '<h3 class="rname">' + esc(p.name) + "</h3><div class=\"rprice\">" + num(p.price) + "<small>원</small></div><div class=\"rmeta\">" + esc(p.group || "기타") + "</div></article>";
       }).join("") + "</div></section>" +
-      '<section class="tsec"><div class="tsec-h"><h2>최신 핫딜</h2><span class="hint">♥를 누르면 취향에 반영됩니다</span></div>' +
+      '<section class="tsec"><div class="tsec-h"><h2>최신 핫딜</h2><span class="hint">♥는 모으기 · 👍👎는 취향</span></div>' +
       '<div class="tdeals">' + ds.map(function (d) {
         return '<article class="tdeal"><div class="td-main"><div class="td-top">' + (d.group && d.group.label ? '<span class="td-group">' + esc((d.group.emoji || "") + " " + d.group.label) + "</span>" : "") + (d.marketLabel ? "<span>" + esc(d.marketLabel) + "</span>" : "") + "</div><h3>" + esc(d.title) + "</h3></div>" +
           '<div class="td-price"><b>' + won(d.price) + "</b></div>" + heartBtn("d:" + d.id, d.title, d.image || "", dealUrl(d), "t-like") + "</article>";
@@ -344,8 +407,10 @@
     if (A) {
       A.on("ready", function () { render(); });
       A.on("auth", function () { render(); });
-      A.on("reactions", function () { render(); });
-      document.addEventListener("lets:reactions", function () { render(); });
+      A.on("prefs", function () { render(); });
+      A.on("likes", function () { render(); });
+      document.addEventListener("lets:prefs", function () { render(); });
+      document.addEventListener("lets:likes", function () { render(); });
     }
   }
 

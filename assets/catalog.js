@@ -330,8 +330,8 @@
 
     if (!list.length) {
       el.grid.innerHTML = '<div class="empty" style="grid-column:1/-1"><h3>조건에 맞는 상품이 없습니다</h3>' +
-        "<p>검색어나 필터를 바꿔 보세요. 없는 상품이면 관심 상품으로 요청할 수 있습니다.</p>" +
-        '<button type="button" class="btn btn-ghost" style="margin-top:14px" onclick="document.getElementById(\'btnRequest\').click()">관심 상품 요청</button></div>';
+        "<p>검색어나 필터를 바꿔 보세요. 없는 상품이면 상품 추가를 요청할 수 있습니다.</p>" +
+        '<button type="button" class="btn btn-ghost" style="margin-top:14px" onclick="document.getElementById(\'btnRequest\').click()">상품 추가 요청</button></div>';
       el.more.innerHTML = "";
       return;
     }
@@ -447,6 +447,7 @@
           '<div class="detail-hero"><div class="thumb"' + (p.media || !THUMBS ? "" : THUMBS.attr([p.danawaName, p.name])) + ">" + img + "</div><div>" +
             '<h3 class="detail-name">' + LC.text(p.danawaName || p.name) + "</h3>" +
             '<div class="detail-meta">' + meta.join("") + "</div>" +
+            detailActs(p, p.media ? LC.mediaUrl(state.mediaBase, p.media) : "") +
             (p.category ? '<div class="muted" style="font-size:11.5px;margin-top:8px;line-height:1.5">' + LC.esc(p.category) + "</div>" : "") +
           "</div></div>" +
           '<div class="price-hero">' +
@@ -472,12 +473,28 @@
           (p.tracker && p.tracker.crossNote ? '<div class="section"><div class="note">' + LC.esc(p.tracker.crossNote) + "</div></div>" : "");
         if (THUMBS) THUMBS.prime(b);
       },
-      footer: '<button class="btn btn-ghost" data-act="req">관심 상품 신청</button>' +
+      footer: '<button class="btn btn-ghost" data-act="req">상품 추가 요청</button>' +
         (p.danawaUrl ? '<a class="btn btn-primary" href="' + LC.esc(p.danawaUrl) + '" target="_blank" rel="noopener">다나와에서 보기</a>' :
           (p.markets && p.markets[0] && p.markets[0].url
             ? '<a class="btn btn-primary" href="' + LC.esc(p.markets[0].url) + '" target="_blank" rel="noopener">마켓에서 보기</a>' : "")),
       onAction: function (act) { if (act === "req") { s.close(); openRequest(p); } }
     });
+  }
+
+  /* 상세 시트의 좋아요(♥)와 취향 표시(👍/👎) — 좋아요는 마이페이지에, 따봉은 추천 학습에 */
+  function detailActs(p, imgSrc) {
+    var A = window.LetsAuth;
+    if (!A || !A.likeButton) return "";
+    var id = "p:" + p.id;
+    var url = productUrl(p);
+    var tags = [];
+    if (p.group) tags.push("품목군:" + p.group);
+    if (p.brand) tags.push("브랜드:" + p.brand);
+    if (p.price != null) tags.push("가격대:" + (p.price < 10000 ? "1만원 미만" : p.price < 30000 ? "1~3만원" : p.price < 50000 ? "3~5만원" : p.price < 100000 ? "5~10만원" : p.price < 300000 ? "10~30만원" : "30만원 이상"));
+    return '<div class="detail-acts">' +
+      A.likeButton(id, { title: p.name, subtitle: p.brand || p.group || "", image: imgSrc, url: url }) +
+      A.prefBar(id, { title: p.name, tags: tags, image: imgSrc, url: url }) +
+      '<span class="k">♥ 마이페이지에 모으기 · 👍👎 취향 알려주기</span></div>';
   }
 
   function chartSection(p) {
@@ -552,7 +569,7 @@
   /* ---------------------------------------------------------------- request */
   function openRequest(p) {
     var s = LC.sheet({
-      title: "관심 상품 신청",
+      title: "상품 추가 요청",
       subtitle: "GitHub 이슈로 등록되어 매일 가격 점검 목록에 추가됩니다",
       render: function (b) {
         b.innerHTML =
@@ -581,7 +598,7 @@
           "- 목표가: " + (target ? Number(target.replace(/[^\d]/g, "")).toLocaleString("ko-KR") + "원" : "(미지정)"),
           "- 메모: " + (memo || "(없음)"), "", "_렛츠카트 카탈로그에서 신청_"].join("\n");
         var gh = "https://github.com/" + REPO + "/issues/new?labels=track-request&title=" +
-          encodeURIComponent("[관심상품] " + name) + "&body=" + encodeURIComponent(body);
+          encodeURIComponent("[상품추가] " + name) + "&body=" + encodeURIComponent(body);
         sheet.close();
         window.open(gh, "_blank", "noopener");
         LC.toast("GitHub 이슈 화면을 열었습니다");
