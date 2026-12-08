@@ -16,6 +16,15 @@
   var S = { catalog: null, products: [], deals: [], reactions: [], likes: 0, ready: false, signed: false };
 
   function num(n) { return LC && LC.num ? LC.num(n) : Number(n || 0).toLocaleString("ko-KR"); }
+
+  /* 데일리 로테이션 — 한국 시간 날짜를 시드로 쓴다. 같은 날 새로고침은 같고, 자정이 지나면 새 묶음. */
+  function dayKey() { return new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10); }
+  function hash32(str) {
+    var h = 2166136261;
+    for (var i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+    return h >>> 0;
+  }
+  function dailyNoise(id) { return (hash32(dayKey() + "|cart|" + id) % 1000) / 1000; }
   function won(n) { return n == null ? "가격 확인" : num(n) + "원"; }
 
   function priceBand(p) {
@@ -153,7 +162,7 @@
     var scored = S.products.filter(function (p) { return !likedIds["p:" + p.id]; }).map(function (p) {
       var r = scoreCandidate(facetsOfProduct(p), t.wmap);
       var quality = (p.rating || 0) / 5 * 0.05 + (p.reviews ? Math.log10(p.reviews + 10) * 0.012 : 0);
-      return { p: p, score: r.score + quality, reasons: r.reasons };
+      return { p: p, score: r.score + quality + dailyNoise(p.id) * 0.55, reasons: r.reasons };
     }).filter(function (x) { return x.score > 0.12; }).sort(function (a, b) { return b.score - a.score; });
     return diversify(scored, function (x) { return x.p.group || "기타"; }, 2, 12);
   }
@@ -166,7 +175,7 @@
       var ts = Date.parse(d.postedAt || d.firstSeen || "");
       if (isFinite(ts)) fresh = Math.max(0, 1 - (now - ts) / (1000 * 60 * 60 * 48)) * 0.08;
       var off = (d.discountPct || 0) >= 20 ? 0.04 : 0;
-      return { d: d, score: r.score + fresh + off, reasons: r.reasons };
+      return { d: d, score: r.score + fresh + off + dailyNoise(d.id) * 0.5, reasons: r.reasons };
     }).filter(function (x) { return x.score > 0.1; }).sort(function (a, b) { return b.score - a.score; });
     return diversify(scored, function (x) { return (x.d.group && x.d.group.label) || "기타"; }, 2, 10);
   }
@@ -227,8 +236,8 @@
 
     root.innerHTML = '<div class="taste-sentence">' + sentenceHTML(sp) + "</div>" +
       '<section class="tsec"><div class="tsec-h"><h2>취향 요소</h2><span class="hint">' + num(t.weights.length) + "개 축</span></div>" + barsHTML(t) + "</section>" +
-      '<section class="tsec"><div class="tsec-h"><h2>이런 상품은 어떠세요</h2><span class="hint">품목군·브랜드·가격대를 겹쳐 골랐습니다</span></div>' + recProductsHTML(recommendProducts(t, likedIds)) + "</section>" +
-      '<section class="tsec"><div class="tsec-h"><h2>지금 뜨는 맞춤 핫딜</h2><span class="hint">' + num(S.deals.length) + "개 딜에서</span></div>" + recDealsHTML(recommendDeals(t, likedIds)) + "</section>" +
+      '<section class="tsec"><div class="tsec-h"><h2>오늘의 맞춤 상품</h2><span class="hint">' + dayKey().replace(/-/g, ".") + ' · 매일 0시 새로 골라집니다</span></div>' + recProductsHTML(recommendProducts(t, likedIds)) + "</section>" +
+      '<section class="tsec"><div class="tsec-h"><h2>오늘의 맞춤 핫딜</h2><span class="hint">' + num(S.deals.length) + "개 딜 · 매일 0시 갱신</span></div>" + recDealsHTML(recommendDeals(t, likedIds)) + "</section>" +
       '<p class="tnote">좋아요는 렛츠 통합 계정에 저장됩니다. ♥를 누르거나 취소하면 이 화면이 바로 다시 계산됩니다. 좋아요 데이터는 <a href="https://lets-account.pages.dev" target="_blank" rel="noopener">lets-account</a>에만 쌓입니다.</p>';
   }
 
@@ -293,12 +302,14 @@
 
   function popularProducts() {
     return S.products.slice().sort(function (a, b) {
-      return ((b.reviews || 0) * (b.rating || 0)) - ((a.reviews || 0) * (a.rating || 0));
+      var qa = Math.log10((a.reviews || 0) + 10) * (a.rating || 0) + dailyNoise(a.id) * 6;
+      var qb = Math.log10((b.reviews || 0) + 10) * (b.rating || 0) + dailyNoise(b.id) * 6;
+      return qb - qa;
     }).slice(0, 8);
   }
   function popularDeals() {
     return S.deals.slice().filter(function (d) { return d.price != null; })
-      .sort(function (a, b) { return String(b.postedAt || "").localeCompare(String(a.postedAt || "")); }).slice(0, 6);
+      .sort(function (a, b) { return dailyNoise(b.id) - dailyNoise(a.id); }).slice(0, 6);
   }
 
   function guestHTML(msg) {
