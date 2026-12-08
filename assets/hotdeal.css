@@ -36,11 +36,15 @@
 
 /* ---------------------------------------------------------------- 컨트롤 */
 .hd-controls { display: flex; gap: 14px; align-items: center; padding: 20px 0 12px; flex-wrap: wrap; }
-.hd-search { flex: 1 1 260px; display: flex; align-items: center; gap: 10px; background: var(--c-surface); border: 1px solid var(--c-border); border-radius: 14px; padding: 0 12px; height: 46px; }
+.hd-search { flex: 1 1 260px; min-width: 0; display: flex; align-items: center; gap: 10px; background: var(--c-surface); border: 1px solid var(--c-border); border-radius: 14px; padding: 0 12px; height: 46px; }
 .hd-search input { flex: 1; border: 0; outline: 0; background: transparent; font: inherit; font-size: 14px; color: var(--c-text); min-width: 0; }
 .hd-clear { border: 0; background: transparent; padding: 4px; cursor: pointer; color: var(--c-text-3); display: none; }
 .hd-search.has-q .hd-clear { display: inline-flex; }
-.hd-sorts { display: flex; gap: 6px; }
+.hd-sorts { display: flex; gap: 6px; flex-wrap: wrap; }
+@media (max-width: 560px) {
+  .hd-search { flex: 1 1 100%; }
+  .hd-sorts { width: 100%; }
+}
 .hd-chip { border: 1px solid var(--c-border); background: var(--c-surface); color: var(--c-text-2); font: inherit; font-size: 13px; font-weight: 700; padding: 9px 14px; border-radius: 999px; cursor: pointer; white-space: nowrap; }
 .hd-chip[aria-pressed="true"] { background: var(--c-ink); border-color: var(--c-ink); color: var(--c-lime); }
 .hd-chip .n { font-weight: 600; opacity: .6; margin-left: 4px; }
