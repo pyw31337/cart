@@ -289,18 +289,34 @@ def parse_naverpay(body: str) -> dict | None:
     odate = take_after(L, "주문일자")
     if not no:
         return None
+    skip_names = {"상품금액", "배송비", "쿠폰할인", "주문금액", "결제상세", "배송정보", "수량",
+                  "추가상품", "발송상품", "주문상품", "배송메모"}
     items = []
     for idx, s in enumerate(L):
-        if s == "주문금액" and idx + 1 < len(L) and PRICE_ONLY.match(L[idx + 1]) and idx >= 1:
-            name = L[idx - 1]
-            if name in ("상품금액", "추가상품", "배송정보", "결제상세"):
+        # 품목 행만: '주문금액' '금액' '수량' 'N' — 끝의 합계표(주문금액만 있고 수량 없음)는 건너린다
+        if s != "주문금액" or idx + 3 >= len(L):
+            continue
+        if not PRICE_ONLY.match(L[idx + 1]) or L[idx + 2] != "수량" or not re.fullmatch(r"\d+", L[idx + 3]):
+            continue
+        name, opt = None, None
+        j = idx - 1
+        while j >= 0 and j > idx - 8:
+            cand = L[j]
+            if cand.startswith("옵션"):
+                opt = cand
+                j -= 1
                 continue
-            pay = int(PRICE_ONLY.match(L[idx + 1]).group(1).replace(",", ""))
-            qty = 1
-            if idx + 3 < len(L) and L[idx + 2] == "수량" and re.fullmatch(r"\d+", L[idx + 3]):
-                qty = int(L[idx + 3])
-            items.append({"name": name, "unit_krw": pay // max(qty, 1), "qty": qty, "paid_krw": pay,
-                          "seller": None})
+            if cand in skip_names or cand.startswith("수량") or PRICE_ONLY.match(cand):
+                j -= 1
+                continue
+            name = cand
+            break
+        if not name or name.startswith("-") or name in skip_names:
+            continue
+        pay = int(PRICE_ONLY.match(L[idx + 1]).group(1).replace(",", ""))
+        qty = int(L[idx + 3])
+        items.append({"name": name, "option": opt, "unit_krw": pay // max(qty, 1), "qty": qty,
+                      "paid_krw": pay, "seller": None})
     total = None
     for i, s in enumerate(L):
         if s == "주문금액" and i + 1 < len(L) and PRICE_ONLY.match(L[i + 1]) and i > 6:
@@ -420,8 +436,7 @@ def build_orders(mails: list[dict]) -> list[dict]:
         key_no = o.get("order_no") or ORDER_NO_MAP.get(m.get("message_id") or "")
         key = f"{market}:{key_no}" if key_no else f"{market}:mail:{m.get('message_id')}"
         orders.append({
-            "order_id": key, "market_code": market, "market": MARKET_NAME[market],
-            "order_no": key_no, "order_date": odate, "order_datetime": when,
+            "order_id": key, "market_code": market, "market": MARKET_NAME[market],            "order_no": key_no, "order_date": odate, "order_datetime": when,
             "status": "paid", "paid_total_krw": o.get("total_krw"),
             "goods_krw": o.get("goods_krw"), "shipping_krw": o.get("shipping_krw"),
             "discount_krw": o.get("discount_krw"), "pay_method": o.get("pay_method"),
@@ -437,6 +452,25 @@ def build_orders(mails: list[dict]) -> list[dict]:
         if not cur or (cur.get("paid_total_krw") is None and o.get("paid_total_krw") is not None):
             uniq[o["order_id"]] = o
     orders = sorted(uniq.values(), key=lambda x: (x["order_date"] or "", x["order_id"]))
+
+    # 라인 합계와 주문 결제액이 다르면(지마켓처럼 할인을 주문 단위로 주는 경우) 라인에 비율 배분한다.
+    # 그래야 펼쳤을 때 “라인 금액 = 결제한 돈”이 된다.
+    for o in orders:
+        total = o.get("paid_total_krw")
+        lines = o["items"]
+        ssum = sum(i.get("paid_krw") or 0 for i in lines)
+        if not total or not ssum or ssum == total or len(lines) == 0:
+            continue
+        acc = 0
+        for i, it in enumerate(lines):
+            if i == len(lines) - 1:
+                it["paid_krw"] = total - acc
+            else:
+                v = round((it.get("paid_krw") or 0) * total / ssum)
+                it["paid_krw"] = v
+                acc += v
+            if (it.get("qty") or 1) == 1:
+                it["unit_krw"] = it["paid_krw"]
 
     # PG 증거 붙이기 + 취소 반영
     for o in orders:
@@ -540,11 +574,15 @@ def ingest(db_path: Path, orders: list[dict], src: str, period: tuple[str, str])
                      unit_price_krw, paid_krw, original_price_krw, item_status, seller, product_url,
                      image_url, product_id, valid, raw_json)
                     VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
-                             (iid, o["order_id"], o["market_code"], i, it.get("name"), None,
+                             (iid, o["order_id"], o["market_code"], i, it.get("name"), it.get("option"),
                               it.get("qty") or 1, it.get("unit_krw"), it.get("paid_krw"), None,
                               o.get("status") or "paid", it.get("seller"), None, None, None, 1, None))
                 if iid not in have:
                     stats["lines_new"] += 1
+            # 메일 파싱이 바뀌면서 줄어든 잔여 라인은 지운다(이 주문의 라인은 우리가 만든 것뿐)
+            conn.execute("DELETE FROM order_items WHERE order_id=? AND item_id NOT IN (%s)"
+                         % ",".join("?" * len(o["items"])),
+                         (o["order_id"],) + tuple(f"{o['order_id']}:{i}" for i in range(len(o["items"]))))
         # 수집 상태
         by_market: dict[str, list[dict]] = {}
         for o in orders:
