@@ -35,8 +35,43 @@
     }
    },
    "platforms": {}
+  },
+  "2026-12-09": {
+   "all": {
+    "n": 111,
+    "median": 40000,
+    "p25": 30000,
+    "p75": 65000,
+    "min": 1500,
+    "max": 130000,
+    "lowSample": false,
+    "shown": true
+   },
+   "variants": {
+    "기본": {
+     "n": 109,
+     "median": 40000,
+     "p25": 30000,
+     "p75": 65000,
+     "min": 1500,
+     "max": 130000,
+     "lowSample": false,
+     "shown": true
+    },
+    "050gb": {
+     "n": 2,
+     "median": 44550,
+     "p25": 39100,
+     "p75": 50000,
+     "min": 39100,
+     "max": 50000,
+     "lowSample": true,
+     "shown": false
+    }
+   },
+   "platforms": {}
   }
  },
- "updatedAt": "2026-12-08T18:42:15+09:00",
+ "updatedAt": "2026-12-09T06:42:18+09:00",
  "label": "에어프라이어"
 }

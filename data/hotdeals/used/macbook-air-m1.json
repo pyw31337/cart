@@ -55,8 +55,63 @@
     }
    },
    "platforms": {}
+  },
+  "2026-12-09": {
+   "all": {
+    "n": 74,
+    "median": 550000,
+    "p25": 500000,
+    "p75": 624000,
+    "min": 299000,
+    "max": 860000,
+    "lowSample": false,
+    "shown": true
+   },
+   "variants": {
+    "256gb": {
+     "n": 26,
+     "median": 535000,
+     "p25": 480000,
+     "p75": 605000,
+     "min": 299000,
+     "max": 700000,
+     "lowSample": false,
+     "shown": true
+    },
+    "512gb": {
+     "n": 9,
+     "median": 590000,
+     "p25": 519500,
+     "p75": 630000,
+     "min": 500000,
+     "max": 650000,
+     "lowSample": false,
+     "shown": true
+    },
+    "기본": {
+     "n": 32,
+     "median": 545000,
+     "p25": 505000,
+     "p75": 600000,
+     "min": 350000,
+     "max": 750000,
+     "lowSample": false,
+     "shown": true
+    },
+    "16gb": {
+     "n": 9,
+     "median": 910000,
+     "p25": 825000,
+     "p75": 1450000,
+     "min": 622000,
+     "max": 1490000,
+     "lowSample": false,
+     "shown": true
+    }
+   },
+   "platforms": {}
   }
  },
- "updatedAt": "2026-12-08T18:42:19+09:00",
+ "updatedAt": "2026-12-09T06:42:21+09:00",
  "label": "맥북 에어 M1"
 }
