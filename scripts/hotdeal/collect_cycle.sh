@@ -67,7 +67,7 @@ node scripts/hotdeal/d1_sync.mjs --write || true
 node scripts/hotdeal/alerts.mjs --write || true
 python3 scripts/hotdeal/watchdog.py --write || true
 
-git add data/hotdeals
+git add data/hotdeals assets/hotdeal-media
 if git diff --cached --quiet; then
   echo "변경 없음"
   exit 0
