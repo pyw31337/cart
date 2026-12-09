@@ -37,7 +37,7 @@ then
   python3 scripts/hotdeal/run.py --sources ruliweb,algumon,eomisae --limit 40 --export
 fi
 python3 scripts/hotdeal/run.py --sources quasarzone --export || true
-python3 scripts/hotdeal/enrich.py --pending 20 || true
+python3 scripts/hotdeal/enrich.py --pending 20 --budget 70 || true
 # 매칭된 딜의 에누리 상품 페이지에서 후기 본문·스펙 표를 직접 받아 캐시(24시간 재사용)에 채운다.
 # robots Crawl-delay 1 → 요청 간 1.2초 · 회당 20건 · 50초 예산(수집 한 바퀴 180초 안).
 python3 scripts/hotdeal/enuri_detail.py --max-fetch 15 --budget 35 || true

@@ -85,7 +85,7 @@ def export(state: dict) -> dict:
     # 매칭 결과는 state 에도 남긴다 — 피드는 자정에 비워지지만 같은 딜이 다시 올라오면
     # 에누리 검색을 다시 하지 않고 그대로 되살린다(후기·스펙도 sku 로 이어진다).
     state_enuri = {d.get("id"): d.get("enuri") for d in (state.get("deals") or {}).values()
-                   if d.get("id") and d.get("enuri")}
+                   if d.get("id") and d.get("enuri") and not (d.get("enuri") or {}).get("miss")}
     for d in deals:
         if not d.get("enuri"):
             d["enuri"] = prev_enuri.get(d.get("id")) or state_enuri.get(d.get("id"))
@@ -123,7 +123,7 @@ def export(state: dict) -> dict:
         if rec.get("id"):
             by_id.setdefault(rec["id"], []).append(rec)
     for d in deals:
-        if d.get("id") and d.get("enuri"):
+        if d.get("id") and d.get("enuri") and not (d["enuri"] or {}).get("miss"):
             for rec in by_id.get(d["id"]) or []:
                 rec["enuri"] = d["enuri"]
     latest["totals"] = {

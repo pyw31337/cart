@@ -156,15 +156,22 @@ def attach_used(deal: dict, index: dict) -> dict | None:
             "platforms": row.get("platforms")}
 
 
-def enrich(deals: list[dict], limit: int = 60, used: bool = True) -> dict:
+def enrich(deals: list[dict], limit: int = 60, used: bool = True, budget: float | None = None) -> dict:
     cache = C.read_json(CACHE, {}) or {}
     matched = 0
     # `--pending N` 은 "아직 매칭을 시도하지 않은 딜 N건" 이다. 이미 매칭·실패가 기록된 딜을
     # 다시 세면 앞쪽 20건이 매칭된 뒤로는 새 딜을 영영 시도하지 않게 된다.
     todo = [d for d in deals if d.get("enuri") is None][:limit]
+    import time
+
+    t0 = time.time()
+    tried = 0
     for d in todo:
+        if budget and time.time() - t0 > budget:
+            break                      # 수집 주기 시간을 넘기지 않는다 — 남은 딜은 다음 주기에
         c, kw = match(d, cache)
         d["enuri"] = c or {"miss": True, "keyword": kw}
+        tried += 1
         if c:
             matched += 1
     for d in deals[:limit]:
@@ -176,8 +183,9 @@ def enrich(deals: list[dict], limit: int = 60, used: bool = True) -> dict:
             else:
                 d.pop("used", None)
     C.write_json(CACHE, cache)
-    return {"enriched": min(len(deals), limit), "tried": len(todo), "matched": matched,
-            "matchRate": round(matched / max(1, len(todo)), 3)}
+    return {"enriched": min(len(deals), limit), "tried": tried, "matched": matched,
+            "left": max(0, len(todo) - tried),
+            "matchRate": round(matched / max(1, tried), 3)}
 
 
 if __name__ == "__main__":
@@ -185,10 +193,11 @@ if __name__ == "__main__":
 
     ap = argparse.ArgumentParser()
     ap.add_argument("--pending", type=int, default=60)
+    ap.add_argument("--budget", type=float, default=0, help="매칭 시도 시간 상한(초, 0=무제한)")
     args = ap.parse_args()
     latest = C.read_json(DATA / "latest.json", {}) or {}
     deals = latest.get("deals") or []
-    stats = enrich(deals, limit=args.pending)
+    stats = enrich(deals, limit=args.pending, budget=args.budget or None)
     latest["deals"] = deals
     latest["enrich"] = stats
     C.write_json(DATA / "latest.json", latest)
