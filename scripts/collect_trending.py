@@ -36,7 +36,8 @@
 사용
   python3 scripts/collect_trending.py                    # 오늘 날짜로 증분 수집
   python3 scripts/collect_trending.py --fresh-categories 58 --new-limit 700   # 첫 대량 수집
-  python3 scripts/collect_trending.py --limit 1200 --new-limit 120            # 매일 증분
+  python3 scripts/collect_trending.py --limit 2000 --new-limit 120            # 매일 증분(상한까지)
+  python3 scripts/collect_trending.py --limit 2500 --new-limit 200            # 상한을 더 키울 때
   python3 scripts/collect_trending.py --verify            # 저장된 정적 데이터 자체 검사
   python3 scripts/collect_trending.py --dry-run           # 파일 쓰기 없이 요약만
 
@@ -725,6 +726,11 @@ def migrate_details(items: list[dict], details: dict) -> int:
     return moved
 
 
+# 누적 보관 상한 기본값(2026-12-10: 1,200 → 2,000). 상한을 올려도 한 번에 늘어나는 것은
+# --new-limit(기본 120)까지만이라, 파일·사진 용량과 수집 시간이 하루씩 증분으로 커진다.
+DEFAULT_LIMIT = 2000
+
+
 def verify() -> int:
     """저장된 정적 데이터가 화면·계약을 만족하는지 다시 본다(Node 없이 돌 수 있게)."""
     data = load_json(TRENDING, {})
@@ -875,7 +881,8 @@ def write_partial(date: str, now_iso: str, snapshot: str, items: list[dict], det
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description="렛츠카트 인기 상품 대량 수집기")
-    ap.add_argument("--limit", type=int, default=1200, help="누적 보관 상품 상한(기본 1200)")
+    ap.add_argument("--limit", type=int, default=DEFAULT_LIMIT,
+                    help="누적 보관 상품 상한(기본 2000 — 올리면 --new-limit 만큼씩 증분으로 채운다)")
     ap.add_argument("--new-limit", type=int, default=120, help="이번 실행에서 새로 편입할 상품 수(기본 120)")
     ap.add_argument("--categories", type=int, default=0,
                     help="이번 실행에서 볼 카테고리 수(기본 0=날짜별 10곳)")
@@ -1037,6 +1044,10 @@ def main(argv=None) -> int:
                           candidates=candidates, meta=meta, cate_meta=cate_meta)
             log(f"  … 새 상품 {added}개 (누적 {len(base)}) · {cand['listName'][:28]}")
         time.sleep(args.delay)
+
+    if skipped["over_limit"]:
+        log(f"  누적 상한 {args.limit}개에 걸려 후보 {skipped['over_limit']}개를 건너뛰었습니다"
+            f" — 더 모으려면 --limit 를 올리세요(하루 --new-limit 개씩 증분으로 채웁니다)")
 
     if not base:
         log("수집된 상품이 없습니다 — 기존 파일을 그대로 둡니다.")

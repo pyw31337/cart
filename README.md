@@ -201,10 +201,14 @@ python3 rivals.py --assemble                    # groups.json 으로 rivals.json
 - 값이 없는 항목(정가·할인율)은 `null` 로 두고 화면에서도 숨깁니다. 원본에 낱개 단위로 잘못 올라온 최저가(판매가의 40% 미만)는 비웁니다.
 - **누적 보존**: 오늘 목록에 없어도 상품을 지우지 않습니다(`lastSeen` 이 마지막 관측일).
   매일 마켓 랭킹 + 카테고리 16곳(58개 중 날짜별 로테이션)을 돌며 가격·순위·평점을 갱신하고 `--new-limit` 만큼 새 상품을 더합니다.
+- **누적 상한**: `--limit`(기본 `2000`)까지 쌓습니다. 상한을 올려도 한 번에 늘어나는 양은 `--new-limit`(기본 120)뿐이라
+  매일 증분으로 채워지고, 파일·사진 용량과 수집 시간이 급히 커지지 않습니다. 상한에 걸리면 실행 로그에
+  `누적 상한 N개에 걸려 후보 M개를 건너뛰었습니다` 라고 남습니다.
 - 중간에 끊겨도 이어서 모읍니다(남은 후보 목록을 `data/trending.partial.json` 에 남겨 카테고리를 다시 받지 않음).
 
 ```bash
 python3 scripts/collect_trending.py --categories 16          # 오늘 증분(카테고리 16곳·새 상품 120개)
+python3 scripts/collect_trending.py --limit 2000              # 누적 상한(기본 2000)까지 모으기
 python3 scripts/collect_trending.py --categories 58 --new-limit 700   # 첫 대량 수집(하루 1회)
 python3 scripts/collect_trending.py --new-limit 0 --json      # 새 상품 없이 오늘 값만 갱신
 python3 scripts/collect_trending.py --verify                  # 저장된 정적 데이터 자체 검사
