@@ -22,6 +22,15 @@
     f.style.width = w + 'px';
     f.style.height = h + 'px';
     f.src = path + (hash ? '#' + hash : '');
+    var anchor = p.get('scroll') || '';
+    if (anchor) {
+      f.addEventListener('load', function () {
+        try {
+          var el = f.contentDocument.getElementById(anchor);
+          if (el) el.scrollIntoView({ block: 'start' });
+        } catch (e) { /* 같은 출처가 아니면 그냥 둔다 */ }
+      });
+    }
   })();
 </script>
 </body>
