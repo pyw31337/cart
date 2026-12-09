@@ -52,8 +52,17 @@ C.write_json('data/hotdeals/latest.json', latest)
 C.write_json('data/hotdeals/feed/%s.json' % C.kst_today(),
              {'date': C.kst_today(), 'generatedAt': latest['generatedAt'], 'deals': latest['deals']})
 C.write_json('data/hotdeals/state.json', st)
+try:
+    from hotdeal import detail as DT
+    C.write_json('data/hotdeals/detail.json', DT.build(latest['deals']))
+except Exception as e:
+    print('detail.json skipped:', e)
 print('exported', len(latest['deals']), 'deals, coverage', latest['stats']['coverage'])
 PY
+# 상세 화면용 사진·보강 — 새 딜의 사진을 우리 저장소로 복사하고 큰 사본을 만들며,
+# 그 결과로 상세 JSON(큰 사진·스펙·후기·추이)을 다시 만든다.
+python3 scripts/hotdeal/images.py --cache-media 60 --write || true
+python3 scripts/hotdeal/detail.py --build || true
 node scripts/hotdeal/d1_sync.mjs --write || true
 node scripts/hotdeal/alerts.mjs --write || true
 python3 scripts/hotdeal/watchdog.py --write || true

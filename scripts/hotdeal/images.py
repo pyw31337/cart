@@ -32,6 +32,9 @@ from hotdeal import normalize as N  # noqa: E402
 DATA = C.ROOT / "data" / "hotdeals"
 MEDIA_DIR = C.ROOT / "assets" / "hotdeal-media"
 MEDIA_URL = "https://pyw31337.github.io/cart/assets/hotdeal-media/"
+# 상세 화면용 큰 사진 — 피드 썸네일(320px)과 따로 800px 상자로 만든다.
+LG_DIR = MEDIA_DIR / "lg"
+LG_URL = MEDIA_URL + "lg/"
 PAGE_CACHE = DATA / "img_cache.json"
 MATCH_CACHE = DATA / "img_match.json"
 MEDIA_CACHE = DATA / "img_media.json"
@@ -184,8 +187,11 @@ def _referer_for(url: str) -> str:
     return "https://" + host + "/"
 
 
-def download(url: str, dest: Path) -> bool:
-    """이미지 1장 → 320px WebP. 핫링크 차단은 브라우저 UA·referer 로 푼다."""
+def download(url: str, dest: Path, box: int = 360, quality: int = 82) -> bool:
+    """이미지 1장 → WebP(기본 360px 상자). 핫링크 차단은 브라우저 UA·referer 로 푼다.
+
+    원본이 상자보다 작으면 늘리지 않는다(작은 사진을 억지로 키우면 더 흐려진다).
+    """
     headers = {
         "User-Agent": C.UA,
         "Accept": "image/avif,image/webp,image/*,*/*;q=0.8",
@@ -201,35 +207,61 @@ def download(url: str, dest: Path) -> bool:
 
         im = Image.open(BytesIO(body))
         im = im.convert("RGB")
-        im.thumbnail((360, 360))
+        im.thumbnail((box, box))
         dest.parent.mkdir(parents=True, exist_ok=True)
-        im.save(dest, "WEBP", quality=82, method=5)
+        im.save(dest, "WEBP", quality=quality, method=5)
         return True
     except Exception:
         return False
 
 
-def cache_media(deals: list[dict], limit: int = 300) -> dict:
-    """원격 썸네일을 저장소 안 WebP 로 복사 — CDN 만료·핫링크 차단과 무관하게 남긴다."""
+def cache_media(deals: list[dict], limit: int = 300, large: bool = True) -> dict:
+    """원격 썸네일을 저장소 안 WebP 로 복사 — CDN 만료·핫링크 차단과 무관하게 남긴다.
+
+    상세 갤러리용 800px 사본(`assets/hotdeal-media/lg/<id>.webp`)도 함께 만든다.
+    """
     store = C.read_json(MEDIA_CACHE, {}) or {}
     done = 0
     failed = 0
+    large_done = 0
     for d in deals[:limit]:
         img = d.get("image") or ""
         did = d.get("id") or ""
         if not img.startswith("http") or not did:
             continue
-        if store.get(did, {}).get("url"):
-            continue
-        dest = MEDIA_DIR / f"{did}.webp"
-        if not dest.exists() and not download(img, dest):
-            failed += 1
-            continue
-        store[did] = {"url": MEDIA_URL + dest.name, "kind": d.get("imageKind") or "source",
-                      "alt": d.get("imageAlt") or d.get("title") or "", "origin": img}
-        done += 1
+        if not store.get(did, {}).get("url"):
+            dest = MEDIA_DIR / f"{did}.webp"
+            if not dest.exists() and not download(img, dest):
+                failed += 1
+                continue
+            store[did] = {"url": MEDIA_URL + dest.name, "kind": d.get("imageKind") or "source",
+                          "alt": d.get("imageAlt") or d.get("title") or "", "origin": img}
+            done += 1
+        if large and store.get(did, {}).get("origin") and not store[did].get("urlLg"):
+            if cache_large_one(store[did], did):
+                large_done += 1
     C.write_json(MEDIA_CACHE, store)
-    return {"cached": done, "failed": failed, "total": len(store)}
+    return {"cached": done, "failed": failed, "large": large_done, "total": len(store)}
+
+
+def cache_large_one(row: dict, did: str) -> bool:
+    dest = LG_DIR / f"{did}.webp"
+    if not dest.exists() and not download(row.get("origin") or "", dest, box=800, quality=80):
+        return False
+    row["urlLg"] = LG_URL + dest.name
+    return True
+
+
+def cache_large(deals: list[dict], limit: int = 200) -> dict:
+    """이미 캐시된 사진의 큰 사본만 채운다(원본이 사라졌으면 실패로 남긴다)."""
+    store = C.read_json(MEDIA_CACHE, {}) or {}
+    todo = [d for d in deals if store.get(d.get("id") or "", {}).get("origin") and not store[d["id"]].get("urlLg")]
+    ok = 0
+    for d in todo[:limit]:
+        if cache_large_one(store[d["id"]], d["id"]):
+            ok += 1
+    C.write_json(MEDIA_CACHE, store)
+    return {"tried": len(todo[:limit]), "large": ok, "missing": len(todo) - ok}
 
 
 def apply(deals: list[dict], verbose: bool = False) -> dict:
@@ -290,6 +322,7 @@ def main(argv=None) -> int:
     ap.add_argument("--fetch-pages", action="store_true")
     ap.add_argument("--match-enuri", type=int, default=0)
     ap.add_argument("--cache-media", type=int, default=0)
+    ap.add_argument("--cache-large", type=int, default=0)
     ap.add_argument("--apply", action="store_true")
     ap.add_argument("--report", action="store_true")
     ap.add_argument("--limit", type=int, default=200)
@@ -305,6 +338,8 @@ def main(argv=None) -> int:
         print(json.dumps(match_enuri(deals, limit=args.match_enuri), ensure_ascii=False))
     if args.cache_media:
         print(json.dumps(cache_media(deals, limit=args.cache_media), ensure_ascii=False))
+    if args.cache_large:
+        print(json.dumps(cache_large(deals, limit=args.cache_large), ensure_ascii=False))
     if args.apply or args.write:
         stats = apply(deals, verbose=args.report)
         print(json.dumps(stats, ensure_ascii=False))

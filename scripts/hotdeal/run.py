@@ -255,6 +255,13 @@ def main(argv=None) -> int:
     if args.export:
         latest = export(state)
         C.write_json(DATA / "latest.json", latest)
+        # 상세 화면 보강(큰 사진·스펙·후기·추이·비슷한 상품) — 정적 데이터만 읽는다.
+        try:
+            from hotdeal import detail as DT
+
+            C.write_json(DATA / "detail.json", DT.build(latest["deals"]))
+        except Exception as e:  # 상세 보강 실패가 피드 수집을 막지 않는다.
+            print(f"[hotdeal] detail.json skipped: {type(e).__name__}: {e}")
         C.write_json(DATA / "feed" / f"{C.kst_today()}.json", {
             "date": C.kst_today(), "generatedAt": latest["generatedAt"], "deals": latest["deals"],
         })
