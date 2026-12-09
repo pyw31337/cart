@@ -401,10 +401,13 @@
       return '<li class="dt-rev" data-open="0">' +
         '<div class="dt-rev-h">' + (x.rating != null ? stars(x.rating) : '') +
           '<span class="dt-rev-d">' + esc(String(x.date || '').replace(/-/g, '.')) + '</span>' +
-          '<span class="dt-rev-a">' + esc(x.author || '') + '</span></div>' +
+          '<span class="dt-rev-a">' + esc(x.author || '') + (x.mall ? ' · ' + esc(x.mall) : '') + '</span></div>' +
         '<p class="dt-rev-t">' + esc(x.text) + '</p>' +
         '<button type="button" class="dt-more" data-rev="1" aria-expanded="false">더 보기</button></li>';
     }).join('');
+    if (list && r.source) {
+      head += '<p class="dt-note">' + esc(r.source) + ' 상품 페이지에 모인 구매 후기입니다 — 판매처 표기는 후기가 올라온 곳입니다.</p>';
+    }
     var link = r.url ? '<a class="dt-link" href="' + esc(r.url) + '" target="_blank" rel="noopener">에누리에서 후기 더 보기</a>' : orig;
     return head + (list ? '<ul class="dt-revs">' + list + '</ul>' : '') + link;
   }

@@ -35,6 +35,7 @@
 | 헬로마켓 | `/search?q=` | 클라우드 | 4시간 | `__NEXT_DATA__` | 200, 30건 |
 | 번개장터 | `m.bunjang.co.kr/keywords/<q>` | 브라우저 | 하베스트 시 | SPA, 내부 API `policyKey` 필요 | 브라우저 렌더 |
 | 에누리(매칭) | `price.enuri.com/search?keyword=` | 클라우드 | 신규 딜당 1회 | JSON-LD ItemList | 200, 25~40건 |
+| 에누리(상품 상세) | `price.enuri.com/catalog/<sku>` | 클라우드 | 회당 15건·24시간 캐시 | 서버 렌더 RSC 페이로드의 `specs`(스펙 표)·`reviewList`(후기 10건). `/api/*` 는 `Disallow` → 열지 않음. `Crawl-delay: 1` → 1.2초 간격 | 200, 스펙 3~14행·후기 0~10건 |
 
 **금지(코드 상수)**: 에펨코리아·쿨엔조이(robots `Disallow: /`), 다나와(차단), 당근 검색 경로(`/kr/buy-sell/s/`).
 
@@ -43,19 +44,22 @@
 - **정규화** `scripts/hotdeal/normalize.py`: `[마켓]` 별칭 50여 개 → 코드, 가격(딜가/정가/배송), 수량 토큰, 브랜드 문맥의 변형 토큰, 상품 URL 정규화(제휴 파라미터 제거), 딜 서명.
 - **중복** `dedupe.py`: ①서명 일치 ②토큰 Jaccard ≥0.62 + 가격 ≤max(300원,5%) ③가드(수량 집합·변형 토큰이 다르면 분리). 대표는 최저가→최초 게시→출처 신뢰도 순, 출처는 배지로 모두 표시.
 - **분류** `classify.py`: 기존 `scripts/lib/item_groups.py` 55품목군 그대로 + 핫딜 전용 보조 2개(상품권·쿠폰, 게임 S/W) + 게시판 분류 증거 + 핫딜 힌트 사전. 목표 커버리지 ≥97% (실측 98.5%).
-- **보강** `enrich.py`: 에누리 검색을 긴 제목→짧은 제목 순으로 재질의, 토큰 유사도 ≥0.4·가격 ±40% 일 때만 매칭. 가격 기준선은 **실제 관측 기간**(관측 N일/30일/90일)만 말한다.
+- **보강** `enrich.py`: 에누리 검색을 긴 제목→짧은 제목 순으로 재질의, 토큰 유사도 ≥0.4·가격 ±40% 일 때만 매칭. 가격 기준선은 **실제 관측 기간**(관측 N일/30일/90일)만 말한다. `--pending N` 은 "아직 매칭을 시도하지 않은 딜 N건"이고, 매칭 결과는 `state.json` 에도 남겨 같은 딜이 다음 날 다시 올라와도 재검색하지 않는다.
+- **상품 상세(후기·스펙)** `enuri_detail.py`: 매칭 성공한 sku 의 에누리 상품 페이지에서 **스펙 표·후기 본문**을 받아 `data/hotdeals/enuri_products.json` 에 캐시. 24시간 재사용·실패는 6시간 뒤 재시도, 회당 `--max-fetch 15`·`--budget 35초`, robots `Crawl-delay: 1` → 요청 간 1.2초. `detail.py` 는 이 캐시만 읽어(네트워크 없음) `detail.json` 의 `reviews`·`specs` 를 채운다.
 - **중고** `used.py`: 모델키+용량/변형 분리, 부품·액자·업자·매입 제외 사전, 1.5×IQR 트림 중앙값, **n<8 은 '표본 부족'**, 플랫폼별 값과 통합값을 따로.
 
 ## 파일
 
 ```
 scripts/hotdeal/
-  common.py normalize.py dedupe.py classify.py enrich.py used.py run.py
+  common.py normalize.py dedupe.py classify.py enrich.py enuri_detail.py used.py run.py
   kr_collect.py kr_import.py harvest_from_tsv.py watchdog.py collect_cycle.sh
   alerts.mjs watchdog_record.mjs browser_harvest.js
   sources/{ppomppu_rss,clien_board,dealbada,ruliweb,algumon,eomisae,quasarzone,joongna,hellomarket,bunjang_used}.py
 data/hotdeals/
   latest.json feed/YYYY-MM-DD.json state.json sources.json used/ kr/ harvest/
+  enuri_cache.json          # 에누리 검색 결과(키워드→후보)
+  enuri_products.json       # 에누리 상품 페이지 수집분(sku→스펙 표·후기) — 24시간 캐시
 functions/api/private/hotdeal.js   # 찜·알림 (Access 필수)
 docs/hotdeal-schema.sql            # D1 추가 표
 assets/hotdeal.css assets/hotdeal.js  hotdeal/index.html
@@ -65,7 +69,7 @@ assets/hotdeal.css assets/hotdeal.js  hotdeal/index.html
 
 | 이름 | 주기 | 명령 |
 |---|---|---|
-| 핫딜 수집 사이클 | 30분 | `bash scripts/hotdeal/collect_cycle.sh` (한국 IP 가져오기 → 수집 → 내보내기 → 알림 판정 → 감시 → 커밋) |
+| 핫딜 수집 사이클 | 30분 | `bash scripts/hotdeal/collect_cycle.sh` (한국 IP 가져오기 → 수집 → 내보내기 → 매칭 → 에누리 상세 수집 → 알림 판정 → 감시 → 커밋) |
 | 중고 시세 | 4시간 | `python3 scripts/hotdeal/used.py` 상당(`used.run`) — 별도 예약작업 |
 | iMac 한국 IP 수집 | 20~30분 | iMac launchd → `kr_collect.py` → `hotdeal-data` 브랜치 |
 | 퀘이사존·번개장터 하베스트 | 하루 수 회 | 브라우저 세션에서 `browser_harvest.js` 실행 |
@@ -96,9 +100,15 @@ python3 scripts/hotdeal/run.py --sources ppomppu,clien,dealbada --dry-run --stat
 python3 scripts/hotdeal/kr_import.py && python3 scripts/hotdeal/run.py --sources ruliweb,algumon,eomisae --export
 python3 - <<'PY'
 import sys; sys.path.insert(0,'scripts')
+from hotdeal import enrich, enuri_detail
+print(enuri_detail.collect(max_fetch=3, budget=10))   # 매칭 딜 3건만 실제 수집
+PY
+python3 - <<'PY'
+import sys; sys.path.insert(0,'scripts')
 from hotdeal import used
 print(used.run(models=used.MODELS[:2], export=False)['index'])
 PY
+python3 scripts/hotdeal/detail.py --build
 node scripts/hotdeal/alerts.mjs
 npm test
 ```

@@ -159,22 +159,25 @@ def attach_used(deal: dict, index: dict) -> dict | None:
 def enrich(deals: list[dict], limit: int = 60, used: bool = True) -> dict:
     cache = C.read_json(CACHE, {}) or {}
     matched = 0
+    # `--pending N` 은 "아직 매칭을 시도하지 않은 딜 N건" 이다. 이미 매칭·실패가 기록된 딜을
+    # 다시 세면 앞쪽 20건이 매칭된 뒤로는 새 딜을 영영 시도하지 않게 된다.
+    todo = [d for d in deals if d.get("enuri") is None][:limit]
+    for d in todo:
+        c, kw = match(d, cache)
+        d["enuri"] = c or {"miss": True, "keyword": kw}
+        if c:
+            matched += 1
     for d in deals[:limit]:
-        if d.get("enuri") is None:
-            c, kw = match(d, cache)
-            d["enuri"] = c or {"miss": True, "keyword": kw}
-            if c:
-                matched += 1
         d["baseline"] = baseline_label(d)
         if used:
-            u = attach_used(d, used_index()) if used else None
+            u = attach_used(d, used_index())
             if u:
                 d["used"] = u
             else:
                 d.pop("used", None)
     C.write_json(CACHE, cache)
-    return {"enriched": min(len(deals), limit), "matched": matched,
-            "matchRate": round(matched / max(1, min(len(deals), limit)), 3)}
+    return {"enriched": min(len(deals), limit), "tried": len(todo), "matched": matched,
+            "matchRate": round(matched / max(1, len(todo)), 3)}
 
 
 if __name__ == "__main__":

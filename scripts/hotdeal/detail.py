@@ -6,13 +6,15 @@
 아래를 붙여 `data/hotdeals/detail.json` 으로 남긴다.
 
 - gallery : 큰 사진(800px 캐시가 있으면 그것) + 사진 출처 캡션
-- specs   : 제목에서 읽은 구성·단가 + (매칭된) 에누리 상품 스펙
-- reviews : `data/trending_details.json` 의 후기 4건 — 카탈로그 상품과 매칭될 때만
+- specs   : 제목에서 읽은 구성·단가 + (매칭된) 에누리 상품 스펙 표
+- reviews : 매칭된 에누리 상품의 후기 본문 4건 — `data/hotdeals/enuri_products.json`
+            (없으면 `data/trending_details.json` 의 카탈로그 후기)
 - series  : `data/trending_series.json` 의 일별 시계열, 없으면 딜 자체 관측(2회 이상)
 - similar : `data/groups.json` 같은 품목군 상품 4개(사진·가격)
 
-**없는 것은 만들지 않는다.** 매칭이 안 되면 reviews/series 를 비워 두고, 화면이
-"후기 데이터 없음 · 원문에서 확인" 이라고 정직하게 말한다.
+에누리 매칭(`deal["enuri"]["sku"]`)이 있으면 `enuri_detail.py` 가 그 상품 페이지에서
+받아 둔 **스펙 표·후기 본문**을 그대로 쓴다(네트워크는 여기서 쓰지 않는다). 매칭이 안 되면
+reviews/series 를 비워 두고, 화면이 "후기 데이터 없음 · 원문에서 확인" 이라고 정직하게 말한다.
 
     python3 scripts/hotdeal/detail.py --build --report
 """
@@ -155,11 +157,20 @@ def spec_rows(deal: dict, details_item: dict | None, catalog_item: dict | None) 
             return
         if any(r[0] == k for r in rows):
             return
+        # 브랜드와 같은 값을 반복하는 제조사 행은 한 줄로 접는다.
+        if k == "제조사" and any(r[0] == "브랜드" and r[1] == v for r in rows):
+            return
         rows.append([k, v])
 
     spec = deal.get("spec") or {}
     dim = spec.get("dim") or ""
-    add("용량·중량" if dim in ("g", "ml") else "구성·수량", spec.get("totalText"))
+    scraped = [s.get("k") for s in (catalog_item or {}).get("_specs") or []] if isinstance(catalog_item, dict) else []
+    # 에누리 스펙 표에 용량·중량이 따로 있을 때는 딜 제목의 양을 '딜 구성'으로 구분해 적는다
+    # (예: 딜 "3개 948g" vs 카탈로그 옵션 "316g" — 둘 다 사실이라 섞으면 모순처럼 보인다).
+    deal_key = "용량·중량" if dim in ("g", "ml") else "구성·수량"
+    if {"용량", "중량"} & set(scraped) and deal_key == "용량·중량":
+        deal_key = "딜 구성"
+    add(deal_key, spec.get("totalText"))
     add("단위가격", deal.get("unitText"))
     # 브랜드는 매칭된 카탈로그 상품의 값만 쓴다(검색 매칭의 brand 는 다른 상품일 수 있다).
     add("브랜드", (catalog_item or {}).get("brand"))
@@ -207,6 +218,7 @@ def review_block(details_item: dict | None, catalog_item: dict | None, en: dict)
             "rating": r.get("rating"),
             "date": (r.get("date") or "")[:10],
             "author": r.get("author") or "",
+            "mall": (r.get("mall") or ""),
             "text": text[:REVIEW_MAX] + ("…" if len(text) > REVIEW_MAX else ""),
         })
     if not items and rating is None and count is None:
@@ -265,6 +277,33 @@ def product_row(it: dict) -> dict:
     }
 
 
+def enuri_catalog(ep: dict) -> dict:
+    """에누리 상품 페이지 수집분(`enuri_products.json`) → 카탈로그 상품 모양."""
+    sku = str(ep.get("sku") or "")
+    return {
+        "id": "enuri-" + sku,
+        "title": ep.get("name") or "",
+        "brand": ep.get("brand") or "",
+        "leaf": ep.get("category") or "",
+        "rating": ep.get("rating"),
+        "reviewCount": ep.get("reviewCount"),
+        "catalogUrl": ep.get("url") or ("https://price.enuri.com/catalog/" + sku),
+        "price": ep.get("price"),
+        "image": ep.get("image") or "",
+        "_specs": [{"k": s.get("k")} for s in (ep.get("specs") or [])],
+        "scraped": True,
+    }
+
+
+def enuri_details(ep: dict) -> dict:
+    """에누리 상품 페이지 수집분 → `trending_details` 아이템 모양(후기·스펙)."""
+    return {
+        "reviews": [{**r, "text": r.get("text") or ""} for r in (ep.get("reviews") or [])],
+        "specs": [{"k": s.get("k") or "", "v": s.get("v") or ""} for s in (ep.get("specs") or [])],
+        "specText": ep.get("specText") or "",
+    }
+
+
 def build(deals: list[dict] | None = None) -> dict:
     latest = _load(HD / "latest.json", {}) or {}
     deals = deals if deals is not None else (latest.get("deals") or [])
@@ -273,6 +312,12 @@ def build(deals: list[dict] | None = None) -> dict:
     series = (_load(DATA / "trending_series.json", {}) or {}).get("series") or {}
     groups = _load(DATA / "groups.json", {}) or {}
     media = _load(HD / "img_media.json", {}) or {}
+    try:
+        from hotdeal import enuri_detail as ED
+
+        enuri_products = ED.load()
+    except Exception:
+        enuri_products = {}
 
     index = catalog_index(trending)
     by_id = {it["id"]: it for _t, it in index}
@@ -282,14 +327,23 @@ def build(deals: list[dict] | None = None) -> dict:
             group_by_slug[it.get("id")] = it
 
     items, products, stats = {}, {}, {"deals": len(deals), "matched": 0, "reviews": 0,
-                                      "series": 0, "photos": 0, "specs": 0}
+                                      "series": 0, "photos": 0, "specs": 0,
+                                      "enuriScraped": 0, "reviewItems": 0}
     for d in deals:
         did = d.get("id")
         if not did:
             continue
         m = match(d, index)
+        # 에누리 매칭 sku 는 그 상품 페이지에서 직접 받은 스펙·후기가 가장 정확하다.
+        en = d.get("enuri") or {}
+        ep = enuri_products.get(str(en.get("sku"))) if (en.get("sku") and not en.get("miss")) else None
         cat = by_id.get(m["id"]) if m else None
         det = details.get(m["id"]) if m else None
+        if ep:
+            cat = enuri_catalog(ep)
+            det = enuri_details(ep)
+            m = {"id": cat["id"], "how": "sku", "score": 1.0}
+            stats["enuriScraped"] += 1
         slug = (d.get("group") or {}).get("slug") or ""
         sim_ids = similar_items(slug, groups, {m["id"]} if m else set())
         for sid in sim_ids:
@@ -317,6 +371,7 @@ def build(deals: list[dict] | None = None) -> dict:
             stats["matched"] += 1
         if rev and rev.get("items"):
             stats["reviews"] += 1
+            stats["reviewItems"] += len(rev["items"])
         if ser:
             stats["series"] += 1
         if len(rows) > 1:

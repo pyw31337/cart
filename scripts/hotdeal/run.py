@@ -82,9 +82,13 @@ def export(state: dict) -> dict:
 
     prev_json = C.read_json(DATA / "latest.json", {}) or {}
     prev_enuri = {d.get("id"): d.get("enuri") for d in (prev_json.get("deals") or []) if d.get("enuri")}
+    # 매칭 결과는 state 에도 남긴다 — 피드는 자정에 비워지지만 같은 딜이 다시 올라오면
+    # 에누리 검색을 다시 하지 않고 그대로 되살린다(후기·스펙도 sku 로 이어진다).
+    state_enuri = {d.get("id"): d.get("enuri") for d in (state.get("deals") or {}).values()
+                   if d.get("id") and d.get("enuri")}
     for d in deals:
-        if not d.get("enuri") and prev_enuri.get(d.get("id")):
-            d["enuri"] = prev_enuri[d["id"]]
+        if not d.get("enuri"):
+            d["enuri"] = prev_enuri.get(d.get("id")) or state_enuri.get(d.get("id"))
         # 마켓이 '기타'로 남은 딜은 원제목(`titleRaw`, [마켓] 표기 보존)·링크·본문에서 다시 찾는다.
         if d.get("market") in (None, "", "etc"):
             from hotdeal import normalize as NJ
@@ -113,6 +117,15 @@ def export(state: dict) -> dict:
             d.pop("spec", None)
             d.pop("unitPrice", None)
             d.pop("unitText", None)
+    # 매칭 결과를 state 에 다시 남긴다(다음 주기·다음 날 같은 딜이 와도 다시 검색하지 않는다).
+    by_id = {}
+    for sig, rec in (state.get("deals") or {}).items():
+        if rec.get("id"):
+            by_id.setdefault(rec["id"], []).append(rec)
+    for d in deals:
+        if d.get("id") and d.get("enuri"):
+            for rec in by_id.get(d["id"]) or []:
+                rec["enuri"] = d["enuri"]
     latest["totals"] = {
         "deals": len(deals),
         "multiSource": sum(1 for d in deals if len(d.get("sources") or []) > 1),
