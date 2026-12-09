@@ -13,14 +13,14 @@
 .taste-sum { margin-top: 22px; padding: 18px 0; border-top: 1px solid var(--c-border, #e3e6db); border-bottom: 1px solid var(--c-border, #e3e6db);
   display: flex; align-items: baseline; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
 .taste-sum b { font-size: 17px; font-weight: 900; letter-spacing: -.02em; }
-.taste-sum span { font-size: 12.5px; font-weight: 600; color: var(--c-text-3, #7c827a); }
+.taste-sum span { font-size: 12.5px; font-weight: 600; color: var(--c-text-3, #6a7066); }
 .taste-sum .taste-sentence { margin: 0; font-size: clamp(19px, 2.4vw, 25px); font-weight: 800; letter-spacing: -.03em; line-height: 1.42; max-width: 46ch; }
 .taste-sum .taste-sentence em { font-style: normal; background: linear-gradient(transparent 58%, var(--c-lime-weak, #ecffcb) 58%); padding: 0 2px; }
 
 .tsec { margin-top: 42px; }
 .tsec-h { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding-bottom: 12px; border-bottom: 1px solid var(--c-border, #e3e6db); }
 .tsec-h h2 { margin: 0; font-size: clamp(19px, 2.4vw, 25px); font-weight: 900; letter-spacing: -.03em; }
-.tsec-h .hint { font-size: 12px; font-weight: 600; color: var(--c-text-3, #7c827a); }
+.tsec-h .hint { font-size: 12px; font-weight: 600; color: var(--c-text-3, #6a7066); }
 
 /* 취향 막대 */
 .tbars { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 34px; margin-top: 18px; }
@@ -30,7 +30,7 @@
 .tbar .t { height: 8px; border-radius: 99px; background: var(--c-subtle, #f1f3ec); overflow: hidden; }
 .tbar .t i { display: block; height: 100%; border-radius: 99px; background: var(--c-ink, #111315); }
 .tbar .t i.lime { background: var(--c-lime, #84f000); }
-.tbar .p { text-align: right; font-size: 11.5px; font-weight: 800; color: var(--c-text-3, #7c827a); font-variant-numeric: tabular-nums; }
+.tbar .p { text-align: right; font-size: 11.5px; font-weight: 800; color: var(--c-text-3, #6a7066); font-variant-numeric: tabular-nums; }
 
 /* 추천 그리드 */
 .recs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 12px; margin-top: 18px; }
@@ -42,8 +42,8 @@
 .rec .rimg .ph { width: 100%; height: 100%; display: grid; place-items: center; color: #b9bfae; background: radial-gradient(circle at 30% 20%, var(--lds-tint-1, #f7f8f2), var(--lds-canvas-1, #ecefe4)); font-size: 26px; }
 .rec .rname { margin: 0; font-size: 13px; font-weight: 700; line-height: 1.36; letter-spacing: -.015em; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .rec .rprice { font-size: 16.5px; font-weight: 900; letter-spacing: -.03em; }
-.rec .rprice small { font-size: 10.5px; font-weight: 700; color: var(--c-text-3, #7c827a); margin-left: 3px; }
-.rec .rmeta { font-size: 11px; font-weight: 700; color: var(--c-text-3, #7c827a); }
+.rec .rprice small { font-size: 10.5px; font-weight: 700; color: var(--c-text-3, #6a7066); margin-left: 3px; }
+.rec .rmeta { font-size: 11px; font-weight: 700; color: var(--c-text-3, #6a7066); }
 .reasons { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 2px; }
 .reason { display: inline-flex; align-items: center; height: 21px; padding: 0 7px; border-radius: 999px;
   background: var(--c-subtle, #f1f3ec); color: var(--c-text-2, #4a4f4a); font-size: 10.5px; font-weight: 700; }
@@ -54,24 +54,24 @@
 .tdeal { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 14px; align-items: center;
   padding: 15px 0; border-bottom: 1px solid var(--c-border, #e3e6db); }
 .tdeal .td-main { min-width: 0; }
-.tdeal .td-top { display: flex; gap: 7px; align-items: center; flex-wrap: wrap; font-size: 11px; font-weight: 700; color: var(--c-text-3, #7c827a); margin-bottom: 4px; }
+.tdeal .td-top { display: flex; gap: 7px; align-items: center; flex-wrap: wrap; font-size: 11px; font-weight: 700; color: var(--c-text-3, #6a7066); margin-bottom: 4px; }
 .tdeal .td-group { color: var(--c-lime-text, #3f6b00); background: var(--c-lime-weak, #ecffcb); padding: 1px 7px; border-radius: 999px; }
 .tdeal h3 { margin: 0; font-size: 14px; font-weight: 700; line-height: 1.4; letter-spacing: -.01em; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .tdeal .td-price { text-align: right; font-size: 15px; font-weight: 900; letter-spacing: -.03em; white-space: nowrap; }
-.tdeal .td-price .was { display: block; font-size: 10.5px; font-weight: 600; color: var(--c-text-3, #7c827a); text-decoration: line-through; }
+.tdeal .td-price .was { display: block; font-size: 10.5px; font-weight: 600; color: var(--c-text-3, #6a7066); text-decoration: line-through; }
 .tdeal .td-price .off { display: block; font-size: 10.5px; font-weight: 800; color: var(--c-pink, #f0335f); }
 
 /* 좋아요 버튼 */
 .lc-like { position: absolute; top: 8px; right: 8px; z-index: 2; width: 34px; height: 34px; border: 0; border-radius: 50%;
   background: rgba(255, 255, 255, .88); backdrop-filter: blur(6px); display: grid; place-items: center; cursor: pointer;
-  color: #7c827a; box-shadow: 0 2px 8px rgba(17, 19, 21, .08); transition: transform .12s, color .12s, background .12s; }
+  color: #6a7066; box-shadow: 0 2px 8px rgba(17, 19, 21, .08); transition: transform .12s, color .12s, background .12s; }
 .lc-like:hover { background: #fff; color: var(--c-pink, #f0335f); }
 .lc-like:active { transform: scale(.9); }
 .lc-like svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.8; }
 .lc-like.on { color: var(--c-pink, #f0335f); background: #fff; }
 .lc-like.on svg { fill: var(--c-pink, #f0335f); stroke: var(--c-pink, #f0335f); }
 .t-like { flex: 0 0 auto; width: 38px; height: 38px; border: 0; border-radius: 50%; background: transparent; cursor: pointer;
-  display: grid; place-items: center; color: var(--c-text-3, #7c827a); }
+  display: grid; place-items: center; color: var(--c-text-3, #6a7066); }
 .t-like:hover { background: var(--c-hover, #eaede2); }
 .t-like svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; }
 .t-like.on { color: var(--c-pink, #f0335f); }
@@ -87,12 +87,12 @@
 .tskel { margin-top: 24px; height: 120px; border-radius: 18px; background: linear-gradient(90deg, #f1f3ec, #fafbf7, #f1f3ec); background-size: 200% 100%; animation: tsk 1.2s linear infinite; }
 @keyframes tsk { to { background-position: -200% 0; } }
 
-.tnote { margin-top: 26px; font-size: 11.5px; line-height: 1.7; color: var(--c-text-3, #7c827a); }
+.tnote { margin-top: 26px; font-size: 11.5px; line-height: 1.7; color: var(--c-text-3, #6a7066); }
 .tnote a { color: var(--c-lime-text, #3f6b00); font-weight: 700; }
 
 /* 취향 표시(👍/👎) — 좋아요(♥)와 다른 버튼. 하트는 모으기, 따봉은 취향 학습 */
 .lc-pref{display:inline-flex;align-items:center;gap:2px}
-.lc-pref-b{width:30px;height:30px;display:grid;place-items:center;border:0;border-radius:50%;background:transparent;color:var(--c-text-3,#8a8f98);cursor:pointer;transition:background .16s,color .16s}
+.lc-pref-b{width:30px;height:30px;display:grid;place-items:center;border:0;border-radius:50%;background:transparent;color:var(--c-text-3,#6a7066);cursor:pointer;transition:background .16s,color .16s}
 .lc-pref-b svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8}
 .lc-pref-b:hover{background:var(--c-hover,rgba(0,0,0,.05));color:var(--c-text,#1a1d21)}
 .lc-pref-b.up.on{color:var(--c-blue,#2563eb)}
@@ -102,9 +102,9 @@
 .rfoot{display:flex;justify-content:flex-end;margin-top:6px}
 .td-foot{display:flex;align-items:center;gap:6px}
 .td-foot .t-like{position:static}
-.tneg{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:14px;font-size:11.5px;color:var(--c-text-3,#8a8f98)}
+.tneg{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:14px;font-size:11.5px;color:var(--c-text-3,#6a7066)}
 .tneg .k{font-weight:800;margin-right:2px}
 .tneg .chip{display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:99px;background:rgba(138,90,70,.1);color:#8a5a46;font-weight:700}
 .tsec-h .hint a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 .detail-acts{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0 2px}
-.detail-acts .k{font-size:11.5px;color:var(--c-text-3,#8a8f98)}
+.detail-acts .k{font-size:11.5px;color:var(--c-text-3,#6a7066)}
