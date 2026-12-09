@@ -390,11 +390,17 @@ MARKET_NAME = {"coupang": "쿠팡", "gmarket": "지마켓", "kurly": "컬리", "
 
 # 주문번호가 메일 본문에 없는 마켓(지마켓: 장바구니 번호만 온다)은 사이트 실화면에서 확인한 값을
 # message_id → 주문번호 로 적어 둔다. 파일이 없으면 메일 키로 적재한다(멱등은 유지된다).
-ORDER_MAP_PATH = CART / "data" / "order-no-map.json"
-try:
-    ORDER_NO_MAP = json.loads(ORDER_MAP_PATH.read_text()) if ORDER_MAP_PATH.exists() else {}
-except Exception:
-    ORDER_NO_MAP = {}
+# 실제 주문번호·메일 ID 는 개인정보라 공개 저장소에 두지 않는다. 로컬 정본(letscart.db) 옆
+# letscart/order-no-map.json 을 먼저 읽고, 옛 위치(data/, .gitignore 대상)는 하위 호환으로만 읽는다.
+ORDER_MAP_CANDIDATES = [ROOT / "letscart" / "order-no-map.json", CART / "data" / "order-no-map.json"]
+ORDER_NO_MAP: dict = {}
+for _p in ORDER_MAP_CANDIDATES:
+    try:
+        if _p.exists():
+            ORDER_NO_MAP = {k: v for k, v in json.loads(_p.read_text()).items() if not k.startswith("_")}
+            break
+    except Exception:
+        continue
 
 
 def norm_when(s: str | None) -> str | None:
