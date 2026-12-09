@@ -286,6 +286,10 @@ GROUP_BY_SLUG = {g[0]: {"slug": g[0], "label": g[1], "emoji": g[2]} for g in GRO
 
 # 이름만 보고도 상품이 확실한 것 — 키워드 점수보다 먼저 적용한다(오분류 방지).
 OVERRIDES = [
+    ("레고", "hobby"),
+    ("셀리맥스", "beauty"),
+    ("프라모델", "hobby"),
+    ("건담", "hobby"),
     ("바세린", "beauty"),
     ("김치플러스", "kimchi-fridge"),
     ("전자레인지용", "frozen-meal"),

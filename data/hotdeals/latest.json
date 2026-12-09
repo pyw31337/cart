@@ -1,7 +1,7 @@
 {
  "ok": true,
  "schema": "letscart.hotdeals.v1",
- "generatedAt": "2026-12-09T09:49:52+09:00",
+ "generatedAt": "2026-12-09T09:59:49+09:00",
  "date": "2026-12-09",
  "sources": {
   "ppomppu": {
@@ -86,21 +86,21 @@
   }
  },
  "stats": {
-  "classified": 174,
-  "coverage": 0.8169,
+  "classified": 175,
+  "coverage": 0.8216,
   "groups": {
-   "etc": 39,
-   "fashion": 31,
+   "etc": 38,
+   "fashion": 29,
    "digital": 16,
    "gift-card": 12,
    "supplement": 9,
-   "soda": 8,
+   "beauty": 8,
    "fruit": 8,
+   "soda": 7,
    "frozen-meal": 5,
    "meat": 5,
    "vegetable": 5,
    "bedding": 5,
-   "beauty": 5,
    "dessert": 4,
    "water": 4,
    "wet-wipes": 4,
@@ -114,13 +114,13 @@
    "sports": 3,
    "instant-rice": 3,
    "dairy": 3,
+   "hobby": 2,
    "shampoo": 2,
    "vacuum": 2,
    "nuts": 2,
    "sauce": 2,
    "mask": 2,
    "books": 2,
-   "hobby": 1,
    "canned": 1,
    "kitchenware": 1,
    "snack": 1,
@@ -157,10 +157,6 @@
    {
     "id": "d576a34e5e118",
     "title": "칼집 갈매기살 500g 3팩 총1.5kg"
-   },
-   {
-    "id": "d78db80a48eea",
-    "title": "셀리맥스 클리어런스"
    },
    {
     "id": "d7c46ccdac010",
@@ -424,10 +420,10 @@
     }
    ],
    "group": {
-    "slug": "fashion",
-    "label": "패션·의류",
-    "emoji": "👕",
-    "score": 0.8
+    "slug": "beauty",
+    "label": "뷰티·화장품",
+    "emoji": "💄",
+    "score": 99
    },
    "imageKind": null,
    "baseline": {
@@ -687,10 +683,10 @@
     }
    ],
    "group": {
-    "slug": "soda",
-    "label": "탄산·음료",
-    "emoji": "🥤",
-    "score": 5.0
+    "slug": "hobby",
+    "label": "취미·장난감",
+    "emoji": "🧸",
+    "score": 99
    },
    "imageKind": null,
    "baseline": {
@@ -1074,10 +1070,10 @@
     }
    ],
    "group": {
-    "slug": "fashion",
-    "label": "패션·의류",
-    "emoji": "👕",
-    "score": 0.8
+    "slug": "beauty",
+    "label": "뷰티·화장품",
+    "emoji": "💄",
+    "score": 99
    },
    "baseline": {
     "label": null,
@@ -3274,10 +3270,10 @@
     }
    ],
    "group": {
-    "slug": "etc",
-    "label": "확인 필요",
-    "emoji": "❓",
-    "score": 0
+    "slug": "beauty",
+    "label": "뷰티·화장품",
+    "emoji": "💄",
+    "score": 99
    },
    "baseline": {
     "label": null,
@@ -4630,7 +4626,7 @@
     "slug": "hobby",
     "label": "취미·장난감",
     "emoji": "🧸",
-    "score": 4.0
+    "score": 99
    },
    "baseline": {
     "label": null,
@@ -15778,8 +15774,9 @@
   "withImage": 128,
   "withUnitPrice": 48,
   "imageKinds": {
-   "none": 87,
-   "keep": 126
+   "none": 85,
+   "cached": 104,
+   "keep": 24
   }
  }
 }
