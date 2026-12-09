@@ -1,107 +1,107 @@
 {
  "ok": true,
  "schema": "letscart.hotdeals.v1",
- "generatedAt": "2026-12-10T04:05:14+09:00",
+ "generatedAt": "2026-12-10T04:37:11+09:00",
  "date": "2026-12-10",
  "sources": {
   "ppomppu": {
    "source": "ppomppu",
    "label": "뽐뿌",
-   "lastRun": "2026-12-10T04:05:02+09:00",
+   "lastRun": "2026-12-10T04:34:45+09:00",
    "status": 200,
    "count": 15,
    "error": null,
-   "lastSuccess": "2026-12-10T04:05:02+09:00",
+   "lastSuccess": "2026-12-10T04:34:45+09:00",
    "fails": 0
   },
   "ppomppu2": {
    "source": "ppomppu2",
    "label": "뽐뿌(휴대폰)",
-   "lastRun": "2026-12-10T04:05:03+09:00",
+   "lastRun": "2026-12-10T04:34:46+09:00",
    "status": 200,
    "count": 15,
    "error": null,
-   "lastSuccess": "2026-12-10T04:05:03+09:00",
+   "lastSuccess": "2026-12-10T04:34:46+09:00",
    "fails": 0
   },
   "clien": {
    "source": "clien",
    "label": "클리앙",
-   "lastRun": "2026-12-10T04:05:04+09:00",
+   "lastRun": "2026-12-10T04:34:47+09:00",
    "status": 200,
-   "count": 0,
+   "count": 15,
    "error": null,
-   "lastSuccess": "2026-12-09T12:34:26+09:00",
-   "fails": 1
+   "lastSuccess": "2026-12-10T04:34:47+09:00",
+   "fails": 0
   },
   "dealbada": {
    "source": "dealbada",
    "label": "딜바다",
-   "lastRun": "2026-12-10T04:05:12+09:00",
-   "status": 200,
-   "count": 14,
-   "error": null,
+   "lastRun": "2026-12-10T04:35:06+09:00",
+   "status": 522,
+   "count": 0,
+   "error": "HTTP 522",
    "lastSuccess": "2026-12-10T04:05:12+09:00",
-   "fails": 0
+   "fails": 1
   },
   "quasarzone": {
    "source": "quasarzone",
    "label": "퀘이사존",
-   "lastRun": "2026-12-10T04:05:14+09:00",
+   "lastRun": "2026-12-10T04:35:09+09:00",
    "status": 200,
    "count": 18,
    "error": null,
-   "lastSuccess": "2026-12-10T04:05:14+09:00",
+   "lastSuccess": "2026-12-10T04:35:09+09:00",
    "fails": 0
   },
   "ruliweb": {
    "source": "ruliweb",
    "label": "루리웹",
-   "lastRun": "2026-12-10T04:05:13+09:00",
+   "lastRun": "2026-12-10T04:35:08+09:00",
    "status": 200,
    "count": 32,
    "error": null,
    "fails": 0,
-   "lastSuccess": "2026-12-10T04:05:13+09:00"
+   "lastSuccess": "2026-12-10T04:35:08+09:00"
   },
   "algumon": {
    "source": "algumon",
    "label": "알구몬",
-   "lastRun": "2026-12-10T04:05:13+09:00",
+   "lastRun": "2026-12-10T04:35:08+09:00",
    "status": 200,
    "count": 20,
    "error": null,
    "fails": 0,
-   "lastSuccess": "2026-12-10T04:05:13+09:00"
+   "lastSuccess": "2026-12-10T04:35:08+09:00"
   },
   "eomisae": {
    "source": "eomisae",
    "label": "어미새",
-   "lastRun": "2026-12-10T04:05:13+09:00",
+   "lastRun": "2026-12-10T04:35:08+09:00",
    "status": 200,
    "count": 35,
    "error": null,
    "fails": 0,
-   "lastSuccess": "2026-12-10T04:05:13+09:00"
+   "lastSuccess": "2026-12-10T04:35:08+09:00"
   }
  },
  "stats": {
-  "classified": 101,
-  "coverage": 0.8211,
+  "classified": 113,
+  "coverage": 0.8188,
   "groups": {
-   "fashion": 26,
-   "etc": 22,
-   "digital": 16,
-   "soda": 6,
+   "fashion": 27,
+   "etc": 25,
+   "digital": 21,
+   "game-sw": 8,
+   "soda": 7,
+   "gift-card": 6,
    "coffee": 6,
-   "game-sw": 6,
    "bakery": 5,
-   "gift-card": 4,
    "beauty": 3,
+   "sports": 3,
    "snack": 3,
    "ticket": 3,
    "supplement": 3,
-   "sports": 2,
    "dairy": 2,
    "frozen-meal": 2,
    "water": 2,
@@ -164,6 +164,14 @@
     "title": "송병장 대용량핫팩 150G 30개"
    },
    {
+    "id": "d94799eae0404",
+    "title": "(에픽 스토어) Strange Antiquities 무료"
+   },
+   {
+    "id": "d291a32a4695f",
+    "title": "RAILGRADE 90% 할인"
+   },
+   {
     "id": "d01104873440e",
     "title": "파르페 고객감사제 최대 81% 세일 ("
    },
@@ -206,10 +214,82 @@
    {
     "id": "dea6a38e51236",
     "title": "ns2 테일즈 오브 어라이즈 비욘드던 에디션 3만"
+   },
+   {
+    "id": "d7674de4f3543",
+    "title": "Hunting Simulator 2 95% 할인"
    }
   ]
  },
  "deals": [
+  {
+   "id": "d59f813c94a96",
+   "signature": "59f813c94a9689326dfd",
+   "sigs": [
+    "59f813c94a9689326dfd"
+   ],
+   "market": "naver",
+   "marketLabel": "네이버",
+   "marketFrom": "title:네이버",
+   "title": "나이키 슈프림포스 화이트 16.6발 + 네이버...",
+   "titleRaw": "나이키 슈프림포스 화이트 16.6발 + 네이버...",
+   "price": null,
+   "listPrice": null,
+   "shipping": null,
+   "url": "https://eomisae.co.kr/215260967",
+   "source": "eomisae",
+   "sourceLabel": "어미새",
+   "sources": [
+    {
+     "source": "eomisae",
+     "label": "어미새",
+     "url": "https://eomisae.co.kr/215260967",
+     "postedAt": null,
+     "price": null
+    }
+   ],
+   "postedAt": null,
+   "firstSeen": "2026-12-10T04:35:08+09:00",
+   "author": null,
+   "board": "핫딜",
+   "categoryHint": "패션",
+   "body": "",
+   "image": null,
+   "tokens": [
+    "16",
+    "6발",
+    "나이키",
+    "네이버",
+    "슈프림포스",
+    "화이트"
+   ],
+   "qty": [],
+   "variant": [],
+   "pkey": "txt:524fd96a0c06a50f",
+   "primary": true,
+   "lastSeen": "2026-12-10T04:35:08+09:00",
+   "obs": [
+    {
+     "t": "2026-12-10T04:35:08+09:00",
+     "p": null
+    }
+   ],
+   "group": {
+    "slug": "fashion",
+    "label": "패션·의류",
+    "emoji": "👕",
+    "score": 0.8
+   },
+   "imageKind": null,
+   "baseline": {
+    "label": null,
+    "days": 0
+   },
+   "enuri": {
+    "miss": true,
+    "keyword": "나이키 슈프림포스"
+   }
+  },
   {
    "id": "d384601904bc4",
    "signature": "384601904bc40fa6fd8f",
@@ -253,7 +333,7 @@
    "variant": [],
    "pkey": "txt:d93931279b1281c0",
    "primary": true,
-   "lastSeen": "2026-12-10T04:05:13+09:00",
+   "lastSeen": "2026-12-10T04:35:08+09:00",
    "obs": [
     {
      "t": "2026-12-10T04:05:13+09:00",
@@ -278,6 +358,11 @@
       "p": 112000
      }
     ]
+   },
+   "lastPrice": 112000,
+   "enuri": {
+    "miss": true,
+    "keyword": "무탠다드 캐시미어"
    }
   },
   {
@@ -328,7 +413,7 @@
    ],
    "pkey": "txt:8384ed8760fbdd2f",
    "primary": true,
-   "lastSeen": "2026-12-10T04:05:13+09:00",
+   "lastSeen": "2026-12-10T04:35:08+09:00",
    "obs": [
     {
      "t": "2026-12-10T04:05:13+09:00",
@@ -353,6 +438,11 @@
       "p": 89000
      }
     ]
+   },
+   "lastPrice": 89000,
+   "enuri": {
+    "miss": true,
+    "keyword": "삼성 갤럭시"
    }
   },
   {
@@ -401,7 +491,7 @@
    "variant": [],
    "pkey": "txt:2aebca11b409ce7b",
    "primary": true,
-   "lastSeen": "2026-12-10T04:05:13+09:00",
+   "lastSeen": "2026-12-10T04:35:08+09:00",
    "obs": [
     {
      "t": "2026-12-10T04:05:13+09:00",
@@ -437,7 +527,19 @@
     "unitText": "100ml당 1,139원"
    },
    "unitPrice": 1139,
-   "unitText": "100ml당 1,139원"
+   "unitText": "100ml당 1,139원",
+   "lastPrice": 16160,
+   "enuri": {
+    "sku": "135488016",
+    "name": "세타필 각질제거 SA 로션 473ml",
+    "lowPrice": 17850,
+    "highPrice": 42100,
+    "image": "https://image.enuri.info/webimage_300/26490800000/26490870000/26490872406",
+    "url": "https://price.enuri.com/catalog/135488016",
+    "rating": 4.6,
+    "reviews": 102,
+    "brand": "세타필"
+   }
   },
   {
    "id": "d6008102d7bc6",
@@ -484,7 +586,7 @@
    "variant": [],
    "pkey": "txt:f614cb2e5e1e3704",
    "primary": true,
-   "lastSeen": "2026-12-10T04:05:13+09:00",
+   "lastSeen": "2026-12-10T04:35:08+09:00",
    "obs": [
     {
      "t": "2026-12-10T04:05:13+09:00",
@@ -520,7 +622,12 @@
     "unitText": "개당 3,633원"
    },
    "unitPrice": 3633,
-   "unitText": "개당 3,633원"
+   "unitText": "개당 3,633원",
+   "lastPrice": 10900,
+   "enuri": {
+    "miss": true,
+    "keyword": "쿠팡 지아자"
+   }
   },
   {
    "id": "d6a53f5c10a46",
@@ -568,7 +675,7 @@
    "variant": [],
    "pkey": "txt:bb8536bb22492542",
    "primary": true,
-   "lastSeen": "2026-12-10T04:05:13+09:00",
+   "lastSeen": "2026-12-10T04:35:08+09:00",
    "obs": [
     {
      "t": "2026-12-10T04:05:13+09:00",
@@ -598,6 +705,18 @@
     "total": 948.0,
     "dim": "g",
     "totalText": "948g"
+   },
+   "lastPrice": 8740,
+   "enuri": {
+    "sku": "30836410",
+    "name": "크라운제과  버터와플 316g",
+    "lowPrice": 11910,
+    "highPrice": 26930,
+    "image": "https://image.enuri.info/webimage_300/15227200000/15227210000/15227215777.jpg",
+    "url": "https://price.enuri.com/catalog/30836410",
+    "rating": 5,
+    "reviews": 21504,
+    "brand": "크라운제과"
    }
   },
   {
@@ -644,7 +763,7 @@
    "variant": [],
    "pkey": "txt:162f45cb4806b133",
    "primary": true,
-   "lastSeen": "2026-12-10T04:05:13+09:00",
+   "lastSeen": "2026-12-10T04:35:08+09:00",
    "obs": [
     {
      "t": "2026-12-10T04:05:13+09:00",
@@ -669,6 +788,11 @@
       "p": 8420
      }
     ]
+   },
+   "lastPrice": 8420,
+   "enuri": {
+    "miss": true,
+    "keyword": "누아트 헤이븐"
    }
   },
   {
@@ -717,7 +841,7 @@
    "variant": [],
    "pkey": "txt:16337ea2ffb16748",
    "primary": true,
-   "lastSeen": "2026-12-10T04:05:13+09:00",
+   "lastSeen": "2026-12-10T04:35:08+09:00",
    "obs": [
     {
      "t": "2026-12-10T04:05:13+09:00",
@@ -747,6 +871,11 @@
     "total": 18.0,
     "dim": "병",
     "totalText": "18병"
+   },
+   "lastPrice": 6900,
+   "enuri": {
+    "miss": true,
+    "keyword": "스파클 2LX18병"
    }
   },
   {
@@ -796,7 +925,7 @@
    "variant": [],
    "pkey": "txt:7a38e288258c9609",
    "primary": true,
-   "lastSeen": "2026-12-10T04:05:13+09:00",
+   "lastSeen": "2026-12-10T04:35:08+09:00",
    "obs": [
     {
      "t": "2026-12-10T04:05:13+09:00",
@@ -832,7 +961,19 @@
     "unitText": "100g당 923원"
    },
    "unitPrice": 923,
-   "unitText": "100g당 923원"
+   "unitText": "100g당 923원",
+   "lastPrice": 6000,
+   "enuri": {
+    "sku": "119213566",
+    "name": "오리온  치즈뿌린 치킨팝 65g 3개",
+    "lowPrice": 5520,
+    "highPrice": 8890,
+    "image": "https://image.enuri.info/webimage_300/20231500000/20231550000/20231557920",
+    "url": "https://price.enuri.com/catalog/119213566",
+    "rating": null,
+    "reviews": null,
+    "brand": "오리온"
+   }
   },
   {
    "id": "decd7362eca36",
@@ -881,7 +1022,7 @@
    "variant": [],
    "pkey": "txt:6c726cc77f77c787",
    "primary": true,
-   "lastSeen": "2026-12-10T04:05:13+09:00",
+   "lastSeen": "2026-12-10T04:35:08+09:00",
    "obs": [
     {
      "t": "2026-12-10T04:05:13+09:00",
@@ -911,6 +1052,11 @@
     "total": 8.0,
     "dim": "개",
     "totalText": "8개"
+   },
+   "lastPrice": 5080,
+   "enuri": {
+    "miss": true,
+    "keyword": "엑설런트 3,500원/구구콘+월드콘8개"
    }
   },
   {
@@ -961,7 +1107,7 @@
    "variant": [],
    "pkey": "txt:ebea833ce1dcaba9",
    "primary": true,
-   "lastSeen": "2026-12-10T04:05:13+09:00",
+   "lastSeen": "2026-12-10T04:35:08+09:00",
    "obs": [
     {
      "t": "2026-12-10T04:05:13+09:00",
@@ -999,7 +1145,12 @@
     "unitText": "100g당 832원"
    },
    "unitPrice": 832,
-   "unitText": "100g당 832원"
+   "unitText": "100g당 832원",
+   "lastPrice": 4990,
+   "enuri": {
+    "miss": true,
+    "keyword": "비비고 슈크림"
+   }
   },
   {
    "id": "df1cc29f81f17",
@@ -1046,7 +1197,7 @@
    "variant": [],
    "pkey": "txt:6da5c5ce9f2ebd15",
    "primary": true,
-   "lastSeen": "2026-12-10T04:05:13+09:00",
+   "lastSeen": "2026-12-10T04:35:08+09:00",
    "obs": [
     {
      "t": "2026-12-10T04:05:13+09:00",
@@ -1082,7 +1233,12 @@
     "unitText": "100g당 438원"
    },
    "unitPrice": 438,
-   "unitText": "100g당 438원"
+   "unitText": "100g당 438원",
+   "lastPrice": 4100,
+   "enuri": {
+    "miss": true,
+    "keyword": "오리온초코파이 정,"
+   }
   },
   {
    "id": "d99c97039ed8d",
@@ -1134,7 +1290,7 @@
    "variant": [],
    "pkey": "txt:6067a7ab6b4f2674",
    "primary": true,
-   "lastSeen": "2026-12-10T04:05:13+09:00",
+   "lastSeen": "2026-12-10T04:35:08+09:00",
    "obs": [
     {
      "t": "2026-12-10T04:05:13+09:00",
@@ -1170,7 +1326,12 @@
     "unitText": "100ml당 166원"
    },
    "unitPrice": 166,
-   "unitText": "100ml당 166원"
+   "unitText": "100ml당 166원",
+   "lastPrice": 3810,
+   "enuri": {
+    "miss": true,
+    "keyword": "서울우유 1급A우유,"
+   }
   },
   {
    "id": "d9e69743ce94c",
@@ -1218,7 +1379,7 @@
    "variant": [],
    "pkey": "txt:a23d85c31cd1047f",
    "primary": true,
-   "lastSeen": "2026-12-10T04:05:13+09:00",
+   "lastSeen": "2026-12-10T04:35:08+09:00",
    "obs": [
     {
      "t": "2026-12-10T04:05:13+09:00",
@@ -1254,7 +1415,12 @@
     "unitText": "100g당 770원"
    },
    "unitPrice": 770,
-   "unitText": "100g당 770원"
+   "unitText": "100g당 770원",
+   "lastPrice": 2480,
+   "enuri": {
+    "miss": true,
+    "keyword": "크라운산도 딸기"
+   }
   },
   {
    "id": "dfc0e2edfc540",
@@ -1305,7 +1471,7 @@
    "variant": [],
    "pkey": "txt:7995fec3d2f0c632",
    "primary": true,
-   "lastSeen": "2026-12-10T04:05:13+09:00",
+   "lastSeen": "2026-12-10T04:35:08+09:00",
    "obs": [
     {
      "t": "2026-12-10T04:05:13+09:00",
@@ -1335,6 +1501,11 @@
     "total": 43.0,
     "dim": "g",
     "totalText": "43g"
+   },
+   "lastPrice": 1890,
+   "enuri": {
+    "miss": true,
+    "keyword": "에스앤비 다진"
    }
   },
   {
@@ -1380,7 +1551,7 @@
    "variant": [],
    "pkey": "txt:2f7069c7e7e0f8cb",
    "primary": true,
-   "lastSeen": "2026-12-10T04:05:13+09:00",
+   "lastSeen": "2026-12-10T04:35:08+09:00",
    "obs": [
     {
      "t": "2026-12-10T04:05:13+09:00",
@@ -1405,6 +1576,11 @@
       "p": 21
      }
     ]
+   },
+   "lastPrice": 21,
+   "enuri": {
+    "miss": true,
+    "keyword": "일일적립, 클릭"
    }
   },
   {
@@ -1450,7 +1626,7 @@
    "variant": [],
    "pkey": "txt:8848ad011ef9a9dc",
    "primary": true,
-   "lastSeen": "2026-12-10T04:05:13+09:00",
+   "lastSeen": "2026-12-10T04:35:08+09:00",
    "obs": [
     {
      "t": "2026-12-10T04:05:13+09:00",
@@ -1467,6 +1643,11 @@
    "baseline": {
     "label": null,
     "days": 0
+   },
+   "lastPrice": null,
+   "enuri": {
+    "miss": true,
+    "keyword": "드래곤볼 파이터즈"
    }
   },
   {
@@ -1516,7 +1697,7 @@
    "variant": [],
    "pkey": "txt:b1e769bb6bec1d21",
    "primary": true,
-   "lastSeen": "2026-12-10T04:05:13+09:00",
+   "lastSeen": "2026-12-10T04:35:08+09:00",
    "obs": [
     {
      "t": "2026-12-10T04:05:13+09:00",
@@ -1533,6 +1714,11 @@
    "baseline": {
     "label": null,
     "days": 0
+   },
+   "lastPrice": null,
+   "enuri": {
+    "miss": true,
+    "keyword": "이달의 해피밀-먼작귀"
    }
   },
   {
@@ -1578,7 +1764,7 @@
    "variant": [],
    "pkey": "txt:fe8657801e37a657",
    "primary": true,
-   "lastSeen": "2026-12-10T04:05:13+09:00",
+   "lastSeen": "2026-12-10T04:35:08+09:00",
    "obs": [
     {
      "t": "2026-12-10T04:05:13+09:00",
@@ -1595,6 +1781,11 @@
    "baseline": {
     "label": null,
     "days": 0
+   },
+   "lastPrice": null,
+   "enuri": {
+    "miss": true,
+    "keyword": "버즈릭슨 스웻셔츠"
    }
   },
   {
@@ -1644,7 +1835,7 @@
    "variant": [],
    "pkey": "txt:8bb64d3e0a3fe4b5",
    "primary": true,
-   "lastSeen": "2026-12-10T04:05:13+09:00",
+   "lastSeen": "2026-12-10T04:35:08+09:00",
    "obs": [
     {
      "t": "2026-12-10T04:05:13+09:00",
@@ -1661,6 +1852,11 @@
    "baseline": {
     "label": null,
     "days": 0
+   },
+   "lastPrice": null,
+   "enuri": {
+    "miss": true,
+    "keyword": "리바이스 501,505"
    }
   },
   {
@@ -1708,7 +1904,7 @@
    "variant": [],
    "pkey": "txt:d77e16914ec27f4f",
    "primary": true,
-   "lastSeen": "2026-12-10T04:05:13+09:00",
+   "lastSeen": "2026-12-10T04:35:08+09:00",
    "obs": [
     {
      "t": "2026-12-10T04:05:13+09:00",
@@ -1725,7 +1921,8 @@
    "baseline": {
     "label": null,
     "days": 0
-   }
+   },
+   "lastPrice": null
   },
   {
    "id": "d35f3ca2592d0",
@@ -1772,7 +1969,7 @@
    "variant": [],
    "pkey": "txt:ba155a5286bd76e4",
    "primary": true,
-   "lastSeen": "2026-12-10T04:05:13+09:00",
+   "lastSeen": "2026-12-10T04:35:08+09:00",
    "obs": [
     {
      "t": "2026-12-10T04:05:13+09:00",
@@ -1789,7 +1986,8 @@
    "baseline": {
     "label": null,
     "days": 0
-   }
+   },
+   "lastPrice": null
   },
   {
    "id": "d1dc69b06c4e9",
@@ -1833,7 +2031,7 @@
    "variant": [],
    "pkey": "txt:1be4c0f0c36122e8",
    "primary": true,
-   "lastSeen": "2026-12-10T04:05:13+09:00",
+   "lastSeen": "2026-12-10T04:35:08+09:00",
    "obs": [
     {
      "t": "2026-12-10T04:05:13+09:00",
@@ -1850,7 +2048,8 @@
    "baseline": {
     "label": null,
     "days": 0
-   }
+   },
+   "lastPrice": null
   },
   {
    "id": "d7389087bf7c8",
@@ -1893,7 +2092,7 @@
    "variant": [],
    "pkey": "txt:58e1161bf1944029",
    "primary": true,
-   "lastSeen": "2026-12-10T04:05:13+09:00",
+   "lastSeen": "2026-12-10T04:35:08+09:00",
    "obs": [
     {
      "t": "2026-12-10T04:05:13+09:00",
@@ -1910,7 +2109,8 @@
    "baseline": {
     "label": null,
     "days": 0
-   }
+   },
+   "lastPrice": null
   },
   {
    "id": "d8a33e61defbd",
@@ -1958,7 +2158,7 @@
    "variant": [],
    "pkey": "txt:f592a0a85298a6f1",
    "primary": true,
-   "lastSeen": "2026-12-10T04:05:13+09:00",
+   "lastSeen": "2026-12-10T04:35:08+09:00",
    "obs": [
     {
      "t": "2026-12-10T04:05:13+09:00",
@@ -1975,7 +2175,8 @@
    "baseline": {
     "label": null,
     "days": 0
-   }
+   },
+   "lastPrice": null
   },
   {
    "id": "dece4b240a041",
@@ -2023,7 +2224,7 @@
    "variant": [],
    "pkey": "txt:c8eb696531ecd328",
    "primary": true,
-   "lastSeen": "2026-12-10T04:05:13+09:00",
+   "lastSeen": "2026-12-10T04:35:08+09:00",
    "obs": [
     {
      "t": "2026-12-10T04:05:13+09:00",
@@ -2040,7 +2241,8 @@
    "baseline": {
     "label": null,
     "days": 0
-   }
+   },
+   "lastPrice": null
   },
   {
    "id": "dfc0e6b036783",
@@ -2089,7 +2291,7 @@
    "variant": [],
    "pkey": "txt:315da7c65b54ea4a",
    "primary": true,
-   "lastSeen": "2026-12-10T04:05:13+09:00",
+   "lastSeen": "2026-12-10T04:35:08+09:00",
    "obs": [
     {
      "t": "2026-12-10T04:05:13+09:00",
@@ -2106,7 +2308,8 @@
    "baseline": {
     "label": null,
     "days": 0
-   }
+   },
+   "lastPrice": null
   },
   {
    "id": "da77ca0722138",
@@ -2151,7 +2354,7 @@
    "variant": [],
    "pkey": "txt:d157dc611ce62736",
    "primary": true,
-   "lastSeen": "2026-12-10T04:05:13+09:00",
+   "lastSeen": "2026-12-10T04:35:08+09:00",
    "obs": [
     {
      "t": "2026-12-10T04:05:13+09:00",
@@ -2168,7 +2371,8 @@
    "baseline": {
     "label": null,
     "days": 0
-   }
+   },
+   "lastPrice": null
   },
   {
    "id": "dc8b039a0c9c9",
@@ -2215,7 +2419,7 @@
    "variant": [],
    "pkey": "txt:0d78ac4d07f2f449",
    "primary": true,
-   "lastSeen": "2026-12-10T04:05:13+09:00",
+   "lastSeen": "2026-12-10T04:35:08+09:00",
    "obs": [
     {
      "t": "2026-12-10T04:05:13+09:00",
@@ -2232,7 +2436,8 @@
    "baseline": {
     "label": null,
     "days": 0
-   }
+   },
+   "lastPrice": null
   },
   {
    "id": "d0d01aa9604f2",
@@ -2277,7 +2482,7 @@
    "variant": [],
    "pkey": "txt:21c46b94acba60a1",
    "primary": true,
-   "lastSeen": "2026-12-10T04:05:13+09:00",
+   "lastSeen": "2026-12-10T04:35:08+09:00",
    "obs": [
     {
      "t": "2026-12-10T04:05:13+09:00",
@@ -2294,7 +2499,8 @@
    "baseline": {
     "label": null,
     "days": 0
-   }
+   },
+   "lastPrice": null
   },
   {
    "id": "d337396649172",
@@ -2403,7 +2609,7 @@
    "variant": [],
    "pkey": "txt:4341a77041a3998f",
    "primary": true,
-   "lastSeen": "2026-12-10T04:05:13+09:00",
+   "lastSeen": "2026-12-10T04:35:08+09:00",
    "obs": [
     {
      "t": "2026-12-10T04:05:13+09:00",
@@ -2420,7 +2626,8 @@
    "baseline": {
     "label": null,
     "days": 0
-   }
+   },
+   "lastPrice": null
   },
   {
    "id": "d7f953bd463be",
@@ -2468,7 +2675,7 @@
    "variant": [],
    "pkey": "txt:7949821a58e8cf51",
    "primary": true,
-   "lastSeen": "2026-12-10T04:05:13+09:00",
+   "lastSeen": "2026-12-10T04:35:08+09:00",
    "obs": [
     {
      "t": "2026-12-10T04:05:13+09:00",
@@ -2485,7 +2692,8 @@
    "baseline": {
     "label": null,
     "days": 0
-   }
+   },
+   "lastPrice": null
   },
   {
    "id": "d28fe4c647463",
@@ -2532,7 +2740,7 @@
    "variant": [],
    "pkey": "txt:4a4ad37e5ef9df5e",
    "primary": true,
-   "lastSeen": "2026-12-10T04:05:13+09:00",
+   "lastSeen": "2026-12-10T04:35:08+09:00",
    "obs": [
     {
      "t": "2026-12-10T04:05:13+09:00",
@@ -2549,7 +2757,8 @@
    "baseline": {
     "label": null,
     "days": 0
-   }
+   },
+   "lastPrice": null
   },
   {
    "id": "df9bdfd0a1812",
@@ -2594,7 +2803,7 @@
    "variant": [],
    "pkey": "txt:1326e95a2d87adc6",
    "primary": true,
-   "lastSeen": "2026-12-10T04:05:13+09:00",
+   "lastSeen": "2026-12-10T04:35:08+09:00",
    "obs": [
     {
      "t": "2026-12-10T04:05:13+09:00",
@@ -2611,7 +2820,8 @@
    "baseline": {
     "label": null,
     "days": 0
-   }
+   },
+   "lastPrice": null
   },
   {
    "id": "d8a569c0ffc58",
@@ -2655,7 +2865,7 @@
    "variant": [],
    "pkey": "txt:35bd7f88aed32374",
    "primary": true,
-   "lastSeen": "2026-12-10T04:05:13+09:00",
+   "lastSeen": "2026-12-10T04:35:08+09:00",
    "obs": [
     {
      "t": "2026-12-10T04:05:13+09:00",
@@ -2672,7 +2882,8 @@
    "baseline": {
     "label": null,
     "days": 0
-   }
+   },
+   "lastPrice": null
   },
   {
    "id": "d32bb36cc6805",
@@ -2717,7 +2928,7 @@
    "variant": [],
    "pkey": "txt:10f434b312721a85",
    "primary": true,
-   "lastSeen": "2026-12-10T04:05:13+09:00",
+   "lastSeen": "2026-12-10T04:35:08+09:00",
    "obs": [
     {
      "t": "2026-12-10T04:05:13+09:00",
@@ -2736,7 +2947,8 @@
    "baseline": {
     "label": null,
     "days": 0
-   }
+   },
+   "lastPrice": null
   },
   {
    "id": "d3f1b7839d283",
@@ -2780,7 +2992,7 @@
    "variant": [],
    "pkey": "txt:29cff4fc416b3da3",
    "primary": true,
-   "lastSeen": "2026-12-10T04:05:13+09:00",
+   "lastSeen": "2026-12-10T04:35:08+09:00",
    "obs": [
     {
      "t": "2026-12-10T04:05:13+09:00",
@@ -2797,6 +3009,80 @@
    "baseline": {
     "label": null,
     "days": 0
+   },
+   "lastPrice": null
+  },
+  {
+   "id": "d87cbe32eac84",
+   "signature": "87cbe32eac8433890164",
+   "sigs": [
+    "87cbe32eac8433890164"
+   ],
+   "market": "etc",
+   "marketLabel": "기타",
+   "marketFrom": null,
+   "title": "펩시 제로슈거 라임 업소용 355ml 24개",
+   "titleRaw": "펩시 제로슈거 라임 업소용 355ml 24개",
+   "price": null,
+   "listPrice": null,
+   "shipping": null,
+   "url": "https://www.algumon.com/n/deal/1087104",
+   "source": "algumon",
+   "sourceLabel": "알구몬",
+   "sources": [
+    {
+     "source": "algumon",
+     "label": "알구몬",
+     "url": "https://www.algumon.com/n/deal/1087104",
+     "postedAt": "2026-12-10T03:40:30",
+     "price": null
+    }
+   ],
+   "postedAt": "2026-12-10T03:40:30",
+   "firstSeen": "2026-12-10T04:35:08+09:00",
+   "author": null,
+   "board": "핫딜 모음",
+   "categoryHint": null,
+   "body": "",
+   "image": "https://pyw31337.github.io/cart/assets/hotdeal-media/d87cbe32eac84.webp",
+   "tokens": [
+    "24개",
+    "355ml",
+    "라임",
+    "업소용",
+    "제로슈거",
+    "펩시"
+   ],
+   "qty": [
+    "24개",
+    "355ml"
+   ],
+   "variant": [],
+   "pkey": "txt:c60f7f6ce71ca4d2",
+   "primary": true,
+   "lastSeen": "2026-12-10T04:35:08+09:00",
+   "obs": [
+    {
+     "t": "2026-12-10T04:35:08+09:00",
+     "p": null
+    }
+   ],
+   "group": {
+    "slug": "soda",
+    "label": "탄산·음료",
+    "emoji": "🥤",
+    "score": 4.0
+   },
+   "imageKind": "source",
+   "imageAlt": "펩시 제로슈거 라임 업소용 355ml 24개",
+   "baseline": {
+    "label": null,
+    "days": 0
+   },
+   "spec": {
+    "total": 8520.0,
+    "dim": "ml",
+    "totalText": "8.52L"
    }
   },
   {
@@ -2841,7 +3127,7 @@
    "variant": [],
    "pkey": "txt:fdd50d54b4be70d1",
    "primary": true,
-   "lastSeen": "2026-12-10T04:05:13+09:00",
+   "lastSeen": "2026-12-10T04:35:08+09:00",
    "obs": [
     {
      "t": "2026-12-10T04:05:13+09:00",
@@ -2859,7 +3145,8 @@
    "baseline": {
     "label": null,
     "days": 0
-   }
+   },
+   "lastPrice": null
   },
   {
    "id": "d1703d47052d8",
@@ -2903,7 +3190,7 @@
    "variant": [],
    "pkey": "txt:fdd50d54b4be70d1",
    "primary": true,
-   "lastSeen": "2026-12-10T04:05:12+09:00",
+   "lastSeen": "2026-12-10T04:35:06+09:00",
    "obs": [
     {
      "t": "2026-12-10T04:05:12+09:00",
@@ -2930,7 +3217,8 @@
     ]
    },
    "imageAlt": "메가커피 아메리카노 20%할인",
-   "imageVia": "d7a954b451900"
+   "imageVia": "d7a954b451900",
+   "lastPrice": 1360
   },
   {
    "id": "dd597cd177ac5",
@@ -2982,7 +3270,7 @@
    "variant": [],
    "pkey": "txt:e989ef22c680db7c",
    "primary": true,
-   "lastSeen": "2026-12-10T04:05:13+09:00",
+   "lastSeen": "2026-12-10T04:35:08+09:00",
    "obs": [
     {
      "t": "2026-12-10T04:05:13+09:00",
@@ -2999,7 +3287,8 @@
    "baseline": {
     "label": null,
     "days": 0
-   }
+   },
+   "lastPrice": null
   },
   {
    "id": "de4bf0df12bcc",
@@ -3045,7 +3334,7 @@
    "variant": [],
    "pkey": "txt:6d984034f658b819",
    "primary": true,
-   "lastSeen": "2026-12-10T04:05:13+09:00",
+   "lastSeen": "2026-12-10T04:35:08+09:00",
    "obs": [
     {
      "t": "2026-12-10T04:05:13+09:00",
@@ -3071,7 +3360,8 @@
       "p": 4900
      }
     ]
-   }
+   },
+   "lastPrice": 4900
   },
   {
    "id": "d77da9c71d5db",
@@ -3118,7 +3408,7 @@
    "variant": [],
    "pkey": "txt:9c5cdf6665df1e54",
    "primary": true,
-   "lastSeen": "2026-12-10T04:05:13+09:00",
+   "lastSeen": "2026-12-10T04:35:08+09:00",
    "obs": [
     {
      "t": "2026-12-10T04:05:13+09:00",
@@ -3136,7 +3426,8 @@
    "baseline": {
     "label": null,
     "days": 0
-   }
+   },
+   "lastPrice": null
   },
   {
    "id": "dfa8f961b3751",
@@ -3182,7 +3473,7 @@
    "variant": [],
    "pkey": "txt:9c5cdf6665df1e54",
    "primary": true,
-   "lastSeen": "2026-12-10T04:05:12+09:00",
+   "lastSeen": "2026-12-10T04:35:06+09:00",
    "obs": [
     {
      "t": "2026-12-10T04:05:12+09:00",
@@ -3201,7 +3492,8 @@
     "days": 0
    },
    "imageAlt": "Call of Juarez : Gunslinger 재배포",
-   "imageVia": "d77da9c71d5db"
+   "imageVia": "d77da9c71d5db",
+   "lastPrice": null
   },
   {
    "id": "d62adc7a2f72e",
@@ -3247,7 +3539,7 @@
    "variant": [],
    "pkey": "txt:dc9241e573a39b94",
    "primary": true,
-   "lastSeen": "2026-12-10T04:05:12+09:00",
+   "lastSeen": "2026-12-10T04:35:06+09:00",
    "obs": [
     {
      "t": "2026-12-10T04:05:12+09:00",
@@ -3272,7 +3564,8 @@
       "p": 4900
      }
     ]
-   }
+   },
+   "lastPrice": 4900
   },
   {
    "id": "dc7f06da528ef",
@@ -3293,13 +3586,6 @@
    "source": "algumon",
    "sourceLabel": "알구몬",
    "sources": [
-    {
-     "source": "algumon",
-     "label": "알구몬",
-     "url": "https://www.algumon.com/n/deal/1087085",
-     "postedAt": "2026-12-10T02:46:04",
-     "price": null
-    },
     {
      "source": "eomisae",
      "label": "어미새",
@@ -3326,13 +3612,14 @@
    "variant": [],
    "pkey": "txt:38571dca81035dd1",
    "primary": true,
-   "lastSeen": "2026-12-10T04:05:13+09:00",
+   "lastSeen": "2026-12-10T04:35:08+09:00",
    "obs": [
     {
      "t": "2026-12-10T04:05:13+09:00",
      "p": null
     }
    ],
+   "lastPrice": null,
    "group": {
     "slug": "fashion",
     "label": "패션·의류",
@@ -3392,7 +3679,7 @@
    "variant": [],
    "pkey": "txt:0da55183f0a140e7",
    "primary": true,
-   "lastSeen": "2026-12-10T04:05:13+09:00",
+   "lastSeen": "2026-12-10T04:35:08+09:00",
    "obs": [
     {
      "t": "2026-12-10T04:05:13+09:00",
@@ -3410,7 +3697,8 @@
    "baseline": {
     "label": null,
     "days": 0
-   }
+   },
+   "lastPrice": null
   },
   {
    "id": "d668602775802",
@@ -3457,7 +3745,7 @@
    "variant": [],
    "pkey": "txt:17821b6be28bda76",
    "primary": true,
-   "lastSeen": "2026-12-10T04:05:13+09:00",
+   "lastSeen": "2026-12-10T04:35:08+09:00",
    "obs": [
     {
      "t": "2026-12-10T04:05:13+09:00",
@@ -3480,7 +3768,8 @@
     "total": 10.0,
     "dim": "개",
     "totalText": "10개"
-   }
+   },
+   "lastPrice": null
   },
   {
    "id": "db50fd2b4ac57",
@@ -3522,7 +3811,7 @@
    "variant": [],
    "pkey": "txt:30ac20121a3c0547",
    "primary": true,
-   "lastSeen": "2026-12-10T04:05:13+09:00",
+   "lastSeen": "2026-12-10T04:35:08+09:00",
    "obs": [
     {
      "t": "2026-12-10T04:05:13+09:00",
@@ -3540,7 +3829,8 @@
    "baseline": {
     "label": null,
     "days": 0
-   }
+   },
+   "lastPrice": null
   },
   {
    "id": "d56aab6c87b4b",
@@ -3594,7 +3884,7 @@
    "variant": [],
    "pkey": "txt:e8db3cd0072fb725",
    "primary": true,
-   "lastSeen": "2026-12-10T04:05:13+09:00",
+   "lastSeen": "2026-12-10T04:35:08+09:00",
    "obs": [
     {
      "t": "2026-12-10T04:05:13+09:00",
@@ -3611,7 +3901,8 @@
    "baseline": {
     "label": null,
     "days": 0
-   }
+   },
+   "lastPrice": null
   },
   {
    "id": "d6a2d3a7fdfd9",
@@ -3662,7 +3953,7 @@
    "variant": [],
    "pkey": "txt:8cf344b824e91763",
    "primary": true,
-   "lastSeen": "2026-12-10T04:05:13+09:00",
+   "lastSeen": "2026-12-10T04:35:08+09:00",
    "obs": [
     {
      "t": "2026-12-10T04:05:13+09:00",
@@ -3687,7 +3978,8 @@
       "p": 46500
      }
     ]
-   }
+   },
+   "lastPrice": 46500
   },
   {
    "id": "d560ead58cc16",
@@ -3735,7 +4027,7 @@
    "variant": [],
    "pkey": "txt:e648c1da5f41e2b8",
    "primary": true,
-   "lastSeen": "2026-12-10T04:05:13+09:00",
+   "lastSeen": "2026-12-10T04:35:08+09:00",
    "obs": [
     {
      "t": "2026-12-10T04:05:13+09:00",
@@ -3753,7 +4045,8 @@
    "baseline": {
     "label": null,
     "days": 0
-   }
+   },
+   "lastPrice": null
   },
   {
    "id": "d7dcf0013bd10",
@@ -3808,7 +4101,7 @@
    "variant": [],
    "pkey": "txt:ce1852dc0f26cfbd",
    "primary": true,
-   "lastSeen": "2026-12-10T04:05:13+09:00",
+   "lastSeen": "2026-12-10T04:35:08+09:00",
    "obs": [
     {
      "t": "2026-12-10T04:05:13+09:00",
@@ -3831,7 +4124,8 @@
     "total": 20.0,
     "dim": "팩",
     "totalText": "20팩"
-   }
+   },
+   "lastPrice": null
   },
   {
    "id": "d2235f2c5d96a",
@@ -3885,7 +4179,7 @@
    "variant": [],
    "pkey": "txt:bab86c983cebb8a0",
    "primary": true,
-   "lastSeen": "2026-12-10T04:05:12+09:00",
+   "lastSeen": "2026-12-10T04:35:06+09:00",
    "obs": [
     {
      "t": "2026-12-10T04:05:12+09:00",
@@ -3923,7 +4217,8 @@
    "unitPrice": 625,
    "unitText": "팩당 625원",
    "imageAlt": "오색칠콩&국산콩 두유 무가당/고칼슘/말차 190mlX20팩 1+1 모음딜",
-   "imageVia": "d7dcf0013bd10"
+   "imageVia": "d7dcf0013bd10",
+   "lastPrice": 12500
   },
   {
    "id": "d76f86f4f5418",
@@ -3966,7 +4261,7 @@
    "variant": [],
    "pkey": "txt:0c3836fd2cdc14f0",
    "primary": true,
-   "lastSeen": "2026-12-10T04:05:13+09:00",
+   "lastSeen": "2026-12-10T04:35:08+09:00",
    "obs": [
     {
      "t": "2026-12-10T04:05:13+09:00",
@@ -3984,7 +4279,8 @@
    "baseline": {
     "label": null,
     "days": 0
-   }
+   },
+   "lastPrice": null
   },
   {
    "id": "d7aceed140b98",
@@ -4029,7 +4325,7 @@
    "variant": [],
    "pkey": "txt:4466e06e044d9834",
    "primary": true,
-   "lastSeen": "2026-12-10T04:05:13+09:00",
+   "lastSeen": "2026-12-10T04:35:08+09:00",
    "obs": [
     {
      "t": "2026-12-10T04:05:13+09:00",
@@ -4047,7 +4343,8 @@
    "baseline": {
     "label": null,
     "days": 0
-   }
+   },
+   "lastPrice": null
   },
   {
    "id": "d926d6d4f43ec",
@@ -4090,7 +4387,7 @@
    "variant": [],
    "pkey": "txt:299ef305abb1e6ba",
    "primary": true,
-   "lastSeen": "2026-12-10T04:05:13+09:00",
+   "lastSeen": "2026-12-10T04:35:08+09:00",
    "obs": [
     {
      "t": "2026-12-10T04:05:13+09:00",
@@ -4108,7 +4405,8 @@
    "baseline": {
     "label": null,
     "days": 0
-   }
+   },
+   "lastPrice": null
   },
   {
    "id": "dd1ec446f5e07",
@@ -4153,7 +4451,7 @@
    "variant": [],
    "pkey": "url:6ce1e96b1b1b1db3",
    "primary": true,
-   "lastSeen": "2026-12-10T04:05:12+09:00",
+   "lastSeen": "2026-12-10T04:35:06+09:00",
    "obs": [
     {
      "t": "2026-12-10T04:05:12+09:00",
@@ -4170,7 +4468,8 @@
    "baseline": {
     "label": null,
     "days": 0
-   }
+   },
+   "lastPrice": null
   },
   {
    "id": "d37b002f3c5a3",
@@ -4218,7 +4517,7 @@
    "variant": [],
    "pkey": "txt:20dfeb2f3ff7f3e7",
    "primary": true,
-   "lastSeen": "2026-12-10T04:05:13+09:00",
+   "lastSeen": "2026-12-10T04:35:08+09:00",
    "obs": [
     {
      "t": "2026-12-10T04:05:13+09:00",
@@ -4241,7 +4540,8 @@
     "total": 350.0,
     "dim": "g",
     "totalText": "350g"
-   }
+   },
+   "lastPrice": null
   },
   {
    "id": "d94716d6d9206",
@@ -4298,7 +4598,7 @@
    "variant": [],
    "pkey": "txt:dc29f1ec5f89e551",
    "primary": true,
-   "lastSeen": "2026-12-10T04:05:13+09:00",
+   "lastSeen": "2026-12-10T04:35:08+09:00",
    "obs": [
     {
      "t": "2026-12-10T04:05:13+09:00",
@@ -4321,7 +4621,8 @@
     "total": 1000.0,
     "dim": "g",
     "totalText": "1kg"
-   }
+   },
+   "lastPrice": null
   },
   {
    "id": "d6a57cd39fbfa",
@@ -4348,13 +4649,6 @@
      "url": "https://eomisae.co.kr/215276269",
      "postedAt": null,
      "price": 3500
-    },
-    {
-     "source": "algumon",
-     "label": "알구몬",
-     "url": "https://www.algumon.com/n/deal/1087084",
-     "postedAt": "2026-12-10T01:40:39",
-     "price": null
     }
    ],
    "postedAt": "2026-12-10T01:40:39",
@@ -4376,7 +4670,7 @@
    "variant": [],
    "pkey": "txt:8b9bbc7d2792a092",
    "primary": true,
-   "lastSeen": "2026-12-10T04:05:13+09:00",
+   "lastSeen": "2026-12-10T04:35:08+09:00",
    "obs": [
     {
      "t": "2026-12-10T04:05:13+09:00",
@@ -4413,7 +4707,8 @@
     "unitText": "병당 1,750원"
    },
    "unitPrice": 1750,
-   "unitText": "병당 1,750원"
+   "unitText": "병당 1,750원",
+   "lastPrice": 3500
   },
   {
    "id": "d3b1d50fe5cc3",
@@ -4461,7 +4756,7 @@
    "variant": [],
    "pkey": "txt:67f0cd306f5a4fb0",
    "primary": true,
-   "lastSeen": "2026-12-10T04:05:12+09:00",
+   "lastSeen": "2026-12-10T04:35:06+09:00",
    "obs": [
     {
      "t": "2026-12-10T04:05:12+09:00",
@@ -4499,7 +4794,8 @@
    "unitPrice": 1750,
    "unitText": "병당 1,750원",
    "imageAlt": "정관장 아이패스 2병 체험딜",
-   "imageVia": "d6a57cd39fbfa"
+   "imageVia": "d6a57cd39fbfa",
+   "lastPrice": 3500
   },
   {
    "id": "daa0fbbbbdfe0",
@@ -4546,7 +4842,7 @@
    "variant": [],
    "pkey": "txt:7fc15ed19fb7e9ba",
    "primary": true,
-   "lastSeen": "2026-12-10T04:05:12+09:00",
+   "lastSeen": "2026-12-10T04:35:06+09:00",
    "obs": [
     {
      "t": "2026-12-10T04:05:12+09:00",
@@ -4563,7 +4859,8 @@
    "baseline": {
     "label": null,
     "days": 0
-   }
+   },
+   "lastPrice": null
   },
   {
    "id": "d7ff12eab713c",
@@ -4609,7 +4906,7 @@
    "variant": [],
    "pkey": "txt:943b9310985fa470",
    "primary": true,
-   "lastSeen": "2026-12-10T04:05:12+09:00",
+   "lastSeen": "2026-12-10T04:35:06+09:00",
    "obs": [
     {
      "t": "2026-12-10T04:05:12+09:00",
@@ -4634,7 +4931,8 @@
       "p": 18700
      }
     ]
-   }
+   },
+   "lastPrice": 18700
   },
   {
    "id": "dde695fb11ecc",
@@ -4683,7 +4981,7 @@
    "variant": [],
    "pkey": "txt:481b95facfff4675",
    "primary": true,
-   "lastSeen": "2026-12-10T04:05:12+09:00",
+   "lastSeen": "2026-12-10T04:35:06+09:00",
    "obs": [
     {
      "t": "2026-12-10T04:05:12+09:00",
@@ -4713,7 +5011,8 @@
     "total": 1536.0,
     "dim": "개",
     "totalText": "1,536개"
-   }
+   },
+   "lastPrice": 21530
   },
   {
    "id": "d3fb85a2e9ebe",
@@ -4757,7 +5056,7 @@
    "variant": [],
    "pkey": "txt:cd56607ddfddbb2c",
    "primary": true,
-   "lastSeen": "2026-12-10T04:05:12+09:00",
+   "lastSeen": "2026-12-10T04:35:06+09:00",
    "obs": [
     {
      "t": "2026-12-10T04:05:12+09:00",
@@ -4782,7 +5081,8 @@
       "p": 17580
      }
     ]
-   }
+   },
+   "lastPrice": 17580
   },
   {
    "id": "dec30daf0fb58",
@@ -4829,7 +5129,7 @@
    "variant": [],
    "pkey": "txt:874f4434816fcf57",
    "primary": true,
-   "lastSeen": "2026-12-10T04:05:12+09:00",
+   "lastSeen": "2026-12-10T04:35:06+09:00",
    "obs": [
     {
      "t": "2026-12-10T04:05:12+09:00",
@@ -4854,7 +5154,8 @@
       "p": 80820
      }
     ]
-   }
+   },
+   "lastPrice": 80820
   },
   {
    "id": "d0016937f7bec",
@@ -4902,7 +5203,7 @@
    ],
    "pkey": "txt:a0e65c3a4ffc1a7f",
    "primary": true,
-   "lastSeen": "2026-12-10T04:05:12+09:00",
+   "lastSeen": "2026-12-10T04:35:06+09:00",
    "obs": [
     {
      "t": "2026-12-10T04:05:12+09:00",
@@ -4927,7 +5228,8 @@
       "p": 98990
      }
     ]
-   }
+   },
+   "lastPrice": 98990
   },
   {
    "id": "d05d6e35dfc97",
@@ -4977,7 +5279,7 @@
    "variant": [],
    "pkey": "txt:4bfa7cb7a64f75ad",
    "primary": true,
-   "lastSeen": "2026-12-10T04:05:12+09:00",
+   "lastSeen": "2026-12-10T04:35:06+09:00",
    "obs": [
     {
      "t": "2026-12-10T04:05:12+09:00",
@@ -5013,7 +5315,8 @@
     "unitText": "100매당 1,190원"
    },
    "unitPrice": 1190,
-   "unitText": "100매당 1,190원"
+   "unitText": "100매당 1,190원",
+   "lastPrice": 16657
   },
   {
    "id": "de31b472817b5",
@@ -5055,7 +5358,7 @@
    "variant": [],
    "pkey": "txt:563cd0ce21627591",
    "primary": true,
-   "lastSeen": "2026-12-10T04:05:12+09:00",
+   "lastSeen": "2026-12-10T04:35:06+09:00",
    "obs": [
     {
      "t": "2026-12-10T04:05:12+09:00",
@@ -5072,7 +5375,8 @@
    "baseline": {
     "label": null,
     "days": 0
-   }
+   },
+   "lastPrice": null
   },
   {
    "id": "d18c6f1570709",
@@ -5116,7 +5420,7 @@
    "variant": [],
    "pkey": "txt:98d57237a861e3b3",
    "primary": true,
-   "lastSeen": "2026-12-10T04:05:12+09:00",
+   "lastSeen": "2026-12-10T04:35:06+09:00",
    "obs": [
     {
      "t": "2026-12-10T04:05:12+09:00",
@@ -5141,7 +5445,8 @@
       "p": 38900
      }
     ]
-   }
+   },
+   "lastPrice": 38900
   },
   {
    "id": "d67040775ebc3",
@@ -5187,7 +5492,7 @@
    "variant": [],
    "pkey": "txt:865e589a291ddcd5",
    "primary": true,
-   "lastSeen": "2026-12-10T04:05:14+09:00",
+   "lastSeen": "2026-12-10T04:35:09+09:00",
    "obs": [
     {
      "t": "2026-12-10T04:05:14+09:00",
@@ -5205,7 +5510,8 @@
    "baseline": {
     "label": null,
     "days": 0
-   }
+   },
+   "lastPrice": null
   },
   {
    "id": "d99fdf719b585",
@@ -5254,7 +5560,7 @@
    "variant": [],
    "pkey": "txt:0da55183f0a140e7",
    "primary": true,
-   "lastSeen": "2026-12-10T04:05:14+09:00",
+   "lastSeen": "2026-12-10T04:35:09+09:00",
    "obs": [
     {
      "t": "2026-12-10T04:05:14+09:00",
@@ -5280,7 +5586,8 @@
       "p": 116900
      }
     ]
-   }
+   },
+   "lastPrice": 116900
   },
   {
    "id": "d294378062ece",
@@ -5328,7 +5635,7 @@
    "variant": [],
    "pkey": "txt:e648c1da5f41e2b8",
    "primary": true,
-   "lastSeen": "2026-12-10T04:05:14+09:00",
+   "lastSeen": "2026-12-10T04:35:09+09:00",
    "obs": [
     {
      "t": "2026-12-10T04:05:14+09:00",
@@ -5354,7 +5661,8 @@
       "p": 953
      }
     ]
-   }
+   },
+   "lastPrice": 953
   },
   {
    "id": "d6940c8f90af6",
@@ -5408,7 +5716,7 @@
    ],
    "pkey": "txt:e9f7d316099781a7",
    "primary": true,
-   "lastSeen": "2026-12-10T04:05:14+09:00",
+   "lastSeen": "2026-12-10T04:35:09+09:00",
    "obs": [
     {
      "t": "2026-12-10T04:05:14+09:00",
@@ -5434,7 +5742,8 @@
       "p": 99000
      }
     ]
-   }
+   },
+   "lastPrice": 99000
   },
   {
    "id": "d3c5164037d0a",
@@ -5483,7 +5792,7 @@
    "variant": [],
    "pkey": "txt:966c6914a6cd5f19",
    "primary": true,
-   "lastSeen": "2026-12-10T04:05:14+09:00",
+   "lastSeen": "2026-12-10T04:35:09+09:00",
    "obs": [
     {
      "t": "2026-12-10T04:05:14+09:00",
@@ -5520,7 +5829,8 @@
     "unitText": "100ml당 19원"
    },
    "unitPrice": 19,
-   "unitText": "100ml당 19원"
+   "unitText": "100ml당 19원",
+   "lastPrice": 6900
   },
   {
    "id": "da1b906ccd7b9",
@@ -5570,7 +5880,7 @@
    "variant": [],
    "pkey": "txt:b5e95a3e52190892",
    "primary": true,
-   "lastSeen": "2026-12-10T04:05:14+09:00",
+   "lastSeen": "2026-12-10T04:35:09+09:00",
    "obs": [
     {
      "t": "2026-12-10T04:05:14+09:00",
@@ -5607,7 +5917,8 @@
     "unitText": "100ml당 131원"
    },
    "unitPrice": 131,
-   "unitText": "100ml당 131원"
+   "unitText": "100ml당 131원",
+   "lastPrice": 11200
   },
   {
    "id": "d90bfd92ba4f9",
@@ -5654,7 +5965,7 @@
    "variant": [],
    "pkey": "txt:5cab554b1017fa69",
    "primary": true,
-   "lastSeen": "2026-12-10T04:05:14+09:00",
+   "lastSeen": "2026-12-10T04:35:09+09:00",
    "obs": [
     {
      "t": "2026-12-10T04:05:14+09:00",
@@ -5680,7 +5991,8 @@
       "p": 12
      }
     ]
-   }
+   },
+   "lastPrice": 12
   },
   {
    "id": "dc6e0d16c3764",
@@ -5732,7 +6044,7 @@
    "variant": [],
    "pkey": "txt:211ae24a68117d22",
    "primary": true,
-   "lastSeen": "2026-12-10T04:05:14+09:00",
+   "lastSeen": "2026-12-10T04:35:09+09:00",
    "obs": [
     {
      "t": "2026-12-10T04:05:14+09:00",
@@ -5758,7 +6070,8 @@
       "p": 631710
      }
     ]
-   }
+   },
+   "lastPrice": 631710
   },
   {
    "id": "da6b726c7b696",
@@ -5806,7 +6119,7 @@
    "variant": [],
    "pkey": "txt:254c859b7a2616eb",
    "primary": true,
-   "lastSeen": "2026-12-10T04:05:14+09:00",
+   "lastSeen": "2026-12-10T04:35:09+09:00",
    "obs": [
     {
      "t": "2026-12-10T04:05:14+09:00",
@@ -5832,7 +6145,8 @@
       "p": 10500
      }
     ]
-   }
+   },
+   "lastPrice": 10500
   },
   {
    "id": "d35551fc15a38",
@@ -5881,7 +6195,7 @@
    "variant": [],
    "pkey": "txt:3ab1fb3ffea5d250",
    "primary": true,
-   "lastSeen": "2026-12-10T04:05:14+09:00",
+   "lastSeen": "2026-12-10T04:35:09+09:00",
    "obs": [
     {
      "t": "2026-12-10T04:05:14+09:00",
@@ -5907,7 +6221,8 @@
       "p": 1170870
      }
     ]
-   }
+   },
+   "lastPrice": 1170870
   },
   {
    "id": "d62583195c87b",
@@ -5955,7 +6270,7 @@
    "variant": [],
    "pkey": "txt:7aabe60062ba181f",
    "primary": true,
-   "lastSeen": "2026-12-10T04:05:14+09:00",
+   "lastSeen": "2026-12-10T04:35:09+09:00",
    "obs": [
     {
      "t": "2026-12-10T04:05:14+09:00",
@@ -5986,7 +6301,8 @@
     "total": 4500.0,
     "dim": "g",
     "totalText": "4.5kg"
-   }
+   },
+   "lastPrice": 11900
   },
   {
    "id": "d141e84165580",
@@ -6037,7 +6353,7 @@
    "variant": [],
    "pkey": "txt:5c598183b917c9e9",
    "primary": true,
-   "lastSeen": "2026-12-10T04:05:14+09:00",
+   "lastSeen": "2026-12-10T04:35:09+09:00",
    "obs": [
     {
      "t": "2026-12-10T04:05:14+09:00",
@@ -6063,7 +6379,8 @@
       "p": 71010
      }
     ]
-   }
+   },
+   "lastPrice": 71010
   },
   {
    "id": "d0077253a21ca",
@@ -6116,7 +6433,7 @@
    "variant": [],
    "pkey": "txt:5f9c39385c278ad5",
    "primary": true,
-   "lastSeen": "2026-12-10T04:05:14+09:00",
+   "lastSeen": "2026-12-10T04:35:09+09:00",
    "obs": [
     {
      "t": "2026-12-10T04:05:14+09:00",
@@ -6147,7 +6464,8 @@
     "total": 2.0,
     "dim": "개",
     "totalText": "2개"
-   }
+   },
+   "lastPrice": 7800
   },
   {
    "id": "d1f0e157b84a2",
@@ -6195,7 +6513,7 @@
    "variant": [],
    "pkey": "txt:3035af221f81a9ea",
    "primary": true,
-   "lastSeen": "2026-12-10T04:05:13+09:00",
+   "lastSeen": "2026-12-10T04:35:08+09:00",
    "obs": [
     {
      "t": "2026-12-09T11:04:29+09:00",
@@ -6274,7 +6592,7 @@
    "variant": [],
    "pkey": "txt:668a2a94de99f543",
    "primary": true,
-   "lastSeen": "2026-12-10T04:05:14+09:00",
+   "lastSeen": "2026-12-10T04:35:09+09:00",
    "obs": [
     {
      "t": "2026-12-10T04:05:14+09:00",
@@ -6300,7 +6618,77 @@
       "p": 354000
      }
     ]
-   }
+   },
+   "lastPrice": 354000
+  },
+  {
+   "id": "d63cadae4b851",
+   "signature": "63cadae4b85101c1434b",
+   "sigs": [
+    "63cadae4b85101c1434b"
+   ],
+   "market": "etc",
+   "marketLabel": "기타",
+   "marketFrom": null,
+   "title": "SamWatch Simple Zeta 2024 일시 무료",
+   "titleRaw": "[WearOS] SamWatch Simple Zeta 2024 일시 무료",
+   "price": null,
+   "listPrice": null,
+   "shipping": null,
+   "url": "https://www.clien.net/service/board/jirum/19304583",
+   "source": "clien",
+   "sourceLabel": "클리앙",
+   "sources": [
+    {
+     "source": "clien",
+     "label": "클리앙",
+     "url": "https://www.clien.net/service/board/jirum/19304583",
+     "postedAt": "2026-12-09T09:53:49+09:00",
+     "price": null
+    }
+   ],
+   "postedAt": "2026-12-09T09:53:49+09:00",
+   "firstSeen": "2026-12-09T10:04:36+09:00",
+   "author": null,
+   "board": "알뜰구매",
+   "categoryHint": "이벤트정보",
+   "body": "유료 워치 페이스가 내일 오전 9시까지 한시적으로 무료배포중이라 정보공유합니다. 사진 출처 및 관련 링크는 아래와 같습니다.",
+   "image": "https://pyw31337.github.io/cart/assets/hotdeal-media/d63cadae4b851.webp",
+   "tokens": [
+    "2024",
+    "samwatch",
+    "simple",
+    "zeta",
+    "일시"
+   ],
+   "qty": [],
+   "variant": [],
+   "pkey": "txt:f222a72b85383496",
+   "primary": true,
+   "lastSeen": "2026-12-10T04:35:06+09:00",
+   "obs": [
+    {
+     "t": "2026-12-09T10:04:36+09:00",
+     "p": null
+    }
+   ],
+   "group": {
+    "slug": "digital",
+    "label": "디지털·모바일",
+    "emoji": "📱",
+    "score": 14
+   },
+   "imageKind": "source",
+   "imageAlt": "SamWatch Simple Zeta 2024 일시 무료",
+   "baseline": {
+    "label": null,
+    "days": 0
+   },
+   "enuri": {
+    "miss": true,
+    "keyword": "SamWatch Simple"
+   },
+   "lastPrice": null
   },
   {
    "id": "d2800a357de21",
@@ -6351,7 +6739,7 @@
    "variant": [],
    "pkey": "txt:d475f4ef776b5dde",
    "primary": true,
-   "lastSeen": "2026-12-10T04:05:14+09:00",
+   "lastSeen": "2026-12-10T04:35:09+09:00",
    "obs": [
     {
      "t": "2026-12-10T04:05:14+09:00",
@@ -6377,7 +6765,8 @@
       "p": 9990000
      }
     ]
-   }
+   },
+   "lastPrice": 9990000
   },
   {
    "id": "d3472432561d7",
@@ -6425,7 +6814,7 @@
    "variant": [],
    "pkey": "txt:45af9b769217cbac",
    "primary": true,
-   "lastSeen": "2026-12-10T04:05:14+09:00",
+   "lastSeen": "2026-12-10T04:35:09+09:00",
    "obs": [
     {
      "t": "2026-12-10T04:05:14+09:00",
@@ -6451,7 +6840,8 @@
       "p": 2084050
      }
     ]
-   }
+   },
+   "lastPrice": 2084050
   },
   {
    "id": "d5ba0bf01726c",
@@ -6502,7 +6892,7 @@
    "variant": [],
    "pkey": "txt:2b0c1241a9d8d27a",
    "primary": true,
-   "lastSeen": "2026-12-10T04:05:14+09:00",
+   "lastSeen": "2026-12-10T04:35:09+09:00",
    "obs": [
     {
      "t": "2026-12-10T04:05:14+09:00",
@@ -6528,7 +6918,8 @@
       "p": 119000
      }
     ]
-   }
+   },
+   "lastPrice": 119000
   },
   {
    "id": "d50b9e8cc3509",
@@ -6576,7 +6967,7 @@
    "variant": [],
    "pkey": "txt:834c7d0145131756",
    "primary": true,
-   "lastSeen": "2026-12-10T04:05:14+09:00",
+   "lastSeen": "2026-12-10T04:35:09+09:00",
    "obs": [
     {
      "t": "2026-12-10T04:05:14+09:00",
@@ -6602,7 +6993,140 @@
       "p": 9900
      }
     ]
-   }
+   },
+   "lastPrice": 9900
+  },
+  {
+   "id": "d94799eae0404",
+   "signature": "94799eae04043c74067b",
+   "sigs": [
+    "94799eae04043c74067b"
+   ],
+   "market": "etc",
+   "marketLabel": "기타",
+   "title": "(에픽 스토어) Strange Antiquities 무료",
+   "titleRaw": "(에픽 스토어) Strange Antiquities 무료 (12/11 새벽1시까지)",
+   "price": null,
+   "listPrice": null,
+   "shipping": null,
+   "url": "https://www.clien.net/service/board/jirum/19304471",
+   "source": "clien",
+   "sourceLabel": "클리앙",
+   "sources": [
+    {
+     "source": "clien",
+     "label": "클리앙",
+     "url": "https://www.clien.net/service/board/jirum/19304471",
+     "postedAt": "2026-12-09T00:49:19+09:00",
+     "price": null
+    }
+   ],
+   "postedAt": "2026-12-09T00:49:19+09:00",
+   "firstSeen": "2026-12-09T04:07:52+09:00",
+   "author": null,
+   "board": "알뜰구매",
+   "categoryHint": "상품정보",
+   "body": "이번주 에픽스토어 게임은 Strange Antiquities(기묘한 골동품) 입니다. 골동품 가게 운영 컨셉의 추리 어드벤처게임인 모양입니",
+   "image": "https://pyw31337.github.io/cart/assets/hotdeal-media/d94799eae0404.webp",
+   "tokens": [
+    "antiquities",
+    "strange",
+    "스토어",
+    "에픽"
+   ],
+   "qty": [],
+   "variant": [],
+   "pkey": "txt:2b4b33ccd8717fff",
+   "primary": true,
+   "lastSeen": "2026-12-10T04:35:06+09:00",
+   "obs": [
+    {
+     "t": "2026-12-09T04:07:52+09:00",
+     "p": null
+    }
+   ],
+   "group": {
+    "slug": "etc",
+    "label": "확인 필요",
+    "emoji": "❓",
+    "score": 0
+   },
+   "baseline": {
+    "label": null,
+    "days": 0
+   },
+   "lastPrice": null,
+   "imageKind": "source",
+   "imageAlt": "(에픽 스토어) Strange Antiquities 무료"
+  },
+  {
+   "id": "d291a32a4695f",
+   "signature": "291a32a4695f4bb5edaa",
+   "sigs": [
+    "291a32a4695f4bb5edaa"
+   ],
+   "market": "steam",
+   "marketLabel": "스팀",
+   "title": "RAILGRADE 90% 할인",
+   "titleRaw": "[스팀] RAILGRADE 90% 할인 3,200원",
+   "price": 3200,
+   "listPrice": null,
+   "shipping": null,
+   "url": "https://www.clien.net/service/board/jirum/19304461",
+   "source": "clien",
+   "sourceLabel": "클리앙",
+   "sources": [
+    {
+     "source": "clien",
+     "label": "클리앙",
+     "url": "https://www.clien.net/service/board/jirum/19304461",
+     "postedAt": "2026-12-09T00:08:11+09:00",
+     "price": 3200
+    }
+   ],
+   "postedAt": "2026-12-09T00:08:11+09:00",
+   "firstSeen": "2026-12-09T04:07:52+09:00",
+   "author": null,
+   "board": "알뜰구매",
+   "categoryHint": "상품정보",
+   "body": "커피 한 잔 값으로 철도망을 깔고 직접 열차에 타고 레일을 달려볼 수 있다고 해서 라이브러리에 넣어 보려고요.",
+   "image": "https://pyw31337.github.io/cart/assets/hotdeal-media/d291a32a4695f.webp",
+   "tokens": [
+    "90",
+    "railgrade"
+   ],
+   "qty": [],
+   "variant": [],
+   "pkey": "txt:6cab2a28d78e8afb",
+   "primary": true,
+   "lastSeen": "2026-12-10T04:35:06+09:00",
+   "obs": [
+    {
+     "t": "2026-12-09T04:07:52+09:00",
+     "p": 3200
+    }
+   ],
+   "group": {
+    "slug": "etc",
+    "label": "확인 필요",
+    "emoji": "❓",
+    "score": 0
+   },
+   "baseline": {
+    "label": null,
+    "days": 1,
+    "low": 3200,
+    "current": 3200,
+    "hist": [
+     {
+      "t": "2026-12-09T04:07:52+09:00",
+      "p": 3200
+     }
+    ]
+   },
+   "lastPrice": 3200,
+   "imageKind": "source",
+   "imageAlt": "RAILGRADE 90% 할인"
   },
   {
    "id": "dbea55d08e9fe",
@@ -7740,7 +8264,7 @@
    "variant": [],
    "pkey": "txt:7d033059f544e140",
    "primary": true,
-   "lastSeen": "2026-12-10T04:05:13+09:00",
+   "lastSeen": "2026-12-10T04:35:08+09:00",
    "obs": [
     {
      "t": "2026-12-10T04:05:13+09:00",
@@ -7767,7 +8291,8 @@
     ]
    },
    "imageAlt": "PS5 포털 플레이어 미드나이트 블랙 카드할인",
-   "imageVia": "d5cb1c676ca38"
+   "imageVia": "d5cb1c676ca38",
+   "lastPrice": 354000
   },
   {
    "id": "da3b6699767e7",
@@ -7812,7 +8337,7 @@
    "variant": [],
    "pkey": "txt:e28a02cb7ead4e53",
    "primary": true,
-   "lastSeen": "2026-12-10T04:05:13+09:00",
+   "lastSeen": "2026-12-10T04:35:08+09:00",
    "obs": [
     {
      "t": "2026-12-10T04:05:13+09:00",
@@ -7837,7 +8362,8 @@
       "p": 55680
      }
     ]
-   }
+   },
+   "lastPrice": 55680
   },
   {
    "id": "d5a9383876a1a",
@@ -7880,7 +8406,7 @@
    "variant": [],
    "pkey": "txt:939450327853df0d",
    "primary": true,
-   "lastSeen": "2026-12-10T04:05:13+09:00",
+   "lastSeen": "2026-12-10T04:35:08+09:00",
    "obs": [
     {
      "t": "2026-12-10T04:05:13+09:00",
@@ -7905,7 +8431,8 @@
       "p": 32900
      }
     ]
-   }
+   },
+   "lastPrice": 32900
   },
   {
    "id": "d29ad022763a4",
@@ -7954,7 +8481,7 @@
    "variant": [],
    "pkey": "txt:5650895cbe07f987",
    "primary": true,
-   "lastSeen": "2026-12-10T04:05:13+09:00",
+   "lastSeen": "2026-12-10T04:35:08+09:00",
    "obs": [
     {
      "t": "2026-12-10T04:05:13+09:00",
@@ -7979,7 +8506,8 @@
       "p": 23540
      }
     ]
-   }
+   },
+   "lastPrice": 23540
   },
   {
    "id": "d5038e86d8141",
@@ -8028,7 +8556,7 @@
    "variant": [],
    "pkey": "txt:cc71aeb811b46626",
    "primary": true,
-   "lastSeen": "2026-12-10T04:05:13+09:00",
+   "lastSeen": "2026-12-10T04:35:08+09:00",
    "obs": [
     {
      "t": "2026-12-10T04:05:13+09:00",
@@ -8058,7 +8586,8 @@
     "total": 20.0,
     "dim": "개",
     "totalText": "20개"
-   }
+   },
+   "lastPrice": 17490
   },
   {
    "id": "d358de4ed070f",
@@ -8106,7 +8635,7 @@
    "variant": [],
    "pkey": "txt:bff6f987f11d4db7",
    "primary": true,
-   "lastSeen": "2026-12-10T04:05:13+09:00",
+   "lastSeen": "2026-12-10T04:35:08+09:00",
    "obs": [
     {
      "t": "2026-12-10T04:05:13+09:00",
@@ -8142,7 +8671,8 @@
     "unitText": "개당 2,064원"
    },
    "unitPrice": 2064,
-   "unitText": "개당 2,064원"
+   "unitText": "개당 2,064원",
+   "lastPrice": 10320
   },
   {
    "id": "df2867e9e629f",
@@ -8193,7 +8723,7 @@
    "variant": [],
    "pkey": "txt:fed252f6ce6754f2",
    "primary": true,
-   "lastSeen": "2026-12-10T04:05:13+09:00",
+   "lastSeen": "2026-12-10T04:35:08+09:00",
    "obs": [
     {
      "t": "2026-12-10T04:05:13+09:00",
@@ -8229,7 +8759,8 @@
     "unitText": "100ml당 99원"
    },
    "unitPrice": 99,
-   "unitText": "100ml당 99원"
+   "unitText": "100ml당 99원",
+   "lastPrice": 8890
   },
   {
    "id": "dd2ffebf152b5",
@@ -8274,7 +8805,7 @@
    "variant": [],
    "pkey": "txt:99634a92c644f766",
    "primary": true,
-   "lastSeen": "2026-12-10T04:05:13+09:00",
+   "lastSeen": "2026-12-10T04:35:08+09:00",
    "obs": [
     {
      "t": "2026-12-10T04:05:13+09:00",
@@ -8299,7 +8830,8 @@
       "p": 7200
      }
     ]
-   }
+   },
+   "lastPrice": 7200
   },
   {
    "id": "dbcb7a0b09a00",
@@ -8344,7 +8876,7 @@
    "variant": [],
    "pkey": "txt:4b35df9d47f21240",
    "primary": true,
-   "lastSeen": "2026-12-10T04:05:13+09:00",
+   "lastSeen": "2026-12-10T04:35:08+09:00",
    "obs": [
     {
      "t": "2026-12-10T04:05:13+09:00",
@@ -8369,7 +8901,8 @@
       "p": 6400
      }
     ]
-   }
+   },
+   "lastPrice": 6400
   },
   {
    "id": "d18c003cc8864",
@@ -8413,7 +8946,7 @@
    "variant": [],
    "pkey": "txt:f8504415bbff2268",
    "primary": true,
-   "lastSeen": "2026-12-10T04:05:13+09:00",
+   "lastSeen": "2026-12-10T04:35:08+09:00",
    "obs": [
     {
      "t": "2026-12-10T04:05:13+09:00",
@@ -8438,7 +8971,8 @@
       "p": 5900
      }
     ]
-   }
+   },
+   "lastPrice": 5900
   },
   {
    "id": "d49237be64585",
@@ -8482,7 +9016,7 @@
    "variant": [],
    "pkey": "txt:ffa8288b6b5fb4c4",
    "primary": true,
-   "lastSeen": "2026-12-10T04:05:13+09:00",
+   "lastSeen": "2026-12-10T04:35:08+09:00",
    "obs": [
     {
      "t": "2026-12-10T04:05:13+09:00",
@@ -8507,7 +9041,8 @@
       "p": 5200
      }
     ]
-   }
+   },
+   "lastPrice": 5200
   },
   {
    "id": "d0cb525a0e8a8",
@@ -8551,7 +9086,7 @@
    "variant": [],
    "pkey": "txt:a1d9cff057b508aa",
    "primary": true,
-   "lastSeen": "2026-12-10T04:05:13+09:00",
+   "lastSeen": "2026-12-10T04:35:08+09:00",
    "obs": [
     {
      "t": "2026-12-10T04:05:13+09:00",
@@ -8576,7 +9111,8 @@
       "p": 3380
      }
     ]
-   }
+   },
+   "lastPrice": 3380
   },
   {
    "id": "d5e683dd6405e",
@@ -8624,7 +9160,7 @@
    "variant": [],
    "pkey": "txt:a9e6fd61924a1bba",
    "primary": true,
-   "lastSeen": "2026-12-10T04:05:13+09:00",
+   "lastSeen": "2026-12-10T04:35:08+09:00",
    "obs": [
     {
      "t": "2026-12-10T04:05:13+09:00",
@@ -8660,7 +9196,8 @@
     "unitText": "100g당 1,465원"
    },
    "unitPrice": 1465,
-   "unitText": "100g당 1,465원"
+   "unitText": "100g당 1,465원",
+   "lastPrice": 2930
   },
   {
    "id": "db3f0fae02eaf",
@@ -8708,7 +9245,7 @@
    "variant": [],
    "pkey": "txt:6578274f29a583a7",
    "primary": true,
-   "lastSeen": "2026-12-10T04:05:13+09:00",
+   "lastSeen": "2026-12-10T04:35:08+09:00",
    "obs": [
     {
      "t": "2026-12-10T04:05:13+09:00",
@@ -8744,7 +9281,8 @@
     "unitText": "100ml당 150원"
    },
    "unitPrice": 150,
-   "unitText": "100ml당 150원"
+   "unitText": "100ml당 150원",
+   "lastPrice": 1500
   },
   {
    "id": "d99a7a55535b8",
@@ -8792,7 +9330,7 @@
    "variant": [],
    "pkey": "txt:e2fb09e9c23899ea",
    "primary": true,
-   "lastSeen": "2026-12-10T04:05:13+09:00",
+   "lastSeen": "2026-12-10T04:35:08+09:00",
    "obs": [
     {
      "t": "2026-12-10T04:05:13+09:00",
@@ -8809,7 +9347,8 @@
    "baseline": {
     "label": null,
     "days": 0
-   }
+   },
+   "lastPrice": null
   },
   {
    "id": "da027089ed996",
@@ -8859,7 +9398,7 @@
    "variant": [],
    "pkey": "txt:f6ae6f51d3476619",
    "primary": true,
-   "lastSeen": "2026-12-10T04:05:13+09:00",
+   "lastSeen": "2026-12-10T04:35:08+09:00",
    "obs": [
     {
      "t": "2026-12-10T04:05:13+09:00",
@@ -8881,7 +9420,8 @@
     "total": 11760.0,
     "dim": "ml",
     "totalText": "11.76L"
-   }
+   },
+   "lastPrice": null
   },
   {
    "id": "d736da7ad8532",
@@ -8927,7 +9467,7 @@
    "variant": [],
    "pkey": "txt:a54ef98ae250c1ca",
    "primary": true,
-   "lastSeen": "2026-12-10T04:05:13+09:00",
+   "lastSeen": "2026-12-10T04:35:08+09:00",
    "obs": [
     {
      "t": "2026-12-10T04:05:13+09:00",
@@ -8944,7 +9484,8 @@
    "baseline": {
     "label": null,
     "days": 0
-   }
+   },
+   "lastPrice": null
   },
   {
    "id": "dea6a38e51236",
@@ -8992,7 +9533,7 @@
    "variant": [],
    "pkey": "txt:a31f219803167913",
    "primary": true,
-   "lastSeen": "2026-12-10T04:05:13+09:00",
+   "lastSeen": "2026-12-10T04:35:08+09:00",
    "obs": [
     {
      "t": "2026-12-10T04:05:13+09:00",
@@ -9009,7 +9550,8 @@
    "baseline": {
     "label": null,
     "days": 0
-   }
+   },
+   "lastPrice": null
   },
   {
    "id": "d519461c1bb72",
@@ -9055,7 +9597,7 @@
    "variant": [],
    "pkey": "txt:c5d9278f8d590ea2",
    "primary": true,
-   "lastSeen": "2026-12-10T04:05:13+09:00",
+   "lastSeen": "2026-12-10T04:35:08+09:00",
    "obs": [
     {
      "t": "2026-12-10T04:05:13+09:00",
@@ -9072,7 +9614,144 @@
    "baseline": {
     "label": null,
     "days": 0
-   }
+   },
+   "lastPrice": null
+  },
+  {
+   "id": "d7674de4f3543",
+   "signature": "7674de4f354308ad314f",
+   "sigs": [
+    "7674de4f354308ad314f"
+   ],
+   "market": "steam",
+   "marketLabel": "스팀",
+   "title": "Hunting Simulator 2 95% 할인",
+   "titleRaw": "[스팀] Hunting Simulator 2 95% 할인 1,050원",
+   "price": 1050,
+   "listPrice": null,
+   "shipping": null,
+   "url": "https://www.clien.net/service/board/jirum/19304377",
+   "source": "clien",
+   "sourceLabel": "클리앙",
+   "sources": [
+    {
+     "source": "clien",
+     "label": "클리앙",
+     "url": "https://www.clien.net/service/board/jirum/19304377",
+     "postedAt": "2026-12-08T20:17:48+09:00",
+     "price": 1050
+    }
+   ],
+   "postedAt": "2026-12-08T20:17:48+09:00",
+   "firstSeen": "2026-12-09T04:07:52+09:00",
+   "author": null,
+   "board": "알뜰구매",
+   "categoryHint": "상품정보",
+   "body": "같이 다니는 댕댕이의 AI가 처참해서 집에 두고 혼자 사냥 나가는 게 속 편하고, 총알 두 발 이상 맞추면 비인도적이라고 해서",
+   "image": "https://pyw31337.github.io/cart/assets/hotdeal-media/d7674de4f3543.webp",
+   "tokens": [
+    "2",
+    "95",
+    "hunting",
+    "simulator"
+   ],
+   "qty": [],
+   "variant": [],
+   "pkey": "txt:fb994941f1d19b7e",
+   "primary": true,
+   "lastSeen": "2026-12-10T04:35:06+09:00",
+   "obs": [
+    {
+     "t": "2026-12-09T04:07:52+09:00",
+     "p": 1050
+    }
+   ],
+   "group": {
+    "slug": "etc",
+    "label": "확인 필요",
+    "emoji": "❓",
+    "score": 0
+   },
+   "baseline": {
+    "label": null,
+    "days": 1,
+    "low": 1050,
+    "current": 1050,
+    "hist": [
+     {
+      "t": "2026-12-09T04:07:52+09:00",
+      "p": 1050
+     }
+    ]
+   },
+   "lastPrice": 1050,
+   "imageKind": "source",
+   "imageAlt": "Hunting Simulator 2 95% 할인"
+  },
+  {
+   "id": "dfbf7fd356ea5",
+   "signature": "fbf7fd356ea58b38c6f4",
+   "sigs": [
+    "fbf7fd356ea58b38c6f4"
+   ],
+   "market": "etc",
+   "marketLabel": "기타",
+   "title": "ZKin Watch Blue Series Planet 일시 무료",
+   "titleRaw": "[WearOS] ZKin Watch Blue Series Planet 일시 무료",
+   "price": null,
+   "listPrice": null,
+   "shipping": null,
+   "url": "https://www.clien.net/service/board/jirum/19303788",
+   "source": "clien",
+   "sourceLabel": "클리앙",
+   "sources": [
+    {
+     "source": "clien",
+     "label": "클리앙",
+     "url": "https://www.clien.net/service/board/jirum/19303788",
+     "postedAt": "2026-12-07T17:09:45+09:00",
+     "price": null
+    }
+   ],
+   "postedAt": "2026-12-07T17:09:45+09:00",
+   "firstSeen": "2026-12-08T06:10:44+09:00",
+   "author": null,
+   "board": "알뜰구매",
+   "categoryHint": "이벤트정보",
+   "body": "유료 워치 페이스가 12월 13일 오전 9시까지 한시적으로 무료배포중이라 정보공유합니다. 사진 출처 및 관련 링크는 아래와 같습",
+   "image": "https://pyw31337.github.io/cart/assets/hotdeal-media/dfbf7fd356ea5.webp",
+   "tokens": [
+    "blue",
+    "planet",
+    "series",
+    "watch",
+    "zkin",
+    "일시"
+   ],
+   "qty": [],
+   "variant": [],
+   "pkey": "txt:35988253bbab8415",
+   "lastSeen": "2026-12-10T04:35:06+09:00",
+   "obs": [
+    {
+     "t": "2026-12-08T06:10:44+09:00",
+     "p": null
+    }
+   ],
+   "group": {
+    "slug": "digital",
+    "label": "디지털·모바일",
+    "emoji": "📱",
+    "score": 14
+   },
+   "baseline": {
+    "label": null,
+    "days": 0
+   },
+   "lastPrice": null,
+   "primary": true,
+   "imageKind": "source",
+   "imageAlt": "ZKin Watch Blue Series Planet 일시 무료"
   },
   {
    "id": "d4ce9c5074183",
@@ -9125,7 +9804,7 @@
    "variant": [],
    "pkey": "txt:e7788008feb23aa4",
    "primary": true,
-   "lastSeen": "2026-12-10T04:05:12+09:00",
+   "lastSeen": "2026-12-10T04:35:06+09:00",
    "obs": [
     {
      "t": "2026-12-08T14:13:09+09:00",
@@ -9144,17 +9823,565 @@
     "label": null,
     "days": 0
    }
+  },
+  {
+   "id": "d9cc3a3ab7f2d",
+   "signature": "9cc3a3ab7f2d6ea393ba",
+   "sigs": [
+    "9cc3a3ab7f2d6ea393ba"
+   ],
+   "market": "amazon",
+   "marketLabel": "아마존",
+   "marketFrom": "title:아마존",
+   "title": "아마존 에어팟 프로 3 ($149.00/미국내무료)",
+   "titleRaw": "[끌올] 아마존 에어팟 프로 3 ($149.00/미국내무료)",
+   "price": null,
+   "listPrice": null,
+   "shipping": 0,
+   "url": "https://www.clien.net/service/board/jirum/19303302",
+   "source": "clien",
+   "sourceLabel": "클리앙",
+   "sources": [
+    {
+     "source": "clien",
+     "label": "클리앙",
+     "url": "https://www.clien.net/service/board/jirum/19303302",
+     "postedAt": "2026-12-06T18:36:29+09:00",
+     "price": null
+    }
+   ],
+   "postedAt": "2026-12-06T18:36:29+09:00",
+   "firstSeen": "2026-12-09T09:49:29+09:00",
+   "author": null,
+   "board": "알뜰구매",
+   "categoryHint": "해외구매정보",
+   "body": "블프때 세일하던거 카드실적 맞춘다고 12월까지 기다렸다가 놓쳤던 마법의 가격 149.00불이 다시 돌아왔습니다 배송은 14~15일",
+   "image": "https://pyw31337.github.io/cart/assets/hotdeal-media/d9cc3a3ab7f2d.webp",
+   "tokens": [
+    "00",
+    "149",
+    "3",
+    "미국내무료",
+    "아마존",
+    "에어팟",
+    "프로"
+   ],
+   "qty": [],
+   "variant": [
+    "프로"
+   ],
+   "pkey": "txt:6f97b0e4608f974f",
+   "primary": true,
+   "lastSeen": "2026-12-10T04:35:06+09:00",
+   "obs": [
+    {
+     "t": "2026-12-09T09:49:29+09:00",
+     "p": null
+    }
+   ],
+   "group": {
+    "slug": "digital",
+    "label": "디지털·모바일",
+    "emoji": "📱",
+    "score": 5
+   },
+   "imageKind": "source",
+   "imageAlt": "아마존 에어팟 프로 3 ($149.00/미국내무료)",
+   "baseline": {
+    "label": null,
+    "days": 0
+   },
+   "lastPrice": null
+  },
+  {
+   "id": "d126a2ed1cc9a",
+   "signature": "126a2ed1cc9a8e8bc1ea",
+   "sigs": [
+    "126a2ed1cc9a8e8bc1ea"
+   ],
+   "market": "etc",
+   "marketLabel": "기타",
+   "title": "Jak and Daxter 아바타 무료",
+   "titleRaw": "[PSN] Jak and Daxter 아바타 무료",
+   "price": null,
+   "listPrice": null,
+   "shipping": null,
+   "url": "https://www.clien.net/service/board/jirum/19303142",
+   "source": "clien",
+   "sourceLabel": "클리앙",
+   "sources": [
+    {
+     "source": "clien",
+     "label": "클리앙",
+     "url": "https://www.clien.net/service/board/jirum/19303142",
+     "postedAt": "2026-12-06T11:05:53+09:00",
+     "price": null
+    }
+   ],
+   "postedAt": "2026-12-06T11:05:53+09:00",
+   "firstSeen": "2026-12-08T06:10:44+09:00",
+   "author": null,
+   "board": "알뜰구매",
+   "categoryHint": "이벤트정보",
+   "body": "PSN 접속 > 계정 > 코드 입력 > CED9-2B2A-BTTH 기타 국가 리딤 코드는 아래와 같습니다. Americas: 6NQJ-D9BK-239K Europe/Aust",
+   "image": "https://pyw31337.github.io/cart/assets/hotdeal-media/d126a2ed1cc9a.webp",
+   "tokens": [
+    "and",
+    "daxter",
+    "jak",
+    "아바타"
+   ],
+   "qty": [],
+   "variant": [],
+   "pkey": "txt:eac94c20da64f459",
+   "lastSeen": "2026-12-10T04:35:06+09:00",
+   "obs": [
+    {
+     "t": "2026-12-08T06:10:44+09:00",
+     "p": null
+    }
+   ],
+   "group": {
+    "slug": "game-sw",
+    "label": "게임 S/W",
+    "emoji": "🎮",
+    "score": 8
+   },
+   "baseline": {
+    "label": null,
+    "days": 0
+   },
+   "lastPrice": null,
+   "primary": true,
+   "imageKind": "source",
+   "imageAlt": "Jak and Daxter 아바타 무료"
+  },
+  {
+   "id": "db2345169f777",
+   "signature": "b2345169f7778531ee1e",
+   "sigs": [
+    "b2345169f7778531ee1e"
+   ],
+   "market": "kakao",
+   "marketLabel": "카카오",
+   "marketFrom": "title:카카오",
+   "title": "카카오페이머니 결제 시 CGV 2D 8천원 쿠폰 등",
+   "titleRaw": "[카카오페이] 카카오페이머니 결제 시 CGV 2D 8천원 쿠폰 등",
+   "price": null,
+   "listPrice": null,
+   "shipping": null,
+   "url": "https://www.clien.net/service/board/jirum/19303003",
+   "source": "clien",
+   "sourceLabel": "클리앙",
+   "sources": [
+    {
+     "source": "clien",
+     "label": "클리앙",
+     "url": "https://www.clien.net/service/board/jirum/19303003",
+     "postedAt": "2026-12-05T22:09:48+09:00",
+     "price": null
+    }
+   ],
+   "postedAt": "2026-12-05T22:09:48+09:00",
+   "firstSeen": "2026-12-09T09:49:29+09:00",
+   "author": null,
+   "board": "알뜰구매",
+   "categoryHint": "이벤트정보",
+   "body": "카카오페이머니 결제 조건인데, 제가 듄3 예매해 보니 카드도 가능합니다. 카카오페이로 카드 선택해서 결제.",
+   "image": "https://pyw31337.github.io/cart/assets/hotdeal-media/db2345169f777.webp",
+   "tokens": [
+    "2d",
+    "8천원",
+    "cgv",
+    "결제",
+    "카카오페이머니"
+   ],
+   "qty": [],
+   "variant": [],
+   "pkey": "txt:761953a1343ed4c0",
+   "primary": true,
+   "lastSeen": "2026-12-10T04:35:06+09:00",
+   "obs": [
+    {
+     "t": "2026-12-09T09:49:29+09:00",
+     "p": null
+    }
+   ],
+   "group": {
+    "slug": "gift-card",
+    "label": "상품권·쿠폰",
+    "emoji": "🎟️",
+    "score": 4
+   },
+   "imageKind": "source",
+   "imageAlt": "카카오페이머니 결제 시 CGV 2D 8천원 쿠폰 등",
+   "baseline": {
+    "label": null,
+    "days": 0
+   },
+   "lastPrice": null
+  },
+  {
+   "id": "dfde94cd981c1",
+   "signature": "fde94cd981c1be61b52d",
+   "sigs": [
+    "fde94cd981c1be61b52d"
+   ],
+   "market": "etc",
+   "marketLabel": "기타",
+   "title": "Stark Kettlebell 일시 무료",
+   "titleRaw": "[Android] Stark Kettlebell 일시 무료",
+   "price": null,
+   "listPrice": null,
+   "shipping": null,
+   "url": "https://www.clien.net/service/board/jirum/19301586",
+   "source": "clien",
+   "sourceLabel": "클리앙",
+   "sources": [
+    {
+     "source": "clien",
+     "label": "클리앙",
+     "url": "https://www.clien.net/service/board/jirum/19301586",
+     "postedAt": "2026-12-02T20:31:58+09:00",
+     "price": null
+    }
+   ],
+   "postedAt": "2026-12-02T20:31:58+09:00",
+   "firstSeen": "2026-12-08T06:10:44+09:00",
+   "author": null,
+   "board": "알뜰구매",
+   "categoryHint": "이벤트정보",
+   "body": "플레이스토어 기준 평소 6,900원하던 케틀벨 운동 앱이 12월 8일 09시까지 무료 배포중이라 정보 공유합니다. 사진 출처 및 구매",
+   "image": "https://pyw31337.github.io/cart/assets/hotdeal-media/dfde94cd981c1.webp",
+   "tokens": [
+    "kettlebell",
+    "stark",
+    "일시"
+   ],
+   "qty": [],
+   "variant": [],
+   "pkey": "txt:2eaf72903bde7989",
+   "lastSeen": "2026-12-10T04:35:06+09:00",
+   "obs": [
+    {
+     "t": "2026-12-08T06:10:44+09:00",
+     "p": null
+    }
+   ],
+   "group": {
+    "slug": "sports",
+    "label": "스포츠·캠핑",
+    "emoji": "🏕️",
+    "score": 12
+   },
+   "baseline": {
+    "label": null,
+    "days": 0
+   },
+   "lastPrice": null,
+   "primary": true,
+   "imageKind": "source",
+   "imageAlt": "Stark Kettlebell 일시 무료"
+  },
+  {
+   "id": "df1485c20f169",
+   "signature": "f1485c20f16965b0bbd0",
+   "sigs": [
+    "f1485c20f16965b0bbd0"
+   ],
+   "market": "naver",
+   "marketLabel": "네이버",
+   "marketFrom": "title:네이버페이",
+   "title": "📱 10GB 이상 또는 네이버페이 혜택 큰 월 1,000원 이하 알뜰폰 요금제 추천 — 2026년",
+   "titleRaw": "📱 10GB 이상 또는 네이버페이 혜택 큰 월 1,000원 이하 알뜰폰 요금제 추천 — 2026년",
+   "price": 1000,
+   "listPrice": null,
+   "shipping": null,
+   "url": "https://www.clien.net/service/board/jirum/19300993",
+   "source": "clien",
+   "sourceLabel": "클리앙",
+   "sources": [
+    {
+     "source": "clien",
+     "label": "클리앙",
+     "url": "https://www.clien.net/service/board/jirum/19300993",
+     "postedAt": "2026-12-01T18:15:49+09:00",
+     "price": 1000
+    }
+   ],
+   "postedAt": "2026-12-01T18:15:49+09:00",
+   "firstSeen": "2026-12-09T09:49:29+09:00",
+   "author": null,
+   "board": "알뜰구매",
+   "categoryHint": "상품정보",
+   "body": "",
+   "image": null,
+   "tokens": [
+    "000원",
+    "1",
+    "10gb",
+    "2026년",
+    "네이버페이",
+    "또는",
+    "알뜰폰",
+    "요금제",
+    "이상",
+    "이하",
+    "추천",
+    "혜택"
+   ],
+   "qty": [
+    "10g"
+   ],
+   "variant": [],
+   "pkey": "txt:ad1e0005d97fb3e2",
+   "primary": true,
+   "lastSeen": "2026-12-10T04:35:06+09:00",
+   "obs": [
+    {
+     "t": "2026-12-09T09:49:29+09:00",
+     "p": 1000
+    }
+   ],
+   "group": {
+    "slug": "gift-card",
+    "label": "상품권·쿠폰",
+    "emoji": "🎟️",
+    "score": 7
+   },
+   "imageKind": null,
+   "baseline": {
+    "label": null,
+    "days": 1,
+    "low": 1000,
+    "current": 1000,
+    "hist": [
+     {
+      "t": "2026-12-09T09:49:29+09:00",
+      "p": 1000
+     }
+    ]
+   },
+   "lastPrice": 1000
+  },
+  {
+   "id": "daf3a5a0a9705",
+   "signature": "af3a5a0a9705d9bc6cad",
+   "sigs": [
+    "af3a5a0a9705d9bc6cad"
+   ],
+   "market": "coupang",
+   "marketLabel": "쿠팡",
+   "marketFrom": "body",
+   "title": "미마존 에어팟프로 3 149 usd",
+   "titleRaw": "미마존 에어팟프로 3 149 usd",
+   "price": null,
+   "listPrice": null,
+   "shipping": null,
+   "url": "https://www.clien.net/service/board/jirum/19299738",
+   "source": "clien",
+   "sourceLabel": "클리앙",
+   "sources": [
+    {
+     "source": "clien",
+     "label": "클리앙",
+     "url": "https://www.clien.net/service/board/jirum/19299738",
+     "postedAt": "2026-11-28T19:49:49+09:00",
+     "price": null
+    }
+   ],
+   "postedAt": "2026-11-28T19:49:49+09:00",
+   "firstSeen": "2026-12-09T09:49:29+09:00",
+   "author": null,
+   "board": "알뜰구매",
+   "categoryHint": "상품정보",
+   "body": "관세컷이고 배대지를 써야합니다. 한국 주소로 설정된 상태면 노출이 되지 않을 수 있습니다. 현재 쿠팡 가격은 30만원 입니다.",
+   "image": "https://pyw31337.github.io/cart/assets/hotdeal-media/daf3a5a0a9705.webp",
+   "tokens": [
+    "149",
+    "3",
+    "usd",
+    "미마존",
+    "에어팟프로"
+   ],
+   "qty": [],
+   "variant": [
+    "프로"
+   ],
+   "pkey": "txt:69989610552fb7fd",
+   "primary": true,
+   "lastSeen": "2026-12-10T04:35:06+09:00",
+   "obs": [
+    {
+     "t": "2026-12-09T09:49:29+09:00",
+     "p": null
+    }
+   ],
+   "group": {
+    "slug": "digital",
+    "label": "디지털·모바일",
+    "emoji": "📱",
+    "score": 12
+   },
+   "imageKind": "source",
+   "imageAlt": "미마존 에어팟프로 3 149 usd",
+   "baseline": {
+    "label": null,
+    "days": 0
+   },
+   "lastPrice": null
+  },
+  {
+   "id": "df06fbee2dc3a",
+   "signature": "f06fbee2dc3afe2d7a4d",
+   "sigs": [
+    "f06fbee2dc3afe2d7a4d"
+   ],
+   "market": "himart",
+   "marketLabel": "하이마트",
+   "title": "앤커 파워뱅크 20000mAh 87와트 A1118",
+   "titleRaw": "[하이마트] 앤커 파워뱅크 20000mAh 87와트 A1118 43,610원/무배",
+   "price": 43610,
+   "listPrice": null,
+   "shipping": null,
+   "url": "https://www.clien.net/service/board/jirum/19298969",
+   "source": "clien",
+   "sourceLabel": "클리앙",
+   "sources": [
+    {
+     "source": "clien",
+     "label": "클리앙",
+     "url": "https://www.clien.net/service/board/jirum/19298969",
+     "postedAt": "2026-11-26T20:01:32+09:00",
+     "price": 43610
+    }
+   ],
+   "postedAt": "2026-11-26T20:01:32+09:00",
+   "firstSeen": "2026-12-08T06:10:44+09:00",
+   "author": null,
+   "board": "알뜰구매",
+   "categoryHint": "상품정보",
+   "body": "카드 할인까지 받으면 43,610원 나옵니다. 카카오페이도 할인 가능합니다.",
+   "image": "https://pyw31337.github.io/cart/assets/hotdeal-media/df06fbee2dc3a.webp",
+   "tokens": [
+    "20000mah",
+    "87와트",
+    "a1118",
+    "앤커",
+    "파워뱅크"
+   ],
+   "qty": [],
+   "variant": [],
+   "pkey": "txt:9769861cf62ff8ea",
+   "lastSeen": "2026-12-10T04:35:06+09:00",
+   "obs": [
+    {
+     "t": "2026-12-08T06:10:44+09:00",
+     "p": 43610
+    }
+   ],
+   "group": {
+    "slug": "digital",
+    "label": "디지털·모바일",
+    "emoji": "📱",
+    "score": 6
+   },
+   "baseline": {
+    "label": null,
+    "days": 2,
+    "low": 43610,
+    "current": 43610,
+    "hist": [
+     {
+      "t": "2026-12-08T06:10:44+09:00",
+      "p": 43610
+     }
+    ]
+   },
+   "lastPrice": 43610,
+   "primary": true,
+   "imageKind": "source",
+   "imageAlt": "앤커 파워뱅크 20000mAh 87와트 A1118"
+  },
+  {
+   "id": "d7e5a8849e415",
+   "signature": "7e5a8849e41555ab5092",
+   "sigs": [
+    "7e5a8849e41555ab5092"
+   ],
+   "market": "etc",
+   "marketLabel": "기타",
+   "title": "스타듀밸리 50% 할인",
+   "titleRaw": "[플레이스토어] 스타듀밸리 50% 할인 2,950원",
+   "price": 2950,
+   "listPrice": null,
+   "shipping": null,
+   "url": "https://www.clien.net/service/board/jirum/19298613",
+   "source": "clien",
+   "sourceLabel": "클리앙",
+   "sources": [
+    {
+     "source": "clien",
+     "label": "클리앙",
+     "url": "https://www.clien.net/service/board/jirum/19298613",
+     "postedAt": "2026-11-25T22:59:57+09:00",
+     "price": 2950
+    }
+   ],
+   "postedAt": "2026-11-25T22:59:57+09:00",
+   "firstSeen": "2026-12-08T06:10:44+09:00",
+   "author": null,
+   "board": "알뜰구매",
+   "categoryHint": "상품정보",
+   "body": "농사를 지어 봅시다.",
+   "image": "https://pyw31337.github.io/cart/assets/hotdeal-media/d7e5a8849e415.webp",
+   "tokens": [
+    "50",
+    "스타듀밸리"
+   ],
+   "qty": [],
+   "variant": [],
+   "pkey": "txt:74a075ab71b0eaf0",
+   "lastSeen": "2026-12-10T04:35:06+09:00",
+   "obs": [
+    {
+     "t": "2026-12-08T06:10:44+09:00",
+     "p": 2950
+    }
+   ],
+   "group": {
+    "slug": "game-sw",
+    "label": "게임 S/W",
+    "emoji": "🎮",
+    "score": 7
+   },
+   "baseline": {
+    "label": null,
+    "days": 2,
+    "low": 2950,
+    "current": 2950,
+    "hist": [
+     {
+      "t": "2026-12-08T06:10:44+09:00",
+      "p": 2950
+     }
+    ]
+   },
+   "lastPrice": 2950,
+   "primary": true,
+   "imageKind": "source",
+   "imageAlt": "스타듀밸리 50% 할인"
   }
  ],
  "totals": {
-  "deals": 123,
-  "multiSource": 6,
-  "withImage": 53,
+  "deals": 138,
+  "multiSource": 4,
+  "withImage": 66,
   "withUnitPrice": 22,
   "imageKinds": {
-   "none": 70,
-   "keep": 52,
-   "deal": 1
+   "none": 72,
+   "cached": 31,
+   "keep": 35
   }
  }
 }
