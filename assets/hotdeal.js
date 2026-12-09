@@ -174,6 +174,37 @@
     }).join('');
   }
 
+  /* 외부 쇼핑몰은 항상 [심볼 이미지 + 텍스트] — 텍스트만 두지 않는다(디자인 규칙). */
+  function marketBadge(d, big) {
+    if (!d.marketLabel || d.marketLabel === '기타') return '';
+    var mark = window.LCBrand ? window.LCBrand.symbol(d.market || d.marketLabel, big ? 16 : 14, 'hd-mkt-mark') : '';
+    return '<span class="hd-market' + (big ? ' hd-market--lg' : '') + '" data-m="' + esc(d.market || 'etc') + '">' +
+      mark + '<span>' + esc(d.marketLabel) + '</span></span>';
+  }
+
+  /* 썸네일 — 사진이 없으면 품목군 아이콘 카드(빈 칸을 만들지 않는다). */
+  function thumbHTML(d, size) {
+    var g = d.group || {};
+    var cls = 'hd-thumb' + (size === 'lg' ? ' hd-thumb--lg' : '');
+    if (d.image) {
+      return '<span class="' + cls + '"><img src="' + esc(d.image) + '" alt="' + esc(d.imageAlt || '') +
+        '" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-emoji="' + esc(g.emoji || '🛒') +
+        '" onerror="window.__hdThumbFail(this)"></span>';
+    }
+    return '<span class="' + cls + ' hd-thumb--ph" role="img" aria-label="' + esc((g.label || '상품') + ' 사진 없음') + '">' +
+      '<span class="hd-thumb-emoji" aria-hidden="true">' + esc(g.emoji || '🛒') + '</span></span>';
+  }
+
+  /* 수량·단가 — `1.5kg · 100g당 1,127원` */
+  function specHTML(d) {
+    var s = d.spec || {};
+    var parts = [];
+    if (s.totalText) parts.push('<span class="hd-spec-t">' + esc(s.totalText) + '</span>');
+    if (d.unitText) parts.push('<b class="hd-spec-u">' + esc(d.unitText) + '</b>');
+    if (!parts.length) return '';
+    return '<div class="hd-spec">' + parts.join('<i>·</i>') + '</div>';
+  }
+
   function rowHTML(d, compact) {
     var liked = S.likes.has(d.id);
     var meta = [];
@@ -186,13 +217,14 @@
     var off = d.discountPct ? '<span class="off">' + d.discountPct + '% 할인</span>' : '';
     return '' +
       '<article class="hd-row" data-id="' + esc(d.id) + '" tabindex="0" role="button" aria-label="' + esc(d.title) + ' 상세 보기">' +
-        (d.image ? '<span class="hd-thumb"><img src="' + esc(d.image) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"></span>' : '') +
+        thumbHTML(d) +
         '<div class="hd-row-main">' +
           '<div class="hd-row-top">' +
-            ((d.marketLabel && d.marketLabel !== '기타') ? '<span class="hd-market" data-m="' + esc(d.market || 'etc') + '">' + esc(d.marketLabel) + '</span>' : '') +
+            marketBadge(d) +
             (compact ? '' : '<span class="hd-row-meta">' + meta.join('') + '</span>') +
           '</div>' +
           '<h3 class="hd-row-title">' + esc(d.title) + '</h3>' +
+          specHTML(d) +
           (compact ? '<div class="hd-row-meta">' + meta.join('') + '</div>' : '') +
         '</div>' +
         '<div class="hd-row-right">' +
@@ -289,13 +321,19 @@
     if (en && en.url) links += '<a class="hd-link" href="' + esc(en.url) + '" target="_blank" rel="noopener">에누리 가격비교</a>';
     return '' +
       '<div class="hd-d-head">' +
-        '<div class="hd-d-kicker"><span class="hd-market" data-m="' + esc(d.market) + '">' + esc(d.marketLabel) + '</span>' +
+        thumbHTML(d, 'lg') +
+        '<div class="hd-d-kicker"><span class="hd-market hd-market--lg" data-m="' + esc(d.market) + '">' +
+          (window.LCBrand && d.marketLabel && d.marketLabel !== '기타' ? window.LCBrand.symbol(d.market, 16, 'hd-mkt-mark') : '') +
+          '<span>' + esc(d.marketLabel) + '</span></span>' +
           (d.group ? '<span class="hd-src-badge hd-src-badge--solo">' + esc(d.group.emoji) + ' ' + esc(d.group.label) + '</span>' : '') +
           (bl.label ? '<span class="hd-d-badge">' + esc(bl.label) + '</span>' : '') +
         '</div>' +
         '<h2 class="hd-d-title" id="hdDetailTitle">' + esc(d.title) + '</h2>' +
         '<div class="hd-row-meta">' + srcBadges(d) + (d.postedAt ? '<span>' + ago(d.postedAt) + '</span>' : '') + '</div>' +
         '<div class="hd-d-price"><b>' + won(d.price) + '</b>' + (d.listPrice > d.price ? '<span class="was">' + won(d.listPrice) + '</span>' : '') + '</div>' +
+        specHTML(d) +
+        (d.imageKind === 'enuri' ? '<div class="hd-d-note">같은 상품 사진을 찾지 못해 <b>에누리 유사 상품</b> 사진을 씁니다' + (d.imageAlt ? ' (' + esc(d.imageAlt) + ')' : '') + '.</div>' : '') +
+        (d.imageKind === 'deal' ? '<div class="hd-d-note">같은 상품을 올린 다른 출처의 사진입니다.</div>' : '') +
         '<div class="hd-d-ship">' + (d.shipping === 0 ? '배송비 무료' : d.shipping ? '배송비 ' + won(d.shipping) : '배송비 정보 없음') + (d.discountPct ? ' · ' + d.discountPct + '% 할인' : '') + '</div>' +
         '<div class="hd-d-actions">' +
           '<button type="button" class="hd-d-act" data-like="' + esc(d.id) + '" aria-pressed="' + (liked ? 'true' : 'false') + '">' + (liked ? HEART_ON : HEART) + ' 좋아요</button>' +
@@ -611,6 +649,12 @@
   }
 
   window.LetsHotdeal = { mount: mount, open: openDetail, state: S };
+  window.__hdThumbFail = function (img) {
+    var p = img.parentNode;
+    if (!p) return;
+    p.classList.add('hd-thumb--ph');
+    p.innerHTML = '<span class="hd-thumb-emoji" aria-hidden="true">' + (img.dataset.emoji || '🛒') + '</span>';
+  };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
 })();

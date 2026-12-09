@@ -28,6 +28,9 @@
   }
   function shopDot(name) {
     var n = String(name || "");
+    /* 외부 쇼핑몰은 [심볼 이미지 + 텍스트] — 심볼이 없을 때만 색 점으로 떨어뜨린다. */
+    var mark = window.LCBrand ? window.LCBrand.symbol(n, 15, "tr-shop-mark") : "";
+    if (mark) return mark;
     var c = "#7C827A";
     if (n.indexOf("G마켓") >= 0) c = "#0B8A4B";
     else if (n.indexOf("옥션") >= 0) c = "#E52528";
@@ -648,7 +651,7 @@
               ? '<section class="tr-sec"><div class="tr-sec-head"><h3>지금 판매처</h3><span class="tr-muted">' + esc(g.snapshot || "") + " 기준</span></div>" +
                 '<div class="tr-offers">' + it.markets.map(function (m) {
                   return '<a class="tr-offer" href="' + esc(m.url || "#") + '" target="_blank" rel="noopener noreferrer">' +
-                    "<span>" + esc(m.label || "판매처") + "</span><b>" + won(m.price) + "</b>" +
+                    "<span>" + (window.LCBrand ? window.LCBrand.symbol(m.label || m.shop || "", 15, "tr-shop-mark") : "") + esc(m.label || "판매처") + "</span><b>" + won(m.price) + "</b>" +
                     (m.status ? '<em>' + esc(m.status) + "</em>" : "") + "</a>";
                 }).join("") + "</div></section>"
               : "") +

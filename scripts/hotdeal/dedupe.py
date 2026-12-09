@@ -28,9 +28,24 @@ def prep(item: dict) -> dict:
     """수집 원본 1건 → 비교 가능한 정규화 레코드."""
     title = item.get("title") or ""
     market, market_label, rest = N.split_market(title)
+    market_from = "prefix" if market else None
     if not market and item.get("market"):
         market = item["market"]
         market_label = item.get("marketLabel") or market
+        market_from = "source"
+    # `[마켓]` 표기가 없으면 제목 문장 → 링크 호스트 → 본문 순으로 찾는다.
+    if not market:
+        code, label, hit = N.market_from_text(rest if rest else title)
+        if code:
+            market, market_label, market_from = code, label, "title:" + hit
+    if not market:
+        code, label = N.market_from_url(item.get("url") or "")
+        if code:
+            market, market_label, market_from = code, label, "url"
+    if not market:
+        code, label, ev = N.body_market(item.get("body") or "")
+        if code:
+            market, market_label, market_from = code, label, "body"
     price, list_price, shipping = N.parse_prices(title)
     if item.get("price") and not price:
         price = int(item["price"])
@@ -48,6 +63,7 @@ def prep(item: dict) -> dict:
         "titleClean": clean,
         "market": market or "etc",
         "marketLabel": market_label or (item.get("marketLabel") or "기타"),
+        "marketFrom": market_from,
         "price": price,
         "listPrice": list_price,
         "shipping": shipping,
@@ -144,6 +160,9 @@ def cluster(items: list[dict]) -> tuple[list[dict], dict]:
             -r["_trust"],
         ))
         rep = members[0]
+        # 쇼핑몰은 대표(가장 싼 글) 대신 마켓이 가장 분명한 글에서 가져온다 — 여러 곳에
+        # 올라온 같은 딜에서 `[카카오]` 표기가 있는 쪽을 놓치지 않는다.
+        mk = next((m for m in members if m.get("market") and m["market"] != "etc"), rep)
         sources = []
         seen = set()
         seen_label = set()
@@ -162,8 +181,9 @@ def cluster(items: list[dict]) -> tuple[list[dict], dict]:
             "id": N.deal_id(rep["signature"]),
             "signature": rep["signature"],
             "sigs": sorted(sigs),
-            "market": rep["market"],
-            "marketLabel": rep["marketLabel"],
+            "market": mk["market"],
+            "marketLabel": mk["marketLabel"],
+            "marketFrom": mk.get("marketFrom"),
             "title": rep["titleClean"] or rep["title"],
             "titleRaw": rep["title"],
             "price": rep["price"],

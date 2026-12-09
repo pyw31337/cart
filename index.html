@@ -8,13 +8,13 @@
   <meta name="color-scheme" content="light only" />
   <meta name="theme-color" content="#f5f6f1" />
   <title>렛츠카트 · 내 생필품, 갈아타면 얼마 아낄까</title>
-  <meta name="description" content="자주 사는 20품목을 사진으로 비교합니다. 내 구매 단가 vs 다나와 인기 라이벌 단가, 살 타이밍까지." />
+  <meta name="description" content="에누리·다나와에서 매일 모은 1,400여 개 상품을 55개 품목군 랭킹과 100g·1개 단위가격으로 비교하고, 뽐뿌·루리웹·클리앙 핫딜까지 한 화면에 모읍니다." />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link rel="preconnect" href="https://letscart.pages.dev" crossorigin />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
-  <link rel="stylesheet" href="assets/lc.css?v=3.1.6" />
-  <link rel="stylesheet" href="assets/trending.css?v=2.0.4" />
-  <link rel="stylesheet" href="assets/hotdeal.css?v=1.3.0" />
+  <link rel="stylesheet" href="assets/lc.css?v=3.1.7" />
+  <link rel="stylesheet" href="assets/trending.css?v=2.0.5" />
+  <link rel="stylesheet" href="assets/hotdeal.css?v=1.4.0" />
 <!-- brand:brand-2026-12-07 -->
 <link rel="icon" href="./favicon.ico?v=20261208" sizes="any">
 <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16.png?v=20261208">
@@ -26,13 +26,13 @@
 <meta property="og:site_name" content="렛츠카트">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="렛츠카트 · 갈아타면 얼마 아낄까">
-<meta property="og:description" content="자주 사는 20품목을 사진으로 비교. 내 구매 단가와 다나와 인기 라이벌 단가, 살 타이밍까지.">
+<meta property="og:description" content="1,400여 개 상품·55개 품목군과 오늘의 핫딜을 사진·단위가격으로. 내 구매 단가와 다나와 인기 라이벌 단가, 살 타이밍까지.">
 <meta property="og:url" content="https://pyw31337.github.io/cart/">
 <meta property="og:image" content="https://pyw31337.github.io/cart/og-1200x630.png?v=20261208">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:type" content="image/png">
-<meta property="og:image:alt" content="렛츠카트 — 자주 사는 20품목을 사진으로 비교. 내 구매 단가와 다나와 인기 라이벌 단가, 살 타이밍까지.">
+<meta property="og:image:alt" content="렛츠카트 — 1,400여 개 상품과 오늘의 핫딜을 사진·단위가격으로 비교.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="렛츠카트 · 갈아타면 얼마 아낄까">
 <meta name="twitter:description" content="자주 사는 20품목을 사진으로 비교. 내 구매 단가와 다나와 인기 라이벌 단가, 살 타이밍까지.">
@@ -85,7 +85,11 @@
           <a class="btn btn-primary btn-lg" href="local/?demo=1"><span data-icon="scale" data-icon-class="icon-sm"></span>내 기록 비교</a>
           <a class="btn btn-dark btn-lg" href="#sample"><span data-icon="play" data-icon-class="icon-sm"></span>3초 체험</a>
         </div>
-        <p class="hg-facts"><span><b>20</b> 품목</span><span><b>60</b> 상품</span><span><b>11.20</b> 다나와 실측</span></p>
+        <p class="hg-facts" id="heroFacts" data-totals="data/totals.json"><span><b>1,472</b> 상품</span><span><b>55</b> 품목군</span><span><b>183</b> 오늘 핫딜</span></p>
+        <p class="hg-links">
+          <a href="#trending">잘 팔리는 상품 전체 <span aria-hidden="true">→</span></a>
+          <a href="#hotdeal">지금 뜨는 핫딜 전체 <span aria-hidden="true">→</span></a>
+        </p>
       </div>
       <div class="board" id="heroBoard" aria-label="사진으로 보는 단위가격 비교"></div>
     </div>
@@ -191,16 +195,16 @@
   </footer>
 
   <script src="assets/lc.js?v=3.1.6"></script>
-<script src="assets/brand.js?v=20261208"></script>
+<script src="assets/brand.js?v=20261209"></script>
   <script src="assets/engine/core.js?v=3.1.6"></script>
   <script src="assets/engine/insights.js?v=3.1.6"></script>
   <script src="assets/engine/action.js?v=3.1.6"></script>
   <script src="assets/thumbs.js?v=3.1.6"></script>
   <script src="assets/rivals.js?v=3.1.6"></script>
-  <script src="assets/trending.js?v=2.0.5"></script>
-  <script src="assets/landing.js?v=3.1.6"></script>
-  <script src="assets/catalog.js?v=3.1.7"></script>
-  <script src="assets/hotdeal.js?v=1.3.1"></script>
+  <script src="assets/trending.js?v=2.0.6"></script>
+  <script src="assets/landing.js?v=3.2.0"></script>
+  <script src="assets/catalog.js?v=3.1.8"></script>
+  <script src="assets/hotdeal.js?v=1.4.0"></script>
   <script>if (window.LetsHotdeal) window.LetsHotdeal.mount(document.getElementById('hotdealMount'), { limit: 8 });</script>
 </body>
 </html>

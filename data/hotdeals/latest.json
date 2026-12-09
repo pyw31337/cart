@@ -1,126 +1,127 @@
 {
  "ok": true,
  "schema": "letscart.hotdeals.v1",
- "generatedAt": "2026-12-09T09:35:25+09:00",
+ "generatedAt": "2026-12-09T09:49:52+09:00",
  "date": "2026-12-09",
  "sources": {
   "ppomppu": {
    "source": "ppomppu",
    "label": "뽐뿌",
-   "lastRun": "2026-12-09T09:34:25+09:00",
+   "lastRun": "2026-12-09T09:49:26+09:00",
    "status": 200,
    "count": 15,
    "error": null,
-   "lastSuccess": "2026-12-09T09:34:25+09:00",
+   "lastSuccess": "2026-12-09T09:49:26+09:00",
    "fails": 0
   },
   "ppomppu2": {
    "source": "ppomppu2",
    "label": "뽐뿌(휴대폰)",
-   "lastRun": "2026-12-09T09:34:26+09:00",
+   "lastRun": "2026-12-09T09:49:26+09:00",
    "status": 200,
    "count": 15,
    "error": null,
-   "lastSuccess": "2026-12-09T09:34:26+09:00",
+   "lastSuccess": "2026-12-09T09:49:26+09:00",
    "fails": 0
   },
   "clien": {
    "source": "clien",
    "label": "클리앙",
-   "lastRun": "2026-12-09T09:34:27+09:00",
+   "lastRun": "2026-12-09T09:49:27+09:00",
    "status": 200,
    "count": 14,
    "error": null,
-   "lastSuccess": "2026-12-09T09:34:27+09:00",
+   "lastSuccess": "2026-12-09T09:49:27+09:00",
    "fails": 0
   },
   "dealbada": {
    "source": "dealbada",
    "label": "딜바다",
-   "lastRun": "2026-12-09T09:34:32+09:00",
+   "lastRun": "2026-12-09T09:49:28+09:00",
    "status": 200,
    "count": 14,
    "error": null,
-   "lastSuccess": "2026-12-09T09:34:32+09:00",
+   "lastSuccess": "2026-12-09T09:49:28+09:00",
    "fails": 0
   },
   "quasarzone": {
    "source": "quasarzone",
    "label": "퀘이사존",
-   "lastRun": "2026-12-09T09:34:34+09:00",
+   "lastRun": "2026-12-09T09:49:32+09:00",
    "status": 200,
    "count": 18,
    "error": null,
-   "lastSuccess": "2026-12-09T09:34:34+09:00",
+   "lastSuccess": "2026-12-09T09:49:32+09:00",
    "fails": 0
   },
   "ruliweb": {
    "source": "ruliweb",
    "label": "루리웹",
-   "lastRun": "2026-12-09T09:34:33+09:00",
+   "lastRun": "2026-12-09T09:49:31+09:00",
    "status": 200,
    "count": 32,
    "error": null,
    "fails": 0,
-   "lastSuccess": "2026-12-09T09:34:33+09:00"
+   "lastSuccess": "2026-12-09T09:49:31+09:00"
   },
   "algumon": {
    "source": "algumon",
    "label": "알구몬",
-   "lastRun": "2026-12-09T09:34:33+09:00",
+   "lastRun": "2026-12-09T09:49:31+09:00",
    "status": 200,
    "count": 20,
    "error": null,
    "fails": 0,
-   "lastSuccess": "2026-12-09T09:34:33+09:00"
+   "lastSuccess": "2026-12-09T09:49:31+09:00"
   },
   "eomisae": {
    "source": "eomisae",
    "label": "어미새",
-   "lastRun": "2026-12-09T09:34:33+09:00",
+   "lastRun": "2026-12-09T09:49:31+09:00",
    "status": 200,
    "count": 35,
    "error": null,
    "fails": 0,
-   "lastSuccess": "2026-12-09T09:34:33+09:00"
+   "lastSuccess": "2026-12-09T09:49:31+09:00"
   }
  },
  "stats": {
-  "classified": 149,
-  "coverage": 0.8142,
+  "classified": 174,
+  "coverage": 0.8169,
   "groups": {
-   "etc": 34,
-   "fashion": 29,
-   "digital": 14,
-   "gift-card": 9,
-   "supplement": 7,
-   "fruit": 7,
-   "soda": 6,
+   "etc": 39,
+   "fashion": 31,
+   "digital": 16,
+   "gift-card": 12,
+   "supplement": 9,
+   "soda": 8,
+   "fruit": 8,
    "frozen-meal": 5,
    "meat": 5,
    "vegetable": 5,
    "bedding": 5,
    "beauty": 5,
+   "dessert": 4,
+   "water": 4,
+   "wet-wipes": 4,
    "rice": 4,
    "bakery": 4,
    "game-sw": 4,
-   "wet-wipes": 3,
+   "coffee": 3,
+   "kitchen-appliance": 3,
+   "air-care": 3,
    "noodle": 3,
    "sports": 3,
    "instant-rice": 3,
    "dairy": 3,
-   "kitchen-appliance": 2,
+   "shampoo": 2,
+   "vacuum": 2,
+   "nuts": 2,
    "sauce": 2,
-   "coffee": 2,
    "mask": 2,
-   "dessert": 2,
-   "water": 2,
    "books": 2,
-   "nuts": 1,
-   "air-care": 1,
    "hobby": 1,
    "canned": 1,
-   "shampoo": 1,
    "kitchenware": 1,
    "snack": 1,
    "home-goods": 1,
@@ -129,6 +130,26 @@
    "seafood": 1
   },
   "unclassified": [
+   {
+    "id": "d6d982655ed6c",
+    "title": "이마트&롯데마트 외 이번주 마트 전단"
+   },
+   {
+    "id": "d0c525385a825",
+    "title": "HP 옴니북3 16 R5 40 16GB 512GB"
+   },
+   {
+    "id": "d6f74385e1f33",
+    "title": "3대째 달인 광천김, 4g, 40봉 토스쇼핑 할인"
+   },
+   {
+    "id": "d1e9442c58369",
+    "title": "1664블랑 500ml x4캔"
+   },
+   {
+    "id": "dadfb5ca16db6",
+    "title": "Gunfire Reborn 할인"
+   },
    {
     "id": "d1bdea8fed585",
     "title": "칼집 갈매기살 500g 3팩 총1.5kg"
@@ -267,12 +288,741 @@
    }
   ]
  },
- "totals": {
-  "deals": 183,
-  "multiSource": 7,
-  "withImage": 84
- },
  "deals": [
+  {
+   "id": "d2933851795f1",
+   "signature": "2933851795f17846f052",
+   "sigs": [
+    "2933851795f17846f052"
+   ],
+   "market": "etc",
+   "marketLabel": "기타",
+   "marketFrom": null,
+   "title": "롯데웰푸드 초코크런키볼, 76g, 6개,",
+   "titleRaw": "롯데웰푸드 초코크런키볼, 76g, 6개, 9,020원",
+   "price": 9020,
+   "listPrice": null,
+   "shipping": null,
+   "url": "https://eomisae.co.kr/215143855",
+   "source": "eomisae",
+   "sourceLabel": "어미새",
+   "sources": [
+    {
+     "source": "eomisae",
+     "label": "어미새",
+     "url": "https://eomisae.co.kr/215143855",
+     "postedAt": null,
+     "price": 9020
+    }
+   ],
+   "postedAt": null,
+   "firstSeen": "2026-12-09T09:49:31+09:00",
+   "author": null,
+   "board": "핫딜",
+   "categoryHint": "패션",
+   "body": "",
+   "image": null,
+   "tokens": [
+    "6개",
+    "76g",
+    "롯데웰푸드",
+    "초코크런키볼"
+   ],
+   "qty": [
+    "6개",
+    "76g"
+   ],
+   "variant": [],
+   "pkey": "txt:7d695529976d3c40",
+   "primary": true,
+   "lastSeen": "2026-12-09T09:49:31+09:00",
+   "obs": [
+    {
+     "t": "2026-12-09T09:49:31+09:00",
+     "p": 9020
+    }
+   ],
+   "group": {
+    "slug": "dessert",
+    "label": "초콜릿·디저트",
+    "emoji": "🍫",
+    "score": 4.0
+   },
+   "imageKind": null,
+   "baseline": {
+    "label": null,
+    "days": 0,
+    "low": 9020,
+    "current": 9020,
+    "hist": [
+     {
+      "t": "2026-12-09T09:49:31+09:00",
+      "p": 9020
+     }
+    ]
+   },
+   "spec": {
+    "total": 456.0,
+    "dim": "g",
+    "totalText": "456g",
+    "unitPrice": 1978,
+    "per": 100,
+    "unitLabel": "g",
+    "unitText": "100g당 1,978원"
+   },
+   "unitPrice": 1978,
+   "unitText": "100g당 1,978원"
+  },
+  {
+   "id": "dd9f64f8f3ae7",
+   "signature": "d9f64f8f3ae7d6ef36e0",
+   "sigs": [
+    "d9f64f8f3ae7d6ef36e0"
+   ],
+   "market": "etc",
+   "marketLabel": "기타",
+   "marketFrom": null,
+   "title": "셀리맥스 클리어런스 최대 94% /",
+   "titleRaw": "셀리맥스 클리어런스 최대 94% / 1,000원",
+   "price": 1000,
+   "listPrice": null,
+   "shipping": null,
+   "url": "https://eomisae.co.kr/215139359",
+   "source": "eomisae",
+   "sourceLabel": "어미새",
+   "sources": [
+    {
+     "source": "eomisae",
+     "label": "어미새",
+     "url": "https://eomisae.co.kr/215139359",
+     "postedAt": null,
+     "price": 1000
+    }
+   ],
+   "postedAt": null,
+   "firstSeen": "2026-12-09T09:49:31+09:00",
+   "author": null,
+   "board": "핫딜",
+   "categoryHint": "패션",
+   "body": "",
+   "image": null,
+   "tokens": [
+    "94",
+    "셀리맥스",
+    "최대",
+    "클리어런스"
+   ],
+   "qty": [],
+   "variant": [],
+   "pkey": "txt:074880678f5a62c8",
+   "primary": true,
+   "lastSeen": "2026-12-09T09:49:31+09:00",
+   "obs": [
+    {
+     "t": "2026-12-09T09:49:31+09:00",
+     "p": 1000
+    }
+   ],
+   "group": {
+    "slug": "fashion",
+    "label": "패션·의류",
+    "emoji": "👕",
+    "score": 0.8
+   },
+   "imageKind": null,
+   "baseline": {
+    "label": null,
+    "days": 0,
+    "low": 1000,
+    "current": 1000,
+    "hist": [
+     {
+      "t": "2026-12-09T09:49:31+09:00",
+      "p": 1000
+     }
+    ]
+   }
+  },
+  {
+   "id": "d6d982655ed6c",
+   "signature": "6d982655ed6c9e7df507",
+   "sigs": [
+    "6d982655ed6c9e7df507"
+   ],
+   "market": "emart",
+   "marketLabel": "이마트",
+   "marketFrom": "title:이마트",
+   "title": "이마트&롯데마트 외 이번주 마트 전단",
+   "titleRaw": "[대형마트] 이마트&롯데마트 외 이번주 마트 전단 (12/10~16) (8)",
+   "price": null,
+   "listPrice": null,
+   "shipping": null,
+   "url": "https://bbs.ruliweb.com/market/board/1020/read/109718?",
+   "source": "ruliweb",
+   "sourceLabel": "루리웹",
+   "sources": [
+    {
+     "source": "ruliweb",
+     "label": "루리웹",
+     "url": "https://bbs.ruliweb.com/market/board/1020/read/109718?",
+     "postedAt": null,
+     "price": null
+    }
+   ],
+   "postedAt": null,
+   "firstSeen": "2026-12-09T09:49:31+09:00",
+   "author": null,
+   "board": "핫딜/예판",
+   "categoryHint": "",
+   "body": "",
+   "image": null,
+   "tokens": [
+    "롯데마트",
+    "마트",
+    "이마트",
+    "이번주",
+    "전단"
+   ],
+   "qty": [],
+   "variant": [],
+   "pkey": "txt:d0a09b59caccc460",
+   "primary": true,
+   "lastSeen": "2026-12-09T09:49:31+09:00",
+   "obs": [
+    {
+     "t": "2026-12-09T09:49:31+09:00",
+     "p": null
+    }
+   ],
+   "group": {
+    "slug": "etc",
+    "label": "확인 필요",
+    "emoji": "❓",
+    "score": 0
+   },
+   "imageKind": null,
+   "baseline": {
+    "label": null,
+    "days": 0
+   }
+  },
+  {
+   "id": "d902a66961d09",
+   "signature": "902a66961d09975d6cc3",
+   "sigs": [
+    "902a66961d09975d6cc3"
+   ],
+   "market": "naver",
+   "marketLabel": "네이버",
+   "marketFrom": "title:네이버페이",
+   "title": "네이버페이 결제 랜덤 할인 쿠폰 (~12/13)",
+   "titleRaw": "[배달의민족] 네이버페이 결제 랜덤 할인 쿠폰 (~12/13) (12)",
+   "price": null,
+   "listPrice": null,
+   "shipping": null,
+   "url": "https://bbs.ruliweb.com/market/board/1020/read/109717?",
+   "source": "ruliweb",
+   "sourceLabel": "루리웹",
+   "sources": [
+    {
+     "source": "ruliweb",
+     "label": "루리웹",
+     "url": "https://bbs.ruliweb.com/market/board/1020/read/109717?",
+     "postedAt": null,
+     "price": null
+    }
+   ],
+   "postedAt": null,
+   "firstSeen": "2026-12-09T09:49:31+09:00",
+   "author": null,
+   "board": "핫딜/예판",
+   "categoryHint": "",
+   "body": "",
+   "image": null,
+   "tokens": [
+    "12",
+    "13",
+    "결제",
+    "네이버페이",
+    "랜덤"
+   ],
+   "qty": [],
+   "variant": [],
+   "pkey": "txt:7acbdc5bc1b29d30",
+   "primary": true,
+   "lastSeen": "2026-12-09T09:49:31+09:00",
+   "obs": [
+    {
+     "t": "2026-12-09T09:49:31+09:00",
+     "p": null
+    }
+   ],
+   "group": {
+    "slug": "gift-card",
+    "label": "상품권·쿠폰",
+    "emoji": "🎟️",
+    "score": 11
+   },
+   "imageKind": null,
+   "baseline": {
+    "label": null,
+    "days": 0
+   }
+  },
+  {
+   "id": "d82a75fc48e3a",
+   "signature": "82a75fc48e3adf7be433",
+   "sigs": [
+    "82a75fc48e3adf7be433"
+   ],
+   "market": "etc",
+   "marketLabel": "기타",
+   "marketFrom": null,
+   "title": "그라미치 나일론 캡 3.2",
+   "titleRaw": "그라미치 나일론 캡 3.2",
+   "price": null,
+   "listPrice": null,
+   "shipping": null,
+   "url": "https://eomisae.co.kr/215136578",
+   "source": "eomisae",
+   "sourceLabel": "어미새",
+   "sources": [
+    {
+     "source": "eomisae",
+     "label": "어미새",
+     "url": "https://eomisae.co.kr/215136578",
+     "postedAt": null,
+     "price": null
+    }
+   ],
+   "postedAt": null,
+   "firstSeen": "2026-12-09T09:49:31+09:00",
+   "author": null,
+   "board": "핫딜",
+   "categoryHint": "패션",
+   "body": "",
+   "image": null,
+   "tokens": [
+    "2",
+    "3",
+    "그라미치",
+    "나일론"
+   ],
+   "qty": [],
+   "variant": [],
+   "pkey": "txt:f6153bc72414d04f",
+   "primary": true,
+   "lastSeen": "2026-12-09T09:49:31+09:00",
+   "obs": [
+    {
+     "t": "2026-12-09T09:49:31+09:00",
+     "p": null
+    }
+   ],
+   "group": {
+    "slug": "fashion",
+    "label": "패션·의류",
+    "emoji": "👕",
+    "score": 0.8
+   },
+   "imageKind": null,
+   "baseline": {
+    "label": null,
+    "days": 0
+   }
+  },
+  {
+   "id": "de4a0e38854a5",
+   "signature": "e4a0e38854a56f65bb8c",
+   "sigs": [
+    "e4a0e38854a56f65bb8c"
+   ],
+   "market": "11st",
+   "marketLabel": "11번가",
+   "marketFrom": "prefix",
+   "title": "레고 테크닉 42206 오라클 레드불 레이싱 RB20 F1 레이스 카",
+   "titleRaw": "[11번가]레고 테크닉 42206 오라클 레드불 레이싱 RB20 F1 레이스 카 (223,930원/무료)",
+   "price": 223930,
+   "listPrice": null,
+   "shipping": 0,
+   "url": "https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=755078",
+   "source": "ppomppu",
+   "sourceLabel": "뽐뿌",
+   "sources": [
+    {
+     "source": "ppomppu",
+     "label": "뽐뿌",
+     "url": "https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=755078",
+     "postedAt": "2026-12-09T09:44:44+09:00",
+     "price": 223930
+    }
+   ],
+   "postedAt": "2026-12-09T09:44:44+09:00",
+   "firstSeen": "2026-12-09T09:49:29+09:00",
+   "author": "오점뭐",
+   "board": "핫딜",
+   "categoryHint": null,
+   "body": "11번가 레고공식스토어(공식인증점)에서 레고 테크닉 42206 오라클 레드불 레이싱 RB20 F1 레이스 카가 223,930원에 올라와 있습니다. 판매가 319,900원에서 즉시할...",
+   "image": null,
+   "tokens": [
+    "42206",
+    "f1",
+    "rb20",
+    "레고",
+    "레드불",
+    "레이스",
+    "레이싱",
+    "오라클",
+    "테크닉"
+   ],
+   "qty": [],
+   "variant": [],
+   "pkey": "txt:9d6879bf91ea62d3",
+   "primary": true,
+   "lastSeen": "2026-12-09T09:49:29+09:00",
+   "obs": [
+    {
+     "t": "2026-12-09T09:49:29+09:00",
+     "p": 223930
+    }
+   ],
+   "group": {
+    "slug": "soda",
+    "label": "탄산·음료",
+    "emoji": "🥤",
+    "score": 5.0
+   },
+   "imageKind": null,
+   "baseline": {
+    "label": null,
+    "days": 0,
+    "low": 223930,
+    "current": 223930,
+    "hist": [
+     {
+      "t": "2026-12-09T09:49:29+09:00",
+      "p": 223930
+     }
+    ]
+   }
+  },
+  {
+   "id": "d70c48baf8e1e",
+   "signature": "70c48baf8e1e51960674",
+   "sigs": [
+    "70c48baf8e1e51960674"
+   ],
+   "market": "etc",
+   "marketLabel": "기타",
+   "marketFrom": null,
+   "title": "풀무원샘물 무라벨 생수 2L X 24병",
+   "titleRaw": "[NS몰] 풀무원샘물 무라벨 생수 2L X 24병 (9,990원/배송비쿠폰무료)",
+   "price": 9990,
+   "listPrice": null,
+   "shipping": 0,
+   "url": "https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=755077",
+   "source": "ppomppu",
+   "sourceLabel": "뽐뿌",
+   "sources": [
+    {
+     "source": "ppomppu",
+     "label": "뽐뿌",
+     "url": "https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=755077",
+     "postedAt": "2026-12-09T09:43:12+09:00",
+     "price": 9990
+    }
+   ],
+   "postedAt": "2026-12-09T09:43:12+09:00",
+   "firstSeen": "2026-12-09T09:49:29+09:00",
+   "author": "베키에이미",
+   "board": "핫딜",
+   "categoryHint": null,
+   "body": "생수 2L 24병 구성으로 한 병당 약 412원이고선착순 배송비 무료 쿠폰 적용하면 무료배송입니다",
+   "image": "https://pyw31337.github.io/cart/assets/hotdeal-media/d70c48baf8e1e.webp",
+   "tokens": [
+    "24병",
+    "2l",
+    "무라벨",
+    "생수",
+    "풀무원샘물"
+   ],
+   "qty": [
+    "24병",
+    "2l"
+   ],
+   "variant": [],
+   "pkey": "txt:20d9e1d8f3c8092d",
+   "primary": true,
+   "lastSeen": "2026-12-09T09:49:29+09:00",
+   "obs": [
+    {
+     "t": "2026-12-09T09:49:29+09:00",
+     "p": 9990
+    }
+   ],
+   "group": {
+    "slug": "water",
+    "label": "생수",
+    "emoji": "💧",
+    "score": 13.0
+   },
+   "imageKind": "enuri",
+   "baseline": {
+    "label": null,
+    "days": 0,
+    "low": 9990,
+    "current": 9990,
+    "hist": [
+     {
+      "t": "2026-12-09T09:49:29+09:00",
+      "p": 9990
+     }
+    ]
+   },
+   "spec": {
+    "total": 48000.0,
+    "dim": "ml",
+    "totalText": "48L",
+    "unitPrice": 21,
+    "per": 100,
+    "unitLabel": "ml",
+    "unitText": "100ml당 21원"
+   },
+   "unitPrice": 21,
+   "unitText": "100ml당 21원",
+   "imageAlt": "풀무원샘물 생수 무라벨 2L"
+  },
+  {
+   "id": "df28f383132f6",
+   "signature": "f28f383132f6f8925380",
+   "sigs": [
+    "f28f383132f6f8925380"
+   ],
+   "market": "auction",
+   "marketLabel": "옥션",
+   "marketFrom": "prefix",
+   "title": "맥심 모카골드 화이트골드 200T+MCTI컵",
+   "titleRaw": "[옥션] 맥심 모카골드 화이트골드 200T+MCTI컵 (25,900원/무배)",
+   "price": 25900,
+   "listPrice": null,
+   "shipping": 0,
+   "url": "https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=755076",
+   "source": "ppomppu",
+   "sourceLabel": "뽐뿌",
+   "sources": [
+    {
+     "source": "ppomppu",
+     "label": "뽐뿌",
+     "url": "https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=755076",
+     "postedAt": "2026-12-09T09:42:26+09:00",
+     "price": 25900
+    }
+   ],
+   "postedAt": "2026-12-09T09:42:26+09:00",
+   "firstSeen": "2026-12-09T09:49:29+09:00",
+   "author": "nabea1128",
+   "board": "핫딜",
+   "categoryHint": null,
+   "body": "커피도 커피지만 컵이 맘에 드네요200T에 MCTI컵 1종이랑 슬리브 1개 증정 구성입니다",
+   "image": "https://pyw31337.github.io/cart/assets/hotdeal-media/df28f383132f6.webp",
+   "tokens": [
+    "200t+mcti컵",
+    "맥심",
+    "모카골드",
+    "화이트골드"
+   ],
+   "qty": [],
+   "variant": [],
+   "pkey": "txt:ba2a810cf8a7a9be",
+   "primary": true,
+   "lastSeen": "2026-12-09T09:49:29+09:00",
+   "obs": [
+    {
+     "t": "2026-12-09T09:49:29+09:00",
+     "p": 25900
+    }
+   ],
+   "group": {
+    "slug": "coffee",
+    "label": "커피·차",
+    "emoji": "☕",
+    "score": 8.0
+   },
+   "imageKind": "enuri",
+   "baseline": {
+    "label": null,
+    "days": 0,
+    "low": 25900,
+    "current": 25900,
+    "hist": [
+     {
+      "t": "2026-12-09T09:49:29+09:00",
+      "p": 25900
+     }
+    ]
+   },
+   "imageAlt": "동서식품 맥심 모카골드 + 화이트골드 200개입 세트"
+  },
+  {
+   "id": "d2fea61c33c99",
+   "signature": "2fea61c33c999c8c28f8",
+   "sigs": [
+    "2fea61c33c999c8c28f8"
+   ],
+   "market": "ohou",
+   "marketLabel": "오늘의집",
+   "marketFrom": "prefix",
+   "title": "헤드앤숄더 800ml/850ml 3개 + 미니샴푸 1개 (토스페이 )",
+   "titleRaw": "[오늘의집] 헤드앤숄더 800ml/850ml 3개 + 미니샴푸 1개 (토스페이 22,174원/무배)",
+   "price": 22174,
+   "listPrice": null,
+   "shipping": 0,
+   "url": "https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=755075",
+   "source": "ppomppu",
+   "sourceLabel": "뽐뿌",
+   "sources": [
+    {
+     "source": "ppomppu",
+     "label": "뽐뿌",
+     "url": "https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=755075",
+     "postedAt": "2026-12-09T09:35:35+09:00",
+     "price": 22174
+    }
+   ],
+   "postedAt": "2026-12-09T09:35:35+09:00",
+   "firstSeen": "2026-12-09T09:49:29+09:00",
+   "author": "그레이신드",
+   "board": "핫딜",
+   "categoryHint": null,
+   "body": "쿠폰받고 토스할인까지 적용하면 됩니다.옵션1~3번까지 22,174원으로 가격과 증정품 동일.",
+   "image": "https://pyw31337.github.io/cart/assets/hotdeal-media/d2fea61c33c99.webp",
+   "tokens": [
+    "1개",
+    "3개",
+    "800ml",
+    "850ml",
+    "미니샴푸",
+    "토스페이",
+    "헤드앤숄더"
+   ],
+   "qty": [
+    "1개",
+    "3개",
+    "800ml",
+    "850ml"
+   ],
+   "variant": [],
+   "pkey": "txt:2f1b0c4bde8f002d",
+   "primary": true,
+   "lastSeen": "2026-12-09T09:49:29+09:00",
+   "obs": [
+    {
+     "t": "2026-12-09T09:49:29+09:00",
+     "p": 22174
+    }
+   ],
+   "group": {
+    "slug": "shampoo",
+    "label": "샴푸·바디",
+    "emoji": "🧴",
+    "score": 4.0
+   },
+   "imageKind": "deal",
+   "imageAlt": "헤드앤숄더 800ml/850ml 3개 + 미니샴푸 1개",
+   "imageVia": "d124932696f9d",
+   "baseline": {
+    "label": null,
+    "days": 0,
+    "low": 22174,
+    "current": 22174,
+    "hist": [
+     {
+      "t": "2026-12-09T09:49:29+09:00",
+      "p": 22174
+     }
+    ]
+   },
+   "spec": {
+    "total": 800.0,
+    "dim": "ml",
+    "totalText": "800ml",
+    "unitPrice": 2772,
+    "per": 100,
+    "unitLabel": "ml",
+    "unitText": "100ml당 2,772원"
+   },
+   "unitPrice": 2772,
+   "unitText": "100ml당 2,772원"
+  },
+  {
+   "id": "d0c525385a825",
+   "signature": "0c525385a825b49e91cf",
+   "sigs": [
+    "0c525385a825b49e91cf"
+   ],
+   "market": "etc",
+   "marketLabel": "기타",
+   "marketFrom": null,
+   "title": "HP 옴니북3 16 R5 40 16GB 512GB",
+   "titleRaw": "HP 옴니북3 16 R5 40 16GB 512GB",
+   "price": null,
+   "listPrice": null,
+   "shipping": null,
+   "url": "https://www.algumon.com/n/deal/1086449",
+   "source": "algumon",
+   "sourceLabel": "알구몬",
+   "sources": [
+    {
+     "source": "algumon",
+     "label": "알구몬",
+     "url": "https://www.algumon.com/n/deal/1086449",
+     "postedAt": "2026-12-09T09:35:30",
+     "price": null
+    }
+   ],
+   "postedAt": "2026-12-09T09:35:30",
+   "firstSeen": "2026-12-09T09:49:31+09:00",
+   "author": null,
+   "board": "핫딜 모음",
+   "categoryHint": null,
+   "body": "",
+   "image": "https://pyw31337.github.io/cart/assets/hotdeal-media/d0c525385a825.webp",
+   "tokens": [
+    "16",
+    "16gb",
+    "40",
+    "512gb",
+    "hp",
+    "r5",
+    "옴니북3"
+   ],
+   "qty": [
+    "016g",
+    "512g"
+   ],
+   "variant": [],
+   "pkey": "txt:e7de1e49bc8fe2c7",
+   "primary": true,
+   "lastSeen": "2026-12-09T09:49:31+09:00",
+   "obs": [
+    {
+     "t": "2026-12-09T09:49:31+09:00",
+     "p": null
+    }
+   ],
+   "group": {
+    "slug": "etc",
+    "label": "확인 필요",
+    "emoji": "❓",
+    "score": 0
+   },
+   "imageKind": "source",
+   "imageAlt": "HP 옴니북3 16 R5 40 16GB 512GB",
+   "baseline": {
+    "label": null,
+    "days": 0
+   }
+  },
   {
    "id": "d124af3233835",
    "signature": "124af3233835ff3b39ee",
@@ -340,6 +1090,494 @@
       "p": 1000
      }
     ]
+   },
+   "imageKind": null
+  },
+  {
+   "id": "d16abf3fbb096",
+   "signature": "16abf3fbb0965b0852e5",
+   "sigs": [
+    "16abf3fbb0965b0852e5"
+   ],
+   "market": "etc",
+   "marketLabel": "기타",
+   "marketFrom": null,
+   "title": "롯데웰푸드 초코크런키볼",
+   "titleRaw": "롯데웰푸드 초코크런키볼",
+   "price": null,
+   "listPrice": null,
+   "shipping": null,
+   "url": "https://www.algumon.com/n/deal/1086448",
+   "source": "algumon",
+   "sourceLabel": "알구몬",
+   "sources": [
+    {
+     "source": "algumon",
+     "label": "알구몬",
+     "url": "https://www.algumon.com/n/deal/1086448",
+     "postedAt": "2026-12-09T09:31:12",
+     "price": null
+    }
+   ],
+   "postedAt": "2026-12-09T09:31:12",
+   "firstSeen": "2026-12-09T09:49:31+09:00",
+   "author": null,
+   "board": "핫딜 모음",
+   "categoryHint": null,
+   "body": "",
+   "image": "https://pyw31337.github.io/cart/assets/hotdeal-media/d16abf3fbb096.webp",
+   "tokens": [
+    "롯데웰푸드",
+    "초코크런키볼"
+   ],
+   "qty": [],
+   "variant": [],
+   "pkey": "txt:070d1e08afed3712",
+   "primary": true,
+   "lastSeen": "2026-12-09T09:49:31+09:00",
+   "obs": [
+    {
+     "t": "2026-12-09T09:49:31+09:00",
+     "p": null
+    }
+   ],
+   "group": {
+    "slug": "dessert",
+    "label": "초콜릿·디저트",
+    "emoji": "🍫",
+    "score": 4.0
+   },
+   "imageKind": "source",
+   "imageAlt": "롯데웰푸드 초코크런키볼",
+   "baseline": {
+    "label": null,
+    "days": 0
+   }
+  },
+  {
+   "id": "d6f74385e1f33",
+   "signature": "6f74385e1f336e6f5a75",
+   "sigs": [
+    "6f74385e1f336e6f5a75"
+   ],
+   "market": "toss",
+   "marketLabel": "토스",
+   "marketFrom": "title:토스쇼핑",
+   "title": "3대째 달인 광천김, 4g, 40봉 토스쇼핑 할인",
+   "titleRaw": "3대째 달인 광천김, 4g, 40봉 토스쇼핑 할인",
+   "price": null,
+   "listPrice": null,
+   "shipping": null,
+   "url": "https://www.algumon.com/n/deal/1086447",
+   "source": "algumon",
+   "sourceLabel": "알구몬",
+   "sources": [
+    {
+     "source": "algumon",
+     "label": "알구몬",
+     "url": "https://www.algumon.com/n/deal/1086447",
+     "postedAt": "2026-12-09T09:30:48",
+     "price": null
+    }
+   ],
+   "postedAt": "2026-12-09T09:30:48",
+   "firstSeen": "2026-12-09T09:49:31+09:00",
+   "author": null,
+   "board": "핫딜 모음",
+   "categoryHint": null,
+   "body": "",
+   "image": "https://pyw31337.github.io/cart/assets/hotdeal-media/d6f74385e1f33.webp",
+   "tokens": [
+    "3대째",
+    "40봉",
+    "4g",
+    "광천김",
+    "달인",
+    "토스쇼핑"
+   ],
+   "qty": [
+    "40봉",
+    "4g"
+   ],
+   "variant": [],
+   "pkey": "txt:a9f0aeb4e6ceddde",
+   "primary": true,
+   "lastSeen": "2026-12-09T09:49:31+09:00",
+   "obs": [
+    {
+     "t": "2026-12-09T09:49:31+09:00",
+     "p": null
+    }
+   ],
+   "group": {
+    "slug": "etc",
+    "label": "확인 필요",
+    "emoji": "❓",
+    "score": 0
+   },
+   "imageKind": "deal",
+   "imageAlt": "3대째 달인 광천김, 4g, 40봉",
+   "imageVia": "d0f89201b090f",
+   "baseline": {
+    "label": null,
+    "days": 0
+   },
+   "spec": {
+    "total": 160.0,
+    "dim": "g",
+    "totalText": "160g"
+   }
+  },
+  {
+   "id": "d1c4e9ee74552",
+   "signature": "1c4e9ee74552b817f28a",
+   "sigs": [
+    "1c4e9ee74552b817f28a"
+   ],
+   "market": "etc",
+   "marketLabel": "기타",
+   "marketFrom": null,
+   "title": "시그니앙 75평량 오션 물티슈 70매 20팩",
+   "titleRaw": "시그니앙 75평량 오션 물티슈 70매 20팩",
+   "price": null,
+   "listPrice": null,
+   "shipping": null,
+   "url": "https://www.algumon.com/n/deal/1086446",
+   "source": "algumon",
+   "sourceLabel": "알구몬",
+   "sources": [
+    {
+     "source": "algumon",
+     "label": "알구몬",
+     "url": "https://www.algumon.com/n/deal/1086446",
+     "postedAt": "2026-12-09T09:30:39",
+     "price": null
+    }
+   ],
+   "postedAt": "2026-12-09T09:30:39",
+   "firstSeen": "2026-12-09T09:49:31+09:00",
+   "author": null,
+   "board": "핫딜 모음",
+   "categoryHint": null,
+   "body": "",
+   "image": "https://pyw31337.github.io/cart/assets/hotdeal-media/d1c4e9ee74552.webp",
+   "tokens": [
+    "20팩",
+    "70매",
+    "75평량",
+    "물티슈",
+    "시그니앙",
+    "오션"
+   ],
+   "qty": [
+    "20팩",
+    "70매"
+   ],
+   "variant": [],
+   "pkey": "txt:4159dd043a8d4731",
+   "primary": true,
+   "lastSeen": "2026-12-09T09:49:31+09:00",
+   "obs": [
+    {
+     "t": "2026-12-09T09:49:31+09:00",
+     "p": null
+    }
+   ],
+   "group": {
+    "slug": "wet-wipes",
+    "label": "물티슈",
+    "emoji": "💦",
+    "score": 5.0
+   },
+   "imageKind": "source",
+   "imageAlt": "시그니앙 75평량 오션 물티슈 70매 20팩",
+   "baseline": {
+    "label": null,
+    "days": 0
+   },
+   "spec": {
+    "total": 1400.0,
+    "dim": "매",
+    "totalText": "1,400매"
+   }
+  },
+  {
+   "id": "dae3887444ce3",
+   "signature": "ae3887444ce33072e207",
+   "sigs": [
+    "ae3887444ce33072e207"
+   ],
+   "market": "etc",
+   "marketLabel": "기타",
+   "marketFrom": null,
+   "title": "캐치웰 CX PRO 매직타워 N 자동먼지비움 무선청소기",
+   "titleRaw": "캐치웰 CX PRO 매직타워 N 자동먼지비움 무선청소기",
+   "price": null,
+   "listPrice": null,
+   "shipping": null,
+   "url": "https://www.algumon.com/n/deal/1086445",
+   "source": "algumon",
+   "sourceLabel": "알구몬",
+   "sources": [
+    {
+     "source": "algumon",
+     "label": "알구몬",
+     "url": "https://www.algumon.com/n/deal/1086445",
+     "postedAt": "2026-12-09T09:30:38",
+     "price": null
+    }
+   ],
+   "postedAt": "2026-12-09T09:30:38",
+   "firstSeen": "2026-12-09T09:49:31+09:00",
+   "author": null,
+   "board": "핫딜 모음",
+   "categoryHint": null,
+   "body": "",
+   "image": "https://pyw31337.github.io/cart/assets/hotdeal-media/dae3887444ce3.webp",
+   "tokens": [
+    "cx",
+    "pro",
+    "매직타워",
+    "무선청소기",
+    "자동먼지비움",
+    "캐치웰"
+   ],
+   "qty": [],
+   "variant": [],
+   "pkey": "txt:beb52db55bfb5ca4",
+   "primary": true,
+   "lastSeen": "2026-12-09T09:49:31+09:00",
+   "obs": [
+    {
+     "t": "2026-12-09T09:49:31+09:00",
+     "p": null
+    }
+   ],
+   "group": {
+    "slug": "vacuum",
+    "label": "청소기",
+    "emoji": "🧹",
+    "score": 11.0
+   },
+   "imageKind": "source",
+   "imageAlt": "캐치웰 CX PRO 매직타워 N 자동먼지비움 무선청소기",
+   "baseline": {
+    "label": null,
+    "days": 0
+   }
+  },
+  {
+   "id": "d997ea1a13306",
+   "signature": "997ea1a133067d2cf3bc",
+   "sigs": [
+    "997ea1a133067d2cf3bc"
+   ],
+   "market": "etc",
+   "marketLabel": "기타",
+   "marketFrom": null,
+   "title": "단백질 쉐이크 600g 3종",
+   "titleRaw": "단백질 쉐이크 600g 3종",
+   "price": null,
+   "listPrice": null,
+   "shipping": null,
+   "url": "https://www.algumon.com/n/deal/1086444",
+   "source": "algumon",
+   "sourceLabel": "알구몬",
+   "sources": [
+    {
+     "source": "algumon",
+     "label": "알구몬",
+     "url": "https://www.algumon.com/n/deal/1086444",
+     "postedAt": "2026-12-09T09:30:38",
+     "price": null
+    }
+   ],
+   "postedAt": "2026-12-09T09:30:38",
+   "firstSeen": "2026-12-09T09:49:31+09:00",
+   "author": null,
+   "board": "핫딜 모음",
+   "categoryHint": null,
+   "body": "",
+   "image": "https://pyw31337.github.io/cart/assets/hotdeal-media/d997ea1a13306.webp",
+   "tokens": [
+    "3종",
+    "600g",
+    "단백질",
+    "쉐이크"
+   ],
+   "qty": [
+    "600g"
+   ],
+   "variant": [],
+   "pkey": "txt:84d30cfe6d869efe",
+   "primary": true,
+   "lastSeen": "2026-12-09T09:49:31+09:00",
+   "obs": [
+    {
+     "t": "2026-12-09T09:49:31+09:00",
+     "p": null
+    }
+   ],
+   "group": {
+    "slug": "supplement",
+    "label": "건강식품·영양제",
+    "emoji": "💊",
+    "score": 5.0
+   },
+   "imageKind": "source",
+   "imageAlt": "단백질 쉐이크 600g 3종",
+   "baseline": {
+    "label": null,
+    "days": 0
+   },
+   "spec": {
+    "total": 600.0,
+    "dim": "g",
+    "totalText": "600g"
+   }
+  },
+  {
+   "id": "dfb3284cb970d",
+   "signature": "fb3284cb970df885d352",
+   "sigs": [
+    "fb3284cb970df885d352"
+   ],
+   "market": "kakao",
+   "marketLabel": "카카오",
+   "marketFrom": "prefix",
+   "title": "캐치웰 CX PRO 매직타워 N 자동먼지비움 무선청소기",
+   "titleRaw": "[카카오] 캐치웰 CX PRO 매직타워 N 자동먼지비움 무선청소기(246,496원/무료)",
+   "price": 246496,
+   "listPrice": null,
+   "shipping": 0,
+   "url": "https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=755074",
+   "source": "ppomppu",
+   "sourceLabel": "뽐뿌",
+   "sources": [
+    {
+     "source": "ppomppu",
+     "label": "뽐뿌",
+     "url": "https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=755074",
+     "postedAt": "2026-12-09T09:30:20+09:00",
+     "price": 246496
+    }
+   ],
+   "postedAt": "2026-12-09T09:30:20+09:00",
+   "firstSeen": "2026-12-09T09:49:29+09:00",
+   "author": "popoits",
+   "board": "핫딜",
+   "categoryHint": null,
+   "body": "포토리뷰, 블로그리뷰 작성 시 신세계상품권 각각 1만원 증정있습니다장바구니쿠폰 7% + 카카오페이 5% 더블 할인 있고삼성 정품 배터리 탑재된 제품입니다",
+   "image": "https://pyw31337.github.io/cart/assets/hotdeal-media/dfb3284cb970d.webp",
+   "tokens": [
+    "cx",
+    "pro",
+    "매직타워",
+    "무선청소기",
+    "자동먼지비움",
+    "캐치웰"
+   ],
+   "qty": [],
+   "variant": [],
+   "pkey": "txt:beb52db55bfb5ca4",
+   "primary": true,
+   "lastSeen": "2026-12-09T09:49:29+09:00",
+   "obs": [
+    {
+     "t": "2026-12-09T09:49:29+09:00",
+     "p": 246496
+    }
+   ],
+   "group": {
+    "slug": "vacuum",
+    "label": "청소기",
+    "emoji": "🧹",
+    "score": 11.0
+   },
+   "imageKind": "deal",
+   "baseline": {
+    "label": null,
+    "days": 0,
+    "low": 246496,
+    "current": 246496,
+    "hist": [
+     {
+      "t": "2026-12-09T09:49:29+09:00",
+      "p": 246496
+     }
+    ]
+   },
+   "imageAlt": "캐치웰 CX PRO 매직타워 N 자동먼지비움 무선청소기",
+   "imageVia": "dae3887444ce3"
+  },
+  {
+   "id": "d1e9442c58369",
+   "signature": "1e9442c583696893a2a8",
+   "sigs": [
+    "1e9442c583696893a2a8"
+   ],
+   "market": "etc",
+   "marketLabel": "기타",
+   "marketFrom": null,
+   "title": "1664블랑 500ml x4캔",
+   "titleRaw": "1664블랑 500ml x4캔",
+   "price": null,
+   "listPrice": null,
+   "shipping": null,
+   "url": "https://www.algumon.com/n/deal/1086443",
+   "source": "algumon",
+   "sourceLabel": "알구몬",
+   "sources": [
+    {
+     "source": "algumon",
+     "label": "알구몬",
+     "url": "https://www.algumon.com/n/deal/1086443",
+     "postedAt": "2026-12-09T09:29:29",
+     "price": null
+    }
+   ],
+   "postedAt": "2026-12-09T09:29:29",
+   "firstSeen": "2026-12-09T09:49:31+09:00",
+   "author": null,
+   "board": "핫딜 모음",
+   "categoryHint": null,
+   "body": "",
+   "image": "https://pyw31337.github.io/cart/assets/hotdeal-media/d1e9442c58369.webp",
+   "tokens": [
+    "1664블랑",
+    "500ml",
+    "x4캔"
+   ],
+   "qty": [
+    "4캔",
+    "500ml"
+   ],
+   "variant": [],
+   "pkey": "txt:021410a84508b41d",
+   "primary": true,
+   "lastSeen": "2026-12-09T09:49:31+09:00",
+   "obs": [
+    {
+     "t": "2026-12-09T09:49:31+09:00",
+     "p": null
+    }
+   ],
+   "group": {
+    "slug": "etc",
+    "label": "확인 필요",
+    "emoji": "❓",
+    "score": 0
+   },
+   "imageKind": "source",
+   "imageAlt": "1664블랑 500ml x4캔",
+   "baseline": {
+    "label": null,
+    "days": 0
+   },
+   "spec": {
+    "total": 2000.0,
+    "dim": "ml",
+    "totalText": "2L"
    }
   },
   {
@@ -373,7 +1611,7 @@
    "board": "핫딜",
    "categoryHint": null,
    "body": "같은 용량 대비 저렴하고 세가지 맛 있음2개 구매시 할인도 되네요",
-   "image": null,
+   "image": "https://pyw31337.github.io/cart/assets/hotdeal-media/dd937546389be.webp",
    "tokens": [
     "3종",
     "600g",
@@ -386,7 +1624,7 @@
    "variant": [],
    "pkey": "txt:84d30cfe6d869efe",
    "primary": true,
-   "lastSeen": "2026-12-09T09:34:32+09:00",
+   "lastSeen": "2026-12-09T09:49:29+09:00",
    "obs": [
     {
      "t": "2026-12-09T09:34:32+09:00",
@@ -410,7 +1648,21 @@
       "p": 18910
      }
     ]
-   }
+   },
+   "lastPrice": 18910,
+   "imageKind": "enuri",
+   "imageAlt": "루나라이트 식사대용 단백질 쉐이크 프로틴 600g",
+   "spec": {
+    "total": 600.0,
+    "dim": "g",
+    "totalText": "600g",
+    "unitPrice": 3152,
+    "per": 100,
+    "unitLabel": "g",
+    "unitText": "100g당 3,152원"
+   },
+   "unitPrice": 3152,
+   "unitText": "100g당 3,152원"
   },
   {
    "id": "d19131fae7ac8",
@@ -443,7 +1695,7 @@
    "board": "핫딜",
    "categoryHint": null,
    "body": "75평량 파란색 오션모델 70매 20팩 16,480원G마켓적립 800가량 최종 1.55 팩당 800원아래 스마일캐시 월적립 쌓인거 쓸용도로도 괜찮고 기본가격도 괜...",
-   "image": null,
+   "image": "https://pyw31337.github.io/cart/assets/hotdeal-media/d19131fae7ac8.webp",
    "tokens": [
     "20팩",
     "70매",
@@ -459,7 +1711,7 @@
    "variant": [],
    "pkey": "txt:4159dd043a8d4731",
    "primary": true,
-   "lastSeen": "2026-12-09T09:34:32+09:00",
+   "lastSeen": "2026-12-09T09:49:29+09:00",
    "obs": [
     {
      "t": "2026-12-09T09:34:32+09:00",
@@ -483,6 +1735,157 @@
       "p": 16480
      }
     ]
+   },
+   "lastPrice": 16480,
+   "imageKind": "deal",
+   "spec": {
+    "total": 1400.0,
+    "dim": "매",
+    "totalText": "1,400매",
+    "unitPrice": 1177,
+    "per": 100,
+    "unitLabel": "매",
+    "unitText": "100매당 1,177원"
+   },
+   "unitPrice": 1177,
+   "unitText": "100매당 1,177원",
+   "imageAlt": "시그니앙 75평량 오션 물티슈 70매 20팩",
+   "imageVia": "d1c4e9ee74552"
+  },
+  {
+   "id": "d61cdc82bdbab",
+   "signature": "61cdc82bdbab22dff20c",
+   "sigs": [
+    "61cdc82bdbab22dff20c"
+   ],
+   "market": "etc",
+   "marketLabel": "기타",
+   "marketFrom": null,
+   "title": "컬러푸드 하루견과 5종 혼합 100봉",
+   "titleRaw": "컬러푸드 하루견과 5종 혼합 100봉",
+   "price": null,
+   "listPrice": null,
+   "shipping": null,
+   "url": "https://www.algumon.com/n/deal/1086442",
+   "source": "algumon",
+   "sourceLabel": "알구몬",
+   "sources": [
+    {
+     "source": "algumon",
+     "label": "알구몬",
+     "url": "https://www.algumon.com/n/deal/1086442",
+     "postedAt": "2026-12-09T09:25:39",
+     "price": null
+    }
+   ],
+   "postedAt": "2026-12-09T09:25:39",
+   "firstSeen": "2026-12-09T09:49:31+09:00",
+   "author": null,
+   "board": "핫딜 모음",
+   "categoryHint": null,
+   "body": "",
+   "image": "https://pyw31337.github.io/cart/assets/hotdeal-media/d61cdc82bdbab.webp",
+   "tokens": [
+    "100봉",
+    "5종",
+    "컬러푸드",
+    "하루견과",
+    "혼합"
+   ],
+   "qty": [
+    "100봉"
+   ],
+   "variant": [],
+   "pkey": "txt:d320412b42f8d96f",
+   "primary": true,
+   "lastSeen": "2026-12-09T09:49:31+09:00",
+   "obs": [
+    {
+     "t": "2026-12-09T09:49:31+09:00",
+     "p": null
+    }
+   ],
+   "group": {
+    "slug": "nuts",
+    "label": "견과·건과",
+    "emoji": "🥜",
+    "score": 4.0
+   },
+   "imageKind": "source",
+   "imageAlt": "컬러푸드 하루견과 5종 혼합 100봉",
+   "baseline": {
+    "label": null,
+    "days": 0
+   },
+   "spec": {
+    "total": 100.0,
+    "dim": "봉",
+    "totalText": "100봉"
+   }
+  },
+  {
+   "id": "dd361c340322c",
+   "signature": "d361c340322c6d31e691",
+   "sigs": [
+    "d361c340322c6d31e691"
+   ],
+   "market": "etc",
+   "marketLabel": "기타",
+   "marketFrom": null,
+   "title": "미닉스 음식물처리기 더플렌더 MAX S급 리퍼",
+   "titleRaw": "미닉스 음식물처리기 더플렌더 MAX S급 리퍼",
+   "price": null,
+   "listPrice": null,
+   "shipping": null,
+   "url": "https://www.algumon.com/n/deal/1086441",
+   "source": "algumon",
+   "sourceLabel": "알구몬",
+   "sources": [
+    {
+     "source": "algumon",
+     "label": "알구몬",
+     "url": "https://www.algumon.com/n/deal/1086441",
+     "postedAt": "2026-12-09T09:25:39",
+     "price": null
+    }
+   ],
+   "postedAt": "2026-12-09T09:25:39",
+   "firstSeen": "2026-12-09T09:49:31+09:00",
+   "author": null,
+   "board": "핫딜 모음",
+   "categoryHint": null,
+   "body": "",
+   "image": "https://pyw31337.github.io/cart/assets/hotdeal-media/dd361c340322c.webp",
+   "tokens": [
+    "max",
+    "s급",
+    "더플렌더",
+    "리퍼",
+    "미닉스",
+    "음식물처리기"
+   ],
+   "qty": [],
+   "variant": [],
+   "pkey": "txt:3e3c7bef712e4902",
+   "primary": true,
+   "lastSeen": "2026-12-09T09:49:31+09:00",
+   "obs": [
+    {
+     "t": "2026-12-09T09:49:31+09:00",
+     "p": null
+    }
+   ],
+   "group": {
+    "slug": "kitchen-appliance",
+    "label": "주방가전",
+    "emoji": "🍳",
+    "score": 13.0
+   },
+   "imageKind": "source",
+   "imageAlt": "미닉스 음식물처리기 더플렌더 MAX S급 리퍼",
+   "baseline": {
+    "label": null,
+    "days": 0
    }
   },
   {
@@ -516,7 +1919,7 @@
    "board": "핫딜",
    "categoryHint": null,
    "body": "미닉스 더플렌더 MAX S급 리퍼 상품입니다주방 차지하는 면적은 완전히 똑같고 내부 용량만 3.0L로 커진 모델이라 가격 차이 크지 않으면 MAX 쪽이 활용도 좋...",
-   "image": null,
+   "image": "https://pyw31337.github.io/cart/assets/hotdeal-media/d777f8c20359e.webp",
    "tokens": [
     "max",
     "s급",
@@ -529,7 +1932,7 @@
    "variant": [],
    "pkey": "txt:3e3c7bef712e4902",
    "primary": true,
-   "lastSeen": "2026-12-09T09:34:32+09:00",
+   "lastSeen": "2026-12-09T09:49:29+09:00",
    "obs": [
     {
      "t": "2026-12-09T09:34:32+09:00",
@@ -553,7 +1956,11 @@
       "p": 337590
      }
     ]
-   }
+   },
+   "lastPrice": 337590,
+   "imageKind": "deal",
+   "imageAlt": "미닉스 음식물처리기 더플렌더 MAX S급 리퍼",
+   "imageVia": "dd361c340322c"
   },
   {
    "id": "d084c400f6604",
@@ -586,7 +1993,7 @@
    "board": "핫딜",
    "categoryHint": null,
    "body": "컬러별 혼합되어 있어서 까먹기 좋은듯요선착순 한정 봉당 420원대 가격 괜찮네요내일도착 참고해주세요",
-   "image": null,
+   "image": "https://pyw31337.github.io/cart/assets/hotdeal-media/d084c400f6604.webp",
    "tokens": [
     "100봉",
     "5종",
@@ -600,7 +2007,7 @@
    "variant": [],
    "pkey": "txt:d320412b42f8d96f",
    "primary": true,
-   "lastSeen": "2026-12-09T09:34:32+09:00",
+   "lastSeen": "2026-12-09T09:49:29+09:00",
    "obs": [
     {
      "t": "2026-12-09T09:34:32+09:00",
@@ -624,7 +2031,21 @@
       "p": 42710
      }
     ]
-   }
+   },
+   "lastPrice": 42710,
+   "imageKind": "enuri",
+   "imageAlt": "선명농수산 컬러푸드 5종 혼합 20g",
+   "spec": {
+    "total": 100.0,
+    "dim": "봉",
+    "totalText": "100봉",
+    "unitPrice": 427,
+    "per": 1,
+    "unitLabel": "봉",
+    "unitText": "봉당 427원"
+   },
+   "unitPrice": 427,
+   "unitText": "봉당 427원"
   },
   {
    "id": "d7e11b28f8cbd",
@@ -657,7 +2078,7 @@
    "board": "국내핫딜",
    "categoryHint": "의류/잡화",
    "body": "",
-   "image": "http://cdn.dealbada.com/data/editor/2612/814aa73b9a53bbe59b0327ed7c7e5b8e_1796775173_8879.jpg",
+   "image": "https://pyw31337.github.io/cart/assets/hotdeal-media/d7e11b28f8cbd.webp",
    "tokens": [
     "로퍼",
     "부츠",
@@ -669,7 +2090,7 @@
    "variant": [],
    "pkey": "txt:f1ac04cbe7fd725b",
    "primary": true,
-   "lastSeen": "2026-12-09T09:34:32+09:00",
+   "lastSeen": "2026-12-09T09:49:29+09:00",
    "obs": [
     {
      "t": "2026-12-09T09:34:32+09:00",
@@ -693,6 +2114,222 @@
       "p": 8780
      }
     ]
+   },
+   "lastPrice": 8780,
+   "imageKind": "source",
+   "imageAlt": "슈펜 플랫 로퍼 스니커즈 부츠 외"
+  },
+  {
+   "id": "d2b8e2e46b62a",
+   "signature": "2b8e2e46b62ae90c7fd3",
+   "sigs": [
+    "2b8e2e46b62ae90c7fd3"
+   ],
+   "market": "etc",
+   "marketLabel": "기타",
+   "marketFrom": null,
+   "title": "광동 진한헛개차 무라벨 그린, 330ml, 20개",
+   "titleRaw": "광동 진한헛개차 무라벨 그린, 330ml, 20개",
+   "price": null,
+   "listPrice": null,
+   "shipping": null,
+   "url": "https://www.algumon.com/n/deal/1086440",
+   "source": "algumon",
+   "sourceLabel": "알구몬",
+   "sources": [
+    {
+     "source": "algumon",
+     "label": "알구몬",
+     "url": "https://www.algumon.com/n/deal/1086440",
+     "postedAt": "2026-12-09T09:11:29",
+     "price": null
+    }
+   ],
+   "postedAt": "2026-12-09T09:11:29",
+   "firstSeen": "2026-12-09T09:49:31+09:00",
+   "author": null,
+   "board": "핫딜 모음",
+   "categoryHint": null,
+   "body": "",
+   "image": "https://pyw31337.github.io/cart/assets/hotdeal-media/d2b8e2e46b62a.webp",
+   "tokens": [
+    "20개",
+    "330ml",
+    "광동",
+    "그린",
+    "무라벨",
+    "진한헛개차"
+   ],
+   "qty": [
+    "20개",
+    "330ml"
+   ],
+   "variant": [],
+   "pkey": "txt:2dc6cbdcb9b74839",
+   "primary": true,
+   "lastSeen": "2026-12-09T09:49:31+09:00",
+   "obs": [
+    {
+     "t": "2026-12-09T09:49:31+09:00",
+     "p": null
+    }
+   ],
+   "group": {
+    "slug": "water",
+    "label": "생수",
+    "emoji": "💧",
+    "score": 5.0
+   },
+   "imageKind": "source",
+   "imageAlt": "광동 진한헛개차 무라벨 그린, 330ml, 20개",
+   "baseline": {
+    "label": null,
+    "days": 0
+   },
+   "spec": {
+    "total": 6600.0,
+    "dim": "ml",
+    "totalText": "6.6L"
+   }
+  },
+  {
+   "id": "dadfb5ca16db6",
+   "signature": "adfb5ca16db68452a2d9",
+   "sigs": [
+    "8c30230fd8f00809eb92",
+    "adfb5ca16db68452a2d9"
+   ],
+   "market": "steam",
+   "marketLabel": "스팀",
+   "marketFrom": "prefix",
+   "title": "Gunfire Reborn 할인",
+   "titleRaw": "[스팀] Gunfire Reborn 할인 (11,270원) (3)",
+   "price": 11270,
+   "listPrice": null,
+   "shipping": null,
+   "url": "https://bbs.ruliweb.com/market/board/1020/read/109724?",
+   "source": "ruliweb",
+   "sourceLabel": "루리웹",
+   "sources": [
+    {
+     "source": "ruliweb",
+     "label": "루리웹",
+     "url": "https://bbs.ruliweb.com/market/board/1020/read/109724?",
+     "postedAt": null,
+     "price": 11270
+    },
+    {
+     "source": "algumon",
+     "label": "알구몬",
+     "url": "https://www.algumon.com/n/deal/1086439",
+     "postedAt": "2026-12-09T09:11:14",
+     "price": null
+    }
+   ],
+   "postedAt": "2026-12-09T09:11:14",
+   "firstSeen": "2026-12-09T09:49:31+09:00",
+   "author": null,
+   "board": "핫딜/예판",
+   "categoryHint": null,
+   "body": "",
+   "image": null,
+   "tokens": [
+    "gunfire",
+    "reborn"
+   ],
+   "qty": [],
+   "variant": [],
+   "pkey": "txt:99104519583cfe25",
+   "primary": true,
+   "lastSeen": "2026-12-09T09:49:31+09:00",
+   "obs": [
+    {
+     "t": "2026-12-09T09:49:31+09:00",
+     "p": 11270
+    }
+   ],
+   "group": {
+    "slug": "etc",
+    "label": "확인 필요",
+    "emoji": "❓",
+    "score": 0
+   },
+   "imageKind": null,
+   "baseline": {
+    "label": null,
+    "days": 0,
+    "low": 11270,
+    "current": 11270,
+    "hist": [
+     {
+      "t": "2026-12-09T09:49:31+09:00",
+      "p": 11270
+     }
+    ]
+   }
+  },
+  {
+   "id": "dedf95799ef7b",
+   "signature": "edf95799ef7b91fe8b84",
+   "sigs": [
+    "edf95799ef7b91fe8b84"
+   ],
+   "market": "etc",
+   "marketLabel": "기타",
+   "marketFrom": null,
+   "title": "루메나 욕실 벽걸이 온풍기 WFD20",
+   "titleRaw": "루메나 욕실 벽걸이 온풍기 WFD20",
+   "price": null,
+   "listPrice": null,
+   "shipping": null,
+   "url": "https://www.algumon.com/n/deal/1086438",
+   "source": "algumon",
+   "sourceLabel": "알구몬",
+   "sources": [
+    {
+     "source": "algumon",
+     "label": "알구몬",
+     "url": "https://www.algumon.com/n/deal/1086438",
+     "postedAt": "2026-12-09T09:10:39",
+     "price": null
+    }
+   ],
+   "postedAt": "2026-12-09T09:10:39",
+   "firstSeen": "2026-12-09T09:49:31+09:00",
+   "author": null,
+   "board": "핫딜 모음",
+   "categoryHint": null,
+   "body": "",
+   "image": "https://pyw31337.github.io/cart/assets/hotdeal-media/dedf95799ef7b.webp",
+   "tokens": [
+    "wfd20",
+    "루메나",
+    "벽걸이",
+    "온풍기",
+    "욕실"
+   ],
+   "qty": [],
+   "variant": [],
+   "pkey": "txt:1a03542b65e26637",
+   "primary": true,
+   "lastSeen": "2026-12-09T09:49:31+09:00",
+   "obs": [
+    {
+     "t": "2026-12-09T09:49:31+09:00",
+     "p": null
+    }
+   ],
+   "group": {
+    "slug": "air-care",
+    "label": "공기청정·가습",
+    "emoji": "🌬️",
+    "score": 5.0
+   },
+   "imageKind": "source",
+   "imageAlt": "루메나 욕실 벽걸이 온풍기 WFD20",
+   "baseline": {
+    "label": null,
+    "days": 0
    }
   },
   {
@@ -701,8 +2338,8 @@
    "sigs": [
     "d02635a1b30aeb0f63ef"
    ],
-   "market": "etc",
-   "marketLabel": "기타",
+   "market": "toss",
+   "marketLabel": "토스",
    "title": "루메나 욕실 벽걸이 온풍기 WFD20",
    "titleRaw": "[키디키디] 루메나 욕실 벽걸이 온풍기 WFD20 (105,580원/무료배송)",
    "price": 105580,
@@ -726,7 +2363,7 @@
    "board": "핫딜",
    "categoryHint": null,
    "body": "루메나 가정용 욕실 벽걸이 온풍기 할인 중입니다3% 즉시할인에 앱 전용 장바구니 7% 쿠폰 적용하면 105,580원 나오네요키디키디 토스 첫구매 대상자는 5% 추가 할인 혜택 추가...",
-   "image": null,
+   "image": "https://pyw31337.github.io/cart/assets/hotdeal-media/dd02635a1b30a.webp",
    "tokens": [
     "wfd20",
     "루메나",
@@ -762,6 +2399,288 @@
       "p": 105580
      }
     ]
+   },
+   "imageKind": "deal",
+   "imageAlt": "루메나 욕실 벽걸이 온풍기 WFD20",
+   "imageVia": "dedf95799ef7b",
+   "marketFrom": "body"
+  },
+  {
+   "id": "de7cd9a49e0fb",
+   "signature": "e7cd9a49e0fbe3712068",
+   "sigs": [
+    "e7cd9a49e0fbe3712068"
+   ],
+   "market": "toss",
+   "marketLabel": "토스",
+   "marketFrom": "body",
+   "title": "루메나 욕실 벽걸이 온풍기 WFD20",
+   "titleRaw": "[키디키디] 루메나 욕실 벽걸이 온풍기 WFD20 (105,580원/무료배송)",
+   "price": 105580,
+   "listPrice": null,
+   "shipping": 0,
+   "url": "https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=755069",
+   "source": "ppomppu",
+   "sourceLabel": "뽐뿌",
+   "sources": [
+    {
+     "source": "ppomppu",
+     "label": "뽐뿌",
+     "url": "https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=755069",
+     "postedAt": "2026-12-09T09:09:16+09:00",
+     "price": 105580
+    }
+   ],
+   "postedAt": "2026-12-09T09:09:16+09:00",
+   "firstSeen": "2026-12-09T09:49:29+09:00",
+   "author": "xlemove",
+   "board": "핫딜",
+   "categoryHint": null,
+   "body": "루메나 가정용 욕실 벽걸이 온풍기 할인 중입니다3% 즉시할인에 앱 전용 장바구니 7% 쿠폰 적용하면 105,580원 나오네요키디키디 토스 첫구매 대상자는 5% 추가 할인 혜택 추가...",
+   "image": "https://pyw31337.github.io/cart/assets/hotdeal-media/de7cd9a49e0fb.webp",
+   "tokens": [
+    "wfd20",
+    "루메나",
+    "벽걸이",
+    "온풍기",
+    "욕실"
+   ],
+   "qty": [],
+   "variant": [],
+   "pkey": "txt:1a03542b65e26637",
+   "primary": true,
+   "lastSeen": "2026-12-09T09:49:29+09:00",
+   "obs": [
+    {
+     "t": "2026-12-09T09:49:29+09:00",
+     "p": 105580
+    }
+   ],
+   "group": {
+    "slug": "air-care",
+    "label": "공기청정·가습",
+    "emoji": "🌬️",
+    "score": 5.0
+   },
+   "imageKind": "deal",
+   "baseline": {
+    "label": null,
+    "days": 0,
+    "low": 105580,
+    "current": 105580,
+    "hist": [
+     {
+      "t": "2026-12-09T09:49:29+09:00",
+      "p": 105580
+     }
+    ]
+   },
+   "imageAlt": "루메나 욕실 벽걸이 온풍기 WFD20",
+   "imageVia": "dedf95799ef7b"
+  },
+  {
+   "id": "d6daff27e4870",
+   "signature": "6daff27e4870a529cec5",
+   "sigs": [
+    "6daff27e4870a529cec5"
+   ],
+   "market": "etc",
+   "marketLabel": "기타",
+   "marketFrom": null,
+   "title": "퀘이커 마시는 오트밀 단백질",
+   "titleRaw": "퀘이커 마시는 오트밀 단백질",
+   "price": null,
+   "listPrice": null,
+   "shipping": null,
+   "url": "https://www.algumon.com/n/deal/1086437",
+   "source": "algumon",
+   "sourceLabel": "알구몬",
+   "sources": [
+    {
+     "source": "algumon",
+     "label": "알구몬",
+     "url": "https://www.algumon.com/n/deal/1086437",
+     "postedAt": "2026-12-09T09:08:30",
+     "price": null
+    }
+   ],
+   "postedAt": "2026-12-09T09:08:30",
+   "firstSeen": "2026-12-09T09:49:31+09:00",
+   "author": null,
+   "board": "핫딜 모음",
+   "categoryHint": null,
+   "body": "",
+   "image": "https://pyw31337.github.io/cart/assets/hotdeal-media/d6daff27e4870.webp",
+   "tokens": [
+    "단백질",
+    "마시는",
+    "오트밀",
+    "퀘이커"
+   ],
+   "qty": [],
+   "variant": [],
+   "pkey": "txt:23ce2cb21de72d24",
+   "primary": true,
+   "lastSeen": "2026-12-09T09:49:31+09:00",
+   "obs": [
+    {
+     "t": "2026-12-09T09:49:31+09:00",
+     "p": null
+    }
+   ],
+   "group": {
+    "slug": "supplement",
+    "label": "건강식품·영양제",
+    "emoji": "💊",
+    "score": 5.0
+   },
+   "imageKind": "source",
+   "imageAlt": "퀘이커 마시는 오트밀 단백질",
+   "baseline": {
+    "label": null,
+    "days": 0
+   }
+  },
+  {
+   "id": "d222df2cbf1a3",
+   "signature": "222df2cbf1a32f953f6b",
+   "sigs": [
+    "222df2cbf1a32f953f6b"
+   ],
+   "market": "etc",
+   "marketLabel": "기타",
+   "marketFrom": null,
+   "title": "스프라이트 킨사이다 오리지널, 355ml",
+   "titleRaw": "스프라이트 킨사이다 오리지널, 355ml",
+   "price": null,
+   "listPrice": null,
+   "shipping": null,
+   "url": "https://www.algumon.com/n/deal/1086436",
+   "source": "algumon",
+   "sourceLabel": "알구몬",
+   "sources": [
+    {
+     "source": "algumon",
+     "label": "알구몬",
+     "url": "https://www.algumon.com/n/deal/1086436",
+     "postedAt": "2026-12-09T09:08:29",
+     "price": null
+    }
+   ],
+   "postedAt": "2026-12-09T09:08:29",
+   "firstSeen": "2026-12-09T09:49:31+09:00",
+   "author": null,
+   "board": "핫딜 모음",
+   "categoryHint": null,
+   "body": "",
+   "image": "https://pyw31337.github.io/cart/assets/hotdeal-media/d222df2cbf1a3.webp",
+   "tokens": [
+    "355ml",
+    "스프라이트",
+    "오리지널",
+    "킨사이다"
+   ],
+   "qty": [
+    "355ml"
+   ],
+   "variant": [],
+   "pkey": "txt:d431dd0c420c112f",
+   "primary": true,
+   "lastSeen": "2026-12-09T09:49:31+09:00",
+   "obs": [
+    {
+     "t": "2026-12-09T09:49:31+09:00",
+     "p": null
+    }
+   ],
+   "group": {
+    "slug": "soda",
+    "label": "탄산·음료",
+    "emoji": "🥤",
+    "score": 5.0
+   },
+   "imageKind": "source",
+   "imageAlt": "스프라이트 킨사이다 오리지널, 355ml",
+   "baseline": {
+    "label": null,
+    "days": 0
+   },
+   "spec": {
+    "total": 355.0,
+    "dim": "ml",
+    "totalText": "355ml"
+   }
+  },
+  {
+   "id": "d0fc86618b461",
+   "signature": "0fc86618b461b9e6dbde",
+   "sigs": [
+    "0fc86618b461b9e6dbde"
+   ],
+   "market": "etc",
+   "marketLabel": "기타",
+   "marketFrom": null,
+   "title": "티로그 납작복숭아 아이스티 홍차 제로, 500ml",
+   "titleRaw": "티로그 납작복숭아 아이스티 홍차 제로, 500ml",
+   "price": null,
+   "listPrice": null,
+   "shipping": null,
+   "url": "https://www.algumon.com/n/deal/1086435",
+   "source": "algumon",
+   "sourceLabel": "알구몬",
+   "sources": [
+    {
+     "source": "algumon",
+     "label": "알구몬",
+     "url": "https://www.algumon.com/n/deal/1086435",
+     "postedAt": "2026-12-09T09:08:29",
+     "price": null
+    }
+   ],
+   "postedAt": "2026-12-09T09:08:29",
+   "firstSeen": "2026-12-09T09:49:31+09:00",
+   "author": null,
+   "board": "핫딜 모음",
+   "categoryHint": null,
+   "body": "",
+   "image": "https://pyw31337.github.io/cart/assets/hotdeal-media/d0fc86618b461.webp",
+   "tokens": [
+    "500ml",
+    "납작복숭아",
+    "아이스티",
+    "제로",
+    "티로그",
+    "홍차"
+   ],
+   "qty": [
+    "500ml"
+   ],
+   "variant": [],
+   "pkey": "txt:1ea9a7a076df6c15",
+   "primary": true,
+   "lastSeen": "2026-12-09T09:49:31+09:00",
+   "obs": [
+    {
+     "t": "2026-12-09T09:49:31+09:00",
+     "p": null
+    }
+   ],
+   "group": {
+    "slug": "fruit",
+    "label": "과일",
+    "emoji": "🍎",
+    "score": 5.0
+   },
+   "imageKind": "source",
+   "imageAlt": "티로그 납작복숭아 아이스티 홍차 제로, 500ml",
+   "baseline": {
+    "label": null,
+    "days": 0
+   },
+   "spec": {
+    "total": 500.0,
+    "dim": "ml",
+    "totalText": "500ml"
    }
   },
   {
@@ -795,7 +2714,7 @@
    "board": "핫딜 모음",
    "categoryHint": null,
    "body": "",
-   "image": "https://cdn.algumon.com/image-v2/deal/918292221239349959.jpeg?d=200x200",
+   "image": "https://pyw31337.github.io/cart/assets/hotdeal-media/d2e84c5f3a89a.webp",
    "tokens": [
     "10개",
     "140g",
@@ -808,7 +2727,7 @@
    "variant": [],
    "pkey": "txt:d8916ec68ef6c8ee",
    "primary": true,
-   "lastSeen": "2026-12-09T09:34:33+09:00",
+   "lastSeen": "2026-12-09T09:49:31+09:00",
    "obs": [
     {
      "t": "2026-12-09T09:34:33+09:00",
@@ -824,7 +2743,15 @@
    "baseline": {
     "label": null,
     "days": 0
-   }
+   },
+   "imageKind": "source",
+   "imageAlt": "불닭볶음면 140g, 10개",
+   "spec": {
+    "total": 1400.0,
+    "dim": "g",
+    "totalText": "1.4kg"
+   },
+   "lastPrice": null
   },
   {
    "id": "deadd9f100b37",
@@ -869,7 +2796,7 @@
    "variant": [],
    "pkey": "txt:49e248e3c0b18ff3",
    "primary": true,
-   "lastSeen": "2026-12-09T09:34:33+09:00",
+   "lastSeen": "2026-12-09T09:49:31+09:00",
    "obs": [
     {
      "t": "2026-12-09T09:04:31+09:00",
@@ -894,7 +2821,19 @@
      }
     ]
    },
-   "lastPrice": 4950
+   "lastPrice": 4950,
+   "imageKind": null,
+   "spec": {
+    "total": 10.0,
+    "dim": "개",
+    "totalText": "10개",
+    "unitPrice": 495,
+    "per": 1,
+    "unitLabel": "개",
+    "unitText": "개당 495원"
+   },
+   "unitPrice": 495,
+   "unitText": "개당 495원"
   },
   {
    "id": "d9e96d8c167e9",
@@ -927,7 +2866,7 @@
    "board": "핫딜 모음",
    "categoryHint": null,
    "body": "",
-   "image": "https://cdn.algumon.com/image-v2/deal/918291466046526544.jpeg?d=200x200",
+   "image": "https://pyw31337.github.io/cart/assets/hotdeal-media/d9e96d8c167e9.webp",
    "tokens": [
     "1kg",
     "김해",
@@ -943,7 +2882,7 @@
    "variant": [],
    "pkey": "txt:b2f939593a95da48",
    "primary": true,
-   "lastSeen": "2026-12-09T09:34:33+09:00",
+   "lastSeen": "2026-12-09T09:49:31+09:00",
    "obs": [
     {
      "t": "2026-12-09T09:34:33+09:00",
@@ -959,7 +2898,15 @@
    "baseline": {
     "label": null,
     "days": 0
-   }
+   },
+   "imageKind": "source",
+   "imageAlt": "한돈 김해 뒷고기 한돈1+ 1kg",
+   "spec": {
+    "total": 1000.0,
+    "dim": "g",
+    "totalText": "1kg"
+   },
+   "lastPrice": null
   },
   {
    "id": "d1bdea8fed585",
@@ -992,7 +2939,7 @@
    "board": "핫딜 모음",
    "categoryHint": null,
    "body": "",
-   "image": "https://cdn.algumon.com/image-v2/deal/918291003060414528.jpeg?d=200x200",
+   "image": "https://pyw31337.github.io/cart/assets/hotdeal-media/d1bdea8fed585.webp",
    "tokens": [
     "3팩",
     "500g",
@@ -1009,7 +2956,7 @@
    "variant": [],
    "pkey": "txt:176ea78b6f326bd4",
    "primary": true,
-   "lastSeen": "2026-12-09T09:34:33+09:00",
+   "lastSeen": "2026-12-09T09:49:31+09:00",
    "obs": [
     {
      "t": "2026-12-09T09:34:33+09:00",
@@ -1025,7 +2972,15 @@
    "baseline": {
     "label": null,
     "days": 0
-   }
+   },
+   "imageKind": "source",
+   "imageAlt": "칼집 갈매기살 500g 3팩 총1.5kg",
+   "spec": {
+    "total": 1500.0,
+    "dim": "g",
+    "totalText": "1.5kg"
+   },
+   "lastPrice": null
   },
   {
    "id": "dd6eed3e69541",
@@ -1058,7 +3013,7 @@
    "board": "핫딜 모음",
    "categoryHint": null,
    "body": "",
-   "image": "https://cdn.algumon.com/image-v2/deal/918291001776955732.jpeg?d=200x200",
+   "image": "https://pyw31337.github.io/cart/assets/hotdeal-media/dd6eed3e69541.webp",
    "tokens": [
     "6미",
     "750g+조림소스",
@@ -1074,7 +3029,7 @@
    "variant": [],
    "pkey": "txt:daa29b8128a56268",
    "primary": true,
-   "lastSeen": "2026-12-09T09:34:33+09:00",
+   "lastSeen": "2026-12-09T09:49:31+09:00",
    "obs": [
     {
      "t": "2026-12-09T09:34:33+09:00",
@@ -1090,7 +3045,15 @@
    "baseline": {
     "label": null,
     "days": 0
-   }
+   },
+   "imageKind": "source",
+   "imageAlt": "손질 특대 서대 6미 750g+조림소스 80g",
+   "spec": {
+    "total": 750.0,
+    "dim": "g",
+    "totalText": "750g"
+   },
+   "lastPrice": null
   },
   {
    "id": "deb73bb691a70",
@@ -1123,7 +3086,7 @@
    "board": "핫딜",
    "categoryHint": null,
    "body": "손질된 자연산 서대 6마리 쿠폰 적용하면 8,970원 나옵니다250g씩 2마리 3팩 구성이고 조림소스 80g 증정 포함입니다육질 쫄깃하고 담백한 흰살생선이라 구이나 조림용으로 좋습...",
-   "image": null,
+   "image": "https://pyw31337.github.io/cart/assets/hotdeal-media/deb73bb691a70.webp",
    "tokens": [
     "6미",
     "750g+조림소스",
@@ -1139,7 +3102,7 @@
    "variant": [],
    "pkey": "txt:daa29b8128a56268",
    "primary": true,
-   "lastSeen": "2026-12-09T09:34:32+09:00",
+   "lastSeen": "2026-12-09T09:49:29+09:00",
    "obs": [
     {
      "t": "2026-12-09T09:04:31+09:00",
@@ -1164,7 +3127,21 @@
      }
     ]
    },
-   "lastPrice": 8970
+   "lastPrice": 8970,
+   "imageKind": "deal",
+   "imageAlt": "손질 특대 서대 6미 750g+조림소스 80g",
+   "imageVia": "dd6eed3e69541",
+   "spec": {
+    "total": 750.0,
+    "dim": "g",
+    "totalText": "750g",
+    "unitPrice": 1196,
+    "per": 100,
+    "unitLabel": "g",
+    "unitText": "100g당 1,196원"
+   },
+   "unitPrice": 1196,
+   "unitText": "100g당 1,196원"
   },
   {
    "id": "d576a34e5e118",
@@ -1197,7 +3174,7 @@
    "board": "핫딜",
    "categoryHint": null,
    "body": "갈매기살 총 1.5kg 쿠폰 적용 시 16,900원이고3kg 구매하면 3천 원 추가 할인돼서 30,800원 나오네요",
-   "image": null,
+   "image": "https://pyw31337.github.io/cart/assets/hotdeal-media/d576a34e5e118.webp",
    "tokens": [
     "3팩",
     "500g",
@@ -1214,7 +3191,7 @@
    "variant": [],
    "pkey": "txt:176ea78b6f326bd4",
    "primary": true,
-   "lastSeen": "2026-12-09T09:34:32+09:00",
+   "lastSeen": "2026-12-09T09:49:29+09:00",
    "obs": [
     {
      "t": "2026-12-09T09:04:31+09:00",
@@ -1239,7 +3216,15 @@
      }
     ]
    },
-   "lastPrice": 16900
+   "lastPrice": 16900,
+   "imageKind": "deal",
+   "imageAlt": "칼집 갈매기살 500g 3팩 총1.5kg",
+   "imageVia": "d1bdea8fed585",
+   "spec": {
+    "total": 1500.0,
+    "dim": "g",
+    "totalText": "1.5kg"
+   }
   },
   {
    "id": "d78db80a48eea",
@@ -1272,7 +3257,7 @@
    "board": "핫딜 모음",
    "categoryHint": null,
    "body": "",
-   "image": "https://cdn.algumon.com/image-v2/deal/918289879406373334.jpeg?d=200x200",
+   "image": "https://pyw31337.github.io/cart/assets/hotdeal-media/d78db80a48eea.webp",
    "tokens": [
     "셀리맥스",
     "클리어런스"
@@ -1281,7 +3266,7 @@
    "variant": [],
    "pkey": "txt:f7de16f38302a770",
    "primary": true,
-   "lastSeen": "2026-12-09T09:34:33+09:00",
+   "lastSeen": "2026-12-09T09:49:31+09:00",
    "obs": [
     {
      "t": "2026-12-09T09:34:33+09:00",
@@ -1297,7 +3282,10 @@
    "baseline": {
     "label": null,
     "days": 0
-   }
+   },
+   "imageKind": "source",
+   "imageAlt": "셀리맥스 클리어런스",
+   "lastPrice": null
   },
   {
    "id": "d7c46ccdac010",
@@ -1330,7 +3318,7 @@
    "board": "핫딜 모음",
    "categoryHint": null,
    "body": "",
-   "image": "https://cdn.algumon.com/image-v2/deal/918289743372510051.jpeg?d=200x200",
+   "image": "https://pyw31337.github.io/cart/assets/hotdeal-media/d7c46ccdac010.webp",
    "tokens": [
     "160g",
     "80매",
@@ -1360,6 +3348,13 @@
    "baseline": {
     "label": null,
     "days": 0
+   },
+   "imageKind": "source",
+   "imageAlt": "군인핫팩 160g 대형 80매",
+   "spec": {
+    "total": 12800.0,
+    "dim": "g",
+    "totalText": "12.8kg"
    }
   },
   {
@@ -1393,7 +3388,7 @@
    "board": "핫딜",
    "categoryHint": null,
    "body": "80매 대용량이고개당 342원 가격 좋습니다",
-   "image": null,
+   "image": "https://pyw31337.github.io/cart/assets/hotdeal-media/d0de7787c30ef.webp",
    "tokens": [
     "160g",
     "80매",
@@ -1407,7 +3402,7 @@
    "variant": [],
    "pkey": "txt:ffc9a3a7627bbf2a",
    "primary": true,
-   "lastSeen": "2026-12-09T09:34:32+09:00",
+   "lastSeen": "2026-12-09T09:49:29+09:00",
    "obs": [
     {
      "t": "2026-12-09T09:04:31+09:00",
@@ -1432,7 +3427,15 @@
      }
     ]
    },
-   "lastPrice": 27380
+   "lastPrice": 27380,
+   "imageKind": "deal",
+   "imageAlt": "군인핫팩 160g 대형 80매",
+   "imageVia": "d7c46ccdac010",
+   "spec": {
+    "total": 12800.0,
+    "dim": "g",
+    "totalText": "12.8kg"
+   }
   },
   {
    "id": "df941493a9f6e",
@@ -1465,7 +3468,7 @@
    "board": "핫딜 모음",
    "categoryHint": null,
    "body": "",
-   "image": "https://cdn.algumon.com/image-v2/deal/918288485169392227.jpeg?d=200x200",
+   "image": "https://pyw31337.github.io/cart/assets/hotdeal-media/df941493a9f6e.webp",
    "tokens": [
     "1",
     "25l",
@@ -1496,6 +3499,13 @@
    "baseline": {
     "label": null,
     "days": 0
+   },
+   "imageKind": "source",
+   "imageAlt": "필립스 커피메이커 HD7430/90 1.25L",
+   "spec": {
+    "total": 1250.0,
+    "dim": "ml",
+    "totalText": "1.25L"
    }
   },
   {
@@ -1529,7 +3539,7 @@
    "board": "핫딜",
    "categoryHint": null,
    "body": "필립스 1000시리즈 커피메이커 2.6만원대 나옵니다1.25L 대용량이라 한번에 넉넉하게 내려놓고 마시기 좋고자동 보온 기능도 있습니다집이나 사무실에서 무난하게 쓰기 좋습니다",
-   "image": null,
+   "image": "https://pyw31337.github.io/cart/assets/hotdeal-media/dc846b24978ac.webp",
    "tokens": [
     "1",
     "25l",
@@ -1544,7 +3554,7 @@
    "variant": [],
    "pkey": "txt:b05a558d0693b974",
    "primary": true,
-   "lastSeen": "2026-12-09T09:34:32+09:00",
+   "lastSeen": "2026-12-09T09:49:29+09:00",
    "obs": [
     {
      "t": "2026-12-09T09:04:31+09:00",
@@ -1569,7 +3579,21 @@
      }
     ]
    },
-   "lastPrice": 26748
+   "lastPrice": 26748,
+   "imageKind": "deal",
+   "imageAlt": "필립스 커피메이커 HD7430/90 1.25L",
+   "imageVia": "df941493a9f6e",
+   "spec": {
+    "total": 1250.0,
+    "dim": "ml",
+    "totalText": "1.25L",
+    "unitPrice": 2140,
+    "per": 100,
+    "unitLabel": "ml",
+    "unitText": "100ml당 2,140원"
+   },
+   "unitPrice": 2140,
+   "unitText": "100ml당 2,140원"
   },
   {
    "id": "dab4ea03e1733",
@@ -1602,7 +3626,7 @@
    "board": "핫딜 모음",
    "categoryHint": null,
    "body": "",
-   "image": "https://cdn.algumon.com/image-v2/deal/918287690174683863.jpeg?d=200x200",
+   "image": "https://pyw31337.github.io/cart/assets/hotdeal-media/dab4ea03e1733.webp",
    "tokens": [
     "pragmata"
    ],
@@ -1626,7 +3650,9 @@
    "baseline": {
     "label": null,
     "days": 0
-   }
+   },
+   "imageKind": "source",
+   "imageAlt": "PRAGMATA"
   },
   {
    "id": "d01e87c7dc520",
@@ -1659,7 +3685,7 @@
    "board": "핫딜 모음",
    "categoryHint": null,
    "body": "",
-   "image": null,
+   "image": "https://img2.quasarzone.com/editor/2026/12/09/qt_2391b74708dc8d0885003057edc47fec.webp?",
    "tokens": [
     "20팩",
     "75평량",
@@ -1693,7 +3719,15 @@
     "label": null,
     "days": 0
    },
-   "lastPrice": null
+   "lastPrice": null,
+   "imageKind": "deal",
+   "imageAlt": "아이러브베베 시그니앙 오가든 75평량 77매 20팩 물티슈",
+   "imageVia": "decbb35fd0cd1",
+   "spec": {
+    "total": 1540.0,
+    "dim": "매",
+    "totalText": "1,540매"
+   }
   },
   {
    "id": "dbc480974d0ad",
@@ -1739,7 +3773,7 @@
    "variant": [],
    "pkey": "txt:0da1195436399977",
    "primary": true,
-   "lastSeen": "2026-12-09T09:34:32+09:00",
+   "lastSeen": "2026-12-09T09:49:29+09:00",
    "obs": [
     {
      "t": "2026-12-09T08:34:33+09:00",
@@ -1764,7 +3798,19 @@
      }
     ]
    },
-   "lastPrice": 13570
+   "lastPrice": 13570,
+   "imageKind": null,
+   "spec": {
+    "total": 20.0,
+    "dim": "입",
+    "totalText": "20입",
+    "unitPrice": 678,
+    "per": 1,
+    "unitLabel": "입",
+    "unitText": "입당 678원"
+   },
+   "unitPrice": 678,
+   "unitText": "입당 678원"
   },
   {
    "id": "d0f89201b090f",
@@ -1797,7 +3843,7 @@
    "board": "핫딜 모음",
    "categoryHint": null,
    "body": "",
-   "image": "https://cdn.algumon.com/image-v2/deal/918282406236641530.jpeg?d=200x200",
+   "image": "https://pyw31337.github.io/cart/assets/hotdeal-media/d0f89201b090f.webp",
    "tokens": [
     "3대째",
     "40봉",
@@ -1829,7 +3875,14 @@
     "label": null,
     "days": 0
    },
-   "lastPrice": null
+   "lastPrice": null,
+   "imageKind": "source",
+   "imageAlt": "3대째 달인 광천김, 4g, 40봉",
+   "spec": {
+    "total": 160.0,
+    "dim": "g",
+    "totalText": "160g"
+   }
   },
   {
    "id": "d46b3f07ff3ea",
@@ -1855,13 +3908,6 @@
      "url": "https://eomisae.co.kr/215136164",
      "postedAt": null,
      "price": 29996
-    },
-    {
-     "source": "algumon",
-     "label": "알구몬",
-     "url": "https://www.algumon.com/n/deal/1086421",
-     "postedAt": "2026-12-09T08:26:12",
-     "price": null
     }
    ],
    "postedAt": "2026-12-09T08:26:12",
@@ -1870,7 +3916,7 @@
    "board": "핫딜",
    "categoryHint": "패션",
    "body": "",
-   "image": "https://cdn.algumon.com/image-v2/deal/918282336567191443.jpeg?d=200x200",
+   "image": "https://pyw31337.github.io/cart/assets/hotdeal-media/d46b3f07ff3ea.webp",
    "tokens": [
     "10kg",
     "삼광쌀",
@@ -1883,7 +3929,7 @@
    "variant": [],
    "pkey": "txt:7ede8e37252ba916",
    "primary": true,
-   "lastSeen": "2026-12-09T09:34:33+09:00",
+   "lastSeen": "2026-12-09T09:49:31+09:00",
    "obs": [
     {
      "t": "2026-12-09T09:04:31+09:00",
@@ -1908,7 +3954,20 @@
      }
     ]
    },
-   "lastPrice": 29996
+   "lastPrice": 29996,
+   "imageKind": "source",
+   "imageAlt": "어사명품 특등급 삼광쌀 10kg",
+   "spec": {
+    "total": 10000.0,
+    "dim": "g",
+    "totalText": "10kg",
+    "unitPrice": 300,
+    "per": 100,
+    "unitLabel": "g",
+    "unitText": "100g당 300원"
+   },
+   "unitPrice": 300,
+   "unitText": "100g당 300원"
   },
   {
    "id": "d5e6acd26c103",
@@ -1941,7 +4000,7 @@
    "board": "핫딜 모음",
    "categoryHint": null,
    "body": "",
-   "image": "https://cdn.algumon.com/image-v2/deal/918281079416841753.jpeg?d=200x200",
+   "image": "https://pyw31337.github.io/cart/assets/hotdeal-media/d5e6acd26c103.webp",
    "tokens": [
     "단백질쿠키",
     "랩노쉬"
@@ -1967,7 +4026,9 @@
     "label": null,
     "days": 0
    },
-   "lastPrice": null
+   "lastPrice": null,
+   "imageKind": "source",
+   "imageAlt": "랩노쉬 단백질쿠키"
   },
   {
    "id": "d097cde508720",
@@ -2000,7 +4061,7 @@
    "board": "핫딜 모음",
    "categoryHint": null,
    "body": "",
-   "image": "https://cdn.algumon.com/image-v2/deal/918279677357485266.jpeg?d=200x200",
+   "image": "https://pyw31337.github.io/cart/assets/hotdeal-media/d097cde508720.webp",
    "tokens": [
     "8kg",
     "국내산",
@@ -2031,7 +4092,14 @@
     "label": null,
     "days": 0
    },
-   "lastPrice": null
+   "lastPrice": null,
+   "imageKind": "source",
+   "imageAlt": "신선하랑 국내산 한돈돼지등뼈 8kg",
+   "spec": {
+    "total": 8000.0,
+    "dim": "g",
+    "totalText": "8kg"
+   }
   },
   {
    "id": "d6dfa2e5ea18c",
@@ -2064,7 +4132,7 @@
    "board": "핫딜 모음",
    "categoryHint": null,
    "body": "",
-   "image": "https://cdn.algumon.com/image-v2/deal/918279385385656201.jpeg?d=200x200",
+   "image": "https://pyw31337.github.io/cart/assets/hotdeal-media/d6dfa2e5ea18c.webp",
    "tokens": [
     "1kg",
     "2봉",
@@ -2096,7 +4164,14 @@
     "label": null,
     "days": 0
    },
-   "lastPrice": null
+   "lastPrice": null,
+   "imageKind": "source",
+   "imageAlt": "동원 통그릴 비엔나, 1kg, 2봉",
+   "spec": {
+    "total": 2000.0,
+    "dim": "g",
+    "totalText": "2kg"
+   }
   },
   {
    "id": "d2e67e66b99a7",
@@ -2129,7 +4204,7 @@
    "board": "핫딜",
    "categoryHint": null,
    "body": "한 팩에 2kg씩 4봉 총 8kg 입니다리뷰 괜찮고 저렴한 편이네요",
-   "image": null,
+   "image": "https://pyw31337.github.io/cart/assets/hotdeal-media/d2e67e66b99a7.webp",
    "tokens": [
     "8kg",
     "국내산",
@@ -2168,7 +4243,21 @@
      }
     ]
    },
-   "lastPrice": 18480
+   "lastPrice": 18480,
+   "imageKind": "deal",
+   "imageAlt": "신선하랑 국내산 한돈돼지등뼈 8kg",
+   "imageVia": "d097cde508720",
+   "spec": {
+    "total": 8000.0,
+    "dim": "g",
+    "totalText": "8kg",
+    "unitPrice": 231,
+    "per": 100,
+    "unitLabel": "g",
+    "unitText": "100g당 231원"
+   },
+   "unitPrice": 231,
+   "unitText": "100g당 231원"
   },
   {
    "id": "d234a3413a09a",
@@ -2201,7 +4290,7 @@
    "board": "핫딜 모음",
    "categoryHint": null,
    "body": "",
-   "image": "https://cdn.algumon.com/image-v2/deal/918278419938697403.jpeg?d=200x200",
+   "image": "https://pyw31337.github.io/cart/assets/hotdeal-media/d234a3413a09a.webp",
    "tokens": [
     "26년",
     "3kg",
@@ -2233,7 +4322,14 @@
     "label": null,
     "days": 0
    },
-   "lastPrice": null
+   "lastPrice": null,
+   "imageKind": "source",
+   "imageAlt": "26년 수확 무안 황토밭 꿀고구마 3kg",
+   "spec": {
+    "total": 3000.0,
+    "dim": "g",
+    "totalText": "3kg"
+   }
   },
   {
    "id": "da6ab70b85845",
@@ -2266,7 +4362,7 @@
    "board": "핫딜 모음",
    "categoryHint": null,
    "body": "",
-   "image": "https://cdn.algumon.com/image-v2/deal/918278418831401608.jpeg?d=200x200",
+   "image": "https://pyw31337.github.io/cart/assets/hotdeal-media/da6ab70b85845.webp",
    "tokens": [
     "가정용",
     "고당도",
@@ -2294,7 +4390,9 @@
     "label": null,
     "days": 0
    },
-   "lastPrice": null
+   "lastPrice": null,
+   "imageKind": "source",
+   "imageAlt": "제주 고당도 황금향 가정용"
   },
   {
    "id": "dff70dedcb411",
@@ -2327,7 +4425,7 @@
    "board": "핫딜",
    "categoryHint": null,
    "body": "제주 황금향 가정용 5kg 쿠폰 적용하면 11,790원 나옵니다황금향 1kg당 2,350원꼴이면 가격 괜찮네요",
-   "image": null,
+   "image": "https://pyw31337.github.io/cart/assets/hotdeal-media/dff70dedcb411.webp",
    "tokens": [
     "5kg",
     "가정용",
@@ -2366,7 +4464,21 @@
      }
     ]
    },
-   "lastPrice": 11790
+   "lastPrice": 11790,
+   "imageKind": "deal",
+   "imageAlt": "제주 고당도 황금향 가정용",
+   "imageVia": "da6ab70b85845",
+   "spec": {
+    "total": 5000.0,
+    "dim": "g",
+    "totalText": "5kg",
+    "unitPrice": 236,
+    "per": 100,
+    "unitLabel": "g",
+    "unitText": "100g당 236원"
+   },
+   "unitPrice": 236,
+   "unitText": "100g당 236원"
   },
   {
    "id": "d754c77913fe5",
@@ -2399,7 +4511,7 @@
    "board": "핫딜",
    "categoryHint": null,
    "body": "꿀고구마 상사이즈 3kg 기준 쿠폰 적용 시 1kg당 4,380원꼴이고5kg, 10kg 구성도 선택 가능합니다2만원 이상 구매 시 3천원 중복할인 가능합니다",
-   "image": null,
+   "image": "https://pyw31337.github.io/cart/assets/hotdeal-media/d754c77913fe5.webp",
    "tokens": [
     "26년",
     "3kg",
@@ -2439,7 +4551,21 @@
      }
     ]
    },
-   "lastPrice": 13140
+   "lastPrice": 13140,
+   "imageKind": "deal",
+   "imageAlt": "26년 수확 무안 황토밭 꿀고구마 3kg",
+   "imageVia": "d234a3413a09a",
+   "spec": {
+    "total": 3000.0,
+    "dim": "g",
+    "totalText": "3kg",
+    "unitPrice": 438,
+    "per": 100,
+    "unitLabel": "g",
+    "unitText": "100g당 438원"
+   },
+   "unitPrice": 438,
+   "unitText": "100g당 438원"
   },
   {
    "id": "d00c51de8c438",
@@ -2480,7 +4606,7 @@
    "board": "핫딜 모음",
    "categoryHint": null,
    "body": "",
-   "image": "https://cdn.algumon.com/image-v2/deal/918276027054712135.jpeg?d=200x200",
+   "image": "https://pyw31337.github.io/cart/assets/hotdeal-media/d00c51de8c438.webp",
    "tokens": [
     "드래곤볼",
     "랜덤",
@@ -2510,7 +4636,9 @@
     "label": null,
     "days": 0
    },
-   "lastPrice": null
+   "lastPrice": null,
+   "imageKind": "source",
+   "imageAlt": "레고 드래곤볼 신룡, 손오공 + 랜덤 레고 스타트"
   },
   {
    "id": "d0ed74f1b6441",
@@ -2536,13 +4664,6 @@
      "url": "https://bbs.ruliweb.com/market/board/1020/read/109722?",
      "postedAt": null,
      "price": 13570
-    },
-    {
-     "source": "algumon",
-     "label": "알구몬",
-     "url": "https://www.algumon.com/n/deal/1086414",
-     "postedAt": "2026-12-09T07:56:13",
-     "price": null
     }
    ],
    "postedAt": "2026-12-09T07:56:13",
@@ -2564,7 +4685,7 @@
    "variant": [],
    "pkey": "txt:0da1195436399977",
    "primary": true,
-   "lastSeen": "2026-12-09T09:34:33+09:00",
+   "lastSeen": "2026-12-09T09:49:31+09:00",
    "obs": [
     {
      "t": "2026-12-09T08:34:34+09:00",
@@ -2589,7 +4710,19 @@
      }
     ]
    },
-   "lastPrice": 13570
+   "lastPrice": 13570,
+   "imageKind": null,
+   "spec": {
+    "total": 20.0,
+    "dim": "입",
+    "totalText": "20입",
+    "unitPrice": 678,
+    "per": 1,
+    "unitLabel": "입",
+    "unitText": "입당 678원"
+   },
+   "unitPrice": 678,
+   "unitText": "입당 678원"
   },
   {
    "id": "deb8214036ba6",
@@ -2622,7 +4755,7 @@
    "board": "핫딜 모음",
    "categoryHint": null,
    "body": "",
-   "image": "https://cdn.algumon.com/image-v2/deal/918273385695964758.jpeg?d=200x200",
+   "image": "https://pyw31337.github.io/cart/assets/hotdeal-media/deb8214036ba6.webp",
    "tokens": [
     "1400",
     "다이닝",
@@ -2653,7 +4786,9 @@
     "label": null,
     "days": 0
    },
-   "lastPrice": null
+   "lastPrice": null,
+   "imageKind": "source",
+   "imageAlt": "롱코 포세린 세라믹 모션 다이닝 테이블 1400"
   },
   {
    "id": "deadb5ecd135f",
@@ -2686,7 +4821,7 @@
    "board": "핫딜",
    "categoryHint": null,
    "body": "높이조절 가능한 세라믹 식탁입니다.1400 / 1600 / 1800 사이즈 있고 1400 기준 쿠폰 적용하면 843,900원입니다.토스페이 삼성, 농협카드 5% 중복 적용 시 80...",
-   "image": null,
+   "image": "https://pyw31337.github.io/cart/assets/hotdeal-media/deadb5ecd135f.webp",
    "tokens": [
     "1400",
     "다이닝",
@@ -2725,7 +4860,10 @@
      }
     ]
    },
-   "lastPrice": 801705
+   "lastPrice": 801705,
+   "imageKind": "deal",
+   "imageAlt": "롱코 포세린 세라믹 모션 다이닝 테이블 1400",
+   "imageVia": "deb8214036ba6"
   },
   {
    "id": "de53e98d9992a",
@@ -2758,7 +4896,7 @@
    "board": "핫딜 모음",
    "categoryHint": null,
    "body": "",
-   "image": "https://cdn.algumon.com/image-v2/deal/918265836116537292.jpeg?d=200x200",
+   "image": "https://pyw31337.github.io/cart/assets/hotdeal-media/de53e98d9992a.webp",
    "tokens": [
     "광채미백",
     "기미잡티",
@@ -2788,7 +4926,9 @@
     "label": null,
     "days": 0
    },
-   "lastPrice": null
+   "lastPrice": null,
+   "imageKind": "source",
+   "imageAlt": "메디힐 더마 앰플 마스크팩 광채미백/기미잡티"
   },
   {
    "id": "daee11777801a",
@@ -2821,7 +4961,7 @@
    "board": "핫딜",
    "categoryHint": null,
    "body": "메디힐에서 더마 앰플이프리미엄 라인이라 가격이 좀 비싸요10매로 특가 한정으로 8500원 가격 좋습니다 기미잡티 https://cjon.style/W0uwCkAZ...",
-   "image": null,
+   "image": "https://pyw31337.github.io/cart/assets/hotdeal-media/daee11777801a.webp",
    "tokens": [
     "10매",
     "광채미백",
@@ -2862,7 +5002,21 @@
      }
     ]
    },
-   "lastPrice": 8500
+   "lastPrice": 8500,
+   "imageKind": "deal",
+   "imageAlt": "메디힐 더마 앰플 마스크팩 광채미백/기미잡티",
+   "imageVia": "de53e98d9992a",
+   "spec": {
+    "total": 10.0,
+    "dim": "매",
+    "totalText": "10매",
+    "unitPrice": 850,
+    "per": 1,
+    "unitLabel": "매",
+    "unitText": "매당 850원"
+   },
+   "unitPrice": 850,
+   "unitText": "매당 850원"
   },
   {
    "id": "d1eff3cf5e031",
@@ -2895,7 +5049,7 @@
    "board": "핫딜",
    "categoryHint": "패션",
    "body": "",
-   "image": null,
+   "image": "https://pyw31337.github.io/cart/assets/hotdeal-media/d1eff3cf5e031.webp",
    "tokens": [
     "라임",
     "롯데칠성음료",
@@ -2924,7 +5078,10 @@
     "label": null,
     "days": 0
    },
-   "lastPrice": null
+   "lastPrice": null,
+   "imageKind": "deal",
+   "imageAlt": "롯데칠성음료 펩시 제로슈거 라임, 업소용, 245ml",
+   "imageVia": "d7995c9b6a0e0"
   },
   {
    "id": "d67c8bff36553",
@@ -2965,7 +5122,7 @@
    "board": "핫딜 모음",
    "categoryHint": null,
    "body": "",
-   "image": "https://cdn.algumon.com/image-v2/deal/918240779583513427.jpeg?d=200x200",
+   "image": "https://pyw31337.github.io/cart/assets/hotdeal-media/d67c8bff36553.webp",
    "tokens": [
     "레인부츠",
     "조공용",
@@ -2993,7 +5150,9 @@
     "label": null,
     "days": 0
    },
-   "lastPrice": null
+   "lastPrice": null,
+   "imageKind": "source",
+   "imageAlt": "헌터 조공용 헌터 플레이 숏 레인부츠"
   },
   {
    "id": "d7995c9b6a0e0",
@@ -3026,7 +5185,7 @@
    "board": "핫딜 모음",
    "categoryHint": null,
    "body": "",
-   "image": "https://cdn.algumon.com/image-v2/deal/918231985533117432.jpeg?d=200x200",
+   "image": "https://pyw31337.github.io/cart/assets/hotdeal-media/d7995c9b6a0e0.webp",
    "tokens": [
     "245ml",
     "라임",
@@ -3058,7 +5217,14 @@
     "label": null,
     "days": 0
    },
-   "lastPrice": null
+   "lastPrice": null,
+   "imageKind": "source",
+   "imageAlt": "롯데칠성음료 펩시 제로슈거 라임, 업소용, 245ml",
+   "spec": {
+    "total": 245.0,
+    "dim": "ml",
+    "totalText": "245ml"
+   }
   },
   {
    "id": "d86f898831062",
@@ -3091,7 +5257,7 @@
    "board": "핫딜",
    "categoryHint": "패션",
    "body": "",
-   "image": null,
+   "image": "https://pyw31337.github.io/cart/assets/hotdeal-media/d86f898831062.webp",
    "tokens": [
     "닥터마틴",
     "메이페어"
@@ -3100,7 +5266,7 @@
    "variant": [],
    "pkey": "txt:a088ac41bb068fe8",
    "primary": true,
-   "lastSeen": "2026-12-09T09:34:33+09:00",
+   "lastSeen": "2026-12-09T09:49:31+09:00",
    "obs": [
     {
      "t": "2026-12-09T04:07:52+09:00",
@@ -3125,7 +5291,9 @@
      }
     ]
    },
-   "lastPrice": 87000
+   "lastPrice": 87000,
+   "imageKind": "enuri",
+   "imageAlt": "닥터마틴 남녀공용 메이페어 42863001"
   },
   {
    "id": "d42da6a5473a2",
@@ -3169,7 +5337,7 @@
    "variant": [],
    "pkey": "txt:f2677468e9e86768",
    "primary": true,
-   "lastSeen": "2026-12-09T09:34:33+09:00",
+   "lastSeen": "2026-12-09T09:49:31+09:00",
    "obs": [
     {
      "t": "2026-12-09T04:07:52+09:00",
@@ -3194,7 +5362,8 @@
      }
     ]
    },
-   "lastPrice": 56300
+   "lastPrice": 56300,
+   "imageKind": null
   },
   {
    "id": "d9b1863504338",
@@ -3238,7 +5407,7 @@
    "variant": [],
    "pkey": "txt:475ca7879637a862",
    "primary": true,
-   "lastSeen": "2026-12-09T09:34:33+09:00",
+   "lastSeen": "2026-12-09T09:49:31+09:00",
    "obs": [
     {
      "t": "2026-12-09T04:07:52+09:00",
@@ -3263,7 +5432,8 @@
      }
     ]
    },
-   "lastPrice": 29640
+   "lastPrice": 29640,
+   "imageKind": null
   },
   {
    "id": "ddb902ad7271a",
@@ -3334,7 +5504,19 @@
      }
     ]
    },
-   "lastPrice": 12900
+   "lastPrice": 12900,
+   "imageKind": null,
+   "spec": {
+    "total": 3000.0,
+    "dim": "g",
+    "totalText": "3kg",
+    "unitPrice": 430,
+    "per": 100,
+    "unitLabel": "g",
+    "unitText": "100g당 430원"
+   },
+   "unitPrice": 430,
+   "unitText": "100g당 430원"
   },
   {
    "id": "d6ca305530560",
@@ -3408,7 +5590,19 @@
      }
     ]
    },
-   "lastPrice": 11950
+   "lastPrice": 11950,
+   "imageKind": null,
+   "spec": {
+    "total": 880.0,
+    "dim": "g",
+    "totalText": "880g",
+    "unitPrice": 1358,
+    "per": 100,
+    "unitLabel": "g",
+    "unitText": "100g당 1,358원"
+   },
+   "unitPrice": 1358,
+   "unitText": "100g당 1,358원"
   },
   {
    "id": "d6b44947f4de5",
@@ -3455,7 +5649,7 @@
    "variant": [],
    "pkey": "txt:5faaa5ab40838d1d",
    "primary": true,
-   "lastSeen": "2026-12-09T09:34:33+09:00",
+   "lastSeen": "2026-12-09T09:49:31+09:00",
    "obs": [
     {
      "t": "2026-12-09T04:07:52+09:00",
@@ -3480,7 +5674,13 @@
      }
     ]
    },
-   "lastPrice": 11350
+   "lastPrice": 11350,
+   "imageKind": null,
+   "spec": {
+    "total": 1000.0,
+    "dim": "g",
+    "totalText": "1kg"
+   }
   },
   {
    "id": "d53854a2f12ea",
@@ -3526,7 +5726,7 @@
    "variant": [],
    "pkey": "txt:6dfd6b6ef43de37c",
    "primary": true,
-   "lastSeen": "2026-12-09T09:34:33+09:00",
+   "lastSeen": "2026-12-09T09:49:31+09:00",
    "obs": [
     {
      "t": "2026-12-09T04:07:52+09:00",
@@ -3551,7 +5751,19 @@
      }
     ]
    },
-   "lastPrice": 9900
+   "lastPrice": 9900,
+   "imageKind": null,
+   "spec": {
+    "total": 7350.0,
+    "dim": "ml",
+    "totalText": "7.35L",
+    "unitPrice": 135,
+    "per": 100,
+    "unitLabel": "ml",
+    "unitText": "100ml당 135원"
+   },
+   "unitPrice": 135,
+   "unitText": "100ml당 135원"
   },
   {
    "id": "dcd047ce5a0b1",
@@ -3584,7 +5796,7 @@
    "board": "핫딜",
    "categoryHint": "패션",
    "body": "",
-   "image": null,
+   "image": "https://img2.quasarzone.com/qb_saleinfo/2026/12/09/qt_e507659c63bc31e7ea2561d29c6a29f0.webp?",
    "tokens": [
     "245ml",
     "30개",
@@ -3599,7 +5811,7 @@
    "variant": [],
    "pkey": "txt:148481b111d5f83c",
    "primary": true,
-   "lastSeen": "2026-12-09T09:34:33+09:00",
+   "lastSeen": "2026-12-09T09:49:31+09:00",
    "obs": [
     {
      "t": "2026-12-09T04:07:52+09:00",
@@ -3624,7 +5836,21 @@
      }
     ]
    },
-   "lastPrice": 9900
+   "lastPrice": 9900,
+   "imageKind": "deal",
+   "imageAlt": "선착순 특가_펩시 제로슈거 라임, 245ml, 30개",
+   "imageVia": "decd80fd71be2",
+   "spec": {
+    "total": 7350.0,
+    "dim": "ml",
+    "totalText": "7.35L",
+    "unitPrice": 135,
+    "per": 100,
+    "unitLabel": "ml",
+    "unitText": "100ml당 135원"
+   },
+   "unitPrice": 135,
+   "unitText": "100ml당 135원"
   },
   {
    "id": "d796aa12a4c47",
@@ -3657,7 +5883,7 @@
    "board": "핫딜",
    "categoryHint": "패션",
    "body": "",
-   "image": null,
+   "image": "https://pyw31337.github.io/cart/assets/hotdeal-media/d796aa12a4c47.webp",
    "tokens": [
     "10kg",
     "제주",
@@ -3670,7 +5896,7 @@
    "variant": [],
    "pkey": "txt:a3512187b153afb5",
    "primary": true,
-   "lastSeen": "2026-12-09T09:34:33+09:00",
+   "lastSeen": "2026-12-09T09:49:31+09:00",
    "obs": [
     {
      "t": "2026-12-09T04:07:52+09:00",
@@ -3695,7 +5921,20 @@
      }
     ]
    },
-   "lastPrice": 9900
+   "lastPrice": 9900,
+   "imageKind": "enuri",
+   "imageAlt": "정화네농원 제주 노지감귤 중대과 10kg",
+   "spec": {
+    "total": 10000.0,
+    "dim": "g",
+    "totalText": "10kg",
+    "unitPrice": 99,
+    "per": 100,
+    "unitLabel": "g",
+    "unitText": "100g당 99원"
+   },
+   "unitPrice": 99,
+   "unitText": "100g당 99원"
   },
   {
    "id": "d18a8d70e1f24",
@@ -3741,7 +5980,7 @@
    "variant": [],
    "pkey": "txt:debd928260b124fc",
    "primary": true,
-   "lastSeen": "2026-12-09T09:34:33+09:00",
+   "lastSeen": "2026-12-09T09:49:31+09:00",
    "obs": [
     {
      "t": "2026-12-09T04:07:52+09:00",
@@ -3766,7 +6005,13 @@
      }
     ]
    },
-   "lastPrice": 9900
+   "lastPrice": 9900,
+   "imageKind": null,
+   "spec": {
+    "total": 40.0,
+    "dim": "봉",
+    "totalText": "40봉"
+   }
   },
   {
    "id": "de5b7496a5edb",
@@ -3814,7 +6059,7 @@
    "variant": [],
    "pkey": "txt:b862b258914a6e1f",
    "primary": true,
-   "lastSeen": "2026-12-09T09:34:33+09:00",
+   "lastSeen": "2026-12-09T09:49:31+09:00",
    "obs": [
     {
      "t": "2026-12-09T04:07:52+09:00",
@@ -3839,7 +6084,19 @@
      }
     ]
    },
-   "lastPrice": 7900
+   "lastPrice": 7900,
+   "imageKind": null,
+   "spec": {
+    "total": 10000.0,
+    "dim": "ml",
+    "totalText": "10L",
+    "unitPrice": 79,
+    "per": 100,
+    "unitLabel": "ml",
+    "unitText": "100ml당 79원"
+   },
+   "unitPrice": 79,
+   "unitText": "100ml당 79원"
   },
   {
    "id": "df4ab5f22ac35",
@@ -3885,7 +6142,7 @@
    "variant": [],
    "pkey": "txt:7041ecfbf6a1fa73",
    "primary": true,
-   "lastSeen": "2026-12-09T09:34:33+09:00",
+   "lastSeen": "2026-12-09T09:49:31+09:00",
    "obs": [
     {
      "t": "2026-12-09T04:07:52+09:00",
@@ -3910,7 +6167,19 @@
      }
     ]
    },
-   "lastPrice": 3245
+   "lastPrice": 3245,
+   "imageKind": null,
+   "spec": {
+    "total": 12.0,
+    "dim": "개",
+    "totalText": "12개",
+    "unitPrice": 270,
+    "per": 1,
+    "unitLabel": "개",
+    "unitText": "개당 270원"
+   },
+   "unitPrice": 270,
+   "unitText": "개당 270원"
   },
   {
    "id": "dc358ac0b6a24",
@@ -3918,8 +6187,8 @@
    "sigs": [
     "c358ac0b6a24b1be48ef"
    ],
-   "market": "etc",
-   "marketLabel": "기타",
+   "market": "naver",
+   "marketLabel": "네이버",
    "title": "일일적립, 클릭 27원, 라이브예고",
    "titleRaw": "[네이버페이] 일일적립, 클릭 27원, 라이브예고 15원 (10)",
    "price": 15,
@@ -3954,7 +6223,7 @@
    "variant": [],
    "pkey": "txt:38540e70fda95977",
    "primary": true,
-   "lastSeen": "2026-12-09T09:34:33+09:00",
+   "lastSeen": "2026-12-09T09:49:31+09:00",
    "obs": [
     {
      "t": "2026-12-09T04:07:52+09:00",
@@ -3979,7 +6248,9 @@
      }
     ]
    },
-   "lastPrice": 15
+   "lastPrice": 15,
+   "imageKind": null,
+   "marketFrom": "titleRaw:네이버페이"
   },
   {
    "id": "d7ca4dceec673",
@@ -3987,8 +6258,8 @@
    "sigs": [
     "7ca4dceec6731f825984"
    ],
-   "market": "etc",
-   "marketLabel": "기타",
+   "market": "naver",
+   "marketLabel": "네이버",
    "title": "네이버페이 결제 랜덤 할인 쿠폰 (~12/13)",
    "titleRaw": "[배달의민족] 네이버페이 결제 랜덤 할인 쿠폰 (~12/13) (7)",
    "price": null,
@@ -4041,7 +6312,9 @@
     "label": null,
     "days": 0
    },
-   "lastPrice": null
+   "lastPrice": null,
+   "imageKind": null,
+   "marketFrom": "titleRaw:네이버페이"
   },
   {
    "id": "d70335c3a8b6f",
@@ -4087,7 +6360,7 @@
    "variant": [],
    "pkey": "txt:25fe958fecfa659a",
    "primary": true,
-   "lastSeen": "2026-12-09T09:34:33+09:00",
+   "lastSeen": "2026-12-09T09:49:31+09:00",
    "obs": [
     {
      "t": "2026-12-09T04:07:52+09:00",
@@ -4104,7 +6377,8 @@
     "label": null,
     "days": 0
    },
-   "lastPrice": null
+   "lastPrice": null,
+   "imageKind": null
   },
   {
    "id": "d64f2e574385b",
@@ -4112,8 +6386,8 @@
    "sigs": [
     "64f2e574385b6135601e"
    ],
-   "market": "etc",
-   "marketLabel": "기타",
+   "market": "emart",
+   "marketLabel": "이마트",
    "title": "이마트&롯데마트 외 이번주 마트 전단",
    "titleRaw": "[대형마트] 이마트&롯데마트 외 이번주 마트 전단 (12/10~16) (3)",
    "price": null,
@@ -4166,7 +6440,9 @@
     "label": null,
     "days": 0
    },
-   "lastPrice": null
+   "lastPrice": null,
+   "imageKind": null,
+   "marketFrom": "titleRaw:이마트"
   },
   {
    "id": "d641f255a4e41",
@@ -4213,7 +6489,7 @@
    "variant": [],
    "pkey": "txt:996ea0e800a9b2b2",
    "primary": true,
-   "lastSeen": "2026-12-09T09:34:33+09:00",
+   "lastSeen": "2026-12-09T09:49:31+09:00",
    "obs": [
     {
      "t": "2026-12-09T04:07:52+09:00",
@@ -4230,7 +6506,8 @@
     "label": null,
     "days": 0
    },
-   "lastPrice": null
+   "lastPrice": null,
+   "imageKind": null
   },
   {
    "id": "d9b56792b270f",
@@ -4275,7 +6552,7 @@
    "variant": [],
    "pkey": "txt:d3038032f552b507",
    "primary": true,
-   "lastSeen": "2026-12-09T09:34:33+09:00",
+   "lastSeen": "2026-12-09T09:49:31+09:00",
    "obs": [
     {
      "t": "2026-12-09T04:07:52+09:00",
@@ -4292,7 +6569,8 @@
     "label": null,
     "days": 0
    },
-   "lastPrice": null
+   "lastPrice": null,
+   "imageKind": null
   },
   {
    "id": "d8669803d1b82",
@@ -4337,7 +6615,7 @@
    "variant": [],
    "pkey": "txt:4c9b65ecc6dffa09",
    "primary": true,
-   "lastSeen": "2026-12-09T09:34:33+09:00",
+   "lastSeen": "2026-12-09T09:49:31+09:00",
    "obs": [
     {
      "t": "2026-12-09T04:07:52+09:00",
@@ -4354,7 +6632,8 @@
     "label": null,
     "days": 0
    },
-   "lastPrice": null
+   "lastPrice": null,
+   "imageKind": null
   },
   {
    "id": "d8b03f4162bd3",
@@ -4400,7 +6679,7 @@
    "variant": [],
    "pkey": "txt:2b6a75ec733914f5",
    "primary": true,
-   "lastSeen": "2026-12-09T09:34:33+09:00",
+   "lastSeen": "2026-12-09T09:49:31+09:00",
    "obs": [
     {
      "t": "2026-12-09T04:07:52+09:00",
@@ -4417,7 +6696,8 @@
     "label": null,
     "days": 0
    },
-   "lastPrice": null
+   "lastPrice": null,
+   "imageKind": null
   },
   {
    "id": "d8173eb25bbf3",
@@ -4461,7 +6741,7 @@
    "variant": [],
    "pkey": "txt:bdfaca36dabf2f0b",
    "primary": true,
-   "lastSeen": "2026-12-09T09:34:33+09:00",
+   "lastSeen": "2026-12-09T09:49:31+09:00",
    "obs": [
     {
      "t": "2026-12-09T04:07:52+09:00",
@@ -4478,7 +6758,8 @@
     "label": null,
     "days": 0
    },
-   "lastPrice": null
+   "lastPrice": null,
+   "imageKind": null
   },
   {
    "id": "d0e06bb41e2f3",
@@ -4525,7 +6806,7 @@
    "variant": [],
    "pkey": "txt:958a75a3e8dbf020",
    "primary": true,
-   "lastSeen": "2026-12-09T09:34:33+09:00",
+   "lastSeen": "2026-12-09T09:49:31+09:00",
    "obs": [
     {
      "t": "2026-12-09T04:07:52+09:00",
@@ -4542,7 +6823,8 @@
     "label": null,
     "days": 0
    },
-   "lastPrice": null
+   "lastPrice": null,
+   "imageKind": null
   },
   {
    "id": "d38ff1896d75c",
@@ -4604,7 +6886,8 @@
     "label": null,
     "days": 0
    },
-   "lastPrice": null
+   "lastPrice": null,
+   "imageKind": null
   },
   {
    "id": "d0212968c4bc0",
@@ -4669,7 +6952,8 @@
     "label": null,
     "days": 0
    },
-   "lastPrice": null
+   "lastPrice": null,
+   "imageKind": null
   },
   {
    "id": "d48d207c059f4",
@@ -4714,7 +6998,7 @@
    "variant": [],
    "pkey": "txt:4458fc2fe58ee986",
    "primary": true,
-   "lastSeen": "2026-12-09T09:34:33+09:00",
+   "lastSeen": "2026-12-09T09:49:31+09:00",
    "obs": [
     {
      "t": "2026-12-09T04:07:52+09:00",
@@ -4731,7 +7015,8 @@
     "label": null,
     "days": 0
    },
-   "lastPrice": null
+   "lastPrice": null,
+   "imageKind": null
   },
   {
    "id": "df148469d968a",
@@ -4776,7 +7061,7 @@
    "variant": [],
    "pkey": "txt:82493da406aad9ed",
    "primary": true,
-   "lastSeen": "2026-12-09T09:34:33+09:00",
+   "lastSeen": "2026-12-09T09:49:31+09:00",
    "obs": [
     {
      "t": "2026-12-09T04:07:52+09:00",
@@ -4793,7 +7078,8 @@
     "label": null,
     "days": 0
    },
-   "lastPrice": null
+   "lastPrice": null,
+   "imageKind": null
   },
   {
    "id": "dbe5a0255e3bc",
@@ -4841,7 +7127,7 @@
    "variant": [],
    "pkey": "txt:fd1a7404bc4423ff",
    "primary": true,
-   "lastSeen": "2026-12-09T09:34:33+09:00",
+   "lastSeen": "2026-12-09T09:49:31+09:00",
    "obs": [
     {
      "t": "2026-12-09T04:07:52+09:00",
@@ -4858,7 +7144,8 @@
     "label": null,
     "days": 0
    },
-   "lastPrice": null
+   "lastPrice": null,
+   "imageKind": null
   },
   {
    "id": "d5298c6694a5e",
@@ -4903,7 +7190,7 @@
    "variant": [],
    "pkey": "txt:98a57d69f9b2cbc6",
    "primary": true,
-   "lastSeen": "2026-12-09T09:34:33+09:00",
+   "lastSeen": "2026-12-09T09:49:31+09:00",
    "obs": [
     {
      "t": "2026-12-09T04:07:52+09:00",
@@ -4920,7 +7207,8 @@
     "label": null,
     "days": 0
    },
-   "lastPrice": null
+   "lastPrice": null,
+   "imageKind": null
   },
   {
    "id": "d7111129cd965",
@@ -4966,7 +7254,7 @@
    "variant": [],
    "pkey": "txt:298126abb3273417",
    "primary": true,
-   "lastSeen": "2026-12-09T09:34:33+09:00",
+   "lastSeen": "2026-12-09T09:49:31+09:00",
    "obs": [
     {
      "t": "2026-12-09T04:07:52+09:00",
@@ -4983,7 +7271,8 @@
     "label": null,
     "days": 0
    },
-   "lastPrice": null
+   "lastPrice": null,
+   "imageKind": null
   },
   {
    "id": "d8c4499b5b434",
@@ -5029,7 +7318,7 @@
    "variant": [],
    "pkey": "txt:06aa7006f2990a3c",
    "primary": true,
-   "lastSeen": "2026-12-09T09:34:33+09:00",
+   "lastSeen": "2026-12-09T09:49:31+09:00",
    "obs": [
     {
      "t": "2026-12-09T04:07:52+09:00",
@@ -5046,7 +7335,8 @@
     "label": null,
     "days": 0
    },
-   "lastPrice": null
+   "lastPrice": null,
+   "imageKind": null
   },
   {
    "id": "d4f706c22cd09",
@@ -5090,7 +7380,7 @@
    "variant": [],
    "pkey": "txt:3e66231774d7f18a",
    "primary": true,
-   "lastSeen": "2026-12-09T09:34:33+09:00",
+   "lastSeen": "2026-12-09T09:49:31+09:00",
    "obs": [
     {
      "t": "2026-12-09T04:07:52+09:00",
@@ -5107,7 +7397,8 @@
     "label": null,
     "days": 0
    },
-   "lastPrice": null
+   "lastPrice": null,
+   "imageKind": null
   },
   {
    "id": "d0c1a227b197f",
@@ -5155,7 +7446,7 @@
    "variant": [],
    "pkey": "txt:5ef5873a630156a3",
    "primary": true,
-   "lastSeen": "2026-12-09T09:34:33+09:00",
+   "lastSeen": "2026-12-09T09:49:31+09:00",
    "obs": [
     {
      "t": "2026-12-09T04:07:52+09:00",
@@ -5172,7 +7463,8 @@
     "label": null,
     "days": 0
    },
-   "lastPrice": null
+   "lastPrice": null,
+   "imageKind": null
   },
   {
    "id": "d9d4c0aea84c8",
@@ -5236,7 +7528,8 @@
     "label": null,
     "days": 0
    },
-   "lastPrice": null
+   "lastPrice": null,
+   "imageKind": null
   },
   {
    "id": "d046d6468d37d",
@@ -5284,7 +7577,7 @@
    "variant": [],
    "pkey": "txt:78cff962145f2916",
    "primary": true,
-   "lastSeen": "2026-12-09T09:34:33+09:00",
+   "lastSeen": "2026-12-09T09:49:31+09:00",
    "obs": [
     {
      "t": "2026-12-09T04:07:52+09:00",
@@ -5301,7 +7594,13 @@
     "label": null,
     "days": 0
    },
-   "lastPrice": null
+   "lastPrice": null,
+   "imageKind": null,
+   "spec": {
+    "total": 1000.0,
+    "dim": "g",
+    "totalText": "1kg"
+   }
   },
   {
    "id": "d1f17c738b602",
@@ -5351,7 +7650,7 @@
    "variant": [],
    "pkey": "txt:98d715d4da9432e8",
    "primary": true,
-   "lastSeen": "2026-12-09T09:34:33+09:00",
+   "lastSeen": "2026-12-09T09:49:31+09:00",
    "obs": [
     {
      "t": "2026-12-09T04:07:52+09:00",
@@ -5368,7 +7667,13 @@
     "label": null,
     "days": 0
    },
-   "lastPrice": null
+   "lastPrice": null,
+   "imageKind": null,
+   "spec": {
+    "total": 500.0,
+    "dim": "g",
+    "totalText": "500g"
+   }
   },
   {
    "id": "d9b657989a9e1",
@@ -5413,7 +7718,7 @@
    "variant": [],
    "pkey": "txt:cd58ef4f7fe96ff9",
    "primary": true,
-   "lastSeen": "2026-12-09T09:34:33+09:00",
+   "lastSeen": "2026-12-09T09:49:31+09:00",
    "obs": [
     {
      "t": "2026-12-09T04:07:52+09:00",
@@ -5430,7 +7735,8 @@
     "label": null,
     "days": 0
    },
-   "lastPrice": null
+   "lastPrice": null,
+   "imageKind": null
   },
   {
    "id": "d24b98ded50d6",
@@ -5492,7 +7798,8 @@
     "label": null,
     "days": 0
    },
-   "lastPrice": null
+   "lastPrice": null,
+   "imageKind": null
   },
   {
    "id": "d45cf562f38b8",
@@ -5555,7 +7862,8 @@
     "label": null,
     "days": 0
    },
-   "lastPrice": null
+   "lastPrice": null,
+   "imageKind": null
   },
   {
    "id": "d2541511a3918",
@@ -5588,7 +7896,7 @@
    "board": "핫딜 모음",
    "categoryHint": null,
    "body": "",
-   "image": "https://cdn.algumon.com/image-v2/deal/918211729330692761.jpeg?d=200x200",
+   "image": "https://pyw31337.github.io/cart/assets/hotdeal-media/d2541511a3918.webp",
    "tokens": [
     "3종",
     "순성",
@@ -5616,7 +7924,9 @@
     "label": null,
     "days": 0
    },
-   "lastPrice": null
+   "lastPrice": null,
+   "imageKind": "source",
+   "imageAlt": "순성 카시트 페스타 3종 최대혜택"
   },
   {
    "id": "dd5d0eca4f390",
@@ -5649,7 +7959,7 @@
    "board": "핫딜",
    "categoryHint": null,
    "body": "카시트는 한 번 사면 몇 년 쓰니까 이 가격이면 괜찮네요.톡딜 195,000원인데 쿠폰 13,650원 먹이면 181,350원, 카카오페이 머니 즉시할인 12,695원까지 되면 16...",
-   "image": null,
+   "image": "https://pyw31337.github.io/cart/assets/hotdeal-media/dd5d0eca4f390.webp",
    "tokens": [
     "3종",
     "순성",
@@ -5686,7 +7996,10 @@
      }
     ]
    },
-   "lastPrice": 168655
+   "lastPrice": 168655,
+   "imageKind": "deal",
+   "imageAlt": "순성 카시트 페스타 3종 최대혜택",
+   "imageVia": "d2541511a3918"
   },
   {
    "id": "d4efb99c6091f",
@@ -5729,7 +8042,7 @@
    "variant": [],
    "pkey": "txt:6bd303bd4de28a0a",
    "primary": true,
-   "lastSeen": "2026-12-09T09:34:33+09:00",
+   "lastSeen": "2026-12-09T09:49:31+09:00",
    "obs": [
     {
      "t": "2026-12-09T04:07:52+09:00",
@@ -5754,7 +8067,8 @@
      }
     ]
    },
-   "lastPrice": 8250
+   "lastPrice": 8250,
+   "imageKind": null
   },
   {
    "id": "d82578052093e",
@@ -5787,7 +8101,7 @@
    "board": "핫딜 모음",
    "categoryHint": null,
    "body": "",
-   "image": "https://cdn.algumon.com/image-v2/deal/918191596843460568.jpeg?d=200x200",
+   "image": "https://pyw31337.github.io/cart/assets/hotdeal-media/d82578052093e.webp",
    "tokens": [
     "7gb+5gb+1mbps",
     "쌀먹요금제",
@@ -5817,7 +8131,9 @@
    "baseline": {
     "label": null,
     "days": 0
-   }
+   },
+   "imageKind": "source",
+   "imageAlt": "헬로모바일 알뜰요금제 7gb+5gb+1mbps 쌀먹요금제"
   },
   {
    "id": "dbf75fce821cb",
@@ -5850,7 +8166,7 @@
    "board": "핫딜",
    "categoryHint": null,
    "body": "12월 24일부터 2.99달러에 판매될 예정입니다.그 전에 라이브러리에 추가하시면 영구 소장이 가능합니다.",
-   "image": null,
+   "image": "https://pyw31337.github.io/cart/assets/hotdeal-media/dbf75fce821cb.webp",
    "tokens": [
     "dash",
     "farmer",
@@ -5877,7 +8193,10 @@
     "label": null,
     "days": 0
    },
-   "lastPrice": null
+   "lastPrice": null,
+   "imageKind": "deal",
+   "imageAlt": "Farmer Pug Dash",
+   "imageVia": "d51bce7310e34"
   },
   {
    "id": "d51bce7310e34",
@@ -5918,7 +8237,7 @@
    "board": "핫딜 모음",
    "categoryHint": null,
    "body": "",
-   "image": "https://cdn.algumon.com/image-v2/deal/918190338501929565.jpeg?d=200x200",
+   "image": "https://pyw31337.github.io/cart/assets/hotdeal-media/d51bce7310e34.webp",
    "tokens": [
     "dash",
     "farmer",
@@ -5945,7 +8264,9 @@
     "label": null,
     "days": 0
    },
-   "lastPrice": null
+   "lastPrice": null,
+   "imageKind": "source",
+   "imageAlt": "Farmer Pug Dash"
   },
   {
    "id": "dee5800777d30",
@@ -5978,7 +8299,7 @@
    "board": "핫딜 모음",
    "categoryHint": null,
    "body": "",
-   "image": "https://cdn.algumon.com/image-v2/deal/918185305404237254.jpeg?d=200x200",
+   "image": "https://pyw31337.github.io/cart/assets/hotdeal-media/dee5800777d30.webp",
    "tokens": [
     "느린마을",
     "증류쥬"
@@ -6004,7 +8325,9 @@
     "label": null,
     "days": 0
    },
-   "lastPrice": null
+   "lastPrice": null,
+   "imageKind": "source",
+   "imageAlt": "느린마을 증류쥬"
   },
   {
    "id": "dc67f452b0c26",
@@ -6076,7 +8399,13 @@
      }
     ]
    },
-   "lastPrice": 13910
+   "lastPrice": 13910,
+   "imageKind": null,
+   "spec": {
+    "total": 6.0,
+    "dim": "병",
+    "totalText": "6병"
+   }
   },
   {
    "id": "d0a0372d7776b",
@@ -6117,7 +8446,7 @@
    "board": "핫딜 모음",
    "categoryHint": null,
    "body": "",
-   "image": "https://cdn.algumon.com/image-v2/deal/918184175626510473.jpeg?d=200x200",
+   "image": "https://pyw31337.github.io/cart/assets/hotdeal-media/d0a0372d7776b.webp",
    "tokens": [
     "곡물",
     "베네틴",
@@ -6147,7 +8476,9 @@
     "label": null,
     "days": 0
    },
-   "lastPrice": null
+   "lastPrice": null,
+   "imageKind": "source",
+   "imageAlt": "베네틴 플랜트 프로틴 쉐이크 아이솔레이트 곡물"
   },
   {
    "id": "d7acad98439a4",
@@ -6180,7 +8511,7 @@
    "board": "핫딜 모음",
    "categoryHint": null,
    "body": "",
-   "image": "https://cdn.algumon.com/image-v2/deal/918184047360501672.jpeg?d=200x200",
+   "image": "https://pyw31337.github.io/cart/assets/hotdeal-media/d7acad98439a4.webp",
    "tokens": [
     "70매",
     "베베숲",
@@ -6210,7 +8541,14 @@
     "label": null,
     "days": 0
    },
-   "lastPrice": null
+   "lastPrice": null,
+   "imageKind": "source",
+   "imageAlt": "베베숲 시그니처 블루 70매 캡",
+   "spec": {
+    "total": 70.0,
+    "dim": "매",
+    "totalText": "70매"
+   }
   },
   {
    "id": "d2d5c16421b4c",
@@ -6283,7 +8621,13 @@
      }
     ]
    },
-   "lastPrice": 23101
+   "lastPrice": 23101,
+   "imageKind": null,
+   "spec": {
+    "total": 70.0,
+    "dim": "매",
+    "totalText": "70매"
+   }
   },
   {
    "id": "d646b6514886c",
@@ -6316,7 +8660,7 @@
    "board": "핫딜 모음",
    "categoryHint": null,
    "body": "",
-   "image": "https://cdn.algumon.com/image-v2/deal/918180479242982896.jpeg?d=200x200",
+   "image": "https://pyw31337.github.io/cart/assets/hotdeal-media/d646b6514886c.webp",
    "tokens": [
     "10개",
     "20개+끌레도르",
@@ -6349,7 +8693,14 @@
     "label": null,
     "days": 0
    },
-   "lastPrice": null
+   "lastPrice": null,
+   "imageKind": "source",
+   "imageAlt": "붕어싸만코 /빵또아 9종 20개+끌레도르 바 5종 10개",
+   "spec": {
+    "total": 30.0,
+    "dim": "개",
+    "totalText": "30개"
+   }
   },
   {
    "id": "d01490330280a",
@@ -6382,7 +8733,7 @@
    "board": "핫딜 모음",
    "categoryHint": null,
    "body": "",
-   "image": "https://cdn.algumon.com/image-v2/deal/918180403445656444.jpeg?d=200x200",
+   "image": "https://pyw31337.github.io/cart/assets/hotdeal-media/d01490330280a.webp",
    "tokens": [
     "500ml",
     "무라벨",
@@ -6412,7 +8763,14 @@
     "label": null,
     "days": 0
    },
-   "lastPrice": null
+   "lastPrice": null,
+   "imageKind": "source",
+   "imageAlt": "풀무원 하루귀리 무라벨 500ml",
+   "spec": {
+    "total": 500.0,
+    "dim": "ml",
+    "totalText": "500ml"
+   }
   },
   {
    "id": "de4f27a2de8a0",
@@ -6445,7 +8803,7 @@
    "board": "핫딜 모음",
    "categoryHint": null,
    "body": "",
-   "image": "https://cdn.algumon.com/image-v2/deal/918178969356458774.jpeg?d=200x200",
+   "image": "https://pyw31337.github.io/cart/assets/hotdeal-media/de4f27a2de8a0.webp",
    "tokens": [
     "2kg",
     "국산",
@@ -6477,7 +8835,14 @@
     "label": null,
     "days": 0
    },
-   "lastPrice": null
+   "lastPrice": null,
+   "imageKind": "source",
+   "imageAlt": "단일품종 국산 찰흑미 2kg 외 국산 잡곡 다양",
+   "spec": {
+    "total": 2000.0,
+    "dim": "g",
+    "totalText": "2kg"
+   }
   },
   {
    "id": "d124932696f9d",
@@ -6510,7 +8875,7 @@
    "board": "핫딜 모음",
    "categoryHint": null,
    "body": "",
-   "image": "https://cdn.algumon.com/image-v2/deal/918176704503599175.jpeg?d=200x200",
+   "image": "https://pyw31337.github.io/cart/assets/hotdeal-media/d124932696f9d.webp",
    "tokens": [
     "1개",
     "3개",
@@ -6545,7 +8910,14 @@
     "label": null,
     "days": 0
    },
-   "lastPrice": null
+   "lastPrice": null,
+   "imageKind": "source",
+   "imageAlt": "헤드앤숄더 800ml/850ml 3개 + 미니샴푸 1개",
+   "spec": {
+    "total": 800.0,
+    "dim": "ml",
+    "totalText": "800ml"
+   }
   },
   {
    "id": "dc5671de4efc7",
@@ -6553,8 +8925,8 @@
    "sigs": [
     "c5671de4efc756ca6397"
    ],
-   "market": "etc",
-   "marketLabel": "기타",
+   "market": "naver",
+   "marketLabel": "네이버",
    "title": "배민 x 네이버페이 룰렛 이벤트",
    "titleRaw": "배민 x 네이버페이 룰렛 이벤트",
    "price": null,
@@ -6578,7 +8950,7 @@
    "board": "핫딜 모음",
    "categoryHint": null,
    "body": "",
-   "image": "https://cdn.algumon.com/image-v2/deal/918176535479476230.webp?d=200x200",
+   "image": "https://pyw31337.github.io/cart/assets/hotdeal-media/dc5671de4efc7.webp",
    "tokens": [
     "네이버페이",
     "룰렛",
@@ -6605,7 +8977,10 @@
     "label": null,
     "days": 0
    },
-   "lastPrice": null
+   "lastPrice": null,
+   "imageKind": "source",
+   "imageAlt": "배민 x 네이버페이 룰렛 이벤트",
+   "marketFrom": "titleRaw:네이버페이"
   },
   {
    "id": "d8f8ee6d79e5c",
@@ -6638,7 +9013,7 @@
    "board": "핫딜 모음",
    "categoryHint": null,
    "body": "",
-   "image": "https://cdn.algumon.com/image-v2/deal/918175239246603719.jpeg?d=200x200",
+   "image": "https://pyw31337.github.io/cart/assets/hotdeal-media/d8f8ee6d79e5c.webp",
    "tokens": [
     "2개+리필2개+손종원립밤",
     "단델리온",
@@ -6670,7 +9045,14 @@
     "label": null,
     "days": 0
    },
-   "lastPrice": null
+   "lastPrice": null,
+   "imageKind": "source",
+   "imageAlt": "탈리다쿰 화이트 단델리온 쿠션 본품 2개+리필2개+손종원립밤",
+   "spec": {
+    "total": 4.0,
+    "dim": "개",
+    "totalText": "4개"
+   }
   },
   {
    "id": "ded9f84e6151f",
@@ -6703,7 +9085,7 @@
    "board": "핫딜",
    "categoryHint": null,
    "body": "CJ 본진에서 사면 리뷰 시 에센스를 더준다는데 카드할인받아서 97,390원에 살 수 있어요.카드사 KB,삼성,롯데,농협 이렇게 되어요.손종원립밤 까지 있는 구성이라 공홈보다 훨씬...",
-   "image": null,
+   "image": "https://pyw31337.github.io/cart/assets/hotdeal-media/ded9f84e6151f.webp",
    "tokens": [
     "2개+리필2개+손종원립밤",
     "단델리온",
@@ -6743,7 +9125,21 @@
      }
     ]
    },
-   "lastPrice": 97390
+   "lastPrice": 97390,
+   "imageKind": "deal",
+   "imageAlt": "탈리다쿰 화이트 단델리온 쿠션 본품 2개+리필2개+손종원립밤",
+   "imageVia": "d8f8ee6d79e5c",
+   "spec": {
+    "total": 4.0,
+    "dim": "개",
+    "totalText": "4개",
+    "unitPrice": 24348,
+    "per": 1,
+    "unitLabel": "개",
+    "unitText": "개당 24,348원"
+   },
+   "unitPrice": 24348,
+   "unitText": "개당 24,348원"
   },
   {
    "id": "d6fa9efad671b",
@@ -6776,7 +9172,7 @@
    "board": "핫딜 모음",
    "categoryHint": null,
    "body": "",
-   "image": "https://cdn.algumon.com/image-v2/deal/918175194734515649.jpeg?d=200x200",
+   "image": "https://pyw31337.github.io/cart/assets/hotdeal-media/d6fa9efad671b.webp",
    "tokens": [
     "4",
     "5",
@@ -6809,7 +9205,9 @@
     "label": null,
     "days": 0
    },
-   "lastPrice": null
+   "lastPrice": null,
+   "imageKind": "source",
+   "imageAlt": "브리츠 BR-Monitor5 블루투스 5.4 스튜디오 모니터 스피커"
   },
   {
    "id": "d3de74640f1ea",
@@ -6842,7 +9240,7 @@
    "board": "핫딜 모음",
    "categoryHint": null,
    "body": "",
-   "image": "https://cdn.algumon.com/image-v2/deal/918174090288326300.jpeg?d=200x200",
+   "image": "https://pyw31337.github.io/cart/assets/hotdeal-media/d3de74640f1ea.webp",
    "tokens": [
     "니트",
     "캐시미어100",
@@ -6869,7 +9267,9 @@
     "label": null,
     "days": 0
    },
-   "lastPrice": null
+   "lastPrice": null,
+   "imageKind": "source",
+   "imageAlt": "폴로 캐시미어100 니트"
   },
   {
    "id": "df5afd77d558b",
@@ -6902,7 +9302,7 @@
    "board": "핫딜 모음",
    "categoryHint": null,
    "body": "",
-   "image": "https://cdn.algumon.com/image-v2/deal/918173689319120390.jpeg?d=200x200",
+   "image": "https://pyw31337.github.io/cart/assets/hotdeal-media/df5afd77d558b.webp",
    "tokens": [
     "18+18",
     "36팩",
@@ -6933,7 +9333,14 @@
     "label": null,
     "days": 0
    },
-   "lastPrice": null
+   "lastPrice": null,
+   "imageKind": "source",
+   "imageAlt": "빙그레 더단백 18+18 총 36팩",
+   "spec": {
+    "total": 36.0,
+    "dim": "팩",
+    "totalText": "36팩"
+   }
   },
   {
    "id": "d223264ba07ff",
@@ -6966,7 +9373,7 @@
    "board": "핫딜 모음",
    "categoryHint": null,
    "body": "",
-   "image": "https://cdn.algumon.com/image-v2/deal/918172855669780341.jpeg?d=200x200",
+   "image": "https://pyw31337.github.io/cart/assets/hotdeal-media/d223264ba07ff.webp",
    "tokens": [
     "125g",
     "누룽지",
@@ -6996,7 +9403,14 @@
     "label": null,
     "days": 0
    },
-   "lastPrice": null
+   "lastPrice": null,
+   "imageKind": "source",
+   "imageAlt": "오뚜기 스낵면 누룽지 125g",
+   "spec": {
+    "total": 125.0,
+    "dim": "g",
+    "totalText": "125g"
+   }
   },
   {
    "id": "dfc91302d1079",
@@ -7057,7 +9471,13 @@
     "label": null,
     "days": 0
    },
-   "lastPrice": null
+   "lastPrice": null,
+   "imageKind": null,
+   "spec": {
+    "total": 1000.0,
+    "dim": "g",
+    "totalText": "1kg"
+   }
   },
   {
    "id": "d2c05443352b9",
@@ -7121,7 +9541,13 @@
     "label": null,
     "days": 0
    },
-   "lastPrice": null
+   "lastPrice": null,
+   "imageKind": null,
+   "spec": {
+    "total": 2000.0,
+    "dim": "g",
+    "totalText": "2kg"
+   }
   },
   {
    "id": "d94799eae0404",
@@ -7154,7 +9580,7 @@
    "board": "알뜰구매",
    "categoryHint": "상품정보",
    "body": "이번주 에픽스토어 게임은 Strange Antiquities(기묘한 골동품) 입니다. 골동품 가게 운영 컨셉의 추리 어드벤처게임인 모양입니",
-   "image": "https://edgio.clien.net/F01/2026/12/15880154/6445597372df5.jpg?scale=width:480",
+   "image": "https://pyw31337.github.io/cart/assets/hotdeal-media/d94799eae0404.webp",
    "tokens": [
     "antiquities",
     "strange",
@@ -7165,7 +9591,7 @@
    "variant": [],
    "pkey": "txt:2b4b33ccd8717fff",
    "primary": true,
-   "lastSeen": "2026-12-09T09:34:32+09:00",
+   "lastSeen": "2026-12-09T09:49:29+09:00",
    "obs": [
     {
      "t": "2026-12-09T04:07:52+09:00",
@@ -7182,7 +9608,9 @@
     "label": null,
     "days": 0
    },
-   "lastPrice": null
+   "lastPrice": null,
+   "imageKind": "source",
+   "imageAlt": "(에픽 스토어) Strange Antiquities 무료"
   },
   {
    "id": "d9872978f05d3",
@@ -7252,7 +9680,8 @@
      }
     ]
    },
-   "lastPrice": 8380
+   "lastPrice": 8380,
+   "imageKind": null
   },
   {
    "id": "dd829abdca127",
@@ -7324,7 +9753,19 @@
      }
     ]
    },
-   "lastPrice": 5240
+   "lastPrice": 5240,
+   "imageKind": null,
+   "spec": {
+    "total": 1672.0,
+    "dim": "g",
+    "totalText": "1.67kg",
+    "unitPrice": 313,
+    "per": 100,
+    "unitLabel": "g",
+    "unitText": "100g당 313원"
+   },
+   "unitPrice": 313,
+   "unitText": "100g당 313원"
   },
   {
    "id": "d1ae5ea42c2f1",
@@ -7392,7 +9833,8 @@
      }
     ]
    },
-   "lastPrice": 16920
+   "lastPrice": 16920,
+   "imageKind": null
   },
   {
    "id": "d6adc7eb96673",
@@ -7425,7 +9867,7 @@
    "board": "국내핫딜",
    "categoryHint": "기타",
    "body": "",
-   "image": "http://cdn.dealbada.com/data/editor/2612/b2a9111a2b561f329eb0731ecdfd6e21_1796744189_0117.jpg",
+   "image": "https://pyw31337.github.io/cart/assets/hotdeal-media/d6adc7eb96673.webp",
    "tokens": [
     "머그컵",
     "무드등",
@@ -7441,7 +9883,7 @@
    "variant": [],
    "pkey": "txt:865342d096bd20b9",
    "primary": true,
-   "lastSeen": "2026-12-09T09:34:32+09:00",
+   "lastSeen": "2026-12-09T09:49:29+09:00",
    "obs": [
     {
      "t": "2026-12-09T04:07:52+09:00",
@@ -7466,7 +9908,9 @@
      }
     ]
    },
-   "lastPrice": 7900
+   "lastPrice": 7900,
+   "imageKind": "source",
+   "imageAlt": "크리스마스 조명 오르골 무드등 스노우볼 머그컵 선물 장식 총13종"
   },
   {
    "id": "d7428b4b03dc4",
@@ -7540,7 +9984,8 @@
      }
     ]
    },
-   "lastPrice": 118772
+   "lastPrice": 118772,
+   "imageKind": null
   },
   {
    "id": "deb5fe4a28bec",
@@ -7616,7 +10061,19 @@
      }
     ]
    },
-   "lastPrice": 23230
+   "lastPrice": 23230,
+   "imageKind": null,
+   "spec": {
+    "total": 10800.0,
+    "dim": "ml",
+    "totalText": "10.8L",
+    "unitPrice": 215,
+    "per": 100,
+    "unitLabel": "ml",
+    "unitText": "100ml당 215원"
+   },
+   "unitPrice": 215,
+   "unitText": "100ml당 215원"
   },
   {
    "id": "dff8c17304718",
@@ -7681,7 +10138,8 @@
     "label": null,
     "days": 0
    },
-   "lastPrice": null
+   "lastPrice": null,
+   "imageKind": null
   },
   {
    "id": "d518d8c9e9e8c",
@@ -7752,7 +10210,8 @@
      }
     ]
    },
-   "lastPrice": 7900
+   "lastPrice": 7900,
+   "imageKind": null
   },
   {
    "id": "dce6e6fbc043a",
@@ -7825,7 +10284,19 @@
      }
     ]
    },
-   "lastPrice": 23775
+   "lastPrice": 23775,
+   "imageKind": null,
+   "spec": {
+    "total": 3000.0,
+    "dim": "g",
+    "totalText": "3kg",
+    "unitPrice": 792,
+    "per": 100,
+    "unitLabel": "g",
+    "unitText": "100g당 792원"
+   },
+   "unitPrice": 792,
+   "unitText": "100g당 792원"
   },
   {
    "id": "d36bc446a6799",
@@ -7858,7 +10329,7 @@
    "board": "국내핫딜",
    "categoryHint": "의류/잡화",
    "body": "",
-   "image": "http://cdn.dealbada.com/data/editor/2612/55c73b7779bf6423fc2c68d5c85e34e8_1796743009_95.jpg",
+   "image": "https://pyw31337.github.io/cart/assets/hotdeal-media/d36bc446a6799.webp",
    "tokens": [
     "겨울의류",
     "르까프",
@@ -7869,7 +10340,7 @@
    "variant": [],
    "pkey": "txt:b933b5a53a3faf2d",
    "primary": true,
-   "lastSeen": "2026-12-09T09:34:32+09:00",
+   "lastSeen": "2026-12-09T09:49:29+09:00",
    "obs": [
     {
      "t": "2026-12-09T04:07:52+09:00",
@@ -7894,7 +10365,9 @@
      }
     ]
    },
-   "lastPrice": 6440
+   "lastPrice": 6440,
+   "imageKind": "source",
+   "imageAlt": "트렉스타 르까프 코몽트 겨울의류 특가"
   },
   {
    "id": "d291a32a4695f",
@@ -7927,7 +10400,7 @@
    "board": "알뜰구매",
    "categoryHint": "상품정보",
    "body": "커피 한 잔 값으로 철도망을 깔고 직접 열차에 타고 레일을 달려볼 수 있다고 해서 라이브러리에 넣어 보려고요.",
-   "image": "https://edgio.clien.net/F01/2026/12/15880147/64312d6c83cc2.jpg?scale=width:480",
+   "image": "https://pyw31337.github.io/cart/assets/hotdeal-media/d291a32a4695f.webp",
    "tokens": [
     "90",
     "railgrade"
@@ -7936,7 +10409,7 @@
    "variant": [],
    "pkey": "txt:6cab2a28d78e8afb",
    "primary": true,
-   "lastSeen": "2026-12-09T09:34:32+09:00",
+   "lastSeen": "2026-12-09T09:49:29+09:00",
    "obs": [
     {
      "t": "2026-12-09T04:07:52+09:00",
@@ -7961,7 +10434,9 @@
      }
     ]
    },
-   "lastPrice": 3200
+   "lastPrice": 3200,
+   "imageKind": "source",
+   "imageAlt": "RAILGRADE 90% 할인"
   },
   {
    "id": "decbb35fd0cd1",
@@ -8011,7 +10486,7 @@
    "variant": [],
    "pkey": "txt:a6375bcebf4d50da",
    "primary": true,
-   "lastSeen": "2026-12-09T09:34:34+09:00",
+   "lastSeen": "2026-12-09T09:49:32+09:00",
    "obs": [
     {
      "t": "2026-12-09T09:34:34+09:00",
@@ -8035,7 +10510,21 @@
       "p": 18900
      }
     ]
-   }
+   },
+   "imageKind": "source",
+   "imageAlt": "아이러브베베 시그니앙 오가든 75평량 77매 20팩 물티슈",
+   "spec": {
+    "total": 1540.0,
+    "dim": "매",
+    "totalText": "1,540매",
+    "unitPrice": 1227,
+    "per": 100,
+    "unitLabel": "매",
+    "unitText": "100매당 1,227원"
+   },
+   "unitPrice": 1227,
+   "unitText": "100매당 1,227원",
+   "lastPrice": 18900
   },
   {
    "id": "d7674de4f3543",
@@ -8068,7 +10557,7 @@
    "board": "알뜰구매",
    "categoryHint": "상품정보",
    "body": "같이 다니는 댕댕이의 AI가 처참해서 집에 두고 혼자 사냥 나가는 게 속 편하고, 총알 두 발 이상 맞추면 비인도적이라고 해서",
-   "image": "https://edgio.clien.net/F01/2026/12/15880025/6377f1f02b15a.jpg?scale=width:480",
+   "image": "https://pyw31337.github.io/cart/assets/hotdeal-media/d7674de4f3543.webp",
    "tokens": [
     "2",
     "95",
@@ -8079,7 +10568,7 @@
    "variant": [],
    "pkey": "txt:fb994941f1d19b7e",
    "primary": true,
-   "lastSeen": "2026-12-09T09:34:32+09:00",
+   "lastSeen": "2026-12-09T09:49:29+09:00",
    "obs": [
     {
      "t": "2026-12-09T04:07:52+09:00",
@@ -8104,7 +10593,9 @@
      }
     ]
    },
-   "lastPrice": 1050
+   "lastPrice": 1050,
+   "imageKind": "source",
+   "imageAlt": "Hunting Simulator 2 95% 할인"
   },
   {
    "id": "d49f13f6b9971",
@@ -8147,7 +10638,7 @@
    "variant": [],
    "pkey": "txt:e6dc42386c3b6d28",
    "primary": true,
-   "lastSeen": "2026-12-09T09:34:34+09:00",
+   "lastSeen": "2026-12-09T09:49:32+09:00",
    "obs": [
     {
      "t": "2026-12-09T04:07:53+09:00",
@@ -8164,7 +10655,9 @@
     "label": null,
     "days": 0
    },
-   "lastPrice": null
+   "lastPrice": null,
+   "imageKind": "source",
+   "imageAlt": "배민 x 네이버페이 룰렛 이벤트"
   },
   {
    "id": "dcde505b2a6d0",
@@ -8212,7 +10705,7 @@
    "variant": [],
    "pkey": "txt:f82ef27ffda4407c",
    "primary": true,
-   "lastSeen": "2026-12-09T09:34:33+09:00",
+   "lastSeen": "2026-12-09T09:49:31+09:00",
    "obs": [
     {
      "t": "2026-12-08T17:04:39+09:00",
@@ -8237,7 +10730,19 @@
      }
     ]
    },
-   "lastPrice": 7270
+   "lastPrice": 7270,
+   "imageKind": null,
+   "spec": {
+    "total": 688.0,
+    "dim": "g",
+    "totalText": "688g",
+    "unitPrice": 1057,
+    "per": 100,
+    "unitLabel": "g",
+    "unitText": "100g당 1,057원"
+   },
+   "unitPrice": 1057,
+   "unitText": "100g당 1,057원"
   },
   {
    "id": "d625efa364ef1",
@@ -8284,7 +10789,7 @@
    "variant": [],
    "pkey": "txt:1483720f8cfd84f3",
    "primary": true,
-   "lastSeen": "2026-12-09T09:34:34+09:00",
+   "lastSeen": "2026-12-09T09:49:32+09:00",
    "obs": [
     {
      "t": "2026-12-09T04:07:53+09:00",
@@ -8309,7 +10814,9 @@
      }
     ]
    },
-   "lastPrice": 229750
+   "lastPrice": 229750,
+   "imageKind": "source",
+   "imageAlt": "MSI 32인치 QHD 180hz 모니터 MSI MAG 325QF800"
   },
   {
    "id": "dce94993c5274",
@@ -8359,7 +10866,7 @@
    "variant": [],
    "pkey": "txt:c3ab07de6f58341d",
    "primary": true,
-   "lastSeen": "2026-12-09T09:34:34+09:00",
+   "lastSeen": "2026-12-09T09:49:32+09:00",
    "obs": [
     {
      "t": "2026-12-09T04:07:53+09:00",
@@ -8384,7 +10891,20 @@
      }
     ]
    },
-   "lastPrice": 26950
+   "lastPrice": 26950,
+   "imageKind": "source",
+   "imageAlt": "붕어싸만코 /빵또아 9종 20개+끌레도르 바 5종 10개 골라담기",
+   "spec": {
+    "total": 30.0,
+    "dim": "개",
+    "totalText": "30개",
+    "unitPrice": 898,
+    "per": 1,
+    "unitLabel": "개",
+    "unitText": "개당 898원"
+   },
+   "unitPrice": 898,
+   "unitText": "개당 898원"
   },
   {
    "id": "d98be1e36752e",
@@ -8454,7 +10974,9 @@
       "p": 18330
      }
     ]
-   }
+   },
+   "imageKind": "source",
+   "imageAlt": "알뜰요금제 쌀먹 7gb+5gb+1mbps"
   },
   {
    "id": "d90012a1a2fd4",
@@ -8498,7 +11020,7 @@
    "variant": [],
    "pkey": "txt:8828ebe5160707c3",
    "primary": true,
-   "lastSeen": "2026-12-09T09:34:34+09:00",
+   "lastSeen": "2026-12-09T09:49:32+09:00",
    "obs": [
     {
      "t": "2026-12-09T04:07:53+09:00",
@@ -8523,7 +11045,20 @@
      }
     ]
    },
-   "lastPrice": 16510
+   "lastPrice": 16510,
+   "imageKind": "source",
+   "imageAlt": "프링글스 10개",
+   "spec": {
+    "total": 10.0,
+    "dim": "개",
+    "totalText": "10개",
+    "unitPrice": 1651,
+    "per": 1,
+    "unitLabel": "개",
+    "unitText": "개당 1,651원"
+   },
+   "unitPrice": 1651,
+   "unitText": "개당 1,651원"
   },
   {
    "id": "dcbbcd7ce3eeb",
@@ -8570,7 +11105,7 @@
    "variant": [],
    "pkey": "txt:567e0d688297e24f",
    "primary": true,
-   "lastSeen": "2026-12-09T09:34:34+09:00",
+   "lastSeen": "2026-12-09T09:49:32+09:00",
    "obs": [
     {
      "t": "2026-12-09T04:07:53+09:00",
@@ -8595,7 +11130,9 @@
      }
     ]
    },
-   "lastPrice": 15938
+   "lastPrice": 15938,
+   "imageKind": "source",
+   "imageAlt": "매직캔 호환 리필봉투 250 20개입"
   },
   {
    "id": "ddf4f44984ea3",
@@ -8646,7 +11183,7 @@
    "variant": [],
    "pkey": "txt:27400bb007974db8",
    "primary": true,
-   "lastSeen": "2026-12-09T09:34:34+09:00",
+   "lastSeen": "2026-12-09T09:49:32+09:00",
    "obs": [
     {
      "t": "2026-12-09T04:07:53+09:00",
@@ -8671,7 +11208,20 @@
      }
     ]
    },
-   "lastPrice": 14400
+   "lastPrice": 14400,
+   "imageKind": "source",
+   "imageAlt": "임박_치즈 99.99% 스모크향 스트링치즈 140g x 10팩 (총 50개입)",
+   "spec": {
+    "total": 50.0,
+    "dim": "개",
+    "totalText": "50개",
+    "unitPrice": 288,
+    "per": 1,
+    "unitLabel": "개",
+    "unitText": "개당 288원"
+   },
+   "unitPrice": 288,
+   "unitText": "개당 288원"
   },
   {
    "id": "decd80fd71be2",
@@ -8719,7 +11269,7 @@
    "variant": [],
    "pkey": "txt:df92f19827bf5a32",
    "primary": true,
-   "lastSeen": "2026-12-09T09:34:34+09:00",
+   "lastSeen": "2026-12-09T09:49:32+09:00",
    "obs": [
     {
      "t": "2026-12-09T04:07:53+09:00",
@@ -8744,7 +11294,20 @@
      }
     ]
    },
-   "lastPrice": 9900
+   "lastPrice": 9900,
+   "imageKind": "source",
+   "imageAlt": "선착순 특가_펩시 제로슈거 라임, 245ml, 30개",
+   "spec": {
+    "total": 7350.0,
+    "dim": "ml",
+    "totalText": "7.35L",
+    "unitPrice": 135,
+    "per": 100,
+    "unitLabel": "ml",
+    "unitText": "100ml당 135원"
+   },
+   "unitPrice": 135,
+   "unitText": "100ml당 135원"
   },
   {
    "id": "d0c46935626e3",
@@ -8816,7 +11379,9 @@
       "p": 7920
      }
     ]
-   }
+   },
+   "imageKind": "source",
+   "imageAlt": "모노케어 안전 멀티탭 개별 접지 고용량"
   },
   {
    "id": "d0e5be8e848d3",
@@ -8862,7 +11427,7 @@
    "variant": [],
    "pkey": "txt:0ea75d09565de101",
    "primary": true,
-   "lastSeen": "2026-12-09T09:34:34+09:00",
+   "lastSeen": "2026-12-09T09:49:32+09:00",
    "obs": [
     {
      "t": "2026-12-09T04:07:53+09:00",
@@ -8887,7 +11452,20 @@
      }
     ]
    },
-   "lastPrice": 7350
+   "lastPrice": 7350,
+   "imageKind": "source",
+   "imageAlt": "우체국쇼핑 방울토마토 로얄과 2kg",
+   "spec": {
+    "total": 2000.0,
+    "dim": "g",
+    "totalText": "2kg",
+    "unitPrice": 368,
+    "per": 100,
+    "unitLabel": "g",
+    "unitText": "100g당 368원"
+   },
+   "unitPrice": 368,
+   "unitText": "100g당 368원"
   },
   {
    "id": "d53ce79c6b039",
@@ -8930,7 +11508,7 @@
    "variant": [],
    "pkey": "txt:db9c9cb9296179a6",
    "primary": true,
-   "lastSeen": "2026-12-09T09:34:34+09:00",
+   "lastSeen": "2026-12-09T09:49:32+09:00",
    "obs": [
     {
      "t": "2026-12-09T04:07:53+09:00",
@@ -8955,7 +11533,9 @@
      }
     ]
    },
-   "lastPrice": 8250
+   "lastPrice": 8250,
+   "imageKind": "source",
+   "imageAlt": "Hollow Knight_50% 할인 / Silksong_25% 할인"
   },
   {
    "id": "d9989ca8452d4",
@@ -9002,7 +11582,7 @@
    "variant": [],
    "pkey": "txt:ffc76a818f446cd2",
    "primary": true,
-   "lastSeen": "2026-12-09T09:34:34+09:00",
+   "lastSeen": "2026-12-09T09:49:32+09:00",
    "obs": [
     {
      "t": "2026-12-09T04:07:53+09:00",
@@ -9027,7 +11607,9 @@
      }
     ]
    },
-   "lastPrice": 807
+   "lastPrice": 807,
+   "imageKind": "source",
+   "imageAlt": "투키 240W PD3.1 USB-C 90도 고속충전케이블"
   },
   {
    "id": "dc501af35ebb6",
@@ -9073,7 +11655,7 @@
    "variant": [],
    "pkey": "txt:8fe4e07374359e11",
    "primary": true,
-   "lastSeen": "2026-12-09T09:34:34+09:00",
+   "lastSeen": "2026-12-09T09:49:32+09:00",
    "obs": [
     {
      "t": "2026-12-09T04:07:53+09:00",
@@ -9098,7 +11680,9 @@
      }
     ]
    },
-   "lastPrice": 12
+   "lastPrice": 12,
+   "imageKind": "source",
+   "imageAlt": "네이버페이 적립 28원/쇼핑라이브/12원 종합 차트"
   },
   {
    "id": "d89e4827cdf0c",
@@ -9159,7 +11743,9 @@
    "baseline": {
     "label": null,
     "days": 0
-   }
+   },
+   "imageKind": "source",
+   "imageAlt": "스시자로, 마라자로 대비용 데이터 무제한"
   },
   {
    "id": "d4ca5fcea43a6",
@@ -9204,7 +11790,7 @@
    "variant": [],
    "pkey": "txt:cf5e73c21e9bd785",
    "primary": true,
-   "lastSeen": "2026-12-09T09:34:34+09:00",
+   "lastSeen": "2026-12-09T09:49:32+09:00",
    "obs": [
     {
      "t": "2026-12-09T04:07:53+09:00",
@@ -9229,7 +11815,9 @@
      }
     ]
    },
-   "lastPrice": 23540
+   "lastPrice": 23540,
+   "imageKind": "source",
+   "imageAlt": "WORX 웍스 WX240 전동 드라이버"
   },
   {
    "id": "d84acb67f0b79",
@@ -9272,7 +11860,7 @@
    "variant": [],
    "pkey": "txt:d670d368d2c29270",
    "primary": true,
-   "lastSeen": "2026-12-09T09:34:34+09:00",
+   "lastSeen": "2026-12-09T09:49:32+09:00",
    "obs": [
     {
      "t": "2026-12-09T04:07:53+09:00",
@@ -9297,7 +11885,9 @@
      }
     ]
    },
-   "lastPrice": 2879270
+   "lastPrice": 2879270,
+   "imageKind": "source",
+   "imageAlt": "9800X3D 9070XT 완본체"
   },
   {
    "id": "d3a6df39ab2ab",
@@ -9344,7 +11934,7 @@
    "variant": [],
    "pkey": "txt:2497ccf9a506d253",
    "primary": true,
-   "lastSeen": "2026-12-09T09:34:34+09:00",
+   "lastSeen": "2026-12-09T09:49:32+09:00",
    "obs": [
     {
      "t": "2026-12-09T04:07:53+09:00",
@@ -9369,7 +11959,9 @@
      }
     ]
    },
-   "lastPrice": 1838790
+   "lastPrice": 1838790,
+   "imageKind": "source",
+   "imageAlt": "7800x3d + 5060ti + d5 32gb + 1tb"
   },
   {
    "id": "d028c11f8a090",
@@ -9419,7 +12011,7 @@
    "variant": [],
    "pkey": "txt:6c647860ee377ad9",
    "primary": true,
-   "lastSeen": "2026-12-09T09:34:34+09:00",
+   "lastSeen": "2026-12-09T09:49:32+09:00",
    "obs": [
     {
      "t": "2026-12-09T04:07:53+09:00",
@@ -9444,7 +12036,9 @@
      }
     ]
    },
-   "lastPrice": 399000
+   "lastPrice": 399000,
+   "imageKind": "source",
+   "imageAlt": "인텔 코어 울트라 7 270K Plus (게임 7종 중 2종 선택)"
   },
   {
    "id": "d4a4e07c1d1a1",
@@ -9491,7 +12085,7 @@
    "variant": [],
    "pkey": "txt:f08ce5a9625beeaa",
    "primary": true,
-   "lastSeen": "2026-12-09T09:34:34+09:00",
+   "lastSeen": "2026-12-09T09:49:32+09:00",
    "obs": [
     {
      "t": "2026-12-09T04:07:53+09:00",
@@ -9516,7 +12110,14 @@
      }
     ]
    },
-   "lastPrice": 12780
+   "lastPrice": 12780,
+   "imageKind": "source",
+   "imageAlt": "자유시간 미니 10g 100개",
+   "spec": {
+    "total": 1000.0,
+    "dim": "g",
+    "totalText": "1kg"
+   }
   },
   {
    "id": "d6d1cefb14756",
@@ -9549,7 +12150,7 @@
    "board": "국내핫딜",
    "categoryHint": "식품/건강",
    "body": "",
-   "image": "http://cdn.dealbada.com/data/editor/2612/e022bb7d44510939a27c4b7f90e07fd9_1796697345_8961.png",
+   "image": "https://pyw31337.github.io/cart/assets/hotdeal-media/d6d1cefb14756.webp",
    "tokens": [
     "16개",
     "4종세트",
@@ -9562,7 +12163,7 @@
    "variant": [],
    "pkey": "txt:e1a45c5e9d36e393",
    "primary": true,
-   "lastSeen": "2026-12-09T09:34:32+09:00",
+   "lastSeen": "2026-12-09T09:49:29+09:00",
    "obs": [
     {
      "t": "2026-12-08T11:42:40+09:00",
@@ -9587,7 +12188,20 @@
      }
     ]
    },
-   "lastPrice": 17500
+   "lastPrice": 17500,
+   "imageKind": "source",
+   "imageAlt": "삼립호빵 단팥+고구마+야채+피자 4종세트 총 16개,",
+   "spec": {
+    "total": 16.0,
+    "dim": "개",
+    "totalText": "16개",
+    "unitPrice": 1094,
+    "per": 1,
+    "unitLabel": "개",
+    "unitText": "개당 1,094원"
+   },
+   "unitPrice": 1094,
+   "unitText": "개당 1,094원"
   },
   {
    "id": "ded9e8c968b52",
@@ -9633,7 +12247,7 @@
    "variant": [],
    "pkey": "txt:b289f0a103db9114",
    "primary": true,
-   "lastSeen": "2026-12-09T09:34:34+09:00",
+   "lastSeen": "2026-12-09T09:49:32+09:00",
    "obs": [
     {
      "t": "2026-12-09T04:07:53+09:00",
@@ -9658,7 +12272,9 @@
      }
     ]
    },
-   "lastPrice": 25000
+   "lastPrice": 25000,
+   "imageKind": "source",
+   "imageAlt": "아스트로 글라이드 오리지널 1+1"
   },
   {
    "id": "de51bd59d39db",
@@ -9691,7 +12307,7 @@
    "board": "국내핫딜",
    "categoryHint": "식품/건강",
    "body": "",
-   "image": "http://cdn.dealbada.com/data/editor/2612/386645d8afc109dfdc0597fbc5022359_1796695283_9716.jpg",
+   "image": "https://pyw31337.github.io/cart/assets/hotdeal-media/de51bd59d39db.webp",
    "tokens": [
     "100억",
     "4병",
@@ -9706,7 +12322,7 @@
    "variant": [],
    "pkey": "txt:30676301b9d0a66a",
    "primary": true,
-   "lastSeen": "2026-12-09T09:34:32+09:00",
+   "lastSeen": "2026-12-09T09:49:29+09:00",
    "obs": [
     {
      "t": "2026-12-08T11:12:42+09:00",
@@ -9731,7 +12347,20 @@
      }
     ]
    },
-   "lastPrice": 39900
+   "lastPrice": 39900,
+   "imageKind": "source",
+   "imageAlt": "블랙모어스 프로바이오틱스 플러스 100억 유산균 4병",
+   "spec": {
+    "total": 4.0,
+    "dim": "병",
+    "totalText": "4병",
+    "unitPrice": 9975,
+    "per": 1,
+    "unitLabel": "병",
+    "unitText": "병당 9,975원"
+   },
+   "unitPrice": 9975,
+   "unitText": "병당 9,975원"
   },
   {
    "id": "de8d80a11317a",
@@ -9764,7 +12393,7 @@
    "board": "국내핫딜",
    "categoryHint": "기타",
    "body": "",
-   "image": "http://cdn.dealbada.com/data/editor/2612/fa0e02d8060940a08ac2b834ad549de8_1796694691_3147.jpg",
+   "image": "https://pyw31337.github.io/cart/assets/hotdeal-media/de8d80a11317a.webp",
    "tokens": [
     "라인",
     "바이오더마",
@@ -9776,7 +12405,7 @@
    "variant": [],
    "pkey": "txt:984e3b53ddc26085",
    "primary": true,
-   "lastSeen": "2026-12-09T09:34:32+09:00",
+   "lastSeen": "2026-12-09T09:49:29+09:00",
    "obs": [
     {
      "t": "2026-12-08T11:12:42+09:00",
@@ -9793,7 +12422,9 @@
     "label": null,
     "days": 0
    },
-   "lastPrice": null
+   "lastPrice": null,
+   "imageKind": "source",
+   "imageAlt": "바이오더마 패밀리세일 전 라인 할인 (제품 별 상이)"
   },
   {
    "id": "dc54fafe5f918",
@@ -9826,7 +12457,7 @@
    "board": "국내핫딜",
    "categoryHint": "식품/건강",
    "body": "",
-   "image": "http://cdn.dealbada.com/data/editor/2612/e14815ff634ed4ff52e3e4499835de8f_1796693564_7092.png",
+   "image": "https://pyw31337.github.io/cart/assets/hotdeal-media/dc54fafe5f918.webp",
    "tokens": [
     "5kg",
     "감귤",
@@ -9840,7 +12471,7 @@
    "variant": [],
    "pkey": "txt:c775d72646bdd6a3",
    "primary": true,
-   "lastSeen": "2026-12-09T09:34:32+09:00",
+   "lastSeen": "2026-12-09T09:49:29+09:00",
    "obs": [
     {
      "t": "2026-12-08T10:45:32+09:00",
@@ -9865,7 +12496,20 @@
      }
     ]
    },
-   "lastPrice": 9790
+   "lastPrice": 9790,
+   "imageKind": "source",
+   "imageAlt": "고당도 효돈 감귤 로얄과 5kg",
+   "spec": {
+    "total": 5000.0,
+    "dim": "g",
+    "totalText": "5kg",
+    "unitPrice": 196,
+    "per": 100,
+    "unitLabel": "g",
+    "unitText": "100g당 196원"
+   },
+   "unitPrice": 196,
+   "unitText": "100g당 196원"
   },
   {
    "id": "d32d79ef477a6",
@@ -9935,7 +12579,20 @@
      }
     ]
    },
-   "lastPrice": 15740
+   "lastPrice": 15740,
+   "imageKind": "source",
+   "imageAlt": "국내산 햇 부사사과 10kg",
+   "spec": {
+    "total": 10000.0,
+    "dim": "g",
+    "totalText": "10kg",
+    "unitPrice": 157,
+    "per": 100,
+    "unitLabel": "g",
+    "unitText": "100g당 157원"
+   },
+   "unitPrice": 157,
+   "unitText": "100g당 157원"
   },
   {
    "id": "db5310a010d9a",
@@ -9968,7 +12625,7 @@
    "board": "국내핫딜",
    "categoryHint": "화장품",
    "body": "",
-   "image": "http://cdn.dealbada.com/data/editor/2612/fbccb07f65bdb0a46c810045cfb98aed_1796690258_447.jpg",
+   "image": "https://pyw31337.github.io/cart/assets/hotdeal-media/db5310a010d9a.webp",
    "tokens": [
     "100ml",
     "더마",
@@ -10009,7 +12666,20 @@
      }
     ]
    },
-   "lastPrice": 22900
+   "lastPrice": 22900,
+   "imageKind": "source",
+   "imageAlt": "메디힐 마데카소사이드 더마 세럼 총 100ml",
+   "spec": {
+    "total": 100.0,
+    "dim": "ml",
+    "totalText": "100ml",
+    "unitPrice": 22900,
+    "per": 100,
+    "unitLabel": "ml",
+    "unitText": "100ml당 22,900원"
+   },
+   "unitPrice": 22900,
+   "unitText": "100ml당 22,900원"
   },
   {
    "id": "df057785d15d1",
@@ -10054,7 +12724,7 @@
    "variant": [],
    "pkey": "txt:a4bca838d60e676c",
    "primary": true,
-   "lastSeen": "2026-12-09T09:34:33+09:00",
+   "lastSeen": "2026-12-09T09:49:31+09:00",
    "obs": [
     {
      "t": "2026-12-08T09:13:45+09:00",
@@ -10071,7 +12741,8 @@
     "label": null,
     "days": 0
    },
-   "lastPrice": null
+   "lastPrice": null,
+   "imageKind": null
   },
   {
    "id": "d4048c11c9a77",
@@ -10134,7 +12805,8 @@
     "label": null,
     "days": 0
    },
-   "lastPrice": null
+   "lastPrice": null,
+   "imageKind": null
   },
   {
    "id": "d8e30c6bebb38",
@@ -10159,13 +12831,6 @@
      "url": "https://bbs.ruliweb.com/market/board/1020/read/109699?",
      "postedAt": "2026-12-08T00:00:00+09:00",
      "price": null
-    },
-    {
-     "source": "algumon",
-     "label": "알구몬",
-     "url": "https://www.algumon.com/n/deal/1086426",
-     "postedAt": "2026-12-09T08:41:15",
-     "price": null
     }
    ],
    "postedAt": "2026-12-08T05:32:22",
@@ -10182,7 +12847,7 @@
    "qty": [],
    "variant": [],
    "pkey": "txt:5bf718ae4a421021",
-   "lastSeen": "2026-12-09T09:34:33+09:00",
+   "lastSeen": "2026-12-09T09:49:31+09:00",
    "obs": [
     {
      "t": "2026-12-08T06:26:36+09:00",
@@ -10200,7 +12865,8 @@
     "days": 0
    },
    "lastPrice": null,
-   "primary": true
+   "primary": true,
+   "imageKind": null
   },
   {
    "id": "d3f62a8771bd5",
@@ -10233,7 +12899,7 @@
    "board": "국내핫딜",
    "categoryHint": "가전",
    "body": "",
-   "image": "http://cdn.dealbada.com/data/editor/2612/72a65a44b8f9cef8746eef0b52e163ea_1796709989_8211.png",
+   "image": "https://pyw31337.github.io/cart/assets/hotdeal-media/d3f62a8771bd5.webp",
    "tokens": [
     "327l",
     "lg",
@@ -10249,7 +12915,7 @@
    "variant": [],
    "pkey": "txt:9e6e7c1f953dd6e1",
    "primary": true,
-   "lastSeen": "2026-12-09T09:34:32+09:00",
+   "lastSeen": "2026-12-09T09:49:29+09:00",
    "obs": [
     {
      "t": "2026-12-09T04:07:52+09:00",
@@ -10274,7 +12940,14 @@
      }
     ]
    },
-   "lastPrice": 1276630
+   "lastPrice": 1276630,
+   "imageKind": "source",
+   "imageAlt": "LG 디오스 오브제컬렉션 스탠드형 김치냉장고 Z330MPSF11 327L",
+   "spec": {
+    "total": 327000.0,
+    "dim": "ml",
+    "totalText": "327L"
+   }
   },
   {
    "id": "df4a00b29838f",
@@ -10307,7 +12980,7 @@
    "board": "국내핫딜",
    "categoryHint": "가전",
    "body": "",
-   "image": "http://cdn.dealbada.com/data/editor/2612/386645d8afc109dfdc0597fbc5022359_1796718603_504.jpg",
+   "image": "https://pyw31337.github.io/cart/assets/hotdeal-media/df4a00b29838f.webp",
    "tokens": [
     "6인용",
     "ih전기압력밥솥",
@@ -10320,7 +12993,7 @@
    "variant": [],
    "pkey": "txt:bf2156f2216e9ffa",
    "primary": true,
-   "lastSeen": "2026-12-09T09:34:32+09:00",
+   "lastSeen": "2026-12-09T09:49:29+09:00",
    "obs": [
     {
      "t": "2026-12-09T04:07:52+09:00",
@@ -10345,7 +13018,9 @@
      }
     ]
    },
-   "lastPrice": 317965
+   "lastPrice": 317965,
+   "imageKind": "source",
+   "imageAlt": "쿠쿠 트윈프레셔 마스터셰프 6인용 올스텐 IH전기압력밥솥"
   },
   {
    "id": "d2cacaa48614b",
@@ -10378,7 +13053,7 @@
    "board": "국내핫딜",
    "categoryHint": "식품/건강",
    "body": "",
-   "image": "http://cdn.dealbada.com/data/editor/2612/988fe3bd7ad78ec00bc146f8c293a451_1796717748_3418.jpg",
+   "image": "https://pyw31337.github.io/cart/assets/hotdeal-media/d2cacaa48614b.webp",
    "tokens": [
     "500g",
     "5팩",
@@ -10392,7 +13067,7 @@
    "variant": [],
    "pkey": "txt:436374b941e463b2",
    "primary": true,
-   "lastSeen": "2026-12-09T09:34:32+09:00",
+   "lastSeen": "2026-12-09T09:49:29+09:00",
    "obs": [
     {
      "t": "2026-12-09T04:07:52+09:00",
@@ -10417,7 +13092,20 @@
      }
     ]
    },
-   "lastPrice": 46706
+   "lastPrice": 46706,
+   "imageKind": "source",
+   "imageAlt": "우와한 쭈꾸미볶음 500g x 5팩",
+   "spec": {
+    "total": 2500.0,
+    "dim": "g",
+    "totalText": "2.5kg",
+    "unitPrice": 1868,
+    "per": 100,
+    "unitLabel": "g",
+    "unitText": "100g당 1,868원"
+   },
+   "unitPrice": 1868,
+   "unitText": "100g당 1,868원"
   },
   {
    "id": "d7bef5458a55d",
@@ -10450,7 +13138,7 @@
    "board": "국내핫딜",
    "categoryHint": "식품/건강",
    "body": "",
-   "image": "http://cdn.dealbada.com/data/editor/2612/e4acdf4b680d25cdbc9d68f391707864_1796709790_8009.jpg",
+   "image": "https://pyw31337.github.io/cart/assets/hotdeal-media/d7bef5458a55d.webp",
    "tokens": [
     "1개",
     "80정",
@@ -10464,7 +13152,7 @@
    "variant": [],
    "pkey": "txt:638024c9400ab050",
    "primary": true,
-   "lastSeen": "2026-12-09T09:34:32+09:00",
+   "lastSeen": "2026-12-09T09:49:29+09:00",
    "obs": [
     {
      "t": "2026-12-09T04:07:52+09:00",
@@ -10489,7 +13177,20 @@
      }
     ]
    },
-   "lastPrice": 22130
+   "lastPrice": 22130,
+   "imageKind": "source",
+   "imageAlt": "얼라이브 원스데일리 포 맨 멀티비타민, 80정, 1개",
+   "spec": {
+    "total": 1.0,
+    "dim": "개",
+    "totalText": "1개",
+    "unitPrice": 22130,
+    "per": 1,
+    "unitLabel": "개",
+    "unitText": "개당 22,130원"
+   },
+   "unitPrice": 22130,
+   "unitText": "개당 22,130원"
   },
   {
    "id": "daff03737a103",
@@ -10522,7 +13223,7 @@
    "board": "국내핫딜",
    "categoryHint": "식품/건강",
    "body": "",
-   "image": "http://cdn.dealbada.com/data/editor/2612/5142d8d6c183654698fda9c7d86ad0be_1796730286_3128.jpg",
+   "image": "https://pyw31337.github.io/cart/assets/hotdeal-media/daff03737a103.webp",
    "tokens": [
     "500g",
     "5봉",
@@ -10537,7 +13238,7 @@
    "variant": [],
    "pkey": "txt:3d3e23a583dcc177",
    "primary": true,
-   "lastSeen": "2026-12-09T09:34:32+09:00",
+   "lastSeen": "2026-12-09T09:49:29+09:00",
    "obs": [
     {
      "t": "2026-12-09T04:07:52+09:00",
@@ -10562,7 +13263,14 @@
      }
     ]
    },
-   "lastPrice": 15900
+   "lastPrice": 15900,
+   "imageKind": "source",
+   "imageAlt": "장순필 가마솥 추어탕 500g×5봉",
+   "spec": {
+    "total": 2500.0,
+    "dim": "g",
+    "totalText": "2.5kg"
+   }
   },
   {
    "id": "df4002010c855",
@@ -10595,7 +13303,7 @@
    "board": "국내핫딜",
    "categoryHint": "식품/건강",
    "body": "",
-   "image": "http://cdn.dealbada.com/data/editor/2612/47486f9b44a98ac24e13d71da9e77468_1796729953_5476.jpg",
+   "image": "https://pyw31337.github.io/cart/assets/hotdeal-media/df4002010c855.webp",
    "tokens": [
     "30꼬치+장국",
     "6봉",
@@ -10609,7 +13317,7 @@
    "variant": [],
    "pkey": "txt:26dc1523192669f4",
    "primary": true,
-   "lastSeen": "2026-12-09T09:34:32+09:00",
+   "lastSeen": "2026-12-09T09:49:29+09:00",
    "obs": [
     {
      "t": "2026-12-09T04:07:52+09:00",
@@ -10634,7 +13342,20 @@
      }
     ]
    },
-   "lastPrice": 11900
+   "lastPrice": 11900,
+   "imageKind": "source",
+   "imageAlt": "박경도 포차 꼬치어묵 30꼬치+장국 6봉",
+   "spec": {
+    "total": 6.0,
+    "dim": "봉",
+    "totalText": "6봉",
+    "unitPrice": 1983,
+    "per": 1,
+    "unitLabel": "봉",
+    "unitText": "봉당 1,983원"
+   },
+   "unitPrice": 1983,
+   "unitText": "봉당 1,983원"
   },
   {
    "id": "d3b0888380837",
@@ -10667,7 +13388,7 @@
    "board": "국내핫딜",
    "categoryHint": "의류/잡화",
    "body": "",
-   "image": "http://cdn.dealbada.com/data/editor/2612/028e14a7eaf6fdffd41398ba54ec2825_1796697937_5741.jpg",
+   "image": "https://pyw31337.github.io/cart/assets/hotdeal-media/d3b0888380837.webp",
    "tokens": [
     "10켤레",
     "등산양말",
@@ -10678,7 +13399,7 @@
    "variant": [],
    "pkey": "txt:82616fcb30c1caee",
    "primary": true,
-   "lastSeen": "2026-12-09T09:34:32+09:00",
+   "lastSeen": "2026-12-09T09:49:29+09:00",
    "obs": [
     {
      "t": "2026-12-09T04:07:52+09:00",
@@ -10703,7 +13424,9 @@
      }
     ]
    },
-   "lastPrice": 9710
+   "lastPrice": 9710,
+   "imageKind": "source",
+   "imageAlt": "비비맥스 스포츠 등산양말 10켤레"
   },
   {
    "id": "d211bd76a8297",
@@ -10750,7 +13473,7 @@
    "variant": [],
    "pkey": "txt:0c5433781bbee1ef",
    "primary": true,
-   "lastSeen": "2026-12-09T09:34:33+09:00",
+   "lastSeen": "2026-12-09T09:49:31+09:00",
    "obs": [
     {
      "t": "2026-12-09T04:07:52+09:00",
@@ -10775,7 +13498,8 @@
      }
     ]
    },
-   "lastPrice": 91000
+   "lastPrice": 91000,
+   "imageKind": null
   },
   {
    "id": "d08c59905b9ce",
@@ -10821,7 +13545,7 @@
    "variant": [],
    "pkey": "txt:6527c2c6b1157a59",
    "primary": true,
-   "lastSeen": "2026-12-09T09:34:33+09:00",
+   "lastSeen": "2026-12-09T09:49:31+09:00",
    "obs": [
     {
      "t": "2026-12-09T04:07:52+09:00",
@@ -10846,7 +13570,19 @@
      }
     ]
    },
-   "lastPrice": 61313
+   "lastPrice": 61313,
+   "imageKind": null,
+   "spec": {
+    "total": 50.0,
+    "dim": "병",
+    "totalText": "50병",
+    "unitPrice": 1226,
+    "per": 1,
+    "unitLabel": "병",
+    "unitText": "병당 1,226원"
+   },
+   "unitPrice": 1226,
+   "unitText": "병당 1,226원"
   },
   {
    "id": "df024b102d2d4",
@@ -10887,7 +13623,7 @@
    "variant": [],
    "pkey": "txt:4e7b9a86e0556f6b",
    "primary": true,
-   "lastSeen": "2026-12-09T09:34:33+09:00",
+   "lastSeen": "2026-12-09T09:49:31+09:00",
    "obs": [
     {
      "t": "2026-12-09T04:07:52+09:00",
@@ -10912,7 +13648,8 @@
      }
     ]
    },
-   "lastPrice": 46500
+   "lastPrice": 46500,
+   "imageKind": null
   },
   {
    "id": "d56bf792eea80",
@@ -10957,7 +13694,7 @@
    "variant": [],
    "pkey": "txt:ce0822e0750b7c7d",
    "primary": true,
-   "lastSeen": "2026-12-09T09:34:33+09:00",
+   "lastSeen": "2026-12-09T09:49:31+09:00",
    "obs": [
     {
      "t": "2026-12-09T04:07:52+09:00",
@@ -10982,7 +13719,8 @@
      }
     ]
    },
-   "lastPrice": 39800
+   "lastPrice": 39800,
+   "imageKind": null
   },
   {
    "id": "dca19adc9c39d",
@@ -11029,7 +13767,7 @@
    "variant": [],
    "pkey": "txt:07634c5caacbea33",
    "primary": true,
-   "lastSeen": "2026-12-09T09:34:33+09:00",
+   "lastSeen": "2026-12-09T09:49:31+09:00",
    "obs": [
     {
      "t": "2026-12-09T04:07:52+09:00",
@@ -11054,7 +13792,19 @@
      }
     ]
    },
-   "lastPrice": 17468
+   "lastPrice": 17468,
+   "imageKind": null,
+   "spec": {
+    "total": 960.0,
+    "dim": "g",
+    "totalText": "960g",
+    "unitPrice": 1820,
+    "per": 100,
+    "unitLabel": "g",
+    "unitText": "100g당 1,820원"
+   },
+   "unitPrice": 1820,
+   "unitText": "100g당 1,820원"
   },
   {
    "id": "d080ba33a5dc0",
@@ -11102,7 +13852,7 @@
    "variant": [],
    "pkey": "txt:0332fbe1b98df701",
    "primary": true,
-   "lastSeen": "2026-12-09T09:34:33+09:00",
+   "lastSeen": "2026-12-09T09:49:31+09:00",
    "obs": [
     {
      "t": "2026-12-09T04:07:52+09:00",
@@ -11127,7 +13877,19 @@
      }
     ]
    },
-   "lastPrice": 8580
+   "lastPrice": 8580,
+   "imageKind": null,
+   "spec": {
+    "total": 1200.0,
+    "dim": "g",
+    "totalText": "1.2kg",
+    "unitPrice": 715,
+    "per": 100,
+    "unitLabel": "g",
+    "unitText": "100g당 715원"
+   },
+   "unitPrice": 715,
+   "unitText": "100g당 715원"
   },
   {
    "id": "d1afc05cc9c99",
@@ -11176,7 +13938,7 @@
    "variant": [],
    "pkey": "txt:55abcc3bb76daf0f",
    "primary": true,
-   "lastSeen": "2026-12-09T09:34:33+09:00",
+   "lastSeen": "2026-12-09T09:49:31+09:00",
    "obs": [
     {
      "t": "2026-12-09T04:07:52+09:00",
@@ -11201,7 +13963,19 @@
      }
     ]
    },
-   "lastPrice": 8500
+   "lastPrice": 8500,
+   "imageKind": null,
+   "spec": {
+    "total": 3.0,
+    "dim": "개",
+    "totalText": "3개",
+    "unitPrice": 2833,
+    "per": 1,
+    "unitLabel": "개",
+    "unitText": "개당 2,833원"
+   },
+   "unitPrice": 2833,
+   "unitText": "개당 2,833원"
   },
   {
    "id": "d5a1440e57571",
@@ -11249,7 +14023,7 @@
    "variant": [],
    "pkey": "txt:e8afd19794df9063",
    "primary": true,
-   "lastSeen": "2026-12-09T09:34:33+09:00",
+   "lastSeen": "2026-12-09T09:49:31+09:00",
    "obs": [
     {
      "t": "2026-12-09T04:07:52+09:00",
@@ -11274,7 +14048,8 @@
      }
     ]
    },
-   "lastPrice": 7900
+   "lastPrice": 7900,
+   "imageKind": null
   },
   {
    "id": "dfa5eda7ee63d",
@@ -11318,7 +14093,7 @@
    "variant": [],
    "pkey": "txt:f853dc9f636f4301",
    "primary": true,
-   "lastSeen": "2026-12-09T09:34:33+09:00",
+   "lastSeen": "2026-12-09T09:49:31+09:00",
    "obs": [
     {
      "t": "2026-12-09T04:07:52+09:00",
@@ -11343,7 +14118,8 @@
      }
     ]
    },
-   "lastPrice": 5900
+   "lastPrice": 5900,
+   "imageKind": null
   },
   {
    "id": "d6a7ba045800e",
@@ -11391,7 +14167,7 @@
    "variant": [],
    "pkey": "txt:514597c27ae66b4f",
    "primary": true,
-   "lastSeen": "2026-12-09T09:34:33+09:00",
+   "lastSeen": "2026-12-09T09:49:31+09:00",
    "obs": [
     {
      "t": "2026-12-09T04:07:52+09:00",
@@ -11416,7 +14192,19 @@
      }
     ]
    },
-   "lastPrice": 5550
+   "lastPrice": 5550,
+   "imageKind": null,
+   "spec": {
+    "total": 624.0,
+    "dim": "g",
+    "totalText": "624g",
+    "unitPrice": 889,
+    "per": 100,
+    "unitLabel": "g",
+    "unitText": "100g당 889원"
+   },
+   "unitPrice": 889,
+   "unitText": "100g당 889원"
   },
   {
    "id": "d57568c912c54",
@@ -11458,7 +14246,7 @@
    "variant": [],
    "pkey": "txt:6cab2a28d78e8afb",
    "primary": true,
-   "lastSeen": "2026-12-09T09:34:33+09:00",
+   "lastSeen": "2026-12-09T09:49:31+09:00",
    "obs": [
     {
      "t": "2026-12-09T04:07:52+09:00",
@@ -11483,7 +14271,8 @@
      }
     ]
    },
-   "lastPrice": 3200
+   "lastPrice": 3200,
+   "imageKind": null
   },
   {
    "id": "d0b2cee5100af",
@@ -11491,8 +14280,8 @@
    "sigs": [
     "0b2cee5100af191ae671"
    ],
-   "market": "etc",
-   "marketLabel": "기타",
+   "market": "naver",
+   "marketLabel": "네이버",
    "title": "일일적립, 클릭 39원, 라이브예고",
    "titleRaw": "[네이버페이] 일일적립, 클릭 39원, 라이브예고 11원 (26)",
    "price": 11,
@@ -11527,7 +14316,7 @@
    "variant": [],
    "pkey": "txt:0b374a461e9f92ad",
    "primary": true,
-   "lastSeen": "2026-12-09T09:34:33+09:00",
+   "lastSeen": "2026-12-09T09:49:31+09:00",
    "obs": [
     {
      "t": "2026-12-09T04:07:52+09:00",
@@ -11552,7 +14341,9 @@
      }
     ]
    },
-   "lastPrice": 11
+   "lastPrice": 11,
+   "imageKind": null,
+   "marketFrom": "titleRaw:네이버페이"
   },
   {
    "id": "d0f96b5c8c2a8",
@@ -11594,7 +14385,7 @@
    "variant": [],
    "pkey": "txt:4ddb5d01d6bf81fb",
    "primary": true,
-   "lastSeen": "2026-12-09T09:34:33+09:00",
+   "lastSeen": "2026-12-09T09:49:31+09:00",
    "obs": [
     {
      "t": "2026-12-09T04:07:52+09:00",
@@ -11611,7 +14402,8 @@
     "label": null,
     "days": 0
    },
-   "lastPrice": null
+   "lastPrice": null,
+   "imageKind": null
   },
   {
    "id": "d643e1e2c6c53",
@@ -11656,7 +14448,7 @@
    "variant": [],
    "pkey": "txt:30adb1de7fb1e83d",
    "primary": true,
-   "lastSeen": "2026-12-09T09:34:33+09:00",
+   "lastSeen": "2026-12-09T09:49:31+09:00",
    "obs": [
     {
      "t": "2026-12-09T04:07:52+09:00",
@@ -11673,7 +14465,8 @@
     "label": null,
     "days": 0
    },
-   "lastPrice": null
+   "lastPrice": null,
+   "imageKind": null
   },
   {
    "id": "d90647d50bc78",
@@ -11721,7 +14514,7 @@
    "variant": [],
    "pkey": "txt:5a6b3811b36786a4",
    "primary": true,
-   "lastSeen": "2026-12-09T09:34:33+09:00",
+   "lastSeen": "2026-12-09T09:49:31+09:00",
    "obs": [
     {
      "t": "2026-12-09T04:07:52+09:00",
@@ -11738,7 +14531,8 @@
     "label": null,
     "days": 0
    },
-   "lastPrice": null
+   "lastPrice": null,
+   "imageKind": null
   },
   {
    "id": "dec10708fdf11",
@@ -11783,7 +14577,7 @@
    "variant": [],
    "pkey": "txt:d1269a4ff27a62ed",
    "primary": true,
-   "lastSeen": "2026-12-09T09:34:33+09:00",
+   "lastSeen": "2026-12-09T09:49:31+09:00",
    "obs": [
     {
      "t": "2026-12-09T04:07:52+09:00",
@@ -11800,7 +14594,8 @@
     "label": null,
     "days": 0
    },
-   "lastPrice": null
+   "lastPrice": null,
+   "imageKind": null
   },
   {
    "id": "dfbf7fd356ea5",
@@ -11833,7 +14628,7 @@
    "board": "알뜰구매",
    "categoryHint": "이벤트정보",
    "body": "유료 워치 페이스가 12월 13일 오전 9시까지 한시적으로 무료배포중이라 정보공유합니다. 사진 출처 및 관련 링크는 아래와 같습",
-   "image": "https://edgio.clien.net/F01/2026/12/15879234/5dee1e907bdcc.jpeg?scale=width:480",
+   "image": "https://pyw31337.github.io/cart/assets/hotdeal-media/dfbf7fd356ea5.webp",
    "tokens": [
     "blue",
     "planet",
@@ -11845,7 +14640,7 @@
    "qty": [],
    "variant": [],
    "pkey": "txt:35988253bbab8415",
-   "lastSeen": "2026-12-09T09:34:32+09:00",
+   "lastSeen": "2026-12-09T09:49:29+09:00",
    "obs": [
     {
      "t": "2026-12-08T06:10:44+09:00",
@@ -11863,7 +14658,9 @@
     "days": 0
    },
    "lastPrice": null,
-   "primary": true
+   "primary": true,
+   "imageKind": "source",
+   "imageAlt": "ZKin Watch Blue Series Planet 일시 무료"
   },
   {
    "id": "d4ce9c5074183",
@@ -11914,7 +14711,7 @@
    "qty": [],
    "variant": [],
    "pkey": "txt:e7788008feb23aa4",
-   "lastSeen": "2026-12-09T09:34:32+09:00",
+   "lastSeen": "2026-12-09T09:49:29+09:00",
    "obs": [
     {
      "t": "2026-12-08T06:10:44+09:00",
@@ -11932,7 +14729,8 @@
     "days": 0
    },
    "lastPrice": null,
-   "primary": true
+   "primary": true,
+   "imageKind": null
   },
   {
    "id": "d42656ef19634",
@@ -12001,7 +14799,19 @@
     ]
    },
    "primary": true,
-   "lastPrice": 25160
+   "lastPrice": 25160,
+   "imageKind": null,
+   "spec": {
+    "total": 18.0,
+    "dim": "개",
+    "totalText": "18개",
+    "unitPrice": 1398,
+    "per": 1,
+    "unitLabel": "개",
+    "unitText": "개당 1,398원"
+   },
+   "unitPrice": 1398,
+   "unitText": "개당 1,398원"
   },
   {
    "id": "dcc49ff298237",
@@ -12067,7 +14877,8 @@
     "days": 0
    },
    "primary": true,
-   "lastPrice": null
+   "lastPrice": null,
+   "imageKind": null
   },
   {
    "id": "d169d644c9772",
@@ -12131,7 +14942,8 @@
     "days": 0
    },
    "primary": true,
-   "lastPrice": null
+   "lastPrice": null,
+   "imageKind": null
   },
   {
    "id": "dfa41da00b407",
@@ -12139,8 +14951,8 @@
    "sigs": [
     "fa41da00b407287de96b"
    ],
-   "market": "etc",
-   "marketLabel": "기타",
+   "market": "amazon",
+   "marketLabel": "아마존",
    "title": "아마존 에어팟 프로 3 ($149.00/미국내무료)",
    "titleRaw": "[끌올] 아마존 에어팟 프로 3 ($149.00/미국내무료)",
    "price": null,
@@ -12164,7 +14976,7 @@
    "board": "알뜰구매",
    "categoryHint": "해외구매정보",
    "body": "블프때 세일하던거 카드실적 맞춘다고 12월까지 기다렸다가 놓쳤던 마법의 가격 149.00불이 다시 돌아왔습니다 배송은 14~15일",
-   "image": "https://edgio.clien.net/F01/2026/12/15878355/593c5052e3953.png?scale=width:480",
+   "image": "https://pyw31337.github.io/cart/assets/hotdeal-media/dfa41da00b407.webp",
    "tokens": [
     "00",
     "149",
@@ -12197,7 +15009,78 @@
     "days": 0
    },
    "lastPrice": null,
-   "primary": true
+   "primary": true,
+   "imageKind": "source",
+   "imageAlt": "아마존 에어팟 프로 3 ($149.00/미국내무료)",
+   "marketFrom": "titleRaw:아마존"
+  },
+  {
+   "id": "d9cc3a3ab7f2d",
+   "signature": "9cc3a3ab7f2d6ea393ba",
+   "sigs": [
+    "9cc3a3ab7f2d6ea393ba"
+   ],
+   "market": "amazon",
+   "marketLabel": "아마존",
+   "marketFrom": "title:아마존",
+   "title": "아마존 에어팟 프로 3 ($149.00/미국내무료)",
+   "titleRaw": "[끌올] 아마존 에어팟 프로 3 ($149.00/미국내무료)",
+   "price": null,
+   "listPrice": null,
+   "shipping": 0,
+   "url": "https://www.clien.net/service/board/jirum/19303302",
+   "source": "clien",
+   "sourceLabel": "클리앙",
+   "sources": [
+    {
+     "source": "clien",
+     "label": "클리앙",
+     "url": "https://www.clien.net/service/board/jirum/19303302",
+     "postedAt": "2026-12-06T18:36:29+09:00",
+     "price": null
+    }
+   ],
+   "postedAt": "2026-12-06T18:36:29+09:00",
+   "firstSeen": "2026-12-09T09:49:29+09:00",
+   "author": null,
+   "board": "알뜰구매",
+   "categoryHint": "해외구매정보",
+   "body": "블프때 세일하던거 카드실적 맞춘다고 12월까지 기다렸다가 놓쳤던 마법의 가격 149.00불이 다시 돌아왔습니다 배송은 14~15일",
+   "image": "https://pyw31337.github.io/cart/assets/hotdeal-media/d9cc3a3ab7f2d.webp",
+   "tokens": [
+    "00",
+    "149",
+    "3",
+    "미국내무료",
+    "아마존",
+    "에어팟",
+    "프로"
+   ],
+   "qty": [],
+   "variant": [
+    "프로"
+   ],
+   "pkey": "txt:6f97b0e4608f974f",
+   "primary": true,
+   "lastSeen": "2026-12-09T09:49:29+09:00",
+   "obs": [
+    {
+     "t": "2026-12-09T09:49:29+09:00",
+     "p": null
+    }
+   ],
+   "group": {
+    "slug": "digital",
+    "label": "디지털·모바일",
+    "emoji": "📱",
+    "score": 5
+   },
+   "imageKind": "source",
+   "imageAlt": "아마존 에어팟 프로 3 ($149.00/미국내무료)",
+   "baseline": {
+    "label": null,
+    "days": 0
+   }
   },
   {
    "id": "d126a2ed1cc9a",
@@ -12230,7 +15113,7 @@
    "board": "알뜰구매",
    "categoryHint": "이벤트정보",
    "body": "PSN 접속 > 계정 > 코드 입력 > CED9-2B2A-BTTH 기타 국가 리딤 코드는 아래와 같습니다. Americas: 6NQJ-D9BK-239K Europe/Aust",
-   "image": "https://edgio.clien.net/F01/2026/12/15878092/57a3e2dd20591.png?scale=width:480",
+   "image": "https://pyw31337.github.io/cart/assets/hotdeal-media/d126a2ed1cc9a.webp",
    "tokens": [
     "and",
     "daxter",
@@ -12240,7 +15123,7 @@
    "qty": [],
    "variant": [],
    "pkey": "txt:eac94c20da64f459",
-   "lastSeen": "2026-12-09T09:34:32+09:00",
+   "lastSeen": "2026-12-09T09:49:29+09:00",
    "obs": [
     {
      "t": "2026-12-08T06:10:44+09:00",
@@ -12258,7 +15141,9 @@
     "days": 0
    },
    "lastPrice": null,
-   "primary": true
+   "primary": true,
+   "imageKind": "source",
+   "imageAlt": "Jak and Daxter 아바타 무료"
   },
   {
    "id": "dba84af5b9427",
@@ -12266,8 +15151,8 @@
    "sigs": [
     "ba84af5b94276b563dd5"
    ],
-   "market": "etc",
-   "marketLabel": "기타",
+   "market": "kakao",
+   "marketLabel": "카카오",
    "title": "카카오페이머니 결제 시 CGV 2D 8천원 쿠폰 등",
    "titleRaw": "[카카오페이] 카카오페이머니 결제 시 CGV 2D 8천원 쿠폰 등",
    "price": null,
@@ -12291,7 +15176,7 @@
    "board": "알뜰구매",
    "categoryHint": "이벤트정보",
    "body": "카카오페이머니 결제 조건인데, 제가 듄3 예매해 보니 카드도 가능합니다. 카카오페이로 카드 선택해서 결제.",
-   "image": "https://edgio.clien.net/F01/2026/12/15877907/55204fab33524.jpg?scale=width:480",
+   "image": "https://pyw31337.github.io/cart/assets/hotdeal-media/dba84af5b9427.webp",
    "tokens": [
     "2d",
     "8천원",
@@ -12320,7 +15205,74 @@
     "days": 0
    },
    "lastPrice": null,
-   "primary": true
+   "primary": true,
+   "imageKind": "source",
+   "imageAlt": "카카오페이머니 결제 시 CGV 2D 8천원 쿠폰 등",
+   "marketFrom": "titleRaw:카카오"
+  },
+  {
+   "id": "db2345169f777",
+   "signature": "b2345169f7778531ee1e",
+   "sigs": [
+    "b2345169f7778531ee1e"
+   ],
+   "market": "kakao",
+   "marketLabel": "카카오",
+   "marketFrom": "title:카카오",
+   "title": "카카오페이머니 결제 시 CGV 2D 8천원 쿠폰 등",
+   "titleRaw": "[카카오페이] 카카오페이머니 결제 시 CGV 2D 8천원 쿠폰 등",
+   "price": null,
+   "listPrice": null,
+   "shipping": null,
+   "url": "https://www.clien.net/service/board/jirum/19303003",
+   "source": "clien",
+   "sourceLabel": "클리앙",
+   "sources": [
+    {
+     "source": "clien",
+     "label": "클리앙",
+     "url": "https://www.clien.net/service/board/jirum/19303003",
+     "postedAt": "2026-12-05T22:09:48+09:00",
+     "price": null
+    }
+   ],
+   "postedAt": "2026-12-05T22:09:48+09:00",
+   "firstSeen": "2026-12-09T09:49:29+09:00",
+   "author": null,
+   "board": "알뜰구매",
+   "categoryHint": "이벤트정보",
+   "body": "카카오페이머니 결제 조건인데, 제가 듄3 예매해 보니 카드도 가능합니다. 카카오페이로 카드 선택해서 결제.",
+   "image": "https://pyw31337.github.io/cart/assets/hotdeal-media/db2345169f777.webp",
+   "tokens": [
+    "2d",
+    "8천원",
+    "cgv",
+    "결제",
+    "카카오페이머니"
+   ],
+   "qty": [],
+   "variant": [],
+   "pkey": "txt:761953a1343ed4c0",
+   "primary": true,
+   "lastSeen": "2026-12-09T09:49:29+09:00",
+   "obs": [
+    {
+     "t": "2026-12-09T09:49:29+09:00",
+     "p": null
+    }
+   ],
+   "group": {
+    "slug": "gift-card",
+    "label": "상품권·쿠폰",
+    "emoji": "🎟️",
+    "score": 4
+   },
+   "imageKind": "source",
+   "imageAlt": "카카오페이머니 결제 시 CGV 2D 8천원 쿠폰 등",
+   "baseline": {
+    "label": null,
+    "days": 0
+   }
   },
   {
    "id": "dfde94cd981c1",
@@ -12353,7 +15305,7 @@
    "board": "알뜰구매",
    "categoryHint": "이벤트정보",
    "body": "플레이스토어 기준 평소 6,900원하던 케틀벨 운동 앱이 12월 8일 09시까지 무료 배포중이라 정보 공유합니다. 사진 출처 및 구매",
-   "image": "https://edgio.clien.net/F01/2026/12/15875951/45fe064e786d9.jpeg?scale=width:480",
+   "image": "https://pyw31337.github.io/cart/assets/hotdeal-media/dfde94cd981c1.webp",
    "tokens": [
     "kettlebell",
     "stark",
@@ -12362,7 +15314,7 @@
    "qty": [],
    "variant": [],
    "pkey": "txt:2eaf72903bde7989",
-   "lastSeen": "2026-12-09T09:34:32+09:00",
+   "lastSeen": "2026-12-09T09:49:29+09:00",
    "obs": [
     {
      "t": "2026-12-08T06:10:44+09:00",
@@ -12380,7 +15332,9 @@
     "days": 0
    },
    "lastPrice": null,
-   "primary": true
+   "primary": true,
+   "imageKind": "source",
+   "imageAlt": "Stark Kettlebell 일시 무료"
   },
   {
    "id": "dd9c264c23b65",
@@ -12388,8 +15342,8 @@
    "sigs": [
     "d9c264c23b6531f23bf2"
    ],
-   "market": "etc",
-   "marketLabel": "기타",
+   "market": "naver",
+   "marketLabel": "네이버",
    "title": "📱 10GB 이상 또는 네이버페이 혜택 큰 월 1,000원 이하 알뜰폰 요금제 추천 — 2026년",
    "titleRaw": "📱 10GB 이상 또는 네이버페이 혜택 큰 월 1,000원 이하 알뜰폰 요금제 추천 — 2026년",
    "price": 1000,
@@ -12459,7 +15413,89 @@
     ]
    },
    "lastPrice": 1000,
-   "primary": true
+   "primary": true,
+   "imageKind": null,
+   "marketFrom": "titleRaw:네이버페이"
+  },
+  {
+   "id": "df1485c20f169",
+   "signature": "f1485c20f16965b0bbd0",
+   "sigs": [
+    "f1485c20f16965b0bbd0"
+   ],
+   "market": "naver",
+   "marketLabel": "네이버",
+   "marketFrom": "title:네이버페이",
+   "title": "📱 10GB 이상 또는 네이버페이 혜택 큰 월 1,000원 이하 알뜰폰 요금제 추천 — 2026년",
+   "titleRaw": "📱 10GB 이상 또는 네이버페이 혜택 큰 월 1,000원 이하 알뜰폰 요금제 추천 — 2026년",
+   "price": 1000,
+   "listPrice": null,
+   "shipping": null,
+   "url": "https://www.clien.net/service/board/jirum/19300993",
+   "source": "clien",
+   "sourceLabel": "클리앙",
+   "sources": [
+    {
+     "source": "clien",
+     "label": "클리앙",
+     "url": "https://www.clien.net/service/board/jirum/19300993",
+     "postedAt": "2026-12-01T18:15:49+09:00",
+     "price": 1000
+    }
+   ],
+   "postedAt": "2026-12-01T18:15:49+09:00",
+   "firstSeen": "2026-12-09T09:49:29+09:00",
+   "author": null,
+   "board": "알뜰구매",
+   "categoryHint": "상품정보",
+   "body": "",
+   "image": null,
+   "tokens": [
+    "000원",
+    "1",
+    "10gb",
+    "2026년",
+    "네이버페이",
+    "또는",
+    "알뜰폰",
+    "요금제",
+    "이상",
+    "이하",
+    "추천",
+    "혜택"
+   ],
+   "qty": [
+    "10g"
+   ],
+   "variant": [],
+   "pkey": "txt:ad1e0005d97fb3e2",
+   "primary": true,
+   "lastSeen": "2026-12-09T09:49:29+09:00",
+   "obs": [
+    {
+     "t": "2026-12-09T09:49:29+09:00",
+     "p": 1000
+    }
+   ],
+   "group": {
+    "slug": "gift-card",
+    "label": "상품권·쿠폰",
+    "emoji": "🎟️",
+    "score": 7
+   },
+   "imageKind": null,
+   "baseline": {
+    "label": null,
+    "days": 0,
+    "low": 1000,
+    "current": 1000,
+    "hist": [
+     {
+      "t": "2026-12-09T09:49:29+09:00",
+      "p": 1000
+     }
+    ]
+   }
   },
   {
    "id": "d2c825a13568d",
@@ -12467,8 +15503,8 @@
    "sigs": [
     "2c825a13568d04b7c309"
    ],
-   "market": "etc",
-   "marketLabel": "기타",
+   "market": "coupang",
+   "marketLabel": "쿠팡",
    "title": "미마존 에어팟프로 3 149 usd",
    "titleRaw": "미마존 에어팟프로 3 149 usd",
    "price": null,
@@ -12492,7 +15528,7 @@
    "board": "알뜰구매",
    "categoryHint": "상품정보",
    "body": "관세컷이고 배대지를 써야합니다. 한국 주소로 설정된 상태면 노출이 되지 않을 수 있습니다. 현재 쿠팡 가격은 30만원 입니다.",
-   "image": "https://edgio.clien.net/F01/2026/11/15872962/323398104eefa.png?scale=width:480",
+   "image": "https://pyw31337.github.io/cart/assets/hotdeal-media/d2c825a13568d.webp",
    "tokens": [
     "149",
     "3",
@@ -12523,7 +15559,76 @@
     "days": 0
    },
    "lastPrice": null,
-   "primary": true
+   "primary": true,
+   "imageKind": "source",
+   "imageAlt": "미마존 에어팟프로 3 149 usd",
+   "marketFrom": "body"
+  },
+  {
+   "id": "daf3a5a0a9705",
+   "signature": "af3a5a0a9705d9bc6cad",
+   "sigs": [
+    "af3a5a0a9705d9bc6cad"
+   ],
+   "market": "coupang",
+   "marketLabel": "쿠팡",
+   "marketFrom": "body",
+   "title": "미마존 에어팟프로 3 149 usd",
+   "titleRaw": "미마존 에어팟프로 3 149 usd",
+   "price": null,
+   "listPrice": null,
+   "shipping": null,
+   "url": "https://www.clien.net/service/board/jirum/19299738",
+   "source": "clien",
+   "sourceLabel": "클리앙",
+   "sources": [
+    {
+     "source": "clien",
+     "label": "클리앙",
+     "url": "https://www.clien.net/service/board/jirum/19299738",
+     "postedAt": "2026-11-28T19:49:49+09:00",
+     "price": null
+    }
+   ],
+   "postedAt": "2026-11-28T19:49:49+09:00",
+   "firstSeen": "2026-12-09T09:49:29+09:00",
+   "author": null,
+   "board": "알뜰구매",
+   "categoryHint": "상품정보",
+   "body": "관세컷이고 배대지를 써야합니다. 한국 주소로 설정된 상태면 노출이 되지 않을 수 있습니다. 현재 쿠팡 가격은 30만원 입니다.",
+   "image": "https://pyw31337.github.io/cart/assets/hotdeal-media/daf3a5a0a9705.webp",
+   "tokens": [
+    "149",
+    "3",
+    "usd",
+    "미마존",
+    "에어팟프로"
+   ],
+   "qty": [],
+   "variant": [
+    "프로"
+   ],
+   "pkey": "txt:69989610552fb7fd",
+   "primary": true,
+   "lastSeen": "2026-12-09T09:49:29+09:00",
+   "obs": [
+    {
+     "t": "2026-12-09T09:49:29+09:00",
+     "p": null
+    }
+   ],
+   "group": {
+    "slug": "digital",
+    "label": "디지털·모바일",
+    "emoji": "📱",
+    "score": 12
+   },
+   "imageKind": "source",
+   "imageAlt": "미마존 에어팟프로 3 149 usd",
+   "baseline": {
+    "label": null,
+    "days": 0
+   }
   },
   {
    "id": "df06fbee2dc3a",
@@ -12556,7 +15661,7 @@
    "board": "알뜰구매",
    "categoryHint": "상품정보",
    "body": "카드 할인까지 받으면 43,610원 나옵니다. 카카오페이도 할인 가능합니다.",
-   "image": "https://edgio.clien.net/F01/2026/11/15871651/2d6e552c43d92.jpg?scale=width:480",
+   "image": "https://pyw31337.github.io/cart/assets/hotdeal-media/df06fbee2dc3a.webp",
    "tokens": [
     "20000mah",
     "87와트",
@@ -12567,7 +15672,7 @@
    "qty": [],
    "variant": [],
    "pkey": "txt:9769861cf62ff8ea",
-   "lastSeen": "2026-12-09T09:34:32+09:00",
+   "lastSeen": "2026-12-09T09:49:29+09:00",
    "obs": [
     {
      "t": "2026-12-08T06:10:44+09:00",
@@ -12593,7 +15698,9 @@
     ]
    },
    "lastPrice": 43610,
-   "primary": true
+   "primary": true,
+   "imageKind": "source",
+   "imageAlt": "앤커 파워뱅크 20000mAh 87와트 A1118"
   },
   {
    "id": "d7e5a8849e415",
@@ -12626,7 +15733,7 @@
    "board": "알뜰구매",
    "categoryHint": "상품정보",
    "body": "농사를 지어 봅시다.",
-   "image": "https://edgio.clien.net/F01/2026/11/15871151/242f4e96d13a4.jpg?scale=width:480",
+   "image": "https://pyw31337.github.io/cart/assets/hotdeal-media/d7e5a8849e415.webp",
    "tokens": [
     "50",
     "스타듀밸리"
@@ -12634,7 +15741,7 @@
    "qty": [],
    "variant": [],
    "pkey": "txt:74a075ab71b0eaf0",
-   "lastSeen": "2026-12-09T09:34:32+09:00",
+   "lastSeen": "2026-12-09T09:49:29+09:00",
    "obs": [
     {
      "t": "2026-12-08T06:10:44+09:00",
@@ -12660,7 +15767,19 @@
     ]
    },
    "lastPrice": 2950,
-   "primary": true
+   "primary": true,
+   "imageKind": "source",
+   "imageAlt": "스타듀밸리 50% 할인"
   }
- ]
+ ],
+ "totals": {
+  "deals": 213,
+  "multiSource": 5,
+  "withImage": 128,
+  "withUnitPrice": 48,
+  "imageKinds": {
+   "none": 87,
+   "keep": 126
+  }
+ }
 }

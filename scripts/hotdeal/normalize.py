@@ -305,3 +305,91 @@ def signature(market: str, pkey: str, price, posted_at: str) -> str:
 
 def deal_id(sig: str) -> str:
     return "d" + sig[:12]
+
+
+# ---------------------------------------------------------------- 마켓 찾기
+# 제목 앞 `[마켓]` 말고도 본문·링크에 쇼핑몰 이름이 있다. 표기 이름을 문장 어디서든
+# 찾되, 두 글자 이하 이름(토스·컬리·알리…)은 낱말 경계를 요구해 '토스트' 같은
+# 오탐을 막는다.
+MARKET_TEXT = [
+    ("스마트스토어", "naver", "네이버"), ("네이버쇼핑", "naver", "네이버"), ("네이버페이", "naver", "네이버"),
+    ("네이버", "naver", "네이버"), ("지마켓", "gmarket", "지마켓"), ("G마켓", "gmarket", "지마켓"),
+    ("G9", "gmarket", "지마켓"), ("옥션", "auction", "옥션"), ("쿠팡", "coupang", "쿠팡"),
+    ("11번가", "11st", "11번가"), ("롯데온", "lotteon", "롯데온"), ("SSG닷컴", "ssg", "SSG"),
+    ("SSG", "ssg", "SSG"), ("쓱닷컴", "ssg", "SSG"), ("컬리", "kurly", "컬리"), ("마켓컬리", "kurly", "컬리"),
+    ("카카오톡딜", "kakao", "카카오"), ("톡딜", "kakao", "카카오"), ("카카오쇼핑", "kakao", "카카오"),
+    ("카카오", "kakao", "카카오"), ("토스쇼핑", "toss", "토스"), ("토스", "toss", "토스"),
+    ("오늘의집", "ohou", "오늘의집"), ("무신사", "musinsa", "무신사"), ("올리브영", "oliveyoung", "올리브영"),
+    ("하이마트", "himart", "하이마트"), ("전자랜드", "etland", "전자랜드"), ("이마트", "emart", "이마트"),
+    ("롯데마트", "lottemart", "롯데마트"), ("홈플러스", "homeplus", "홈플러스"),
+    ("알리익스프레스", "aliexpress", "알리"), ("알리", "aliexpress", "알리"), ("아마존", "amazon", "아마존"),
+    ("테무", "temu", "테무"), ("쉬인", "shein", "쉬인"), ("스팀", "steam", "스팀"), ("에픽게임즈", "epic", "에픽"),
+]
+
+HOST_MARKET = [
+    ("smartstore.naver.com", "naver", "네이버"), ("search.shopping.naver.com", "naver", "네이버"),
+    ("shopping.naver.com", "naver", "네이버"), ("naver.me", "naver", "네이버"), ("me2.do", "naver", "네이버"),
+    ("coupang.com", "coupang", "쿠팡"), ("gmarket.co.kr", "gmarket", "지마켓"), ("auction.co.kr", "auction", "옥션"),
+    ("11st.co.kr", "11st", "11번가"), ("lotteon.com", "lotteon", "롯데온"), ("ssg.com", "ssg", "SSG"),
+    ("kurly.com", "kurly", "컬리"), ("kakaoshopping.com", "kakao", "카카오"), ("kakao.com", "kakao", "카카오"),
+    ("toss.im", "toss", "토스"), ("ohou.se", "ohou", "오늘의집"), ("musinsa.com", "musinsa", "무신사"),
+    ("oliveyoung.co.kr", "oliveyoung", "올리브영"), ("himart.com", "himart", "하이마트"),
+    ("etland.com", "etland", "전자랜드"), ("emart.com", "emart", "이마트"), ("lottemart.com", "lottemart", "롯데마트"),
+    ("homeplus.co.kr", "homeplus", "홈플러스"), ("aliexpress.com", "aliexpress", "알리"), ("temu.com", "temu", "테무"),
+    ("shein.com", "shein", "쉬인"), ("amazon.", "amazon", "아마존"), ("steampowered.com", "steam", "스팀"),
+]
+
+
+def _alias_regex(alias: str) -> re.Pattern:
+    a = re.escape(alias)
+    if len(alias) <= 2:
+        return re.compile(r"(?<![가-힣A-Za-z])" + a + r"(?![가-힣A-Za-z])", re.I)
+    return re.compile(a, re.I)
+
+
+_TEXT_RE = [(a, c, l, _alias_regex(a)) for a, c, l in MARKET_TEXT]
+
+
+def markets_in_text(text: str) -> list[dict]:
+    """문장 안의 쇼핑몰 이름 → [{code,label,match,pos}] (앞에서부터)."""
+    if not text:
+        return []
+    hits = []
+    for alias, code, label, rx in _TEXT_RE:
+        for m in rx.finditer(text):
+            hits.append({"code": code, "label": label, "match": m.group(0), "pos": m.start(),
+                         "end": m.end(), "len": len(m.group(0))})
+    # 같은 자리에서 겹치면 긴 이름이 이긴다('카카오톡딜' > '카카오').
+    hits.sort(key=lambda h: (h["pos"], -h["len"]))
+    out, last_end = [], -1
+    for h in hits:
+        if h["pos"] < last_end:
+            continue
+        out.append(h)
+        last_end = h["end"]
+    return out
+
+
+def market_from_text(text: str):
+    hits = markets_in_text(text)
+    return (hits[0]["code"], hits[0]["label"], hits[0]["match"]) if hits else (None, None, None)
+
+
+def market_from_url(url: str):
+    if not url:
+        return None, None
+    low = url.lower()
+    for host, code, label in HOST_MARKET:
+        if host in low:
+            return code, label
+    return None, None
+
+
+def body_market(body: str):
+    """본문에 쇼핑몰 이름이 하나만 나올 때만 인정한다(여러 곳이면 판단 보류)."""
+    hits = markets_in_text(body or "")
+    codes = {h["code"] for h in hits}
+    if len(codes) == 1:
+        h = hits[0]
+        return h["code"], h["label"], "body"
+    return None, None, None

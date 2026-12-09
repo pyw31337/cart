@@ -21,6 +21,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from hotdeal import common as C  # noqa: E402
 from hotdeal import dedupe, classify, sources as S  # noqa: E402
+from hotdeal import images as IMG, spec as SPEC, totals  # noqa: E402
 
 DATA = C.ROOT / "data" / "hotdeals"
 MAX_KEEP_DAYS = 3
@@ -72,12 +73,52 @@ def export(state: dict) -> dict:
         "date": C.kst_today(),
         "sources": state.get("health", {}),
         "stats": stats,
-        "totals": {
-            "deals": len(deals),
-            "multiSource": sum(1 for d in deals if len(d.get("sources") or []) > 1),
-            "withImage": sum(1 for d in deals if d.get("image")),
-        },
         "deals": deals,
+    }
+    # 썸네일(원문·같은 딜·에누리 유사 상품)과 수량 단가를 매번 다시 붙인다.
+    image_stats = IMG.apply(deals)
+    # 에누리 비교·가격 기준선은 네트워크 없이 이전 결과를 되살리고 다시 계산한다(매번 새로 긁지 않는다).
+    from hotdeal import enrich as EN
+
+    prev_json = C.read_json(DATA / "latest.json", {}) or {}
+    prev_enuri = {d.get("id"): d.get("enuri") for d in (prev_json.get("deals") or []) if d.get("enuri")}
+    for d in deals:
+        if not d.get("enuri") and prev_enuri.get(d.get("id")):
+            d["enuri"] = prev_enuri[d["id"]]
+        # 마켓이 '기타'로 남은 딜은 원제목(`titleRaw`, [마켓] 표기 보존)·링크·본문에서 다시 찾는다.
+        if d.get("market") in (None, "", "etc"):
+            from hotdeal import normalize as NJ
+
+            code, label, hit = NJ.market_from_text(d.get("titleRaw") or "")
+            ev = "titleRaw:" + (hit or "")
+            if not code:
+                code, label = NJ.market_from_url(d.get("url") or "")
+                ev = "url"
+            if not code:
+                code, label, _ev = NJ.body_market(d.get("body") or "")
+                ev = "body"
+            if code:
+                d["market"], d["marketLabel"], d["marketFrom"] = code, label, ev
+        d["baseline"] = EN.baseline_label(d)
+        s = SPEC.spec_of(d)
+        if s:
+            d["spec"] = s
+            if s.get("unitPrice"):
+                d["unitPrice"] = s["unitPrice"]
+                d["unitText"] = s["unitText"]
+            else:
+                d.pop("unitPrice", None)
+                d.pop("unitText", None)
+        else:
+            d.pop("spec", None)
+            d.pop("unitPrice", None)
+            d.pop("unitText", None)
+    latest["totals"] = {
+        "deals": len(deals),
+        "multiSource": sum(1 for d in deals if len(d.get("sources") or []) > 1),
+        "withImage": sum(1 for d in deals if d.get("image")),
+        "withUnitPrice": sum(1 for d in deals if d.get("unitPrice")),
+        "imageKinds": image_stats,
     }
     return latest
 
@@ -170,6 +211,13 @@ def main(argv=None) -> int:
                 prev["lastPrice"] = d.get("price")
                 prev["sources"] = d.get("sources")
                 prev["url"] = prev.get("url") or d.get("url")
+                # 마켓·본문은 새로 파싱한 값이 더 정확하다(예전에 '기타'로 들어간 딜 교정).
+                if d.get("market") and d["market"] != "etc" and prev.get("market") in (None, "", "etc"):
+                    prev["market"] = d["market"]
+                    prev["marketLabel"] = d.get("marketLabel")
+                    prev["marketFrom"] = d.get("marketFrom")
+                if not prev.get("image") and d.get("image"):
+                    prev["image"] = d["image"]
                 obs = prev.setdefault("obs", [])
                 if not obs or obs[-1].get("p") != d.get("price"):
                     obs.append({"t": now, "p": d.get("price")})
@@ -212,8 +260,10 @@ def main(argv=None) -> int:
         })
         C.write_json(DATA / "state.json", state)
         C.write_json(DATA / "sources.json", state["health"])
+        totals.write()
         print(f"[hotdeal] exported {len(latest['deals'])} deals → data/hotdeals/latest.json "
-              f"(coverage {latest['stats']['coverage']:.1%})")
+              f"(coverage {latest['stats']['coverage']:.1%}, image {latest['totals']['withImage']}/{len(latest['deals'])}, "
+              f"unit {latest['totals']['withUnitPrice']})")
     return 0
 
 

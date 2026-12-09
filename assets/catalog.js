@@ -572,7 +572,7 @@
     var rows = p.markets.map(function (m) {
       var mk = (state.marketMap || {})[m.code] || {};
       return '<a class="mkt-row" href="' + LC.esc(m.url || "#") + '" target="_blank" rel="noopener">' +
-        (logoHtml(m.code, m.label, 20) || '<span class="mkt-dot" style="--dc:' + (mk.color || "#8B95A1") + '"></span>') +
+        (logoHtml(m.code, m.label, 20) || (window.LCBrand ? window.LCBrand.symbol(m.label || m.code, 20, "mkt-logo") : '<span class="mkt-dot" style="--dc:' + (mk.color || "#8B95A1") + '"></span>')) +
         '<span><span class="mkt-name">' + LC.esc(m.label || m.code) + "</span>" +
         '<span class="mkt-date"> · ' + LC.date(m.date) + (m.status && m.status !== "판매중" ? " · " + LC.esc(m.status) : "") + "</span></span>" +
         '<span class="mkt-price tnum">' + LC.num(m.price) + "원</span></a>";

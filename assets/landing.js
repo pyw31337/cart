@@ -128,9 +128,28 @@
     if (!groups.length) return;
     var products = groups.reduce(function (s, g) { return s + g.products.length; }, 0);
     var hint = $("rivalHint");
-    if (hint) hint.textContent = groups.length + "품목 · " + products + "상품 · " + LC.date(groups[0].observedAt).slice(5);
-    var ch = $("catalogHint");
-    if (ch) ch.textContent = "다나와 " + LC.date(groups[0].observedAt).slice(5);
+    if (hint) hint.innerHTML = groups.length + "품목 샘플 · " + products + '상품 · <a href="#catalog">전체 보기</a>';
+  }
+
+  /* 히어로 규모 — 샘플(20품목·60상품)이 아니라 실제 수집량을 센다(data/totals.json). */
+  function renderTotals() {
+    var el = $("heroFacts");
+    var url = (el && el.getAttribute("data-totals")) || "data/totals.json";
+    return fetch(url + "?t=" + Date.now(), { cache: "no-cache" })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (t) {
+        if (!t || !t.products) return;
+        var n = function (x) { return Number(x || 0).toLocaleString("ko-KR"); };
+        if (el) {
+          el.innerHTML = '<span><b class="tnum">' + n(t.products) + '</b> 상품</span>' +
+            '<span><b class="tnum">' + n(t.groups) + '</b> 품목군</span>' +
+            '<span><b class="tnum">' + n(t.hotdeals) + '</b> 오늘 핫딜</span>' +
+            '<span><b class="tnum">' + n(t.hotdealSources) + '</b> 딜 출처</span>';
+        }
+        var ch = $("catalogHint");
+        if (ch) ch.textContent = "카탈로그 " + n(t.catalog) + " · 인기 " + n(t.trending);
+      })
+      .catch(function () { /* 숫자를 못 읽으면 HTML 기본값을 그대로 둔다 */ });
   }
 
   function renderStrip() {
@@ -183,6 +202,7 @@
   }
 
   function boot() {
+    step("totals", renderTotals);
     LCV.load().then(function (d) {
       groups = d.groups || [];
       step("stats", renderStats);

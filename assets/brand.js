@@ -61,7 +61,7 @@
   function symbol(v, size, cls) {
     var k = key(v);
     var px = size || 16;
-    if (!k) return "";
+    if (!k) return letter(v, px, cls);
     var m = MAP[k];
     var src = SHARED + m.k + "/symbol.png";
     var fb = m.local ? LOCAL + m.local : "";
@@ -71,15 +71,29 @@
       (fb ? ' onerror="this.onerror=null;this.src=\'' + fb + '\'"' : ' onerror="this.style.display=\'none\'"') + ">";
   }
 
+  /* 심볼 자산이 없는 쇼핑몰·언론사 — 이름 첫 글자 모노그램 타일. 텍스트만 두지 않기 위한
+     최소한의 심볼이다(로고를 지어내지 않는다). */
+  function letter(v, px, cls) {
+    var name = String(v == null ? "" : v).trim();
+    if (!name) return "";
+    var ch = name.replace(/[^0-9A-Za-z가-힣]/, "").charAt(0) || "?";
+    var fs = Math.round(px * 0.58);
+    var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="' + px + '" height="' + px + '" viewBox="0 0 ' + px + " " + px + '">' +
+      '<rect width="' + px + '" height="' + px + '" rx="' + (px >= 18 ? 5 : 4) + '" fill="#E9ECE1"/>' +
+      '<text x="50%" y="52%" dominant-baseline="middle" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,Pretendard,sans-serif" ' +
+      'font-size="' + fs + '" font-weight="800" fill="#4B5147">' + esc(ch) + "</text></svg>";
+    var style = "width:" + px + "px;height:" + px + "px;border-radius:" + (px >= 18 ? 5 : 4) + "px;flex:none";
+    return '<img class="lc-brand__mark lc-brand__mark--mono ' + (cls || "") + '" src="data:image/svg+xml;charset=utf-8,' +
+      encodeURIComponent(svg) + '" alt="" width="' + px + '" height="' + px + '" style="' + style + '">';
+  }
+
   function badge(v, opts) {
     var o = opts || {};
     var px = o.size || 16;
     var name = o.name || v;
-    var k = key(v);
-    if (!k) return '<span class="lc-brand">' + esc(name) + "</span>";
-    return '<span class="lc-brand"' + (o.className ? ' ' + o.className : "") + ">" + symbol(k, px) +
+    return '<span class="lc-brand"' + (o.className ? ' ' + o.className : "") + ">" + symbol(v, px) +
       '<span class="lc-brand__name">' + esc(name) + "</span></span>";
   }
 
-  window.LCBrand = { symbol: symbol, badge: badge, key: key, SHARED: SHARED };
+  window.LCBrand = { symbol: symbol, badge: badge, key: key, SHARED: SHARED, letter: letter };
 })();
