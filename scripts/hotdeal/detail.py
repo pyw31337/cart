@@ -180,6 +180,11 @@ def spec_rows(deal: dict, details_item: dict | None, catalog_item: dict | None) 
             if len(rows) >= 12:
                 break
             add(k, v)
+    if catalog_item:
+        # 카탈로그 제목의 대괄호 표기(`[20팩]`)는 구성 단서 — 있을 때만 한 줄.
+        m = re.search(r"\[([^\]]{1,20})\]", catalog_item.get("title") or "")
+        if m and not any(r[0] == "구성" for r in rows):
+            add("구성", m.group(1))
     if catalog_item and catalog_item.get("leaf"):
         parts = []
         for p in str(catalog_item["leaf"]).split(">"):

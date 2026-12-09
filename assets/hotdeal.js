@@ -455,7 +455,7 @@
     if (!ser || !ser.points || !ser.points.length) {
       var obs = d.baseline && d.baseline.hist ? d.baseline.hist.length : 0;
       return '<div class="dt-empty">' +
-        '<p class="dt-empty-t"><b>관측 ' + (obs || 1) + '회</b> — 추적을 시작하면 매일 쌓입니다</p>' +
+        '<p class="dt-empty-t"><b>관측 ' + (obs || 1) + '회</b> — 추적을 시작하면 기록이 쌓입니다</p>' +
         '<p class="dt-note">' + (first ? first + '에 처음 봤습니다. ' : '') + '가격이 바뀔 때마다 기록이 쌓이고, 목표가 아래로 내려오면 알려 드립니다.</p>' +
         '<button type="button" class="dt-track" data-track="1"' + (d.price == null ? ' disabled' : '') + '>' +
         (d.price == null ? '가격이 확인되면 추적할 수 있습니다' : '추적 시작') + '</button></div>';
