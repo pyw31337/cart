@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<title>렛츠카트 QA — 뷰포트 프레임</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #fff; }
+  iframe { display: block; border: 0; }
+</style>
+</head>
+<body>
+<iframe id="f" title="렛츠카트 뷰포트 QA" src="/cart/"></iframe>
+<script>
+  (function () {
+    var p = new URLSearchParams(location.search);
+    var w = Math.min(1920, parseInt(p.get('w') || '1440', 10));
+    var h = parseInt(p.get('h') || '900', 10);
+    var path = p.get('p') || '/cart/';
+    var hash = p.get('hash') || '';
+    var f = document.getElementById('f');
+    f.style.width = w + 'px';
+    f.style.height = h + 'px';
+    f.src = path + (hash ? '#' + hash : '');
+  })();
+</script>
+</body>
+</html>
