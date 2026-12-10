@@ -23,6 +23,7 @@
   let pendingDeleteId = null;
   let pendingShareText = '';
   let toastTimer = null;
+  const chartRegistry = {};
 
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
@@ -165,8 +166,10 @@
     if (ty !== null) {
       svg += '<line x1="' + PX + '" y1="' + ty.toFixed(1) + '" x2="' + (W - PX) + '" y2="' + ty.toFixed(1) + '" stroke="#0ca678" stroke-width="1.5" stroke-dasharray="4 4" />';
     }
-    if (area) svg += '<path d="' + area + '" fill="rgba(49,130,246,0.10)" />';
-    if (coords.length > 1) svg += '<polyline fill="none" stroke="#3182f6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" points="' + poly + '" />';
+    if (area) svg += '<path class="chart-area-fade" d="' + area + '" fill="rgba(49,130,246,0.10)" />';
+    if (coords.length > 1) svg += '<polyline class="chart-line-draw" pathLength="1" fill="none" stroke="#3182f6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" points="' + poly + '" />';
+    svg += '<line class="chart-crosshair" x1="0" y1="' + PY + '" x2="0" y2="' + (H - PY) + '" />';
+    svg += '<rect class="chart-hit-area" x="0" y="0" width="' + W + '" height="' + H + '" fill="transparent" />';
 
     coords.forEach(function (c, idx) {
       const isLast = idx === coords.length - 1;
@@ -175,22 +178,90 @@
       const r = isLast || isLow ? 4.2 : 3;
       svg += '<circle class="chart-dot" data-id="' + esc(p.id) + '" data-date="' + esc(c.date) + '" data-price="' + esc(c.price) + '" data-note="' + esc(c.note) + '" cx="' + c.x.toFixed(1) + '" cy="' + c.y.toFixed(1) + '" r="' + r + '" fill="' + fill + '" stroke="#ffffff" stroke-width="1.3" style="cursor:pointer" />';
     });
+    coords.forEach(function (c, idx) {
+      svg += '<circle class="chart-hit-point" tabindex="0" data-id="' + esc(p.id) + '" data-idx="' + idx + '" cx="' + c.x.toFixed(1) + '" cy="' + c.y.toFixed(1) + '" r="8" fill="transparent"><title>' + esc(c.date) + ' · ' + esc(fmt(c.price)) + (c.note ? ' · ' + esc(c.note) : '') + '</title></circle>';
+    });
+    svg += '<circle class="chart-hover-dot" r="5.5" cx="0" cy="0" />';
     svg += '</svg>';
 
     const last = pts[pts.length - 1];
+    chartRegistry[p.id] = { coords: coords, last: last, W: W, H: H };
     return (
-      '<div class="chart-wrap">' +
+      '<div class="chart-wrap" data-chart-id="' + esc(p.id) + '">' +
       '  <div class="chart-header">' +
       '    <span>구매·가격 추이 (' + pts.length + '건)</span>' +
       '    <span class="chart-target-legend tnum">--- 목표가 ' + esc(fmt(p.targetPrice)) + '</span>' +
       '  </div>' +
-      svg +
+      '  <div class="chart-plot">' + svg +
+      '    <div class="chart-float-tip tnum" role="status"></div>' +
+      '  </div>' +
       '  <div class="chart-tooltip tnum" id="tip-' + esc(p.id) + '">' +
       '    <span>최근 ' + esc(last.date) + (last.note ? ' · ' + esc(last.note) : '') + '</span>' +
       '    <strong>' + esc(fmt(last.price)) + '</strong>' +
       '  </div>' +
       '</div>'
     );
+  }
+
+  function chartTipHtml(c) {
+    return '<span>' + esc(c.date) + (c.note ? ' · ' + esc(c.note) : '') + '</span><strong>' + esc(fmt(c.price)) + '</strong>';
+  }
+
+  function showChartPoint(wrap, idx) {
+    const reg = chartRegistry[wrap.getAttribute('data-chart-id')];
+    if (!reg || !reg.coords[idx]) return;
+    const c = reg.coords[idx];
+    const ch = wrap.querySelector('.chart-crosshair');
+    if (ch) {
+      ch.setAttribute('x1', c.x.toFixed(1));
+      ch.setAttribute('x2', c.x.toFixed(1));
+      ch.classList.add('is-visible');
+    }
+    const hd = wrap.querySelector('.chart-hover-dot');
+    if (hd) {
+      hd.setAttribute('cx', c.x.toFixed(1));
+      hd.setAttribute('cy', c.y.toFixed(1));
+      hd.classList.add('is-visible');
+    }
+    const tip = wrap.querySelector('.chart-float-tip');
+    if (tip) {
+      tip.innerHTML = '<strong>' + esc(fmt(c.price)) + '</strong><span>' + esc(c.date) + (c.note ? ' · ' + esc(c.note) : '') + '</span>';
+      tip.style.left = (c.x / reg.W * 100).toFixed(2) + '%';
+      tip.style.top = (c.y / reg.H * 100).toFixed(2) + '%';
+      tip.classList.remove('is-left', 'is-right', 'is-below');
+      if (c.x / reg.W < 0.22) tip.classList.add('is-left');
+      else if (c.x / reg.W > 0.78) tip.classList.add('is-right');
+      if (c.y / reg.H < 0.30) tip.classList.add('is-below');
+      tip.classList.add('is-visible');
+    }
+    const read = document.getElementById('tip-' + wrap.getAttribute('data-chart-id'));
+    if (read) read.innerHTML = chartTipHtml(c);
+    wrap.setAttribute('data-active-idx', String(idx));
+  }
+
+  function hideChartPoint(wrap) {
+    const reg = chartRegistry[wrap.getAttribute('data-chart-id')];
+    const ch = wrap.querySelector('.chart-crosshair');
+    if (ch) ch.classList.remove('is-visible');
+    const hd = wrap.querySelector('.chart-hover-dot');
+    if (hd) hd.classList.remove('is-visible');
+    const tip = wrap.querySelector('.chart-float-tip');
+    if (tip) tip.classList.remove('is-visible');
+    if (reg) {
+      const read = document.getElementById('tip-' + wrap.getAttribute('data-chart-id'));
+      if (read) read.innerHTML = '<span>최근 ' + esc(reg.last.date) + (reg.last.note ? ' · ' + esc(reg.last.note) : '') + '</span><strong>' + esc(fmt(reg.last.price)) + '</strong>';
+    }
+    wrap.removeAttribute('data-active-idx');
+  }
+
+  function nearestChartIndex(reg, px, py) {
+    let best = 0;
+    let bestD = Infinity;
+    reg.coords.forEach(function (c, i) {
+      const d = Math.hypot(c.x - px, c.y - py);
+      if (d < bestD) { bestD = d; best = i; }
+    });
+    return best;
   }
 
   function renderPlatformTabs(all) {
@@ -461,6 +532,72 @@
       if (tip) {
         const note = dot.getAttribute('data-note');
         tip.innerHTML = '<span>' + esc(dot.getAttribute('data-date')) + (note ? ' · ' + esc(note) : '') + '</span><strong>' + esc(fmt(dot.getAttribute('data-price'))) + '</strong>';
+      }
+    });
+
+    // Floating chart tooltip: pointer-follow scrub (mouse + touch drag), keyboard focus.
+    document.addEventListener('pointermove', function (e) {
+      const svg = e.target.closest ? e.target.closest('.chart-svg') : null;
+      if (!svg) return;
+      const wrap = svg.closest('.chart-wrap');
+      if (!wrap) return;
+      const reg = chartRegistry[wrap.getAttribute('data-chart-id')];
+      if (!reg) return;
+      const rect = svg.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      const px = (e.clientX - rect.left) / rect.width * reg.W;
+      const py = (e.clientY - rect.top) / rect.height * reg.H;
+      showChartPoint(wrap, nearestChartIndex(reg, px, py));
+    });
+
+    document.addEventListener('pointerout', function (e) {
+      const svg = e.target.closest ? e.target.closest('.chart-svg') : null;
+      if (!svg) return;
+      const wrap = svg.closest('.chart-wrap');
+      if (!wrap) return;
+      if (e.relatedTarget && wrap.contains(e.relatedTarget)) return;
+      hideChartPoint(wrap);
+    });
+
+    document.addEventListener('pointerdown', function (e) {
+      const hit = e.target.closest ? e.target.closest('.chart-hit-point') : null;
+      if (!hit) return;
+      const wrap = hit.closest('.chart-wrap');
+      if (wrap) showChartPoint(wrap, parseInt(hit.getAttribute('data-idx'), 10));
+    });
+
+    document.addEventListener('focusin', function (e) {
+      const hit = e.target.closest ? e.target.closest('.chart-hit-point') : null;
+      if (!hit) return;
+      const wrap = hit.closest('.chart-wrap');
+      if (wrap) showChartPoint(wrap, parseInt(hit.getAttribute('data-idx'), 10));
+    });
+
+    document.addEventListener('focusout', function (e) {
+      const hit = e.target.closest ? e.target.closest('.chart-hit-point') : null;
+      if (!hit) return;
+      const wrap = hit.closest('.chart-wrap');
+      if (!wrap) return;
+      if (e.relatedTarget && wrap.contains(e.relatedTarget) && e.relatedTarget.closest('.chart-hit-point')) return;
+      hideChartPoint(wrap);
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      const hit = e.target.closest ? e.target.closest('.chart-hit-point') : null;
+      if (!hit) return;
+      const wrap = hit.closest('.chart-wrap');
+      if (!wrap) return;
+      const reg = chartRegistry[wrap.getAttribute('data-chart-id')];
+      if (!reg) return;
+      const idx = parseInt(hit.getAttribute('data-idx'), 10);
+      const next = e.key === 'ArrowLeft'
+        ? Math.max(0, idx - 1)
+        : Math.min(reg.coords.length - 1, idx + 1);
+      const target = wrap.querySelector('.chart-hit-point[data-idx="' + next + '"]');
+      if (target) {
+        e.preventDefault();
+        target.focus();
       }
     });
 
