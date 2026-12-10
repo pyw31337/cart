@@ -337,6 +337,7 @@
     document.addEventListener("pointerout", function (e) {
       var t = hit(e);
       if (!t || (e.pointerType && e.pointerType !== "mouse")) return;
+      if (e.relatedTarget && t.contains(e.relatedTarget)) return;
       if (cur === t) hide();
     });
     document.addEventListener("focusin", function (e) {
