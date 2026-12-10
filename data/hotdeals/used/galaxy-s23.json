@@ -135,8 +135,53 @@
     }
    },
    "platforms": {}
+  },
+  "2026-12-11": {
+   "all": {
+    "n": 98,
+    "median": 369500,
+    "p25": 310000,
+    "p75": 467500,
+    "min": 25000,
+    "max": 608000,
+    "lowSample": false,
+    "shown": true
+   },
+   "variants": {
+    "기본": {
+     "n": 30,
+     "median": 392500,
+     "p25": 276250,
+     "p75": 467500,
+     "min": 10000,
+     "max": 608000,
+     "lowSample": false,
+     "shown": true
+    },
+    "256gb": {
+     "n": 55,
+     "median": 360000,
+     "p25": 310000,
+     "p75": 540000,
+     "min": 206000,
+     "max": 580000,
+     "lowSample": false,
+     "shown": true
+    },
+    "512gb": {
+     "n": 14,
+     "median": 372500,
+     "p25": 335000,
+     "p75": 420500,
+     "min": 250000,
+     "max": 500000,
+     "lowSample": false,
+     "shown": true
+    }
+   },
+   "platforms": {}
   }
  },
- "updatedAt": "2026-12-10T06:42:29+09:00",
+ "updatedAt": "2026-12-11T06:42:32+09:00",
  "label": "갤럭시 S23"
 }
