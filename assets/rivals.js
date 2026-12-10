@@ -167,7 +167,7 @@
     opts = opts || {};
     var all = [];
     series.forEach(function (s) { s.points.forEach(function (p) { all.push(p); }); });
-    if (!all.length) return '<div class="note">가격 기록이 아직 없습니다.</div>';
+    if (!all.length) return '<div class="note">가격 기록이 아직 없습니다. 이 상품은 아직 가격을 모으지 않았어요. 다른 상품을 비교하거나, 상품 추가를 요청해 주세요.</div>';
     var vals = all.map(function (p) { return p.v; });
     var t0 = all[0].d, t1 = all[all.length - 1].d;
     all.forEach(function (p) { if (p.d < t0) t0 = p.d; if (p.d > t1) t1 = p.d; });

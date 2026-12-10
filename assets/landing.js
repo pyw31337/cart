@@ -131,6 +131,26 @@
     if (hint) hint.innerHTML = groups.length + "품목 샘플 · " + products + '상품 · <a href="#catalog">전체 보기</a>';
   }
 
+  /* 데이터 갱신 배너 — data/totals.json의 generatedAt(없으면 trendingDate)을
+     읽어 표시한다. 저장소 자체 SLA가 없어 7일 넘게 갱신되지 않으면 오래된
+     데이터로 안내한다. 날짜를 하드코딩하지 않고, 읽기에 실패하면 실패 안내를
+     보여 준다. */
+  var DATA_STALE_DAYS = 7;
+  function renderDataBanner(t) {
+    var banner = $("dataBanner");
+    if (!banner) return;
+    var raw = (t && (t.generatedAt || t.trendingDate)) || null;
+    if (!raw) {
+      banner.textContent = "데이터 갱신 정보를 불러오지 못했습니다. 가격·핫딜 정보가 최신이 아닐 수 있으니 잠시 후 새로고침해 주세요.";
+      return;
+    }
+    var at = new Date(raw);
+    var label = String(raw).slice(0, 10) + (String(raw).indexOf("T") >= 0 ? " " + String(raw).slice(11, 16) : "");
+    var stale = !isNaN(at.getTime()) && (Date.now() - at.getTime() > DATA_STALE_DAYS * 24 * 60 * 60 * 1000);
+    banner.textContent = "데이터 마지막 갱신: " + label +
+      (stale ? " · 오래된 데이터입니다. 최신 가격과 다를 수 있으니 참고만 해 주세요." : " · 가격·핫딜 기준");
+  }
+
   /* 히어로 규모 — 샘플(20품목·60상품)이 아니라 실제 수집량을 센다(data/totals.json). */
   function renderTotals() {
     var el = $("heroFacts");
@@ -138,6 +158,7 @@
     return fetch(url + "?t=" + Date.now(), { cache: "no-cache" })
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (t) {
+        renderDataBanner(t);
         if (!t || !t.products) return;
         var n = function (x) { return Number(x || 0).toLocaleString("ko-KR"); };
         if (el) {
@@ -149,7 +170,7 @@
         var ch = $("catalogHint");
         if (ch) ch.textContent = "카탈로그 " + n(t.catalog) + " · 인기 " + n(t.trending);
       })
-      .catch(function () { /* 숫자를 못 읽으면 HTML 기본값을 그대로 둔다 */ });
+      .catch(function () { renderDataBanner(null); /* 숫자를 못 읽으면 HTML 기본값을 그대로 둔다 */ });
   }
 
   function renderStrip() {
