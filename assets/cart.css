@@ -144,6 +144,7 @@ body { padding-bottom: calc(56px + var(--safe-b)); }
 .item .price b { display: block; font-size: 15px; font-weight: 850; letter-spacing: -.03em; }
 .item .price span { display: block; font-size: 11px; color: var(--c-text-3); font-weight: 650; margin-top: 2px; }
 .item .price .off-pct { color: var(--c-pink); }
+.item .price .saving { color: var(--c-green-text); }
 
 /* 출처 배지 — 플랫폼 이름은 글자만 두지 않는다(§18.5): 좌측 심볼 자리 + 이름 */
 .src-badge {

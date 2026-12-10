@@ -72,9 +72,11 @@
     if (pane === "summary") {
       if (S.summary) return;
       $("kpis").innerHTML = skeletonStats();
-      C.me("/summary").then(function (d) {
-        S.summary = d;
-        paintSummary(d);
+      /* 목표가 이하는 추적 목록에서 센다(요약의 due 는 주기 기준 8건만 온다) */
+      Promise.all([C.me("/summary"), C.me("/watch").catch(function () { return null; })]).then(function (r) {
+        S.summary = r[0];
+        if (r[1]) S.watch = r[1];
+        paintSummary(r[0], r[1]);
       }).catch(fail);
     }
     if (pane === "watch") {
@@ -121,9 +123,10 @@
   }
 
   /* ---------------------------------------------------------------- 요약 */
-  function paintSummary(d) {
+  function paintSummary(d, w) {
     var t = d.totals || {}, mo = d.month || {};
-    var hit = (d.due || []).filter(function (x) { return x.low_price_krw && x.target_price_krw && x.low_price_krw <= x.target_price_krw; }).length;
+    var hit = w && w.counts ? (w.counts.below || 0)
+      : (d.due || []).filter(function (x) { return x.low_price_krw && x.target_price_krw && x.low_price_krw <= x.target_price_krw; }).length;
     var cells = [
       { k: "목표가 이하", v: hit, u: "개", m: "지금 사도 되는 것" },
       { k: "2주 내 주기", v: t.dueSoon || 0, u: "개", m: "다음 예상일 기준" },
@@ -152,7 +155,7 @@
     $("saveList").innerHTML = sav.length ? sav.map(function (r) {
       return '<div class="item"><span class="body"><span class="t">' + esc(r.label) + "</span>" +
         '<span class="meta"><span>평균 ' + C.won(r.avg_price_krw) + "</span><span>최저 " + C.won(r.min_price_krw) + "</span></span></span>" +
-        '<span class="price"><b class="off-pct">-' + C.won(r.saving) + "</b><span>" + (r.saving_pct || 0) + "%</span></span></div>";
+        '<span class="price"><b class="saving">' + C.won(r.saving) + "</b><span>" + (r.saving_pct || 0) + "% 아낌</span></span></div>";
     }).join("") : '<div class="empty2">아낄 곳을 찾지 못했습니다.</div>';
 
     var col = d.collection || [];
@@ -223,6 +226,7 @@
           '<span class="price"><b>' + C.won(r.now) + "</b><span>평균 " + C.won(r.avg) + "</span></span></div>";
       }).join("");
     }
+    if (LC.paintIcons) LC.paintIcons(document);
     $("rebuyBody").innerHTML =
       '<div class="sec-head" style="margin-top:0"><h2>주기 도래</h2><span class="tagline">' + (d.due || 0) + "개</span></div>" +
       '<div class="list">' + (rows(d.byDue, "due") || '<div class="empty2">해당 없음</div>') + "</div>" +
