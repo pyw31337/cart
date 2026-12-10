@@ -620,6 +620,7 @@ input:focus-visible {
 
 /* Chart */
 .chart-wrap {
+  position: relative;
   background:var(--lds-canvas-1);
   border: 1px solid var(--color-border-default);
   border-radius: var(--radius-md);
@@ -648,6 +649,11 @@ input:focus-visible {
   height: 108px;
   display: block;
   overflow: visible;
+  touch-action: pan-y;
+}
+
+.chart-plot {
+  position: relative;
 }
 
 .chart-tooltip {
@@ -666,6 +672,130 @@ input:focus-visible {
 .chart-tooltip strong {
   color: var(--color-text-primary);
   white-space: nowrap;
+}
+
+/* Floating chart tooltip + crosshair + draw animation (meat pattern) */
+.chart-line-draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: chart-draw .9s cubic-bezier(.22,.8,.28,1) forwards;
+}
+
+.chart-area-fade {
+  animation: chart-fade .6s ease .12s both;
+}
+
+.chart-crosshair {
+  stroke: #8b95a1;
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+  opacity: 0;
+  transition: opacity .15s ease;
+  pointer-events: none;
+}
+
+.chart-crosshair.is-visible {
+  opacity: 1;
+}
+
+.chart-hover-dot {
+  fill: #191f28;
+  stroke: #ffffff;
+  stroke-width: 1.5;
+  opacity: 0;
+  transition: opacity .15s ease;
+  pointer-events: none;
+}
+
+.chart-hover-dot.is-visible {
+  opacity: 1;
+}
+
+.chart-hit-area {
+  cursor: crosshair;
+}
+
+.chart-hit-point {
+  cursor: crosshair;
+  pointer-events: all;
+}
+
+.chart-hit-point:focus {
+  outline: 0;
+}
+
+.chart-float-tip {
+  --tooltip-transform: translate(-50%, -100%);
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  top: 0;
+  display: grid;
+  gap: 2px;
+  max-width: min(190px, calc(100% - 8px));
+  padding: 8px 10px;
+  transform: var(--tooltip-transform);
+  background: rgba(23, 33, 43, .94);
+  border-radius: 8px;
+  box-shadow: 0 8px 20px rgba(23, 33, 43, .18);
+  color: #fff;
+  font-size: 11px;
+  line-height: 1.35;
+  pointer-events: none;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+}
+
+.chart-float-tip.is-visible {
+  opacity: 1;
+  visibility: visible;
+  animation: tooltip-in .16s ease-out both;
+}
+
+.chart-float-tip.is-left {
+  --tooltip-transform: translate(0, -100%);
+}
+
+.chart-float-tip.is-right {
+  --tooltip-transform: translate(-100%, -100%);
+}
+
+.chart-float-tip.is-below {
+  --tooltip-transform: translate(-50%, 10px);
+}
+
+.chart-float-tip strong {
+  font-weight: 700;
+}
+
+.chart-float-tip span {
+  color: #d6e0e9;
+}
+
+@keyframes chart-draw {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes chart-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes tooltip-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chart-line-draw,
+  .chart-area-fade,
+  .chart-float-tip {
+    animation: none !important;
+  }
+  .chart-line-draw {
+    stroke-dashoffset: 0;
+  }
 }
 
 /* Card Actions */
