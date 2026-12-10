@@ -1,96 +1,96 @@
 {
  "ok": true,
  "schema": "letscart.hotdeals.v1",
- "generatedAt": "2026-12-11T04:09:20+09:00",
+ "generatedAt": "2026-12-11T04:39:31+09:00",
  "date": "2026-12-11",
  "sources": {
   "ppomppu": {
    "source": "ppomppu",
    "label": "뽐뿌",
-   "lastRun": "2026-12-11T04:07:56+09:00",
+   "lastRun": "2026-12-11T04:37:49+09:00",
    "status": 200,
    "count": 15,
    "error": null,
-   "lastSuccess": "2026-12-11T04:07:56+09:00",
+   "lastSuccess": "2026-12-11T04:37:49+09:00",
    "fails": 0
   },
   "ppomppu2": {
    "source": "ppomppu2",
    "label": "뽐뿌(휴대폰)",
-   "lastRun": "2026-12-11T04:07:57+09:00",
+   "lastRun": "2026-12-11T04:37:49+09:00",
    "status": 200,
    "count": 15,
    "error": null,
-   "lastSuccess": "2026-12-11T04:07:57+09:00",
+   "lastSuccess": "2026-12-11T04:37:49+09:00",
    "fails": 0
   },
   "clien": {
    "source": "clien",
    "label": "클리앙",
-   "lastRun": "2026-12-11T04:07:57+09:00",
+   "lastRun": "2026-12-11T04:37:50+09:00",
    "status": 200,
-   "count": 15,
+   "count": 0,
    "error": null,
    "lastSuccess": "2026-12-11T04:07:57+09:00",
-   "fails": 0
+   "fails": 1
   },
   "dealbada": {
    "source": "dealbada",
    "label": "딜바다",
-   "lastRun": "2026-12-11T04:08:00+09:00",
-   "status": 200,
-   "count": 14,
-   "error": null,
+   "lastRun": "2026-12-11T04:38:10+09:00",
+   "status": 522,
+   "count": 0,
+   "error": "HTTP 522",
    "lastSuccess": "2026-12-11T04:08:00+09:00",
-   "fails": 0
+   "fails": 1
   },
   "quasarzone": {
    "source": "quasarzone",
    "label": "퀘이사존",
-   "lastRun": "2026-12-11T04:08:01+09:00",
+   "lastRun": "2026-12-11T04:38:12+09:00",
    "status": 200,
    "count": 20,
    "error": null,
-   "lastSuccess": "2026-12-11T04:08:01+09:00",
+   "lastSuccess": "2026-12-11T04:38:12+09:00",
    "fails": 0
   },
   "ruliweb": {
    "source": "ruliweb",
    "label": "루리웹",
-   "lastRun": "2026-12-11T04:08:01+09:00",
+   "lastRun": "2026-12-11T04:38:11+09:00",
    "status": 200,
    "count": 32,
    "error": null,
    "fails": 0,
-   "lastSuccess": "2026-12-11T04:08:01+09:00"
+   "lastSuccess": "2026-12-11T04:38:11+09:00"
   },
   "algumon": {
    "source": "algumon",
    "label": "알구몬",
-   "lastRun": "2026-12-11T04:08:01+09:00",
+   "lastRun": "2026-12-11T04:38:11+09:00",
    "status": 200,
    "count": 20,
    "error": null,
    "fails": 0,
-   "lastSuccess": "2026-12-11T04:08:01+09:00"
+   "lastSuccess": "2026-12-11T04:38:11+09:00"
   },
   "eomisae": {
    "source": "eomisae",
    "label": "어미새",
-   "lastRun": "2026-12-11T04:08:01+09:00",
+   "lastRun": "2026-12-11T04:38:11+09:00",
    "status": 200,
    "count": 35,
    "error": null,
    "fails": 0,
-   "lastSuccess": "2026-12-11T04:08:01+09:00"
+   "lastSuccess": "2026-12-11T04:38:11+09:00"
   }
  },
  "stats": {
-  "classified": 108,
-  "coverage": 0.7826,
+  "classified": 109,
+  "coverage": 0.7842,
   "groups": {
    "etc": 30,
-   "fashion": 24,
+   "fashion": 25,
    "digital": 22,
    "gift-card": 11,
    "service": 4,
@@ -296,7 +296,7 @@
    "variant": [],
    "pkey": "txt:1fc971959e82e7ec",
    "primary": true,
-   "lastSeen": "2026-12-11T04:08:01+09:00",
+   "lastSeen": "2026-12-11T04:38:11+09:00",
    "obs": [
     {
      "t": "2026-12-11T04:08:01+09:00",
@@ -325,7 +325,8 @@
       "p": 357110
      }
     ]
-   }
+   },
+   "lastPrice": 357110
   },
   {
    "id": "d1080e02ec599",
@@ -373,7 +374,7 @@
    "variant": [],
    "pkey": "txt:a9449a2e97a3b11c",
    "primary": true,
-   "lastSeen": "2026-12-11T04:08:01+09:00",
+   "lastSeen": "2026-12-11T04:38:11+09:00",
    "obs": [
     {
      "t": "2026-12-11T04:08:01+09:00",
@@ -413,7 +414,8 @@
     "unitText": "캔당 1,629원"
    },
    "unitPrice": 1629,
-   "unitText": "캔당 1,629원"
+   "unitText": "캔당 1,629원",
+   "lastPrice": 39100
   },
   {
    "id": "d5af8f3c0997d",
@@ -458,7 +460,7 @@
    "variant": [],
    "pkey": "txt:d70f6501afb38f03",
    "primary": true,
-   "lastSeen": "2026-12-11T04:08:01+09:00",
+   "lastSeen": "2026-12-11T04:38:11+09:00",
    "obs": [
     {
      "t": "2026-12-11T04:08:01+09:00",
@@ -487,7 +489,8 @@
       "p": 28000
      }
     ]
-   }
+   },
+   "lastPrice": 28000
   },
   {
    "id": "d0483dd3f8392",
@@ -536,7 +539,7 @@
    "variant": [],
    "pkey": "txt:347f302f1c7f237e",
    "primary": true,
-   "lastSeen": "2026-12-11T04:08:01+09:00",
+   "lastSeen": "2026-12-11T04:38:11+09:00",
    "obs": [
     {
      "t": "2026-12-11T04:08:01+09:00",
@@ -576,7 +579,8 @@
     "unitText": "100g당 3,336원"
    },
    "unitPrice": 3336,
-   "unitText": "100g당 3,336원"
+   "unitText": "100g당 3,336원",
+   "lastPrice": 16680
   },
   {
    "id": "d9434616d33e3",
@@ -624,7 +628,7 @@
    "variant": [],
    "pkey": "txt:9b92dacb3a44b056",
    "primary": true,
-   "lastSeen": "2026-12-11T04:08:01+09:00",
+   "lastSeen": "2026-12-11T04:38:11+09:00",
    "obs": [
     {
      "t": "2026-12-11T04:08:01+09:00",
@@ -664,7 +668,8 @@
     "unitText": "100ml당 113원"
    },
    "unitPrice": 113,
-   "unitText": "100ml당 113원"
+   "unitText": "100ml당 113원",
+   "lastPrice": 6800
   },
   {
    "id": "db24f11abc71f",
@@ -710,7 +715,7 @@
    "variant": [],
    "pkey": "txt:bb08449369cdbb38",
    "primary": true,
-   "lastSeen": "2026-12-11T04:08:01+09:00",
+   "lastSeen": "2026-12-11T04:38:11+09:00",
    "obs": [
     {
      "t": "2026-12-11T04:08:01+09:00",
@@ -739,7 +744,8 @@
       "p": 2000
      }
     ]
-   }
+   },
+   "lastPrice": 2000
   },
   {
    "id": "d954d3e2b6c06",
@@ -790,7 +796,7 @@
    "variant": [],
    "pkey": "txt:0d2f41bd5edf51ec",
    "primary": true,
-   "lastSeen": "2026-12-11T04:08:01+09:00",
+   "lastSeen": "2026-12-11T04:38:11+09:00",
    "obs": [
     {
      "t": "2026-12-11T04:08:01+09:00",
@@ -831,7 +837,8 @@
     "unitText": "개당 33원"
    },
    "unitPrice": 33,
-   "unitText": "개당 33원"
+   "unitText": "개당 33원",
+   "lastPrice": 488
   },
   {
    "id": "d4d634184f9b2",
@@ -876,7 +883,7 @@
    "variant": [],
    "pkey": "txt:4596a81bbb2f06c9",
    "primary": true,
-   "lastSeen": "2026-12-11T04:08:01+09:00",
+   "lastSeen": "2026-12-11T04:38:11+09:00",
    "obs": [
     {
      "t": "2026-12-11T04:08:01+09:00",
@@ -905,7 +912,8 @@
       "p": 49
      }
     ]
-   }
+   },
+   "lastPrice": 49
   },
   {
    "id": "d7240713fac8e",
@@ -947,7 +955,7 @@
    "variant": [],
    "pkey": "txt:bd6ad719731e1d1a",
    "primary": true,
-   "lastSeen": "2026-12-11T04:08:01+09:00",
+   "lastSeen": "2026-12-11T04:38:11+09:00",
    "obs": [
     {
      "t": "2026-12-11T04:08:01+09:00",
@@ -975,7 +983,8 @@
    "baseline": {
     "label": null,
     "days": 0
-   }
+   },
+   "lastPrice": null
   },
   {
    "id": "d12cf51834058",
@@ -1020,7 +1029,7 @@
    "variant": [],
    "pkey": "txt:d45862b04f808268",
    "primary": true,
-   "lastSeen": "2026-12-11T04:08:01+09:00",
+   "lastSeen": "2026-12-11T04:38:11+09:00",
    "obs": [
     {
      "t": "2026-12-11T04:08:01+09:00",
@@ -1041,7 +1050,8 @@
    "baseline": {
     "label": null,
     "days": 0
-   }
+   },
+   "lastPrice": null
   },
   {
    "id": "dc826c34be257",
@@ -1093,7 +1103,7 @@
    "variant": [],
    "pkey": "txt:87e93c52a42f6b60",
    "primary": true,
-   "lastSeen": "2026-12-11T04:08:01+09:00",
+   "lastSeen": "2026-12-11T04:38:11+09:00",
    "obs": [
     {
      "t": "2026-12-11T04:08:01+09:00",
@@ -1107,7 +1117,17 @@
     "score": 0
    },
    "imageKind": null,
-   "enuri": null,
+   "enuri": {
+    "sku": "101670655",
+    "name": "빙그레  투게더 바닐라 900ml",
+    "lowPrice": 26100,
+    "highPrice": 40320,
+    "image": "https://photo3.enuri.info/data/images/service/dnw/master/101670000/101670655.jpg",
+    "url": "https://price.enuri.com/catalog/101670655",
+    "rating": 5,
+    "reviews": 9418,
+    "brand": "빙그레"
+   },
    "baseline": {
     "label": null,
     "days": 0
@@ -1116,7 +1136,8 @@
     "total": 4500.0,
     "dim": "ml",
     "totalText": "4.5L"
-   }
+   },
+   "lastPrice": null
   },
   {
    "id": "d7169595ef401",
@@ -1160,7 +1181,7 @@
    "variant": [],
    "pkey": "txt:d15173b91066a587",
    "primary": true,
-   "lastSeen": "2026-12-11T04:08:01+09:00",
+   "lastSeen": "2026-12-11T04:38:11+09:00",
    "obs": [
     {
      "t": "2026-12-11T04:08:01+09:00",
@@ -1174,11 +1195,15 @@
     "score": 4
    },
    "imageKind": null,
-   "enuri": null,
+   "enuri": {
+    "miss": true,
+    "keyword": "홀리데이 세일"
+   },
    "baseline": {
     "label": null,
     "days": 0
-   }
+   },
+   "lastPrice": null
   },
   {
    "id": "d946263be78a8",
@@ -1222,7 +1247,7 @@
    "variant": [],
    "pkey": "txt:9040042496748569",
    "primary": true,
-   "lastSeen": "2026-12-11T04:08:01+09:00",
+   "lastSeen": "2026-12-11T04:38:11+09:00",
    "obs": [
     {
      "t": "2026-12-11T04:08:01+09:00",
@@ -1236,11 +1261,15 @@
     "score": 4
    },
    "imageKind": null,
-   "enuri": null,
+   "enuri": {
+    "miss": true,
+    "keyword": "배달의민족 랜덤"
+   },
    "baseline": {
     "label": null,
     "days": 0
-   }
+   },
+   "lastPrice": null
   },
   {
    "id": "df8aa56971cff",
@@ -1284,7 +1313,7 @@
    "variant": [],
    "pkey": "txt:98f02183ccc556d4",
    "primary": true,
-   "lastSeen": "2026-12-11T04:08:01+09:00",
+   "lastSeen": "2026-12-11T04:38:11+09:00",
    "obs": [
     {
      "t": "2026-12-11T04:08:01+09:00",
@@ -1298,11 +1327,15 @@
     "score": 0.8
    },
    "imageKind": null,
-   "enuri": null,
+   "enuri": {
+    "miss": true,
+    "keyword": "룰루레몬 70%"
+   },
    "baseline": {
     "label": null,
     "days": 0
-   }
+   },
+   "lastPrice": null
   },
   {
    "id": "d0919e72c649f",
@@ -1349,7 +1382,7 @@
    "variant": [],
    "pkey": "txt:6f834f27911a1d0a",
    "primary": true,
-   "lastSeen": "2026-12-11T04:08:01+09:00",
+   "lastSeen": "2026-12-11T04:38:11+09:00",
    "obs": [
     {
      "t": "2026-12-11T04:08:01+09:00",
@@ -1363,11 +1396,15 @@
     "score": 0.8
    },
    "imageKind": null,
-   "enuri": null,
+   "enuri": {
+    "miss": true,
+    "keyword": "유니클로 램스울"
+   },
    "baseline": {
     "label": null,
     "days": 0
-   }
+   },
+   "lastPrice": null
   },
   {
    "id": "d830eb6272aae",
@@ -1413,7 +1450,7 @@
    "variant": [],
    "pkey": "txt:9553568374e71926",
    "primary": true,
-   "lastSeen": "2026-12-11T04:08:01+09:00",
+   "lastSeen": "2026-12-11T04:38:11+09:00",
    "obs": [
     {
      "t": "2026-12-11T04:08:01+09:00",
@@ -1427,11 +1464,15 @@
     "score": 4.8
    },
    "imageKind": null,
-   "enuri": null,
+   "enuri": {
+    "miss": true,
+    "keyword": "유니클로 보아"
+   },
    "baseline": {
     "label": null,
     "days": 0
-   }
+   },
+   "lastPrice": null
   },
   {
    "id": "daa13f1a2efae",
@@ -1478,7 +1519,7 @@
    "variant": [],
    "pkey": "txt:beb99c944630822b",
    "primary": true,
-   "lastSeen": "2026-12-11T04:08:01+09:00",
+   "lastSeen": "2026-12-11T04:38:11+09:00",
    "obs": [
     {
      "t": "2026-12-11T04:08:01+09:00",
@@ -1492,11 +1533,22 @@
     "score": 0.8
    },
    "imageKind": null,
-   "enuri": null,
+   "enuri": {
+    "sku": "148681172",
+    "name": "리바이스 코듀로이 선라이즈 트러커 자켓 재킷 A4820-0030",
+    "lowPrice": 86500,
+    "highPrice": 392630,
+    "image": "https://photo3.enuri.info/data/images/service/big/148681000/148681172.jpg",
+    "url": "https://price.enuri.com/catalog/148681172",
+    "rating": null,
+    "reviews": null,
+    "brand": "리바이스"
+   },
    "baseline": {
     "label": null,
     "days": 0
-   }
+   },
+   "lastPrice": null
   },
   {
    "id": "dd375a1c09964",
@@ -1542,7 +1594,7 @@
    "variant": [],
    "pkey": "txt:8e0ae8b746863c20",
    "primary": true,
-   "lastSeen": "2026-12-11T04:08:01+09:00",
+   "lastSeen": "2026-12-11T04:38:11+09:00",
    "obs": [
     {
      "t": "2026-12-11T04:08:01+09:00",
@@ -1556,11 +1608,15 @@
     "score": 4
    },
    "imageKind": null,
-   "enuri": null,
+   "enuri": {
+    "miss": true,
+    "keyword": "토스 -"
+   },
    "baseline": {
     "label": null,
     "days": 0
-   }
+   },
+   "lastPrice": null
   },
   {
    "id": "d6ca0d2d737d4",
@@ -1605,7 +1661,7 @@
    "variant": [],
    "pkey": "txt:fceaa9b470c23c70",
    "primary": true,
-   "lastSeen": "2026-12-11T04:08:01+09:00",
+   "lastSeen": "2026-12-11T04:38:11+09:00",
    "obs": [
     {
      "t": "2026-12-11T04:08:01+09:00",
@@ -1619,11 +1675,15 @@
     "score": 0.8
    },
    "imageKind": null,
-   "enuri": null,
+   "enuri": {
+    "miss": true,
+    "keyword": "웰터 익스페리먼트"
+   },
    "baseline": {
     "label": null,
     "days": 0
-   }
+   },
+   "lastPrice": null
   },
   {
    "id": "d216b63566743",
@@ -1669,7 +1729,7 @@
    "variant": [],
    "pkey": "txt:d2e7d76f16beaae2",
    "primary": true,
-   "lastSeen": "2026-12-11T04:08:01+09:00",
+   "lastSeen": "2026-12-11T04:38:11+09:00",
    "obs": [
     {
      "t": "2026-12-11T04:08:01+09:00",
@@ -1687,7 +1747,8 @@
    "baseline": {
     "label": null,
     "days": 0
-   }
+   },
+   "lastPrice": null
   },
   {
    "id": "da9847f9fbb14",
@@ -1733,7 +1794,7 @@
    "variant": [],
    "pkey": "txt:ce5a658bb7f93412",
    "primary": true,
-   "lastSeen": "2026-12-11T04:08:01+09:00",
+   "lastSeen": "2026-12-11T04:38:11+09:00",
    "obs": [
     {
      "t": "2026-12-11T04:08:01+09:00",
@@ -1751,7 +1812,8 @@
    "baseline": {
     "label": null,
     "days": 0
-   }
+   },
+   "lastPrice": null
   },
   {
    "id": "d24211221d83c",
@@ -1799,7 +1861,7 @@
    "variant": [],
    "pkey": "txt:717c0961817fd92c",
    "primary": true,
-   "lastSeen": "2026-12-11T04:08:01+09:00",
+   "lastSeen": "2026-12-11T04:38:11+09:00",
    "obs": [
     {
      "t": "2026-12-11T04:08:01+09:00",
@@ -1822,7 +1884,8 @@
     "total": 500.0,
     "dim": "g",
     "totalText": "500g"
-   }
+   },
+   "lastPrice": null
   },
   {
    "id": "de2f909cca92d",
@@ -1869,7 +1932,7 @@
    "variant": [],
    "pkey": "txt:794b12e027ebfc27",
    "primary": true,
-   "lastSeen": "2026-12-11T04:08:01+09:00",
+   "lastSeen": "2026-12-11T04:38:11+09:00",
    "obs": [
     {
      "t": "2026-12-11T04:08:01+09:00",
@@ -1887,7 +1950,8 @@
    "baseline": {
     "label": null,
     "days": 0
-   }
+   },
+   "lastPrice": null
   },
   {
    "id": "d361536bcbfc3",
@@ -1932,7 +1996,7 @@
    "variant": [],
    "pkey": "txt:38b9c9b16b065fc4",
    "primary": true,
-   "lastSeen": "2026-12-11T04:08:01+09:00",
+   "lastSeen": "2026-12-11T04:38:11+09:00",
    "obs": [
     {
      "t": "2026-12-11T04:08:01+09:00",
@@ -1950,7 +2014,8 @@
    "baseline": {
     "label": null,
     "days": 0
-   }
+   },
+   "lastPrice": null
   },
   {
    "id": "d4b959bcdb053",
@@ -1995,7 +2060,7 @@
    "variant": [],
    "pkey": "txt:c5b99c254c464959",
    "primary": true,
-   "lastSeen": "2026-12-11T04:08:01+09:00",
+   "lastSeen": "2026-12-11T04:38:11+09:00",
    "obs": [
     {
      "t": "2026-12-11T04:08:01+09:00",
@@ -2013,7 +2078,8 @@
    "baseline": {
     "label": null,
     "days": 0
-   }
+   },
+   "lastPrice": null
   },
   {
    "id": "d5fdc5ffe51e3",
@@ -2059,7 +2125,7 @@
    "variant": [],
    "pkey": "txt:9d94f356787802d4",
    "primary": true,
-   "lastSeen": "2026-12-11T04:08:01+09:00",
+   "lastSeen": "2026-12-11T04:38:11+09:00",
    "obs": [
     {
      "t": "2026-12-11T04:08:01+09:00",
@@ -2077,7 +2143,8 @@
    "baseline": {
     "label": null,
     "days": 0
-   }
+   },
+   "lastPrice": null
   },
   {
    "id": "d421a41c3b65e",
@@ -2123,7 +2190,7 @@
    "variant": [],
    "pkey": "txt:034b56bf9eb16099",
    "primary": true,
-   "lastSeen": "2026-12-11T04:08:01+09:00",
+   "lastSeen": "2026-12-11T04:38:11+09:00",
    "obs": [
     {
      "t": "2026-12-11T04:08:01+09:00",
@@ -2141,7 +2208,8 @@
    "baseline": {
     "label": null,
     "days": 0
-   }
+   },
+   "lastPrice": null
   },
   {
    "id": "dc9393609dd02",
@@ -2185,7 +2253,7 @@
    "variant": [],
    "pkey": "txt:1582fc0ba81ca647",
    "primary": true,
-   "lastSeen": "2026-12-11T04:08:01+09:00",
+   "lastSeen": "2026-12-11T04:38:11+09:00",
    "obs": [
     {
      "t": "2026-12-11T04:08:01+09:00",
@@ -2203,7 +2271,8 @@
    "baseline": {
     "label": null,
     "days": 0
-   }
+   },
+   "lastPrice": null
   },
   {
    "id": "d07b48c0b786b",
@@ -2250,7 +2319,7 @@
    "variant": [],
    "pkey": "txt:9d0948a27b09a0f3",
    "primary": true,
-   "lastSeen": "2026-12-11T04:08:01+09:00",
+   "lastSeen": "2026-12-11T04:38:11+09:00",
    "obs": [
     {
      "t": "2026-12-11T04:08:01+09:00",
@@ -2268,7 +2337,8 @@
    "baseline": {
     "label": null,
     "days": 0
-   }
+   },
+   "lastPrice": null
   },
   {
    "id": "d9aa1e207348b",
@@ -2316,7 +2386,7 @@
    "variant": [],
    "pkey": "txt:074ae1ced42d10ed",
    "primary": true,
-   "lastSeen": "2026-12-11T04:08:01+09:00",
+   "lastSeen": "2026-12-11T04:38:11+09:00",
    "obs": [
     {
      "t": "2026-12-11T04:08:01+09:00",
@@ -2334,7 +2404,8 @@
    "baseline": {
     "label": null,
     "days": 0
-   }
+   },
+   "lastPrice": null
   },
   {
    "id": "d4e52ba18aeb2",
@@ -2380,7 +2451,7 @@
    "variant": [],
    "pkey": "txt:53f0b834200d78a5",
    "primary": true,
-   "lastSeen": "2026-12-11T04:08:01+09:00",
+   "lastSeen": "2026-12-11T04:38:11+09:00",
    "obs": [
     {
      "t": "2026-12-11T04:08:01+09:00",
@@ -2398,7 +2469,8 @@
    "baseline": {
     "label": null,
     "days": 0
-   }
+   },
+   "lastPrice": null
   },
   {
    "id": "d36f9b25ff648",
@@ -2445,7 +2517,7 @@
    "variant": [],
    "pkey": "txt:b003a90a54268ce3",
    "primary": true,
-   "lastSeen": "2026-12-11T04:08:01+09:00",
+   "lastSeen": "2026-12-11T04:38:11+09:00",
    "obs": [
     {
      "t": "2026-12-11T04:08:01+09:00",
@@ -2463,7 +2535,8 @@
    "baseline": {
     "label": null,
     "days": 0
-   }
+   },
+   "lastPrice": null
   },
   {
    "id": "d72f6aaec8dac",
@@ -2575,7 +2648,7 @@
    "variant": [],
    "pkey": "txt:ec29c7ee1036f383",
    "primary": true,
-   "lastSeen": "2026-12-11T04:08:01+09:00",
+   "lastSeen": "2026-12-11T04:38:11+09:00",
    "obs": [
     {
      "t": "2026-12-11T04:08:01+09:00",
@@ -2593,7 +2666,8 @@
    "baseline": {
     "label": null,
     "days": 0
-   }
+   },
+   "lastPrice": null
   },
   {
    "id": "d565f1df1f1c9",
@@ -2643,7 +2717,7 @@
    "variant": [],
    "pkey": "txt:6022cf4f07253a46",
    "primary": true,
-   "lastSeen": "2026-12-11T04:08:01+09:00",
+   "lastSeen": "2026-12-11T04:38:11+09:00",
    "obs": [
     {
      "t": "2026-12-11T04:08:01+09:00",
@@ -2666,7 +2740,8 @@
     "total": 12000.0,
     "dim": "ml",
     "totalText": "12L"
-   }
+   },
+   "lastPrice": null
   },
   {
    "id": "d5acbd54e6be9",
@@ -2712,7 +2787,7 @@
    "variant": [],
    "pkey": "txt:a23b3a0b76d7aadc",
    "primary": true,
-   "lastSeen": "2026-12-11T04:08:01+09:00",
+   "lastSeen": "2026-12-11T04:38:11+09:00",
    "obs": [
     {
      "t": "2026-12-11T04:08:01+09:00",
@@ -2730,7 +2805,8 @@
    "baseline": {
     "label": null,
     "days": 0
-   }
+   },
+   "lastPrice": null
   },
   {
    "id": "dab691ce59b6c",
@@ -2778,7 +2854,7 @@
    "variant": [],
    "pkey": "txt:707a248c7d8ea963",
    "primary": true,
-   "lastSeen": "2026-12-11T04:08:01+09:00",
+   "lastSeen": "2026-12-11T04:38:11+09:00",
    "obs": [
     {
      "t": "2026-12-11T04:08:01+09:00",
@@ -2801,7 +2877,8 @@
     "total": 1800.0,
     "dim": "ml",
     "totalText": "1.8L"
-   }
+   },
+   "lastPrice": null
   },
   {
    "id": "d7fdd5dcf47f6",
@@ -2846,7 +2923,7 @@
    "variant": [],
    "pkey": "txt:3a15be6a6f006030",
    "primary": true,
-   "lastSeen": "2026-12-11T04:08:01+09:00",
+   "lastSeen": "2026-12-11T04:38:11+09:00",
    "obs": [
     {
      "t": "2026-12-11T04:08:01+09:00",
@@ -2864,7 +2941,8 @@
    "baseline": {
     "label": null,
     "days": 0
-   }
+   },
+   "lastPrice": null
   },
   {
    "id": "d50128a519399",
@@ -2911,7 +2989,7 @@
    ],
    "pkey": "txt:8606aaafa3961af3",
    "primary": true,
-   "lastSeen": "2026-12-11T04:08:01+09:00",
+   "lastSeen": "2026-12-11T04:38:11+09:00",
    "obs": [
     {
      "t": "2026-12-11T04:08:01+09:00",
@@ -2930,7 +3008,8 @@
    "baseline": {
     "label": null,
     "days": 0
-   }
+   },
+   "lastPrice": null
   },
   {
    "id": "d80cfd8c6348d",
@@ -2972,7 +3051,7 @@
    "variant": [],
    "pkey": "txt:bd6ad719731e1d1a",
    "primary": true,
-   "lastSeen": "2026-12-11T04:08:01+09:00",
+   "lastSeen": "2026-12-11T04:38:11+09:00",
    "obs": [
     {
      "t": "2026-12-11T04:08:01+09:00",
@@ -2990,7 +3069,8 @@
    "baseline": {
     "label": null,
     "days": 0
-   }
+   },
+   "lastPrice": null
   },
   {
    "id": "d97053b812f6b",
@@ -3047,7 +3127,7 @@
    "variant": [],
    "pkey": "txt:1264ea6552876998",
    "primary": true,
-   "lastSeen": "2026-12-11T04:08:01+09:00",
+   "lastSeen": "2026-12-11T04:38:11+09:00",
    "obs": [
     {
      "t": "2026-12-11T04:08:01+09:00",
@@ -3070,7 +3150,8 @@
     "total": 905000.0,
     "dim": "ml",
     "totalText": "905L"
-   }
+   },
+   "lastPrice": null
   },
   {
    "id": "d057c5526f9ab",
@@ -3117,7 +3198,7 @@
    "variant": [],
    "pkey": "txt:6bb1263018fffc15",
    "primary": true,
-   "lastSeen": "2026-12-11T04:08:01+09:00",
+   "lastSeen": "2026-12-11T04:38:11+09:00",
    "obs": [
     {
      "t": "2026-12-11T04:08:01+09:00",
@@ -3136,7 +3217,8 @@
    "baseline": {
     "label": null,
     "days": 0
-   }
+   },
+   "lastPrice": null
   },
   {
    "id": "d20b0f6873211",
@@ -3182,7 +3264,7 @@
    "variant": [],
    "pkey": "txt:3491405825734592",
    "primary": true,
-   "lastSeen": "2026-12-11T04:08:01+09:00",
+   "lastSeen": "2026-12-11T04:38:11+09:00",
    "obs": [
     {
      "t": "2026-12-11T04:08:01+09:00",
@@ -3201,7 +3283,8 @@
    "baseline": {
     "label": null,
     "days": 0
-   }
+   },
+   "lastPrice": null
   },
   {
    "id": "d6e644fb5f4e1",
@@ -3253,7 +3336,7 @@
    "variant": [],
    "pkey": "txt:d60b3ef771aa32e9",
    "primary": true,
-   "lastSeen": "2026-12-11T04:08:01+09:00",
+   "lastSeen": "2026-12-11T04:38:11+09:00",
    "obs": [
     {
      "t": "2026-12-11T04:08:01+09:00",
@@ -3277,7 +3360,8 @@
     "total": 905000.0,
     "dim": "ml",
     "totalText": "905L"
-   }
+   },
+   "lastPrice": null
   },
   {
    "id": "d09aa59566480",
@@ -3327,7 +3411,7 @@
    "variant": [],
    "pkey": "txt:36bf8eea96b9013e",
    "primary": true,
-   "lastSeen": "2026-12-11T04:08:01+09:00",
+   "lastSeen": "2026-12-11T04:38:11+09:00",
    "obs": [
     {
      "t": "2026-12-11T04:08:01+09:00",
@@ -3351,7 +3435,8 @@
     "total": 2.0,
     "dim": "매",
     "totalText": "2매"
-   }
+   },
+   "lastPrice": null
   },
   {
    "id": "d98ac788ce43f",
@@ -3373,17 +3458,17 @@
    "sourceLabel": "어미새",
    "sources": [
     {
-     "source": "eomisae",
-     "label": "어미새",
-     "url": "https://eomisae.co.kr/215448741",
-     "postedAt": null,
-     "price": 85000
-    },
-    {
      "source": "algumon",
      "label": "알구몬",
      "url": "https://www.algumon.com/n/deal/1087822",
      "postedAt": "2026-12-11T02:06:06",
+     "price": null
+    },
+    {
+     "source": "eomisae",
+     "label": "어미새",
+     "url": "https://eomisae.co.kr/215448741",
+     "postedAt": null,
      "price": null
     }
    ],
@@ -3402,13 +3487,18 @@
    "variant": [],
    "pkey": "txt:a088ac41bb068fe8",
    "primary": true,
-   "lastSeen": "2026-12-11T04:08:01+09:00",
+   "lastSeen": "2026-12-11T04:38:11+09:00",
    "obs": [
     {
      "t": "2026-12-11T04:08:01+09:00",
      "p": 85000
+    },
+    {
+     "t": "2026-12-11T04:38:11+09:00",
+     "p": null
     }
    ],
+   "lastPrice": null,
    "group": {
     "slug": "fashion",
     "label": "패션·의류",
@@ -3427,6 +3517,10 @@
      {
       "t": "2026-12-11T04:08:01+09:00",
       "p": 85000
+     },
+     {
+      "t": "2026-12-11T04:38:11+09:00",
+      "p": null
      }
     ]
    }
@@ -3485,7 +3579,7 @@
    "variant": [],
    "pkey": "txt:d0e9322d9b90b3a6",
    "primary": true,
-   "lastSeen": "2026-12-11T04:08:01+09:00",
+   "lastSeen": "2026-12-11T04:38:11+09:00",
    "obs": [
     {
      "t": "2026-12-11T04:08:01+09:00",
@@ -3504,7 +3598,8 @@
    "baseline": {
     "label": null,
     "days": 0
-   }
+   },
+   "lastPrice": null
   },
   {
    "id": "d6243a12fd13f",
@@ -3562,7 +3657,7 @@
    "variant": [],
    "pkey": "txt:050b866ec9b1944b",
    "primary": true,
-   "lastSeen": "2026-12-11T04:08:01+09:00",
+   "lastSeen": "2026-12-11T04:38:11+09:00",
    "obs": [
     {
      "t": "2026-12-11T04:08:01+09:00",
@@ -3594,7 +3689,8 @@
     "total": 905000.0,
     "dim": "ml",
     "totalText": "905L"
-   }
+   },
+   "lastPrice": 940380
   },
   {
    "id": "db82ac88f773e",
@@ -3637,7 +3733,7 @@
    "variant": [],
    "pkey": "txt:57ee6409a429ddff",
    "primary": true,
-   "lastSeen": "2026-12-11T04:08:01+09:00",
+   "lastSeen": "2026-12-11T04:38:11+09:00",
    "obs": [
     {
      "t": "2026-12-11T04:08:01+09:00",
@@ -3656,7 +3752,8 @@
    "baseline": {
     "label": null,
     "days": 0
-   }
+   },
+   "lastPrice": null
   },
   {
    "id": "d9a19dea30499",
@@ -3713,7 +3810,7 @@
    "variant": [],
    "pkey": "txt:0cbff4888dcfe81d",
    "primary": true,
-   "lastSeen": "2026-12-11T04:08:01+09:00",
+   "lastSeen": "2026-12-11T04:38:11+09:00",
    "obs": [
     {
      "t": "2026-12-11T04:08:01+09:00",
@@ -3737,7 +3834,8 @@
     "total": 10000.0,
     "dim": "g",
     "totalText": "10kg"
-   }
+   },
+   "lastPrice": null
   },
   {
    "id": "d0ed7a467e7cb",
@@ -3780,7 +3878,7 @@
    "variant": [],
    "pkey": "txt:15384fa345c50cd1",
    "primary": true,
-   "lastSeen": "2026-12-11T04:08:01+09:00",
+   "lastSeen": "2026-12-11T04:38:11+09:00",
    "obs": [
     {
      "t": "2026-12-11T04:08:01+09:00",
@@ -3806,7 +3904,8 @@
       "p": 49
      }
     ]
-   }
+   },
+   "lastPrice": 49
   },
   {
    "id": "dcfd060ba8aec",
@@ -3850,7 +3949,7 @@
    "variant": [],
    "pkey": "txt:ca5a30206e70bba2",
    "primary": true,
-   "lastSeen": "2026-12-11T04:08:01+09:00",
+   "lastSeen": "2026-12-11T04:38:11+09:00",
    "obs": [
     {
      "t": "2026-12-11T04:08:01+09:00",
@@ -3869,7 +3968,8 @@
    "baseline": {
     "label": null,
     "days": 0
-   }
+   },
+   "lastPrice": null
   },
   {
    "id": "d6f11f7d9ce06",
@@ -3927,7 +4027,7 @@
    "variant": [],
    "pkey": "txt:84d11b1d52f7e9a8",
    "primary": true,
-   "lastSeen": "2026-12-11T04:08:01+09:00",
+   "lastSeen": "2026-12-11T04:38:11+09:00",
    "obs": [
     {
      "t": "2026-12-11T04:08:01+09:00",
@@ -3958,7 +4058,8 @@
     "total": 700.0,
     "dim": "매",
     "totalText": "700매"
-   }
+   },
+   "lastPrice": 12800
   },
   {
    "id": "d019ad582dadb",
@@ -4016,7 +4117,7 @@
    "variant": [],
    "pkey": "txt:84d11b1d52f7e9a8",
    "primary": true,
-   "lastSeen": "2026-12-11T04:08:00+09:00",
+   "lastSeen": "2026-12-11T04:38:10+09:00",
    "obs": [
     {
      "t": "2026-12-11T04:08:00+09:00",
@@ -4047,7 +4148,8 @@
     "total": 700.0,
     "dim": "매",
     "totalText": "700매"
-   }
+   },
+   "lastPrice": 12800
   },
   {
    "id": "dddc9bcc4c9de",
@@ -4100,7 +4202,7 @@
    "variant": [],
    "pkey": "txt:2ffd4e9acfa774a9",
    "primary": true,
-   "lastSeen": "2026-12-11T04:08:01+09:00",
+   "lastSeen": "2026-12-11T04:38:11+09:00",
    "obs": [
     {
      "t": "2026-12-11T04:08:01+09:00",
@@ -4118,7 +4220,8 @@
    "baseline": {
     "label": null,
     "days": 0
-   }
+   },
+   "lastPrice": null
   },
   {
    "id": "d319f20471818",
@@ -4161,7 +4264,7 @@
    "variant": [],
    "pkey": "txt:3442fa22950af857",
    "primary": true,
-   "lastSeen": "2026-12-11T04:08:01+09:00",
+   "lastSeen": "2026-12-11T04:38:11+09:00",
    "obs": [
     {
      "t": "2026-12-11T04:08:01+09:00",
@@ -4180,7 +4283,8 @@
    "baseline": {
     "label": null,
     "days": 0
-   }
+   },
+   "lastPrice": null
   },
   {
    "id": "d08c29628f84d",
@@ -4229,7 +4333,7 @@
    "variant": [],
    "pkey": "txt:008aedd37f24e36b",
    "primary": true,
-   "lastSeen": "2026-12-11T04:08:01+09:00",
+   "lastSeen": "2026-12-11T04:38:11+09:00",
    "obs": [
     {
      "t": "2026-12-11T04:08:01+09:00",
@@ -4248,7 +4352,8 @@
    "baseline": {
     "label": null,
     "days": 0
-   }
+   },
+   "lastPrice": null
   },
   {
    "id": "d690744be85c6",
@@ -4298,7 +4403,7 @@
    "variant": [],
    "pkey": "txt:6da0a0e8191ffbdc",
    "primary": true,
-   "lastSeen": "2026-12-11T04:08:01+09:00",
+   "lastSeen": "2026-12-11T04:38:11+09:00",
    "obs": [
     {
      "t": "2026-12-11T04:08:01+09:00",
@@ -4322,7 +4427,8 @@
     "total": 9120.0,
     "dim": "ml",
     "totalText": "9.12L"
-   }
+   },
+   "lastPrice": null
   },
   {
    "id": "d437f8726a98f",
@@ -4372,7 +4478,7 @@
    "variant": [],
    "pkey": "txt:6da0a0e8191ffbdc",
    "primary": true,
-   "lastSeen": "2026-12-11T04:08:00+09:00",
+   "lastSeen": "2026-12-11T04:38:10+09:00",
    "obs": [
     {
      "t": "2026-12-11T04:08:00+09:00",
@@ -4411,7 +4517,8 @@
    "unitPrice": 273,
    "unitText": "100ml당 273원",
    "imageAlt": "삼육두유 검은콩 참깨두유 190ml x 48팩 외 모음전",
-   "imageVia": "d690744be85c6"
+   "imageVia": "d690744be85c6",
+   "lastPrice": 24900
   },
   {
    "id": "dd678c0d33b7f",
@@ -4460,7 +4567,7 @@
    "variant": [],
    "pkey": "txt:008aedd37f24e36b",
    "primary": true,
-   "lastSeen": "2026-12-11T04:08:00+09:00",
+   "lastSeen": "2026-12-11T04:38:10+09:00",
    "obs": [
     {
      "t": "2026-12-11T04:08:00+09:00",
@@ -4488,7 +4595,8 @@
     ]
    },
    "imageAlt": "냉장 알탕 알폭탄 알고니만 1kg이상 4인분",
-   "imageVia": "d08c29628f84d"
+   "imageVia": "d08c29628f84d",
+   "lastPrice": 19620
   },
   {
    "id": "d0d4fee85d604",
@@ -4534,7 +4642,7 @@
    "variant": [],
    "pkey": "txt:fcb685acb0592d8d",
    "primary": true,
-   "lastSeen": "2026-12-11T04:08:00+09:00",
+   "lastSeen": "2026-12-11T04:38:10+09:00",
    "obs": [
     {
      "t": "2026-12-11T04:08:00+09:00",
@@ -4565,7 +4673,8 @@
     "total": 12.0,
     "dim": "개",
     "totalText": "12개"
-   }
+   },
+   "lastPrice": 25188
   },
   {
    "id": "d27ca08a0a828",
@@ -4617,7 +4726,7 @@
    "variant": [],
    "pkey": "txt:c2d266fb74a94a24",
    "primary": true,
-   "lastSeen": "2026-12-11T04:08:00+09:00",
+   "lastSeen": "2026-12-11T04:38:10+09:00",
    "obs": [
     {
      "t": "2026-12-11T04:08:00+09:00",
@@ -4648,7 +4757,8 @@
     "total": 175.0,
     "dim": "g",
     "totalText": "175g"
-   }
+   },
+   "lastPrice": 2850
   },
   {
    "id": "d548573de43d9",
@@ -4697,7 +4807,7 @@
    "variant": [],
    "pkey": "txt:4e2dba6f5655af11",
    "primary": true,
-   "lastSeen": "2026-12-11T04:08:00+09:00",
+   "lastSeen": "2026-12-11T04:38:10+09:00",
    "obs": [
     {
      "t": "2026-12-11T04:08:00+09:00",
@@ -4723,7 +4833,8 @@
       "p": 32130
      }
     ]
-   }
+   },
+   "lastPrice": 32130
   },
   {
    "id": "de4ee4d8c8c5c",
@@ -4770,7 +4881,7 @@
    "variant": [],
    "pkey": "url:b5d42b3b2e70ce2c",
    "primary": true,
-   "lastSeen": "2026-12-11T04:08:01+09:00",
+   "lastSeen": "2026-12-11T04:38:11+09:00",
    "obs": [
     {
      "t": "2026-12-11T04:08:00+09:00",
@@ -4838,7 +4949,7 @@
    "variant": [],
    "pkey": "txt:8275573c913c6a43",
    "primary": true,
-   "lastSeen": "2026-12-11T04:08:00+09:00",
+   "lastSeen": "2026-12-11T04:38:10+09:00",
    "obs": [
     {
      "t": "2026-12-11T04:08:00+09:00",
@@ -4875,7 +4986,8 @@
     "unitText": "100g당 955원"
    },
    "unitPrice": 955,
-   "unitText": "100g당 955원"
+   "unitText": "100g당 955원",
+   "lastPrice": 11460
   },
   {
    "id": "dd0695572facb",
@@ -4999,7 +5111,7 @@
    "variant": [],
    "pkey": "txt:dc0db9f832b5a985",
    "primary": true,
-   "lastSeen": "2026-12-11T04:08:00+09:00",
+   "lastSeen": "2026-12-11T04:38:10+09:00",
    "obs": [
     {
      "t": "2026-12-11T04:08:00+09:00",
@@ -5036,7 +5148,8 @@
     "unitText": "박스당 11,285원"
    },
    "unitPrice": 11285,
-   "unitText": "박스당 11,285원"
+   "unitText": "박스당 11,285원",
+   "lastPrice": 22570
   },
   {
    "id": "dc5c9c2649689",
@@ -5084,7 +5197,7 @@
    "variant": [],
    "pkey": "txt:8bfb92870ce52c25",
    "primary": true,
-   "lastSeen": "2026-12-11T04:08:00+09:00",
+   "lastSeen": "2026-12-11T04:38:10+09:00",
    "obs": [
     {
      "t": "2026-12-11T04:08:00+09:00",
@@ -5121,7 +5234,8 @@
     "unitText": "100g당 1,940원"
    },
    "unitPrice": 1940,
-   "unitText": "100g당 1,940원"
+   "unitText": "100g당 1,940원",
+   "lastPrice": 13581
   },
   {
    "id": "dae393b8a1c69",
@@ -5169,7 +5283,7 @@
    "variant": [],
    "pkey": "txt:f3a3c542534c8dc9",
    "primary": true,
-   "lastSeen": "2026-12-11T04:08:00+09:00",
+   "lastSeen": "2026-12-11T04:38:10+09:00",
    "obs": [
     {
      "t": "2026-12-11T04:08:00+09:00",
@@ -5206,7 +5320,8 @@
     "unitText": "100g당 4,177원"
    },
    "unitPrice": 4177,
-   "unitText": "100g당 4,177원"
+   "unitText": "100g당 4,177원",
+   "lastPrice": 5430
   },
   {
    "id": "d4c3770354bf4",
@@ -5252,7 +5367,7 @@
    "variant": [],
    "pkey": "txt:bba5dc4b33c816a4",
    "primary": true,
-   "lastSeen": "2026-12-11T04:08:00+09:00",
+   "lastSeen": "2026-12-11T04:38:10+09:00",
    "obs": [
     {
      "t": "2026-12-11T04:08:00+09:00",
@@ -5289,7 +5404,8 @@
     "unitText": "100g당 999원"
    },
    "unitPrice": 999,
-   "unitText": "100g당 999원"
+   "unitText": "100g당 999원",
+   "lastPrice": 9990
   },
   {
    "id": "da91c2469c0a0",
@@ -5337,7 +5453,7 @@
    "variant": [],
    "pkey": "url:bbe5a922c5644d74",
    "primary": true,
-   "lastSeen": "2026-12-11T04:08:00+09:00",
+   "lastSeen": "2026-12-11T04:38:10+09:00",
    "obs": [
     {
      "t": "2026-12-11T04:08:00+09:00",
@@ -5360,7 +5476,8 @@
     "total": 40.0,
     "dim": "개",
     "totalText": "40개"
-   }
+   },
+   "lastPrice": null
   },
   {
    "id": "d284560a306f2",
@@ -5411,7 +5528,7 @@
    "variant": [],
    "pkey": "txt:081d417a9d1a4706",
    "primary": true,
-   "lastSeen": "2026-12-11T04:08:00+09:00",
+   "lastSeen": "2026-12-11T04:38:10+09:00",
    "obs": [
     {
      "t": "2026-12-11T04:08:00+09:00",
@@ -5448,7 +5565,8 @@
     "unitText": "개당 1,116원"
    },
    "unitPrice": 1116,
-   "unitText": "개당 1,116원"
+   "unitText": "개당 1,116원",
+   "lastPrice": 35703
   },
   {
    "id": "dcc87fe59a295",
@@ -5496,7 +5614,7 @@
    "variant": [],
    "pkey": "txt:410100b92a0feec9",
    "primary": true,
-   "lastSeen": "2026-12-11T04:08:00+09:00",
+   "lastSeen": "2026-12-11T04:38:10+09:00",
    "obs": [
     {
      "t": "2026-12-11T04:08:00+09:00",
@@ -5533,7 +5651,8 @@
     "unitText": "100ml당 34원"
    },
    "unitPrice": 34,
-   "unitText": "100ml당 34원"
+   "unitText": "100ml당 34원",
+   "lastPrice": 13490
   },
   {
    "id": "dd2920c46d896",
@@ -5894,7 +6013,7 @@
    "variant": [],
    "pkey": "txt:29acf9bc9487359f",
    "primary": true,
-   "lastSeen": "2026-12-11T04:08:01+09:00",
+   "lastSeen": "2026-12-11T04:38:12+09:00",
    "obs": [
     {
      "t": "2026-12-11T04:08:01+09:00",
@@ -5926,7 +6045,8 @@
     "total": 5.0,
     "dim": "g",
     "totalText": "5g"
-   }
+   },
+   "lastPrice": 27800
   },
   {
    "id": "d070ba2d30680",
@@ -5969,7 +6089,7 @@
    "variant": [],
    "pkey": "txt:3442fa22950af857",
    "primary": true,
-   "lastSeen": "2026-12-11T04:08:01+09:00",
+   "lastSeen": "2026-12-11T04:38:12+09:00",
    "obs": [
     {
      "t": "2026-12-11T04:08:01+09:00",
@@ -5988,7 +6108,8 @@
    "baseline": {
     "label": null,
     "days": 0
-   }
+   },
+   "lastPrice": null
   },
   {
    "id": "d63f80e8cd7f3",
@@ -6034,7 +6155,7 @@
    "variant": [],
    "pkey": "txt:b2b5791dc1b52c95",
    "primary": true,
-   "lastSeen": "2026-12-11T04:08:01+09:00",
+   "lastSeen": "2026-12-11T04:38:12+09:00",
    "obs": [
     {
      "t": "2026-12-11T04:08:01+09:00",
@@ -6053,7 +6174,8 @@
    "baseline": {
     "label": null,
     "days": 0
-   }
+   },
+   "lastPrice": null
   },
   {
    "id": "da2afa5abc9ce",
@@ -6104,7 +6226,7 @@
    "variant": [],
    "pkey": "txt:bf2cf770be9a5fb2",
    "primary": true,
-   "lastSeen": "2026-12-11T04:08:01+09:00",
+   "lastSeen": "2026-12-11T04:38:12+09:00",
    "obs": [
     {
      "t": "2026-12-11T04:08:01+09:00",
@@ -6161,7 +6283,8 @@
       "error": null
      }
     }
-   }
+   },
+   "lastPrice": 11900
   },
   {
    "id": "d0aea83248c22",
@@ -6208,7 +6331,7 @@
    "variant": [],
    "pkey": "txt:efad18cc00495c21",
    "primary": true,
-   "lastSeen": "2026-12-11T04:08:01+09:00",
+   "lastSeen": "2026-12-11T04:38:12+09:00",
    "obs": [
     {
      "t": "2026-12-11T04:08:01+09:00",
@@ -6235,7 +6358,8 @@
       "p": 12
      }
     ]
-   }
+   },
+   "lastPrice": 12
   },
   {
    "id": "d935799c23a54",
@@ -6279,7 +6403,7 @@
    "variant": [],
    "pkey": "txt:33dc59e0870856cf",
    "primary": true,
-   "lastSeen": "2026-12-11T04:08:01+09:00",
+   "lastSeen": "2026-12-11T04:38:12+09:00",
    "obs": [
     {
      "t": "2026-12-11T04:08:01+09:00",
@@ -6306,7 +6430,8 @@
       "p": 2640
      }
     ]
-   }
+   },
+   "lastPrice": 2640
   },
   {
    "id": "d16f364e97ea5",
@@ -6356,7 +6481,7 @@
    "variant": [],
    "pkey": "txt:6be1efd29a49bb5a",
    "primary": true,
-   "lastSeen": "2026-12-11T04:08:01+09:00",
+   "lastSeen": "2026-12-11T04:38:12+09:00",
    "obs": [
     {
      "t": "2026-12-11T04:08:01+09:00",
@@ -6388,7 +6513,8 @@
     "total": 48.0,
     "dim": "롤",
     "totalText": "48롤"
-   }
+   },
+   "lastPrice": 32800
   },
   {
    "id": "da4775524d136",
@@ -6438,7 +6564,7 @@
    "variant": [],
    "pkey": "txt:213b083520839163",
    "primary": true,
-   "lastSeen": "2026-12-11T04:08:01+09:00",
+   "lastSeen": "2026-12-11T04:38:12+09:00",
    "obs": [
     {
      "t": "2026-12-11T04:08:01+09:00",
@@ -6465,7 +6591,8 @@
       "p": 21151
      }
     ]
-   }
+   },
+   "lastPrice": 21151
   },
   {
    "id": "d8c6a58147b6c",
@@ -6518,7 +6645,7 @@
    "variant": [],
    "pkey": "txt:5c571d8545793a0d",
    "primary": true,
-   "lastSeen": "2026-12-11T04:08:01+09:00",
+   "lastSeen": "2026-12-11T04:38:12+09:00",
    "obs": [
     {
      "t": "2026-12-11T04:08:01+09:00",
@@ -6545,7 +6672,8 @@
       "p": 2149000
      }
     ]
-   }
+   },
+   "lastPrice": 2149000
   },
   {
    "id": "d50c5d5bfdfa5",
@@ -6595,7 +6723,7 @@
    "variant": [],
    "pkey": "txt:be6596ff4eb4cdca",
    "primary": true,
-   "lastSeen": "2026-12-11T04:08:01+09:00",
+   "lastSeen": "2026-12-11T04:38:12+09:00",
    "obs": [
     {
      "t": "2026-12-11T04:08:01+09:00",
@@ -6633,7 +6761,8 @@
     "unitText": "팩당 8,460원"
    },
    "unitPrice": 8460,
-   "unitText": "팩당 8,460원"
+   "unitText": "팩당 8,460원",
+   "lastPrice": 16920
   },
   {
    "id": "d9e8eab56c065",
@@ -6681,7 +6810,7 @@
    "variant": [],
    "pkey": "txt:138697794f65ebf4",
    "primary": true,
-   "lastSeen": "2026-12-11T04:08:01+09:00",
+   "lastSeen": "2026-12-11T04:38:12+09:00",
    "obs": [
     {
      "t": "2026-12-11T04:08:01+09:00",
@@ -6719,7 +6848,8 @@
     "unitText": "100g당 966원"
    },
    "unitPrice": 966,
-   "unitText": "100g당 966원"
+   "unitText": "100g당 966원",
+   "lastPrice": 9660
   },
   {
    "id": "d5755be46e5d0",
@@ -6777,7 +6907,7 @@
    "variant": [],
    "pkey": "txt:61cd74f85d29d215",
    "primary": true,
-   "lastSeen": "2026-12-11T04:08:00+09:00",
+   "lastSeen": "2026-12-11T04:38:10+09:00",
    "obs": [
     {
      "t": "2026-12-11T04:08:00+09:00",
@@ -6795,7 +6925,8 @@
    "baseline": {
     "label": null,
     "days": 0
-   }
+   },
+   "lastPrice": null
   },
   {
    "id": "d5850a7cb04ea",
@@ -6846,7 +6977,7 @@
    "variant": [],
    "pkey": "txt:86ab0d2f2882c3f6",
    "primary": true,
-   "lastSeen": "2026-12-11T04:08:01+09:00",
+   "lastSeen": "2026-12-11T04:38:12+09:00",
    "obs": [
     {
      "t": "2026-12-11T04:08:01+09:00",
@@ -6873,7 +7004,8 @@
       "p": 1792160
      }
     ]
-   }
+   },
+   "lastPrice": 1792160
   },
   {
    "id": "d8b6e59576330",
@@ -6920,7 +7052,7 @@
    "variant": [],
    "pkey": "txt:a93444cc27d52848",
    "primary": true,
-   "lastSeen": "2026-12-11T04:08:01+09:00",
+   "lastSeen": "2026-12-11T04:38:12+09:00",
    "obs": [
     {
      "t": "2026-12-11T04:08:01+09:00",
@@ -6947,7 +7079,8 @@
       "p": 482700
      }
     ]
-   }
+   },
+   "lastPrice": 482700
   },
   {
    "id": "d209bebfe63c9",
@@ -6993,7 +7126,7 @@
    "variant": [],
    "pkey": "txt:4858b22f317b8b0d",
    "primary": true,
-   "lastSeen": "2026-12-11T04:08:01+09:00",
+   "lastSeen": "2026-12-11T04:38:12+09:00",
    "obs": [
     {
      "t": "2026-12-11T04:08:01+09:00",
@@ -7025,7 +7158,8 @@
     "total": 200.0,
     "dim": "g",
     "totalText": "200g"
-   }
+   },
+   "lastPrice": 13900
   },
   {
    "id": "d587d73e833d7",
@@ -7072,7 +7206,7 @@
    "variant": [],
    "pkey": "txt:d2808f8d2f9428a5",
    "primary": true,
-   "lastSeen": "2026-12-11T04:08:01+09:00",
+   "lastSeen": "2026-12-11T04:38:12+09:00",
    "obs": [
     {
      "t": "2026-12-11T04:08:01+09:00",
@@ -7099,7 +7233,8 @@
       "p": 9900
      }
     ]
-   }
+   },
+   "lastPrice": 9900
   },
   {
    "id": "d8b66d04d1cb7",
@@ -7145,7 +7280,7 @@
    "variant": [],
    "pkey": "txt:740e41b27a02adbb",
    "primary": true,
-   "lastSeen": "2026-12-11T04:08:01+09:00",
+   "lastSeen": "2026-12-11T04:38:12+09:00",
    "obs": [
     {
      "t": "2026-12-11T04:08:01+09:00",
@@ -7172,7 +7307,8 @@
       "p": 244150
      }
     ]
-   }
+   },
+   "lastPrice": 244150
   },
   {
    "id": "d754550dbe41d",
@@ -7221,7 +7357,7 @@
    "variant": [],
    "pkey": "txt:f80f457d52f9d6e9",
    "primary": true,
-   "lastSeen": "2026-12-11T04:08:01+09:00",
+   "lastSeen": "2026-12-11T04:38:12+09:00",
    "obs": [
     {
      "t": "2026-12-11T04:08:01+09:00",
@@ -7248,7 +7384,8 @@
       "p": 237600
      }
     ]
-   }
+   },
+   "lastPrice": 237600
   },
   {
    "id": "dec62b754e1b1",
@@ -7299,7 +7436,7 @@
    "variant": [],
    "pkey": "txt:c2459e9a7403c020",
    "primary": true,
-   "lastSeen": "2026-12-11T04:08:01+09:00",
+   "lastSeen": "2026-12-11T04:38:12+09:00",
    "obs": [
     {
      "t": "2026-12-11T04:08:01+09:00",
@@ -7326,7 +7463,8 @@
       "p": 99170
      }
     ]
-   }
+   },
+   "lastPrice": 99170
   },
   {
    "id": "dc6058fe194af",
@@ -7372,7 +7510,7 @@
    "variant": [],
    "pkey": "txt:8dae86959e0ccaaa",
    "primary": true,
-   "lastSeen": "2026-12-11T04:08:01+09:00",
+   "lastSeen": "2026-12-11T04:38:12+09:00",
    "obs": [
     {
      "t": "2026-12-11T04:08:01+09:00",
@@ -7399,7 +7537,8 @@
       "p": 499000
      }
     ]
-   }
+   },
+   "lastPrice": 499000
   },
   {
    "id": "dda6a6356f801",
@@ -7447,7 +7586,7 @@
    "variant": [],
    "pkey": "txt:90acb2385a367ba2",
    "primary": true,
-   "lastSeen": "2026-12-11T04:08:01+09:00",
+   "lastSeen": "2026-12-11T04:38:12+09:00",
    "obs": [
     {
      "t": "2026-12-11T04:08:01+09:00",
@@ -7474,7 +7613,8 @@
       "p": 17910
      }
     ]
-   }
+   },
+   "lastPrice": 17910
   },
   {
    "id": "dd86df76c238e",
@@ -8403,7 +8543,7 @@
    "variant": [],
    "pkey": "txt:e6b36532855bf057",
    "primary": true,
-   "lastSeen": "2026-12-11T04:08:01+09:00",
+   "lastSeen": "2026-12-11T04:38:11+09:00",
    "obs": [
     {
      "t": "2026-12-11T04:08:01+09:00",
@@ -8429,7 +8569,8 @@
       "p": 184140
      }
     ]
-   }
+   },
+   "lastPrice": 184140
   },
   {
    "id": "dee0113839f8b",
@@ -8475,7 +8616,7 @@
    "variant": [],
    "pkey": "txt:ef776ffbe8c4f716",
    "primary": true,
-   "lastSeen": "2026-12-11T04:08:01+09:00",
+   "lastSeen": "2026-12-11T04:38:11+09:00",
    "obs": [
     {
      "t": "2026-12-11T04:08:01+09:00",
@@ -8501,7 +8642,8 @@
       "p": 99000
      }
     ]
-   }
+   },
+   "lastPrice": 99000
   },
   {
    "id": "d2040d799aa68",
@@ -8551,7 +8693,7 @@
    "variant": [],
    "pkey": "txt:56cd55706d129634",
    "primary": true,
-   "lastSeen": "2026-12-11T04:08:01+09:00",
+   "lastSeen": "2026-12-11T04:38:11+09:00",
    "obs": [
     {
      "t": "2026-12-11T04:08:01+09:00",
@@ -8578,7 +8720,8 @@
       "p": 78800
      }
     ]
-   }
+   },
+   "lastPrice": 78800
   },
   {
    "id": "df741ecb6f7e2",
@@ -8626,7 +8769,7 @@
    "variant": [],
    "pkey": "txt:6111e8dadb39317c",
    "primary": true,
-   "lastSeen": "2026-12-11T04:08:01+09:00",
+   "lastSeen": "2026-12-11T04:38:11+09:00",
    "obs": [
     {
      "t": "2026-12-11T04:08:01+09:00",
@@ -8652,7 +8795,8 @@
       "p": 78000
      }
     ]
-   }
+   },
+   "lastPrice": 78000
   },
   {
    "id": "dc0cc9626adc9",
@@ -8696,7 +8840,7 @@
    "variant": [],
    "pkey": "txt:f3c81706772b931a",
    "primary": true,
-   "lastSeen": "2026-12-11T04:08:01+09:00",
+   "lastSeen": "2026-12-11T04:38:11+09:00",
    "obs": [
     {
      "t": "2026-12-11T04:08:01+09:00",
@@ -8722,7 +8866,8 @@
       "p": 19000
      }
     ]
-   }
+   },
+   "lastPrice": 19000
   },
   {
    "id": "d1357a8df12db",
@@ -8773,7 +8918,7 @@
    "variant": [],
    "pkey": "txt:a4d3aa65ad875c04",
    "primary": true,
-   "lastSeen": "2026-12-11T04:08:01+09:00",
+   "lastSeen": "2026-12-11T04:38:11+09:00",
    "obs": [
     {
      "t": "2026-12-11T04:08:01+09:00",
@@ -8810,7 +8955,8 @@
     "unitText": "100ml당 114원"
    },
    "unitPrice": 114,
-   "unitText": "100ml당 114원"
+   "unitText": "100ml당 114원",
+   "lastPrice": 9400
   },
   {
    "id": "d09594f6380c4",
@@ -8858,7 +9004,7 @@
    "variant": [],
    "pkey": "txt:10b3edc0475ec0d6",
    "primary": true,
-   "lastSeen": "2026-12-11T04:08:01+09:00",
+   "lastSeen": "2026-12-11T04:38:11+09:00",
    "obs": [
     {
      "t": "2026-12-11T04:08:01+09:00",
@@ -8884,7 +9030,8 @@
       "p": 6600
      }
     ]
-   }
+   },
+   "lastPrice": 6600
   },
   {
    "id": "d01a8fd955ffa",
@@ -8931,7 +9078,7 @@
    "variant": [],
    "pkey": "txt:c22f0f13b90b2f7f",
    "primary": true,
-   "lastSeen": "2026-12-11T04:08:01+09:00",
+   "lastSeen": "2026-12-11T04:38:11+09:00",
    "obs": [
     {
      "t": "2026-12-11T04:08:01+09:00",
@@ -8957,7 +9104,8 @@
       "p": 3000
      }
     ]
-   }
+   },
+   "lastPrice": 3000
   },
   {
    "id": "d743df1f04cda",
@@ -9005,7 +9153,7 @@
    "variant": [],
    "pkey": "txt:1e00a49af7959708",
    "primary": true,
-   "lastSeen": "2026-12-11T04:08:01+09:00",
+   "lastSeen": "2026-12-11T04:38:11+09:00",
    "obs": [
     {
      "t": "2026-12-11T04:08:01+09:00",
@@ -9031,7 +9179,8 @@
       "p": 770
      }
     ]
-   }
+   },
+   "lastPrice": 770
   },
   {
    "id": "dee48f3272b9e",
@@ -9074,7 +9223,7 @@
    "variant": [],
    "pkey": "txt:f92110b962b6de1f",
    "primary": true,
-   "lastSeen": "2026-12-11T04:08:01+09:00",
+   "lastSeen": "2026-12-11T04:38:11+09:00",
    "obs": [
     {
      "t": "2026-12-11T04:08:01+09:00",
@@ -9100,7 +9249,8 @@
       "p": 100
      }
     ]
-   }
+   },
+   "lastPrice": 100
   },
   {
    "id": "dec5c21ce073d",
@@ -9142,7 +9292,7 @@
    "variant": [],
    "pkey": "txt:afa8372587ba0fc5",
    "primary": true,
-   "lastSeen": "2026-12-11T04:08:01+09:00",
+   "lastSeen": "2026-12-11T04:38:11+09:00",
    "obs": [
     {
      "t": "2026-12-11T04:08:01+09:00",
@@ -9160,7 +9310,8 @@
    "baseline": {
     "label": null,
     "days": 0
-   }
+   },
+   "lastPrice": null
   },
   {
    "id": "d25c5c6b1cdf8",
@@ -9209,7 +9360,7 @@
    "variant": [],
    "pkey": "txt:224d541edc09c598",
    "primary": true,
-   "lastSeen": "2026-12-11T04:08:01+09:00",
+   "lastSeen": "2026-12-11T04:38:11+09:00",
    "obs": [
     {
      "t": "2026-12-11T04:08:01+09:00",
@@ -9227,7 +9378,8 @@
    "baseline": {
     "label": null,
     "days": 0
-   }
+   },
+   "lastPrice": null
   },
   {
    "id": "d72dc02b34ff3",
@@ -9275,7 +9427,7 @@
    "variant": [],
    "pkey": "txt:dea483ed506f41ca",
    "primary": true,
-   "lastSeen": "2026-12-11T04:08:01+09:00",
+   "lastSeen": "2026-12-11T04:38:11+09:00",
    "obs": [
     {
      "t": "2026-12-11T04:08:01+09:00",
@@ -9293,7 +9445,8 @@
    "baseline": {
     "label": null,
     "days": 0
-   }
+   },
+   "lastPrice": null
   },
   {
    "id": "dfa55f7316743",
@@ -9338,7 +9491,7 @@
    "variant": [],
    "pkey": "txt:d91216218404b151",
    "primary": true,
-   "lastSeen": "2026-12-11T04:08:01+09:00",
+   "lastSeen": "2026-12-11T04:38:11+09:00",
    "obs": [
     {
      "t": "2026-12-11T04:08:01+09:00",
@@ -9386,7 +9539,8 @@
       "error": null
      }
     }
-   }
+   },
+   "lastPrice": null
   },
   {
    "id": "d263a72d59307",
@@ -9436,7 +9590,7 @@
    "variant": [],
    "pkey": "txt:913072c8403ade39",
    "primary": true,
-   "lastSeen": "2026-12-11T04:08:01+09:00",
+   "lastSeen": "2026-12-11T04:38:11+09:00",
    "obs": [
     {
      "t": "2026-12-11T04:08:01+09:00",
@@ -9454,7 +9608,8 @@
    "baseline": {
     "label": null,
     "days": 0
-   }
+   },
+   "lastPrice": null
   },
   {
    "id": "d3a4dbbd5f969",
@@ -9502,7 +9657,7 @@
    "variant": [],
    "pkey": "txt:e8f8caf76da0d8b9",
    "primary": true,
-   "lastSeen": "2026-12-11T04:08:01+09:00",
+   "lastSeen": "2026-12-11T04:38:11+09:00",
    "obs": [
     {
      "t": "2026-12-11T04:08:01+09:00",
@@ -9520,7 +9675,8 @@
    "baseline": {
     "label": null,
     "days": 0
-   }
+   },
+   "lastPrice": null
   },
   {
    "id": "d834b8dea43f0",
@@ -9566,7 +9722,7 @@
    "variant": [],
    "pkey": "txt:f185006febbf05c7",
    "primary": true,
-   "lastSeen": "2026-12-11T04:08:01+09:00",
+   "lastSeen": "2026-12-11T04:38:11+09:00",
    "obs": [
     {
      "t": "2026-12-11T04:08:01+09:00",
@@ -9584,7 +9740,8 @@
    "baseline": {
     "label": null,
     "days": 0
-   }
+   },
+   "lastPrice": null
   },
   {
    "id": "dce51f9102ced",
@@ -9632,7 +9789,7 @@
    "variant": [],
    "pkey": "txt:296c4191fb189700",
    "primary": true,
-   "lastSeen": "2026-12-11T04:08:01+09:00",
+   "lastSeen": "2026-12-11T04:38:11+09:00",
    "obs": [
     {
      "t": "2026-12-11T04:08:01+09:00",
@@ -9650,7 +9807,8 @@
    "baseline": {
     "label": null,
     "days": 0
-   }
+   },
+   "lastPrice": null
   },
   {
    "id": "d861af51fea62",
@@ -9697,7 +9855,7 @@
    "variant": [],
    "pkey": "txt:11e4ea3aaa94457b",
    "primary": true,
-   "lastSeen": "2026-12-11T04:08:01+09:00",
+   "lastSeen": "2026-12-11T04:38:11+09:00",
    "obs": [
     {
      "t": "2026-12-11T04:08:01+09:00",
@@ -9715,7 +9873,8 @@
    "baseline": {
     "label": null,
     "days": 0
-   }
+   },
+   "lastPrice": null
   },
   {
    "id": "d94799eae0404",
@@ -9930,6 +10089,74 @@
    "enuri": {
     "miss": true,
     "keyword": "Hunting Simulator"
+   }
+  },
+  {
+   "id": "d4048c11c9a77",
+   "signature": "4048c11c9a772ac1f7d2",
+   "sigs": [
+    "4048c11c9a772ac1f7d2"
+   ],
+   "market": "etc",
+   "marketLabel": "기타",
+   "title": "분 뒤 전체 공개로 전환 (미달 조건 : 레벨)",
+   "titleRaw": "분 뒤 전체 공개로 전환 (미달 조건 : 레벨)",
+   "price": null,
+   "listPrice": null,
+   "shipping": null,
+   "url": "https://eomisae.co.kr/214963393",
+   "source": "eomisae",
+   "sourceLabel": "어미새",
+   "sources": [
+    {
+     "source": "eomisae",
+     "label": "어미새",
+     "url": "https://eomisae.co.kr/215452917",
+     "postedAt": null,
+     "price": null
+    }
+   ],
+   "postedAt": null,
+   "firstSeen": "2026-12-08T08:12:28+09:00",
+   "author": null,
+   "board": "핫딜",
+   "categoryHint": "패션",
+   "body": "",
+   "image": null,
+   "tokens": [
+    "공개로",
+    "레벨",
+    "미달",
+    "전체",
+    "전환",
+    "조건"
+   ],
+   "qty": [],
+   "variant": [],
+   "pkey": "txt:ecbaac8033c03465",
+   "primary": true,
+   "lastSeen": "2026-12-11T04:38:11+09:00",
+   "obs": [
+    {
+     "t": "2026-12-08T08:12:28+09:00",
+     "p": null
+    }
+   ],
+   "group": {
+    "slug": "fashion",
+    "label": "패션·의류",
+    "emoji": "👕",
+    "score": 0.8
+   },
+   "baseline": {
+    "label": null,
+    "days": 0
+   },
+   "lastPrice": null,
+   "imageKind": null,
+   "enuri": {
+    "miss": true,
+    "keyword": "분 뒤"
    }
   },
   {
@@ -10434,14 +10661,14 @@
   }
  ],
  "totals": {
-  "deals": 138,
+  "deals": 139,
   "multiSource": 6,
   "withImage": 60,
   "withUnitPrice": 20,
   "imageKinds": {
-   "none": 78,
-   "keep": 51,
-   "cached": 9
+   "none": 79,
+   "cached": 25,
+   "keep": 35
   }
  }
 }
