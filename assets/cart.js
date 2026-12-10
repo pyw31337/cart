@@ -52,15 +52,24 @@
   /* ---------------------------------------------------------------- 인증 */
   C.token = function () { var A = window.LetsAuth; return (A && A.token) || null; };
   C.user = function () { var A = window.LetsAuth; return (A && A.user) || null; };
-  /* 로그인 준비·로그인·로그아웃 때마다 콜백. SDK 가 없으면 곧바로 null 로 한 번 부른다. */
+  /* 로그인 준비·로그인·로그아웃 때마다 콜백.
+     SDK 는 defer 로 실려 화면 스크립트보다 늦게 실행될 수 있으므로, 올 때까지 잠깐 기다린다.
+     SDK 가 끝내 오지 않으면(차단·오프라인) null 로 한 번 부른다. */
   C.onAuth = function (cb) {
-    var A = window.LetsAuth;
-    if (!A) { setTimeout(function () { cb(null); }, 0); return; }
-    var fire = function () { cb(A.user || null, A.token || null); };
-    A.on("ready", fire);
-    A.on("auth", fire);
-    A.on("logout", fire);
-    if (A.ready) fire();
+    var attach = function (A) {
+      var fire = function () { cb(A.user || null, A.token || null); };
+      A.on("ready", fire);
+      A.on("auth", fire);
+      A.on("logout", fire);
+      if (A.ready) fire();
+    };
+    if (window.LetsAuth) { attach(window.LetsAuth); return; }
+    var tries = 0;
+    (function wait() {
+      if (window.LetsAuth) { attach(window.LetsAuth); return; }
+      if (++tries > 100) { cb(null); return; }
+      setTimeout(wait, 50);
+    })();
   };
   C.openLogin = function () {
     var A = window.LetsAuth;
