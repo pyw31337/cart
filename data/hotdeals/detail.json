@@ -1,8 +1,8 @@
 {
  "ok": true,
  "schema": "letscart.hotdeal.detail.v1",
- "generatedAt": "2026-12-11T04:39:32+09:00",
- "feedGeneratedAt": "2026-12-11T04:39:31+09:00",
+ "generatedAt": "2026-12-11T05:08:41+09:00",
+ "feedGeneratedAt": "2026-12-11T05:08:40+09:00",
  "products": {
   "enuri-88032777": {
    "n": "SK하이닉스 Platinum P41 M.2 NVMe [2TB]",
@@ -1530,10 +1530,61 @@
    ]
   },
   "d216b63566743": {
-   "gallery": [],
-   "specs": [],
-   "match": null,
-   "reviews": null,
+   "gallery": [
+    {
+     "src": "https://img.danuri.io/catalog-image/964/929/098/bebf18abdd844335a73c2247ba5bc923.jpg",
+     "small": null,
+     "kind": "catalog",
+     "caption": "에누리 카탈로그 사진 — 같은 상품으로 검색된 상품",
+     "alt": "파타고니아 이스머스 덱 재킷 27025Q7"
+    }
+   ],
+   "specs": [
+    [
+     "브랜드",
+     "파타고니아"
+    ],
+    [
+     "종목",
+     "등산"
+    ],
+    [
+     "의류형태",
+     "아우터"
+    ],
+    [
+     "분류",
+     "아우터 · 바람막이/점퍼"
+    ]
+   ],
+   "match": {
+    "id": "enuri-138966058",
+    "how": "sku",
+    "score": 1.0,
+    "name": "파타고니아 이스머스 덱 재킷 27025Q7"
+   },
+   "reviews": {
+    "source": "에누리",
+    "rating": 5.0,
+    "count": 8,
+    "url": "https://price.enuri.com/catalog/138966058",
+    "items": [
+     {
+      "rating": 5,
+      "date": "2026-04-11",
+      "author": "ct****",
+      "mall": "SSG.COM",
+      "text": "며칠전 파주 신세계 프리미엄 아울렛에서 입어보고 주문 했습니다."
+     },
+     {
+      "rating": 5,
+      "date": "2026-07-01",
+      "author": "bu****",
+      "mall": "신세계몰",
+      "text": "세일할때 사서 싸게 잘샀습니다"
+     }
+    ]
+   },
    "series": null,
    "similar": [
     "enuri-147347544",
@@ -1626,9 +1677,35 @@
    ]
   },
   "d421a41c3b65e": {
-   "gallery": [],
-   "specs": [],
-   "match": null,
+   "gallery": [
+    {
+     "src": "https://img.danuri.io/catalog-image/518/112/104/3eae367b3d7d46159f47f9eefcfc4db1.jpg",
+     "small": null,
+     "kind": "catalog",
+     "caption": "에누리 카탈로그 사진 — 같은 상품으로 검색된 상품",
+     "alt": "MUJI 워셔블 울 하이 게이지 크루넥 스웨터 4547315351527"
+    }
+   ],
+   "specs": [
+    [
+     "브랜드",
+     "무인양품"
+    ],
+    [
+     "품목(AI)",
+     "여성의류 · 니트/가디건/조끼 · 니트"
+    ],
+    [
+     "분류",
+     "니트/가디건/조끼 · 니트"
+    ]
+   ],
+   "match": {
+    "id": "enuri-141820175",
+    "how": "sku",
+    "score": 1.0,
+    "name": "MUJI 워셔블 울 하이 게이지 크루넥 스웨터 4547315351527"
+   },
    "reviews": null,
    "series": null,
    "similar": [
@@ -3916,12 +3993,12 @@
  },
  "stats": {
   "deals": 139,
-  "matched": 5,
-  "reviews": 3,
+  "matched": 7,
+  "reviews": 4,
   "series": 2,
-  "photos": 63,
-  "specs": 24,
-  "enuriScraped": 3,
-  "reviewItems": 12
+  "photos": 65,
+  "specs": 26,
+  "enuriScraped": 5,
+  "reviewItems": 14
  }
 }
