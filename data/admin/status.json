@@ -3,10 +3,10 @@
  "service_id": "cart",
  "service_name": "렛츠카트",
  "repo": "pyw31337/cart",
- "generated_at": "2026-12-10T02:59:01+00:00",
+ "generated_at": "2026-12-10T22:39:10+00:00",
  "build": {
-  "id": "3acaff580a09",
-  "built_at": "2026-12-10T02:59:01+00:00"
+  "id": "fade5c535331",
+  "built_at": "2026-12-10T22:39:10+00:00"
  },
  "overall": {
   "level": "attn",
@@ -53,7 +53,7 @@
    "bytes": 408517,
    "records": 302,
    "last_at": "2026-12-09T09:07:12+09:00",
-   "age_hours": 26.9,
+   "age_hours": 46.5,
    "cadence_hours": 72,
    "stale": null,
    "error": null,
@@ -66,8 +66,8 @@
    "files": 1,
    "bytes": 236251,
    "records": 20,
-   "last_at": "2026-11-20T15:13:46+09:00",
-   "age_hours": 476.8,
+   "last_at": "2026-11-21T09:16:02+09:00",
+   "age_hours": 478.4,
    "cadence_hours": 168,
    "stale": "medium",
    "error": null,
@@ -80,8 +80,8 @@
    "files": 1,
    "bytes": 277269,
    "records": 302,
-   "last_at": "2026-12-09T11:59:18Z",
-   "age_hours": 15.0,
+   "last_at": "2026-12-10T14:51:34Z",
+   "age_hours": 7.8,
    "cadence_hours": 36,
    "stale": null,
    "error": null,
@@ -95,7 +95,7 @@
    "bytes": 63239,
    "records": 39,
    "last_at": "2026-12-09T09:07:12+09:00",
-   "age_hours": 26.9,
+   "age_hours": 46.5,
    "cadence_hours": 36,
    "stale": null,
    "error": null,
@@ -109,7 +109,7 @@
    "bytes": 830,
    "records": null,
    "last_at": "2026-12-09T09:25:56+09:00",
-   "age_hours": 26.6,
+   "age_hours": 46.2,
    "cadence_hours": 72,
    "stale": null,
    "error": null,
@@ -127,7 +127,7 @@
    "id": "catalog-fresh",
    "label": "공개 카탈로그(상품) — 갱신 주기 72시간",
    "ok": true,
-   "detail": "마지막 커밋 27시간 전"
+   "detail": "마지막 커밋 46시간 전"
   },
   {
    "id": "rivals",
@@ -139,7 +139,7 @@
    "id": "rivals-fresh",
    "label": "라이벌 가격 비교(다나와) — 갱신 주기 168시간",
    "ok": false,
-   "detail": "마지막 커밋 477시간 전"
+   "detail": "마지막 커밋 478시간 전"
   },
   {
    "id": "limery-feed",
@@ -151,7 +151,7 @@
    "id": "limery-feed-fresh",
    "label": "라임리 연동 피드 — 갱신 주기 36시간",
    "ok": true,
-   "detail": "마지막 커밋 15시간 전"
+   "detail": "마지막 커밋 8시간 전"
   },
   {
    "id": "tracker",
@@ -163,7 +163,7 @@
    "id": "tracker-fresh",
    "label": "가격 트래커(data.json) — 갱신 주기 36시간",
    "ok": true,
-   "detail": "마지막 커밋 27시간 전"
+   "detail": "마지막 커밋 46시간 전"
   },
   {
    "id": "d1-baseline",
@@ -175,13 +175,13 @@
    "id": "d1-baseline-fresh",
    "label": "D1 원격 행 수 기준선 — 갱신 주기 72시간",
    "ok": true,
-   "detail": "마지막 커밋 27시간 전"
+   "detail": "마지막 커밋 46시간 전"
   },
   {
    "id": "obs",
    "label": "관측 원장(허브가 읽는 파일) 형식",
    "ok": true,
-   "detail": "schema=lets_observability_v1 · run_id=cart-20261209T035423Z"
+   "detail": "schema=lets_observability_v1 · run_id=cart-20261210T075319Z"
   }
  ],
  "coverage": [],
@@ -206,15 +206,15 @@
     "artifact": true
    }
   },
-  "last_success_at": "2026-12-09T03:54:23.498802+00:00",
-  "age_hours": 23.1,
-  "observed_at": "2026-12-09T03:54:23.498802+00:00",
-  "run_id": "cart-20261209T035423Z",
+  "last_success_at": "2026-12-10T07:53:19.433981+00:00",
+  "age_hours": 14.8,
+  "observed_at": "2026-12-10T07:53:19.433981+00:00",
+  "run_id": "cart-20261210T075319Z",
   "counts": {
    "records": 39,
    "catalog_products": 302,
-   "increment": 18,
-   "increment_date": "2026-12-09",
+   "increment": 0,
+   "increment_date": "2026-12-10",
    "reviews": 997520
   }
  },
@@ -224,7 +224,7 @@
    "severity": "medium",
    "key": "stale-rivals",
    "title": "라이벌 가격 비교(다나와) 갱신이 늦어요",
-   "detail": "마지막 커밋 477시간 전 (기대 주기 168시간)",
+   "detail": "마지막 커밋 478시간 전 (기대 주기 168시간)",
    "count": null,
    "action": {
     "label": "실행 기록 보기",
@@ -233,13 +233,13 @@
   }
  ],
  "storage": {
-  "bytes": 32334143,
+  "bytes": 33480745,
   "limit_bytes": 1000000000,
   "breakdown": {
    "카탈로그·피드(JSON)": 6094908,
    "가격 시계열": 158535,
-   "화면·확장": 735676,
-   "기타": 25345024
+   "화면·확장": 701005,
+   "기타": 26526297
   }
  },
  "links": {
