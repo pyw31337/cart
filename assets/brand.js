@@ -62,10 +62,13 @@
     });
   }
 
+  /* 공용 풀에 심볼 파일이 없는 브랜드 — 요청해 404 를 남기지 않고 모노그램 타일로 그린다. */
+  var NO_SYMBOL = { dilbada: 1 };
+
   function symbol(v, size, cls) {
     var k = key(v);
     var px = size || 16;
-    if (!k) return letter(v, px, cls);
+    if (!k || NO_SYMBOL[k]) return letter(v, px, cls);
     var m = MAP[k];
     var src = SHARED + m.k + "/symbol.png";
     var fb = m.local ? LOCAL + m.local : "";

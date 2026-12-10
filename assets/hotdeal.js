@@ -187,11 +187,16 @@
       mark + '<span>' + esc(d.marketLabel) + '</span></span>';
   }
 
+  /* 핫링크를 막는 호스트(CORP: same-origin) — 요청해도 브라우저가 버리므로 사진 없음으로 그린다.
+     원문 링크는 그대로 남으므로 사진은 원문에서 본다. */
+  var IMG_BLOCKED = /^https?:\/\/([a-z0-9-]+\.)?quasarzone\.com\//i;
+  function imgOk(u) { return !!u && !IMG_BLOCKED.test(u); }
+
   /* 썸네일 — 사진이 없으면 품목군 아이콘 카드(빈 칸을 만들지 않는다). */
   function thumbHTML(d, size) {
     var g = d.group || {};
     var cls = 'hd-thumb' + (size === 'lg' ? ' hd-thumb--lg' : '');
-    if (d.image) {
+    if (imgOk(d.image)) {
       return '<span class="' + cls + '"><img src="' + esc(d.image) + '" alt="' + esc(d.imageAlt || '') +
         '" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-emoji="' + esc(g.emoji || '🛒') +
         '" onerror="window.__hdThumbFail(this)"></span>';
@@ -327,9 +332,9 @@
 
   /* 갤러리 — 사진이 주인공. 좌우 스와이프(스크롤 스냅) + 썸네일 + 출처 캡션. */
   function galleryHTML(d, dt) {
-    var g = dt.gallery || [];
+    var g = (dt.gallery || []).filter(function (p) { return imgOk(p && (p.src || p.small)); });
     // 보강 JSON 이 없거나 실패해도 원문 사진 한 장은 크게 보여 준다.
-    if (!g.length && d.image) {
+    if (!g.length && imgOk(d.image)) {
       var cap0 = d.imageKind === 'deal' ? '같은 상품을 올린 다른 출처의 사진입니다'
         : d.imageKind === 'enuri' ? '같은 상품 사진을 찾지 못해 에누리 유사 상품 사진을 씁니다' : '';
       g = [{ src: d.image, small: null, kind: d.imageKind || 'source', caption: cap0, alt: d.imageAlt || d.title }];
