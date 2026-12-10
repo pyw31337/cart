@@ -10,7 +10,11 @@
 (function () {
   "use strict";
   var SHARED = "https://pyw31337.github.io/lets/assets/shared/brands/";
-  var LOCAL = "/assets/logos/";
+  /* 로컬 폴백은 이 파일 옆 logos/ — GitHub Pages 의 /cart/ 처럼 하위 경로에서도 맞는다. */
+  var LOCAL = (function () {
+    var src = (document.currentScript && document.currentScript.src) || "";
+    return src ? src.replace(/[^/]*$/, "") + "logos/" : "/assets/logos/";
+  })();
   var MAP = {
     coupang: { k: "coupang", local: "coupang.webp" },
     kurly: { k: "kurly", local: "kurly.webp" },

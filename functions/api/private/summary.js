@@ -1,5 +1,5 @@
 // GET /api/private/summary — 개인 지출·주문·재구매 요약 (Cloudflare Access 필수)
-import { requireAccess } from '../../_lib/access.js';
+import { requireUser } from '../../_lib/auth.js';
 import { json, fail } from '../../_lib/http.js';
 
 const MARKETS = {
@@ -24,7 +24,7 @@ const MARKETS = {
 export async function onRequestGet(context) {
   const { request, env } = context;
   try {
-    const identity = await requireAccess(request, env);
+    const identity = await requireUser(request, env);
     const db = env.DB;
     if (!db) return fail(new Error('D1 binding missing'));
 

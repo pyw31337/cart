@@ -1,214 +1,119 @@
 <!DOCTYPE html>
 <html lang="ko" data-lets-app="cart">
 <head>
-<script>window.LETS_SEARCH={more:'?q={q}'};</script>
-<script src="https://pyw31337.github.io/lets/sdk/lets-auth.js?v=dark1"></script>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta name="color-scheme" content="light only" />
-  <meta name="theme-color" content="#f5f6f1" />
-  <title>렛츠카트 · 내 생필품, 갈아타면 얼마 아낄까</title>
-  <meta name="description" content="에누리·다나와에서 매일 모은 1,400여 개 상품을 55개 품목군 랭킹과 100g·1개 단위가격으로 비교하고, 뽐뿌·루리웹·클리앙 핫딜까지 한 화면에 모읍니다." />
-  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
-  <link rel="preconnect" href="https://letscart.pages.dev" crossorigin />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
-  <link rel="stylesheet" href="assets/lc.css?v=3.4.1" />
-  <link rel="stylesheet" href="assets/trending.css?v=2.0.5" />
-  <link rel="stylesheet" href="assets/hotdeal.css?v=2.0.0" />
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="theme-color" content="#f5f6f1" />
+<title>렛츠카트 · 갈아타면 얼마 아낄까</title>
+<meta name="description" content="자주 사는 생필품을 100g·1개 단가로 비교하고, 에누리 인기 품목·오늘의 핫딜·중고 시세를 한 곳에서 봅니다." />
+<script>window.LETS_SEARCH={more:'/cart/catalog/?q={q}'};window.CART_BASE='';</script>
+<script defer src="https://pyw31337.github.io/lets/sdk/lets-auth.js?v=20261211b"></script>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+<link rel="preconnect" href="https://letscart.pages.dev" crossorigin />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<link rel="stylesheet" href="https://pyw31337.github.io/lets/css/lds-info.css" />
+<link rel="stylesheet" href="assets/lc.css?v=3.4.1" />
+<link rel="stylesheet" href="assets/cart.css?v=20261211a" />
 <!-- brand:brand-2026-12-07 -->
 <link rel="icon" href="./favicon.ico?v=20261208" sizes="any">
-<link rel="icon" type="image/png" sizes="16x16" href="./favicon-16.png?v=20261208">
 <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png?v=20261208">
-<link rel="icon" type="image/png" sizes="48x48" href="./favicon-48.png?v=20261208">
 <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=20261208">
 <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon-180.png?v=20261208">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="렛츠카트">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="렛츠카트 · 갈아타면 얼마 아낄까">
-<meta property="og:description" content="1,400여 개 상품·55개 품목군과 오늘의 핫딜을 사진·단위가격으로. 내 구매 단가와 다나와 인기 라이벌 단가, 살 타이밍까지.">
+<meta property="og:description" content="자주 사는 생필품을 단가로 비교하고, 인기 품목·오늘의 핫딜·중고 시세까지 한 곳에서.">
 <meta property="og:url" content="https://pyw31337.github.io/cart/">
 <meta property="og:image" content="https://pyw31337.github.io/cart/og-1200x630.png?v=20261208">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:type" content="image/png">
-<meta property="og:image:alt" content="렛츠카트 — 1,400여 개 상품과 오늘의 핫딜을 사진·단위가격으로 비교.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="렛츠카트 · 갈아타면 얼마 아낄까">
-<meta name="twitter:description" content="자주 사는 20품목을 사진으로 비교. 내 구매 단가와 다나와 인기 라이벌 단가, 살 타이밍까지.">
-<meta name="twitter:image" content="https://pyw31337.github.io/cart/og-1200x630.png?v=20261208">
-<link rel="manifest" href="manifest.webmanifest?v=20261208">
+<link rel="manifest" href="manifest.webmanifest?v=20261211">
 <!-- /brand:brand-2026-12-07 -->
 </head>
-<body>
-  <a href="#rivals" class="sr-only">20품목 비교로 이동</a>
+<body data-page="home">
+<a class="sr-only" href="#main">본문으로</a>
 
-  <header class="topbar">
-    <div class="shell topbar-in">
-      <a class="brand" href="./">
-        <img class="brand-sym" src="favicon-64.png" alt="" width="22" height="22" decoding="async">
-        <div class="brand-text">
-          <span class="brand-name">렛츠카트</span>
-          <span class="brand-sub">내 단가 × 라이벌 단가</span>
-        </div>
-      </a>
-      <nav class="topnav hide-xs" aria-label="바로가기">
-        <a href="#hotdeal">핫딜</a>
-        <a href="#rivals">20품목</a>
-        <a href="#trending">인기</a>
-        <a href="#sample">3초 체험</a>
-        <a href="#catalogHead">카탈로그</a>
-      </nav>
-      <div class="topbar-spacer"></div>
-      <div class="topbar-actions">
-        <a class="btn btn-ghost btn-sm hide-xs" id="btnLocal" href="local/" rel="noopener" aria-label="내 브라우저에서 시작하기">
-          <span data-icon="box" data-icon-class="icon-sm"></span><span class="nowrap">내 브라우저</span>
-        </a>
-        <button type="button" class="btn btn-primary btn-sm" id="btnRequest">
-          <span data-icon="plus" data-icon-class="icon-sm"></span><span class="nowrap">상품 요청</span>
-        </button>
-      </div>
-    </div>
-  </header>
-
-  <!-- 데이터 갱신 배너: data/totals.json의 generatedAt을 assets/landing.js가 채운다. -->
-  <div class="shell"><p class="data-banner" id="dataBanner" role="status" style="margin:12px 0 0;padding:9px 12px;border:1px solid var(--c-border);border-radius:12px;background:var(--c-subtle);color:var(--c-text-2);font-size:12px;line-height:1.6">데이터 갱신 정보를 확인하는 중…</p></div>
-
-  <section class="shell hero">
-    <div class="hg">
-      <div class="hg-copy">
-        <span class="eyebrow">반복구매 · 라이벌 단가 비교</span>
-        <h1>내가 사는 생필품,<br />갈아타면 <span class="hl">얼마 아낄까</span></h1>
-        <p class="hg-sub">지금 바로 검색 → 단가 비교 → 저장: 아래 검색창에 상품을 입력하면 내 단가와 라이벌 단가를 비교하고, 내 기록에 저장할 수 있습니다.</p>
-        <ol class="hg-steps">
-          <li><b>01</b>주문내역 연동</li>
-          <li><b>02</b>100g·1개 단가 비교</li>
-          <li><b>03</b>살 타이밍 알림</li>
-        </ol>
-        <div class="hg-cta">
-          <a class="btn btn-primary btn-lg" href="local/?demo=1"><span data-icon="scale" data-icon-class="icon-sm"></span>내 기록 비교</a>
-          <a class="btn btn-dark btn-lg" href="#sample"><span data-icon="play" data-icon-class="icon-sm"></span>3초 체험</a>
-        </div>
-        <p class="hg-facts" id="heroFacts" data-totals="data/totals.json"><span><b>1,472</b> 상품</span><span><b>55</b> 품목군</span><span><b>183</b> 오늘 핫딜</span></p>
-        <p class="hg-links">
-          <a href="#trending">잘 팔리는 상품 전체 <span aria-hidden="true">→</span></a>
-          <a href="#hotdeal">지금 뜨는 핫딜 전체 <span aria-hidden="true">→</span></a>
-        </p>
-      </div>
-      <div class="board" id="heroBoard" aria-label="사진으로 보는 단위가격 비교"></div>
-    </div>
-  </section>
-
-  <section class="sec shell" id="hotdeal" aria-labelledby="hotdealHead">
-    <div class="sec-head">
-      <h2 id="hotdealHead">지금 뜨는 핫딜</h2>
-      <button type="button" class="info" data-tip="뽐뿌·루리웹·클리앙·퀘이사존·딜바다·알구몬을 모아 같은 딜은 하나로 묶고 출처를 배지로 답니다. 가격은 에누리 최저가, 중고는 플랫폼별 중앙값과 비교합니다." aria-label="핫딜 기준 설명" aria-expanded="false" tabindex="0"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 11v5.5M12 7.8v.1" /></svg></button>
-      <a class="sec-meta" href="hotdeal/">전체 피드 →</a>
-    </div>
-    <div id="hotdealMount" data-hd-base=""></div>
-  </section>
-
-  <section class="sec shell" id="rivals">
-    <div class="sec-head">
-      <h2>자주 사는 20품목</h2>
-      <button type="button" class="info" data-tip="사진은 다나와 실제 상품 이미지입니다. 왼쪽이 내 상품, 오른쪽이 가장 싼 라이벌. 숫자는 100g·100ml·1개·1롤 단위가격(2026-11-20 수집)입니다." aria-label="비교 기준 설명" aria-expanded="false" tabindex="0"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 11v5.5M12 7.8v.1" /></svg></button>
-      <span class="sec-meta" id="rivalHint">불러오는 중…</span>
-    </div>
-    <div id="rivalStrip" aria-live="polite"></div>
-  </section>
-
-  <section class="sec shell" id="sample">
-    <div class="sec-head">
-      <h2>3초 체험</h2>
-      <button type="button" class="info" data-tip="구매 기록은 체험용 가상 데이터입니다. 상품·가격·추이는 다나와 실측값 그대로입니다." aria-label="샘플 데이터 설명" aria-expanded="false" tabindex="0"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 11v5.5M12 7.8v.1" /></svg></button>
-      <span class="sec-meta">내 기록 없이</span>
-    </div>
-    <div class="sample-wrap">
-      <div class="sample-list" id="sampleList" role="group" aria-label="샘플 품목 선택"></div>
-      <div class="sample-canvas" id="sampleCanvas"><div class="skel" style="height:220px;border-radius:16px"></div></div>
-    </div>
-  </section>
-
-  <section class="sec shell" id="trending" aria-labelledby="trendHead">
-    <div class="sec-head">
-      <h2 id="trendHead">잘 팔리는 상품</h2>
-      <button type="button" class="info" data-tip="에누리 마켓별 판매 인기 순위와 카테고리 인기순에서 모은 상품을, 생수·청소기·김치냉장고 같은 품목군으로 묶고, 그 안에서 순위를 매깁니다. 순위는 리뷰 규모 45% + 에누리 HOT 25% + 마켓·카테고리 판매순위 20% + 평점 10%로 계산합니다. 오늘 순위에서 빠진 상품도 카탈로그에서 지우지 않고 마지막 관측일과 함께 남기며, 가격은 에누리 상품은 매일, 내 구매 상품은 구매·다나와 기록으로 보여 줍니다." aria-label="인기 상품 기준 설명" aria-expanded="false" tabindex="0"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 11v5.5M12 7.8v.1" /></svg></button>
-      <span class="sec-meta" id="trendMeta">에누리 인기 랭킹</span>
-    </div>
-    <div id="trendMount" data-trending data-meta="trendMeta"></div>
-  </section>
-
-  <section class="sec shell" aria-labelledby="catalogHead">
-    <div class="sec-head">
-      <h2 id="catalogHead">공개 카탈로그</h2>
-      <button type="button" class="info" data-tip="다나와 스펙·평점·최저가 스냅샷입니다. 사진은 480px WebP로 변환해 제공합니다." aria-label="카탈로그 데이터 설명" aria-expanded="false" tabindex="0"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 11v5.5M12 7.8v.1" /></svg></button>
-      <span class="sec-meta" id="catalogHint">다나와 실측</span>
-    </div>
-  </section>
-
-  <div class="filterbar" id="filterbar">
-    <div class="shell">
-      <div class="searchrow">
-        <div class="search" id="searchBox">
-          <span data-icon="search" data-icon-class="icon-sm" style="color:#7C827A"></span>
-          <input id="q" type="search" inputmode="search" autocomplete="off" placeholder="상품·브랜드 검색" aria-label="상품 검색" />
-          <button type="button" class="search-clear" id="qClear" aria-label="검색어 지우기">
-            <span data-icon="close" data-icon-class="icon-sm"></span>
-          </button>
-        </div>
-        <button type="button" class="btn btn-ghost btn-icon" id="btnFilter" aria-label="필터 열기" style="height:44px;width:44px">
-          <span data-icon="filter"></span>
-        </button>
-      </div>
-      <div class="chiprow" id="catChips" data-multi="false" role="group" aria-label="카테고리 필터"></div>
-      <div class="toolrow">
-        <div class="result-count" id="count">불러오는 중…</div>
-        <button type="button" class="chip" id="chipRebuy" aria-pressed="false" data-value="rebuy">
-          <span data-icon="clock" data-icon-class="icon-sm"></span>반복구매
-        </button>
-        <button type="button" class="chip" id="chipImage" aria-pressed="false" data-value="image">
-          <span data-icon="image" data-icon-class="icon-sm"></span>사진
-        </button>
-        <div class="dd" id="sortDD">
-          <button type="button" class="dd-btn" aria-expanded="false" aria-haspopup="true">
-            <span data-icon="sort" data-icon-class="icon-sm"></span>
-            <span data-dd-label>리뷰 많은 순</span>
-            <span data-icon="chevron" data-icon-class="icon-sm"></span>
-          </button>
-          <div class="dd-menu" role="menu">
-            <button class="dd-item" role="menuitemradio" data-value="reviews" data-label="리뷰 많은 순" aria-checked="true">리뷰 많은 순<span data-icon="check" data-icon-class="icon-sm"></span></button>
-            <button class="dd-item" role="menuitemradio" data-value="rating" data-label="평점 높은 순" aria-checked="false">평점 높은 순<span data-icon="check" data-icon-class="icon-sm"></span></button>
-            <button class="dd-item" role="menuitemradio" data-value="price-asc" data-label="가격 낮은 순" aria-checked="false">가격 낮은 순<span data-icon="check" data-icon-class="icon-sm"></span></button>
-            <button class="dd-item" role="menuitemradio" data-value="price-desc" data-label="가격 높은 순" aria-checked="false">가격 높은 순<span data-icon="check" data-icon-class="icon-sm"></span></button>
-            <button class="dd-item" role="menuitemradio" data-value="cycle" data-label="구매주기 임박" aria-checked="false">구매주기 임박<span data-icon="check" data-icon-class="icon-sm"></span></button>
-            <button class="dd-item" role="menuitemradio" data-value="name" data-label="이름 순" aria-checked="false">이름 순<span data-icon="check" data-icon-class="icon-sm"></span></button>
-          </div>
-        </div>
-      </div>
-    </div>
+<header class="appbar">
+  <div class="shell appbar-in">
+    <a class="app-brand" href="./" aria-label="렛츠카트 홈">
+      <img src="favicon-64.png" alt="" width="22" height="22" decoding="async">
+      <b>렛츠카트</b>
+    </a>
+    <nav class="app-nav" aria-label="주요 메뉴">
+      <a href="./" data-nav="home">홈</a>
+      <a href="catalog/" data-nav="catalog">카탈로그</a>
+      <a href="hotdeal/" data-nav="hotdeal">핫딜</a>
+      <a href="used/" data-nav="used">중고시세</a>
+      <a href="me/" data-nav="me">내 것</a>
+    </nav>
+    <div class="lauth" data-lets-account></div>
   </div>
+</header>
 
-  <main class="shell grid-wrap" id="catalog">
-    <div id="grid" class="grid" aria-live="polite"></div>
-    <div id="more" style="text-align:center;margin-top:18px"></div>
-  </main>
+<main class="shell page" id="main">
+  <section class="home-hero">
+    <span class="eyebrow">반복구매 · 단가 비교</span>
+    <h1>자주 사는 것,<br><em>갈아타면 얼마 아낄까</em></h1>
+    <p class="lead">같은 상품을 100g·1개 단가로 맞춰 놓고, 내가 산 값과 지금 제일 싼 값을 나란히 봅니다.</p>
+    <div class="kpis" id="heroKpis">
+      <div class="kpi"><div class="k">상품</div><div class="v tnum" id="kpiProducts">—</div></div>
+      <div class="kpi"><div class="k">품목군</div><div class="v tnum" id="kpiGroups">—</div></div>
+      <div class="kpi"><div class="k">오늘 핫딜</div><div class="v tnum" id="kpiDeals">—</div>
+        <button type="button" class="lds-info" id="infoTotals" data-info="불러오는 중…">i</button></div>
+    </div>
+    <div class="mystrip off" id="mystrip">
+      <div class="m"><b>내 것</b><span>로그인하면 목표가·구매 주기·지출을 함께 봅니다</span></div>
+      <button type="button" class="go" data-lauth="login">로그인</button>
+    </div>
+  </section>
 
-  <footer class="shell footer" style="padding-bottom:40px;color:var(--c-text-3);font-size:11.5px;line-height:1.7">
-    <div><b style="color:var(--c-text)">렛츠카트</b> — 공개 화면. 개인 주문·가계부 정보는 담지 않습니다.</div>
-    <div><a href="local/">내 브라우저</a> · <a href="local/?demo=1">샘플 체험</a> · <a href="tracker/">가격 트래커</a> · <a href="taste.html">내 취향</a> · <a href="my/">내 기록</a> · <a href="https://github.com/pyw31337/cart/issues" target="_blank" rel="noopener">상품 추가 요청</a></div>
+  <section aria-labelledby="dealHead">
+    <div class="sec-head">
+      <h2 id="dealHead">오늘의 핫딜</h2>
+      <button type="button" class="lds-info" id="infoDeals" data-info="뽐뿌·루리웹·클리앙·퀘이사존·딜바다·알구몬·어미새에서 모은 딜입니다.">i</button>
+      <a class="more" href="hotdeal/">전체 →</a>
+    </div>
+    <div class="list" id="dealList">
+      <div class="item"><span class="thumb skel" style="border:0"></span><span class="body"><span class="skel" style="display:block;height:13px;width:78%"></span><span class="skel" style="display:block;height:11px;width:38%;margin-top:8px"></span></span></div>
+      <div class="item"><span class="thumb skel" style="border:0"></span><span class="body"><span class="skel" style="display:block;height:13px;width:64%"></span><span class="skel" style="display:block;height:11px;width:30%;margin-top:8px"></span></span></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="topHead">
+    <div class="sec-head">
+      <h2 id="topHead">잘 팔리는 품목</h2>
+      <button type="button" class="lds-info" id="infoTop" data-info="에누리 판매 인기 순위에서 모은 품목입니다.">i</button>
+      <a class="more" href="catalog/">카탈로그 →</a>
+    </div>
+    <div class="pgrid" id="topGrid">
+      <div class="ptile"><span class="pic skel" style="border:0"></span><span class="skel" style="display:block;height:12px;width:88%;margin-top:9px"></span></div>
+      <div class="ptile"><span class="pic skel" style="border:0"></span><span class="skel" style="display:block;height:12px;width:76%;margin-top:9px"></span></div>
+      <div class="ptile"><span class="pic skel" style="border:0"></span><span class="skel" style="display:block;height:12px;width:82%;margin-top:9px"></span></div>
+      <div class="ptile"><span class="pic skel" style="border:0"></span><span class="skel" style="display:block;height:12px;width:70%;margin-top:9px"></span></div>
+    </div>
+  </section>
+
+  <footer class="footer" style="margin-top:var(--s10);padding-top:var(--s5);border-top:1px solid var(--c-border);font-size:11.5px;color:var(--c-text-3);line-height:1.8">
+    <div><a href="catalog/">카탈로그</a> · <a href="hotdeal/">핫딜</a> · <a href="used/">중고시세</a> · <a href="me/">내 것</a> · <a href="tracker/">가격 트래커</a> · <a href="local/?demo=1">3초 체험</a> · <a href="https://github.com/pyw31337/cart/issues" target="_blank" rel="noopener">상품 추가 요청</a></div>
   </footer>
+</main>
 
-  <script src="assets/lc.js?v=3.1.6"></script>
-<script src="assets/brand.js?v=20261209"></script>
-  <script src="assets/engine/core.js?v=3.1.6"></script>
-  <script src="assets/engine/insights.js?v=3.1.6"></script>
-  <script src="assets/engine/action.js?v=3.1.6"></script>
-  <script src="assets/thumbs.js?v=3.1.6"></script>
-  <script src="assets/rivals.js?v=3.1.6"></script>
-  <script src="assets/trending.js?v=2.0.6"></script>
-  <script src="assets/landing.js?v=3.2.0"></script>
-  <script src="assets/catalog.js?v=3.1.8"></script>
-  <script src="assets/hotdeal.js?v=2.0.0"></script>
-  <script>if (window.LetsHotdeal) window.LetsHotdeal.mount(document.getElementById('hotdealMount'), { limit: 8 });</script>
+<nav class="tabbar" aria-label="하단 메뉴">
+  <div class="tabbar-in">
+    <a class="tb" href="./" data-nav="home"><span data-icon="spark"></span><i>홈</i><span class="dot"></span></a>
+    <a class="tb" href="catalog/" data-nav="catalog"><span data-icon="box"></span><i>카탈로그</i><span class="dot"></span></a>
+    <a class="tb" href="hotdeal/" data-nav="hotdeal"><span data-icon="flame"></span><i>핫딜</i><span class="dot"></span></a>
+    <a class="tb" href="used/" data-nav="used"><span data-icon="tag"></span><i>중고시세</i><span class="dot"></span></a>
+    <a class="tb" href="me/" data-nav="me"><span data-icon="user"></span><i>내 것</i><span class="dot"></span></a>
+  </div>
+</nav>
+
+<script src="assets/lc.js?v=3.4.1"></script>
+<script src="https://pyw31337.github.io/lets/js/lds-info.js" defer></script>
+<script src="assets/cart.js?v=20261211a"></script>
+<script src="assets/home.js?v=20261211a"></script>
 </body>
 </html>

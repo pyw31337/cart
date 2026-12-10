@@ -1,0 +1,312 @@
+/* 렛츠카트 내 것 — assets/me-page.js
+   lets-account 로그인 뒤에서만 개인 데이터(주문·목표가·주기·지출)를 보여 준다.
+   조회는 pages.dev 의 공개 경로(/tracker/api/me/*)로 가고, 서버가 Bearer 토큰을 lets-account 에서 검증한다.
+   화면은 요약·목표가·재구매·주문 4개 하위 탭 — 메뉴는 5개 이하를 유지한다. */
+(function () {
+  "use strict";
+  var C = window.Cart, LC = window.LC || {};
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = C.esc;
+  var MEDIA = "https://letscart.pages.dev/media/";
+
+  var MARKETS = {
+    coupang: "쿠팡", kurly: "컬리", gmarket: "지마켓", naver: "네이버쇼핑", "11st": "11번가",
+    aliexpress: "알리", lotteon: "롯데온", ohou: "오늘의집", temu: "테무", gsshop: "GS SHOP",
+    ssg: "SSG", amazon: "아마존", auction: "옥션", wemakeprice: "위메프", tmon: "티몬",
+    interpark: "인터파크", emart: "이마트몰", homeplus: "홈플러스", payco: "PAYCO", naverpay: "네이버페이",
+    megamart: "메가마트", baemin: "배민", lottecinema: "롯데시네마", yanolja: "야놀자", yeogi: "여기어때",
+    card: "카드", other: "기타",
+  };
+  function marketBadge(code, fallback) {
+    var name = (fallback || MARKETS[code] || code || "기타");
+    if (window.LCBrand && window.LCBrand.key(code)) return window.LCBrand.badge(code, { name: name, size: 15 });
+    return '<span class="lc-brand"><span class="lc-brand__name">' + esc(name) + "</span></span>";
+  }
+  function img(key) {
+    if (!key) return "";
+    if (/^https?:/.test(key)) return key;
+    return MEDIA + String(key).replace(/^\/+/, "");
+  }
+  function thumb(key) {
+    return key ? '<img src="' + esc(img(key)) + '" alt="" loading="lazy" decoding="async">' : (LC.icon ? LC.icon("box", "icon-sm") : "");
+  }
+  function dday(n) {
+    if (n === null || n === undefined) return "주기 모름";
+    if (n < 0) return Math.abs(n) + "일 지남";
+    if (n === 0) return "오늘";
+    return n + "일 뒤";
+  }
+
+  var S = { pane: "summary", summary: null, watch: null, rebuy: null, orders: null, ledger: null };
+
+  /* ---------------------------------------------------------------- 게이트 */
+  C.onAuth(function (user) {
+    var gate = $("gate"), body = $("body"), who = $("who");
+    if (!user) {
+      gate.hidden = false;
+      body.hidden = true;
+      if (who) who.textContent = "";
+      return;
+    }
+    gate.hidden = true;
+    body.hidden = false;
+    if (who) who.textContent = (user.name || user.email || "") + " · 통합 로그인";
+    load("summary");
+  });
+
+  /* ---------------------------------------------------------------- 탭 */
+  $("subnav").addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("[data-pane]");
+    if (!b) return;
+    S.pane = b.getAttribute("data-pane");
+    document.querySelectorAll("#subnav button").forEach(function (x) {
+      x.setAttribute("aria-selected", x === b ? "true" : "false");
+    });
+    ["summary", "watch", "rebuy", "orders", "ledger"].forEach(function (p) {
+      $("pane-" + p).hidden = p !== S.pane;
+    });
+    load(S.pane);
+  });
+
+  function load(pane) {
+    if (pane === "summary") {
+      if (S.summary) return;
+      $("kpis").innerHTML = skeletonStats();
+      C.me("/summary").then(function (d) {
+        S.summary = d;
+        paintSummary(d);
+      }).catch(fail);
+    }
+    if (pane === "watch") {
+      if (S.watch) return;
+      $("watchList").innerHTML = skelRows(3);
+      C.me("/watch").then(function (d) { S.watch = d; paintWatch(d); }).catch(fail);
+    }
+    if (pane === "rebuy") {
+      if (S.rebuy) return;
+      $("rebuyBody").innerHTML = skelRows(3);
+      C.me("/rebuy").then(function (d) { S.rebuy = d; paintRebuy(d); }).catch(fail);
+    }
+    if (pane === "orders") {
+      if (S.orders) return;
+      $("orderList").innerHTML = skelRows(4);
+      C.me("/orders", { limit: 30 }).then(function (d) { S.orders = d; paintOrders(d); }).catch(fail);
+    }
+    if (pane === "ledger") {
+      if (S.ledger) return;
+      $("ledgerList").innerHTML = skelRows(4);
+      C.me("/ledger", { limit: 50 }).then(function (d) { S.ledger = d; paintLedger(d); }).catch(fail);
+    }
+  }
+  function fail(e) {
+    var msg = e && e.message === "login_required"
+      ? "로그인이 만료되었습니다. 다시 로그인해 주세요."
+      : "개인 데이터를 불러오지 못했습니다. " + (e && e.message ? "(" + e.message + ")" : "");
+    ["kpis", "watchList", "rebuyBody", "orderList", "ledgerList"].forEach(function (id) {
+      var el = $(id);
+      if (el && !el.querySelector(".item")) el.innerHTML = '<div class="empty2">' + esc(msg) + "</div>";
+    });
+    var who = $("who");
+    if (who && /403/.test(String(e && e.message))) who.textContent = "이 계정에는 렛츠카트 개인 데이터가 없습니다";
+  }
+  function skeletonStats() {
+    var one = '<div class="s"><div class="skel" style="height:11px;width:60%"></div><div class="skel" style="height:20px;width:44%;margin-top:8px"></div></div>';
+    return one + one + one + one;
+  }
+  function skelRows(n) {
+    var row = '<div class="item"><span class="thumb skel" style="border:0"></span><span class="body"><span class="skel" style="display:block;height:13px;width:72%"></span><span class="skel" style="display:block;height:11px;width:36%;margin-top:8px"></span></span></div>';
+    var out = "";
+    for (var i = 0; i < n; i++) out += row;
+    return out;
+  }
+
+  /* ---------------------------------------------------------------- 요약 */
+  function paintSummary(d) {
+    var t = d.totals || {}, mo = d.month || {};
+    var hit = (d.due || []).filter(function (x) { return x.low_price_krw && x.target_price_krw && x.low_price_krw <= x.target_price_krw; }).length;
+    var cells = [
+      { k: "목표가 이하", v: hit, u: "개", m: "지금 사도 되는 것" },
+      { k: "2주 내 주기", v: t.dueSoon || 0, u: "개", m: "다음 예상일 기준" },
+      { k: "이번 달 지출", v: Math.round((mo.orderSum || 0) / 10000), u: "만원", m: (mo.orders || 0) + "건 주문" },
+      { k: "갈아타면 아끼는 돈", v: Math.round((t.savingPotential || 0) / 10000), u: "만원", m: "평균 − 최저 구매가" },
+    ];
+    $("kpis").innerHTML = cells.map(function (c) {
+      return '<div class="s"><div class="k">' + esc(c.k) + '</div><div class="v">' + C.num(c.v) + "<small>" + esc(c.u) + "</small></div>" +
+        '<div class="m">' + esc(c.m) + "</div></div>";
+    }).join("");
+
+    var due = d.due || [];
+    $("dueList").innerHTML = due.length ? due.map(function (r) {
+      var n = r.days_left;
+      var state = n === null ? "mute" : n <= 0 ? "due" : n <= 14 ? "due" : "mute";
+      var label = n === null ? "주기 모름" : n <= 0 ? (n === 0 ? "오늘" : Math.abs(n) + "일 지남") : "D-" + n;
+      return '<div class="item"><span class="body"><span class="t">' + esc(r.label) + "</span>" +
+        '<span class="meta"><span class="badge-state ' + state + '">' + esc(label) + "</span>" +
+        "<span>주기 " + (r.avg_cycle_days ? r.avg_cycle_days + "일" : "—") + "</span>" +
+        "<span>평균 " + C.won(r.avg_price_krw) + "</span></span></span>" +
+        '<span class="price"><b>' + C.won(r.low_price_krw || r.avg_price_krw) + "</b><span>" +
+        (r.target_price_krw ? "목표 " + C.won(r.target_price_krw) : "지금 최저") + "</span></span></div>";
+    }).join("") : '<div class="empty2">2주 안에 살 것이 없습니다.</div>';
+
+    var sav = d.savings || [];
+    $("saveList").innerHTML = sav.length ? sav.map(function (r) {
+      return '<div class="item"><span class="body"><span class="t">' + esc(r.label) + "</span>" +
+        '<span class="meta"><span>평균 ' + C.won(r.avg_price_krw) + "</span><span>최저 " + C.won(r.min_price_krw) + "</span></span></span>" +
+        '<span class="price"><b class="off-pct">-' + C.won(r.saving) + "</b><span>" + (r.saving_pct || 0) + "%</span></span></div>";
+    }).join("") : '<div class="empty2">아낄 곳을 찾지 못했습니다.</div>';
+
+    var col = d.collection || [];
+    var okCount = col.filter(function (c) { return c.status === "ok" || c.last_ok; }).length;
+    var infoEl = $("collectInfo");
+    if (infoEl) {
+      infoEl.setAttribute("data-info",
+        "마켓 " + col.length + "곳 중 " + okCount + "곳이 최근 수집에 성공했습니다. " +
+        (col.length ? col.map(function (c) { return (c.name || c.market_code) + " " + (c.last_run || c.last_success || "—"); }).slice(0, 6).join(" · ") : "수집 기록이 없습니다."));
+    }
+  }
+
+  /* ---------------------------------------------------------------- 목표가 */
+  function paintWatch(d) {
+    var list = (d.watches || []).filter(function (w) { return w.status !== "deleted"; });
+    var counts = d.counts || {};
+    $("watchChips").innerHTML =
+      '<button type="button" class="chip2" data-f="all" aria-pressed="true">전체</button>' +
+      '<button type="button" class="chip2" data-f="below" aria-pressed="false">목표가 이하</button>' +
+      '<button type="button" class="chip2" data-f="paused" aria-pressed="false">일시중지</button>';
+    function render(filter) {
+      var rows = list.filter(function (w) {
+        if (filter === "below") return w.belowTarget;
+        if (filter === "paused") return w.status === "paused";
+        return true;
+      });
+      $("watchList").innerHTML = rows.length ? rows.map(function (w) {
+        var p = w.latest ? w.latest.price : null;
+        var state = w.status === "paused" ? '<span class="badge-state mute">일시중지</span>'
+          : w.belowTarget ? '<span class="badge-state hit">목표가 이하</span>'
+          : w.target ? '<span class="badge-state mute">추적 중</span>' : '<span class="badge-state mute">가격만</span>';
+        return '<div class="item"><span class="thumb">' + thumb(w.img) + "</span>" +
+          '<span class="body"><span class="t">' + esc(w.name) + "</span>" +
+          '<span class="meta">' + state +
+          (w.marketName ? "<span>" + esc(w.marketName) + "</span>" : "") +
+          (w.target ? "<span>목표 " + C.won(w.target) + "</span>" : "") +
+          (w.latest && w.latest.observedAt ? "<span>" + esc(w.latest.observedAt) + "</span>" : "") +
+          "</span></span>" +
+          '<span class="price"><b>' + (p == null ? "가격 없음" : C.won(p)) + "</b>" +
+          (w.deltaPct != null ? '<span class="' + (w.deltaPct > 0 ? "off-pct" : "") + '">' + (w.deltaPct > 0 ? "+" : "") + w.deltaPct + "%</span>" : "") +
+          "</span></div>";
+      }).join("") : '<div class="empty2">조건에 맞는 추적이 없습니다.</div>';
+      if (LC.paintIcons) LC.paintIcons(document);
+    }
+    render("all");
+    $("watchChips").addEventListener("click", function (e) {
+      var b = e.target.closest && e.target.closest("[data-f]");
+      if (!b) return;
+      $("watchChips").querySelectorAll(".chip2").forEach(function (x) { x.setAttribute("aria-pressed", "false"); });
+      b.setAttribute("aria-pressed", "true");
+      render(b.getAttribute("data-f"));
+    });
+    var sub = $("watchSub");
+    if (sub) sub.textContent = "추적 " + (counts.active || 0) + "개 · 목표가 이하 " + (counts.below || 0) + "개";
+  }
+
+  /* ---------------------------------------------------------------- 재구매 */
+  function paintRebuy(d) {
+    function rows(list, kind) {
+      return (list || []).map(function (r) {
+        var label = kind === "due" ? dday(r.daysLeft) : "-" + C.won(r.saving);
+        var cls = kind === "due" ? (r.daysLeft !== null && r.daysLeft <= 14 ? "due" : "mute") : "hit";
+        return '<div class="item"><span class="thumb">' + thumb(r.media) + "</span>" +
+          '<span class="body"><span class="t">' + esc(r.label) + "</span>" +
+          '<span class="meta"><span class="badge-state ' + cls + '">' + esc(label) + "</span>" +
+          "<span>주기 " + (r.cycle ? r.cycle + "일" : "—") + "</span>" +
+          "<span>구매 " + (r.buys || 0) + "회</span></span></span>" +
+          '<span class="price"><b>' + C.won(r.now) + "</b><span>평균 " + C.won(r.avg) + "</span></span></div>";
+      }).join("");
+    }
+    $("rebuyBody").innerHTML =
+      '<div class="sec-head" style="margin-top:0"><h2>주기 도래</h2><span class="tagline">' + (d.due || 0) + "개</span></div>" +
+      '<div class="list">' + (rows(d.byDue, "due") || '<div class="empty2">해당 없음</div>') + "</div>" +
+      '<div class="sec-head"><h2>갈아타면 아끼는 곳</h2><span class="tagline">' + (d.potential ? C.won(d.potential) : "") + "</span></div>" +
+      '<div class="list">' + (rows(d.bySaving, "save") || '<div class="empty2">해당 없음</div>') + "</div>";
+    if (LC.paintIcons) LC.paintIcons(document);
+  }
+
+  /* ---------------------------------------------------------------- 주문 */
+  function paintOrders(d) {
+    var rows = d.orders || [];
+    $("orderSub").textContent = "최근 " + C.num(rows.length) + "건 · 전체 " + C.num(d.total || rows.length) + "건";
+    $("orderList").innerHTML = rows.length ? rows.map(function (o) {
+      var st = String(o.status || "");
+      var cls = /취소|반품|환불/.test(st) ? "mute" : /배송/.test(st) ? "due" : /paid|결제|주문/.test(st) ? "hit" : "mute";
+      return '<div class="item" data-order="' + esc(o.id) + '"><span class="body">' +
+        '<span class="t">' + esc((o.items && o.items[0] && o.items[0].name) || (o.no || "주문")) +
+        (o.lineCount > 1 ? ' <span class="tagline">외 ' + (o.lineCount - 1) + "건</span>" : "") + "</span>" +
+        '<span class="meta">' + marketBadge(o.market) + '<span class="badge-state ' + cls + '">' + esc(st || "—") + "</span>" +
+        "<span>" + esc(o.date || "") + "</span>" + (o.detail ? "<span>" + esc(String(o.detail).slice(0, 24)) + "</span>" : "") +
+        "</span></span>" +
+        '<span class="price"><b>' + C.won(o.total) + "</b></span></div>";
+    }).join("") : '<div class="empty2">주문이 없습니다.</div>';
+    $("orderList").addEventListener("click", function (e) {
+      var row = e.target.closest && e.target.closest("[data-order]");
+      if (!row) return;
+      var o = rows.filter(function (x) { return x.id === row.getAttribute("data-order"); })[0];
+      if (!o) return;
+      C.openDrawer(
+        '<div class="draw-head"><h2>주문</h2><button type="button" class="draw-close" data-draw-close aria-label="닫기">' +
+        (LC.icon ? LC.icon("close", "icon-sm") : "×") + "</button></div>" +
+        '<div class="draw-sec" style="margin-top:14px"><h3>주문 정보</h3>' +
+        '<div class="kv"><span>마켓</span><b>' + esc(MARKETS[o.market] || o.market) + "</b></div>" +
+        '<div class="kv"><span>주문일</span><b>' + esc(o.date || "—") + "</b></div>" +
+        '<div class="kv"><span>상태</span><b>' + esc(o.status || "—") + "</b></div>" +
+        (o.no ? '<div class="kv"><span>주문번호</span><b>' + esc(o.no) + "</b></div>" : "") +
+        '<div class="kv"><span>결제</span><b>' + C.won(o.total) + "</b></div></div>" +
+        '<div class="draw-sec"><h3>상품 ' + (o.items || []).length + "개</h3>" +
+        (o.items || []).map(function (i) {
+          return '<div class="kv" style="align-items:flex-start"><span style="flex:1 1 auto;min-width:0;color:var(--c-text);font-weight:650">' +
+            esc(i.name) + (i.option ? '<br><span class="tagline">' + esc(i.option) + "</span>" : "") + "</span>" +
+            "<b>" + (i.qty > 1 ? i.qty + " × " : "") + C.won(i.paid) + "</b></div>";
+        }).join("") + "</div>" +
+        (o.ledger && o.ledger.length ? '<div class="draw-sec"><h3>가계부 대조</h3>' + o.ledger.map(function (l) {
+          return '<div class="kv"><span>' + esc(l.date) + " · " + esc(l.item || "가계부") + "</span><b>" + C.won(l.amount) + "</b></div>";
+        }).join("") + "</div>" : "")
+      );
+    });
+    if (LC.paintIcons) LC.paintIcons(document);
+  }
+
+
+  /* ---------------------------------------------------------------- 원장 */
+  function paintLedger(d) {
+    var rows = d.rows || [];
+    $("ledgerSub").textContent = C.num(d.total || rows.length) + "건 · " + C.won(d.sum);
+    $("ledgerChips").innerHTML =
+      '<button type="button" class="chip2" data-f="all" aria-pressed="true">전체</button>' +
+      '<button type="button" class="chip2" data-f="matched" aria-pressed="false">주문 대조됨</button>' +
+      '<button type="button" class="chip2" data-f="unmatched" aria-pressed="false">미대조</button>';
+    function render(f) {
+      var list = rows.filter(function (r) {
+        if (f === "matched") return !!r.order;
+        if (f === "unmatched") return !r.order;
+        return true;
+      });
+      $("ledgerList").innerHTML = list.length ? list.map(function (r) {
+        return '<div class="item"><span class="body"><span class="t">' + esc(r.item || "(항목 없음)") + "</span>" +
+          '<span class="meta">' + marketBadge(r.market) + "<span>" + esc(r.date || "") + "</span>" +
+          (r.order ? '<span class="badge-state hit">대조됨</span>' : '<span class="badge-state mute">미대조</span>') +
+          (r.payment ? "<span>" + esc(String(r.payment).slice(0, 14)) + "</span>" : "") +
+          "</span></span>" +
+          '<span class="price"><b>' + C.won(r.amount) + "</b></span></div>";
+      }).join("") : '<div class="empty2">조건에 맞는 지출이 없습니다.</div>';
+    }
+    render("all");
+    $("ledgerChips").addEventListener("click", function (e) {
+      var b = e.target.closest && e.target.closest("[data-f]");
+      if (!b) return;
+      $("ledgerChips").querySelectorAll(".chip2").forEach(function (x) { x.setAttribute("aria-pressed", "false"); });
+      b.setAttribute("aria-pressed", "true");
+      render(b.getAttribute("data-f"));
+    });
+  }
+
+  if (LC.paintIcons) LC.paintIcons(document);
+})();

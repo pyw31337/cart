@@ -1,53 +1,73 @@
-# 렛츠카트 (LetsCart) Ver 4.0
+# 렛츠카트 (LetsCart) Ver 5.0 — 한 사이트
 
-**내 구매이력 × 라이벌 가격 비교** 서비스. 자주 사는 20품목마다 내가 낸 가격·구매주기와 다나와 인기 라이벌 2종의 단위가격·스펙·주간 가격 추이를 비교합니다.
-상품 DB 전체를 따라가는 대신 개인 구매이력의 해석에 집중하며, 기존 쿠팡 가격 트래커(`pyw31337/coupang`)를 `/cart`로 격상한 결과물입니다.
-디자인은 칩스(CHIPS) 감성의 **라임(`#84F000`) × 딥블랙(`#111315`)** 시스템(Ver 3.1 — Minimal Visual)입니다. 설명문은 `ⓘ` 툴팁으로 옮기고, 모든 비교 카드는 **실제 상품 사진 2장(내 상품 vs 라이벌)** 을 먼저 보여 줍니다.
+자주 사는 생필품을 100g·1개 단가로 비교하고, 에누리 인기 품목·오늘의 핫딜·중고 시세를 한 곳에서 봅니다.
+내 주문·목표가·구매 주기·지출은 **렛츠 통합 로그인(lets-account)** 뒤에서만 보입니다.
 
-| 영역 | 주소 | 데이터 | 보호 |
+## 정본은 한 곳이다 (2026-12-11 통합)
+
+| 역할 | 주소 | 내용 | 보호 |
 |---|---|---|---|
-| **내 허브 (개인)** | https://letscart.pages.dev/ | `orders`·`purchase`·`ledger_shopping`·`watch`·`price_observation`·`rebuy_*` (Cloudflare D1) + 공개 `rivals.json` 결합 | **Cloudflare Access** (`pyw31337.cloudflareaccess.com`) |
-| 공개 카탈로그·라이벌 | https://pyw31337.github.io/cart/ · `/catalog`(302) | `data/catalog.json` 302종 + `data/rivals.json` 20품목·60상품(다나와 실측) | 공개 |
-| 가격 트래커(기존) | https://pyw31337.github.io/cart/tracker/ | `data.json` (매일 09:00 자동 갱신) | 공개 |
-| 내 브라우저에서 시작하기 | https://letscart.pages.dev/local/ | 브라우저 `localStorage` + 확장 `chrome.storage` (서버 없음) | 로그인 없음 · 데이터가 기기를 떠나지 않음 |
+| **화면(정본)** | https://pyw31337.github.io/cart/ | 홈 · 카탈로그 · 핫딜 · 중고시세 · 내 것 — **5개 메뉴, 5개 화면** | 공개(개인 화면은 로그인 뒤) |
+| 데이터·수집·API | https://letscart.pages.dev | D1·R2·수집기·Functions. 화면 주소는 전부 정본으로 302 | Cloudflare Access + 자체 토큰 |
 
-> 2026-11-30 Phase 4: 루트 `/` 가 공개 카탈로그에서 **개인 허브**(5탭)로 바뀌었습니다. 공개 카탈로그는 GitHub Pages 가 정본이고,
-> Pages 의 `/catalog` 는 그리로 302 합니다. 예전 `/my` 링크는 `/` 로 301(해시·쿼리 보존) 됩니다.
+* 2026-11-30 의 "개인 허브"(`/`)와 "공개 카탈로그"(`pyw31337.github.io/cart/`)가 **하나로 합쳐졌습니다.**
+  허브의 7탭은 5메뉴의 `내 것`(요약·목표가·재구매·주문·원장)으로 옮겼습니다.
+* 옛 주소는 정본으로 302/리다이렉트됩니다 — `/hub*`·`/my*` → `/me/`, `/catalog` → `/catalog/`, `/hotdeal/*` → 같은 경로.
+* 개인 데이터의 신원 확인이 **Cloudflare Access → lets-account** 로 바뀌었습니다. 정본이 정적 GitHub Pages 라
+  Access 로그인 화면을 띄울 수 없기 때문입니다. 화면은 `LetsAuth` 토큰을 Bearer 로 보내고, 서버는
+  `functions/_lib/auth.js` 가 `lets-account.pages.dev/auth/me` 로 검증한 뒤 **허용 계정(3개)** 만 통과시킵니다.
+  엣지의 Access 앱은 그대로 두었습니다(이중 잠금). `/api/private/*` 는 여전히 Access JWT 를 받습니다.
 
 ## 구조
 
 ```
-index.html            공개 카탈로그 (GitHub Pages / Cloudflare Pages 공용)
-assets/lc.css         디자인 토큰 + 공용 컴포넌트 (Zero-System-UI)
-assets/lc.js          시트·드로어·드롭다운·토스트·포맷 유틸
-assets/rivals.js      라이벌 단위가격·스펙·가격추이 비교 컴포넌트(공용)
-assets/thumbs.js      사진 없는 품목에 렛츠바이 letsbuy-thumbs R2 사진을 이름 해시로 이어 붙이는 공용 리졸버
-assets/landing.js     `/` 히어로 보드·라이벌 스트립·샘플 구매이력 체험
-data/rivals.json      자주 사는 20품목 × (내 상품 + 라이벌 2종) 다나와 실측 데이터
+index.html            홈 — 핵심 수치 · 내 것 한 줄 · 오늘의 핫딜 4 · 잘 팔리는 품목 8
+catalog/index.html    카탈로그 — 1차 대분류 7개 → 2차 소분류(한 줄 가로 스크롤) · 검색 · 정렬 · 상품 드로어
+hotdeal/index.html    핫딜 — 피드·정렬·출처/품목군 필터(각 한 줄) · 상세(가격 추이·중고 시세)
+used/index.html       중고시세 — 모델 8종 중앙값 · 날짜별 추이 · 플랫폼별 표본
+me/index.html         내 것 — 요약 / 목표가 / 재구매 / 주문 / 원장 (하위 탭 5개)
+assets/cart.css       공통 셸(앱바·탭바·구분선 목록·계층 칩·타일·드로어) — lc.css 토큰 위에 얹는다
+assets/cart.js        공통 부품 — lets-account 호출(C.me) · 스파크라인 · 드로어 · 1차 대분류 표
+assets/home.js        홈 렌더
+assets/catalog-page.js 카탈로그 렌더(계층 칩·필터·정렬·더 보기)
+assets/used-page.js   중고시세 렌더
+assets/me-page.js     내 것 렌더(로그인 게이트·5개 하위 탭)
+assets/lc.css|js      디자인 토큰·컴포넌트(칩·버튼·드롭다운·툴팁) — 다크는 html[data-lets-theme="dark"]
+assets/hotdeal.*      핫딜 모듈(공개 /hotdeal/ 화면)
+assets/brand.js       플랫폼 심볼 배지(공용 풀 → 로컬 logos/ 폴백)
+data/groups.json      품목군 56개 · 상품 1,497개(에누리 인기 + 카탈로그 + 내 구매) — 카탈로그·홈의 원천
 data/hotdeals/        핫딜 피드·중고 시세 정적 JSON (latest·feed·used·state·sources)
-hotdeal/              공개 핫딜 피드 (/hotdeal/) — 필터·중복 출처 배지·상세(가격 추이·중고 시세)
-assets/hotdeal.*      핫딜 피드 모듈(카탈로그 섹션·허브 7번째 탭과 공용)
-assets/catalog.js     카탈로그 렌더·검색·필터·상세 드로어
-data/catalog.json     공개 카탈로그 데이터 (letscart/src/export_web.py 생성)
-hub/                  개인 허브 (Access 필수) — 5탭·전역 검색·상품 드로어·PWA
-my/                   옛 개인 화면 (2026-11-30 부로 `/` 로 301 · 참고용 보존)
-local/                로컬 모드 — 확장·.eml·붙여넣기·백업 JSON, 살 때 판정/내 소비/구매 기록
-assets/engine/        렛츠바이 v0.18.3 분석 엔진 이식 (core·insights·action)
-assets/logos/         14개 마켓 로고 WebP (렛츠바이 자산 → WebP 변환)
-extension/            렛츠카트 수집기 v0.19.0 (MV3, 로컬-퍼스트)
-tests/                `node --test` 대신 기존 러너 — `npm test`
+data/totals.json      홈 수치
+hub/ my/              옛 개인 화면 — index.html 은 내 것 으로 리다이렉트하는 안내 한 장
+local/                로컬 모드(브라우저 저장) · tracker/ 기존 가격 트래커 — 두 도구는 그대로
 functions/            Cloudflare Pages Functions
-  index.js            `/` = 개인 허브 (hub/index.html 을 ASSETS 로 응답, Access JWT 재검증)
-  _middleware.js      `/`·/api/private/* Access 검증 · `/my` 301 · `/catalog` 302 (api/link/* 는 자체 인증)
-  _lib/access.js      JWKS 검증 (헤더 신뢰 없음)
-  api/private/*.js    summary·orders·ledger·rebuy·compare (D1, compare는 읽기 전용)
-  api/link/v2/*.js    라임리 단일 계약 — state·changes(증분)·snapshot (Access 서비스토큰 또는 링크 토큰)
-  api/private/watch.js·prices.js·search.js·alerts.js·push.js  추적·그래프·알림·웹 푸시 구독
-  sw.js               웹 푸시 service worker (공개, /my 에서만 등록)
-  media/[[path]].js   R2 `letscart-media` 이미지 서빙 (immutable)
-  thumbs/[[path]].js  R2 `letscart-media` 사진 서빙 (/thumbs/t/<hash>.webp, /thumbs/has?h=…) — PUT 은 Access JWT 또는 X-Thumb-Key 필요
-tracker/              기존 4개 플랫폼 가격 트래커 (data.json 은 루트에 유지)
+  _middleware.js      화면 경로 → 정본 302 · /api/private Access 검증 · /tracker/api/me 통과
+  index.js            `/` → 정본 302
+  _lib/auth.js        requireUser(Access JWT 또는 lets-account Bearer) + CORS
+  tracker/api/me/[[path]].js  개인 조회 게이트 — summary·watch·rebuy·orders·ledger (GET, no-store, CORS)
+  api/private/*.js    D1 조회(위 5개는 requireUser, 나머지는 requireAccess 유지)
+  api/link/v2/*.js    라임리 단일 계약 — state·changes·snapshot
+  media/[[path]].js   R2 letscart-media 서빙 (공개, 추측 불가한 해시 키)
+  thumbs/[[path]].js  R2 사진 서빙 — PUT 은 Access JWT 또는 X-Thumb-Key
+tests/                `npm test` — tests/hub.js 가 통합 라우팅·CORS·게이트를 실제로 실행한다
 ```
+
+## 화면 규칙 (LDS · 2026-12-11)
+
+| 규칙 | 적용 |
+|---|---|
+| §21 상시 문구 없음 | 기준일·출처·사용법은 `lds-info` ⓘ 툴팁(`lets/css/lds-info.css` + `js/lds-info.js`, fixed·z-9999·flip-up)만 |
+| §22 덩어리·핵심 먼저 | 목록은 `구분선 + 14px 여백` 덩어리, 제목 2줄·가격 우측. 설명은 `details` 로 접음(핫딜 "어떻게 모으나") |
+| §23 필터 계층 | 대분류 7 → 소분류(한 줄 스크롤) · 핫딜 품목군 34개·출처 8개도 각 한 줄 |
+| §23 화면 분리 | 한 페이지에 목적이 다른 섹션을 쌓지 않는다 — 메뉴 5개 = 화면 5개, 모바일 하단 탭바 5개 |
+| 다크 | SDK 이름공간 `html[data-lets-theme="dark"]` 만 읽는다(`data-theme` 사용 금지) |
+| 플로팅 버튼 | 만들지 않는다(2026-12-11 SDK 기준) |
+
+## 영수증(사진 OCR) — 모듈만 보존
+
+`functions/api/private/receipts.js` 와 `hub/receipt.js`(오프라인 OCR 파이프라인)는 그대로 남아 있지만,
+통합 내 것 화면에는 **넣지 않았습니다**(메뉴 5개·하위 탭 5개 유지). 영수증을 다시 화면에 붙이려면
+`me/index.html` 에 패널을 두고 게이트웨이에 `receipts` 를 추가하면 됩니다.
 
 ## 핫딜·중고시세 (2026-12-08)
 

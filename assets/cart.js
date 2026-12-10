@@ -1,0 +1,233 @@
+/* 렛츠카트 통합 셸 — assets/cart.js (2026-12-11)
+   한 사이트(5메뉴)가 함께 쓰는 부품만 둔다.
+     · 내 것 API 호출 — lets-account 토큰을 Bearer 로 보내는 공개 경로(/tracker/api/me/*)
+     · 숫자·이미지·가격 추이 스파크라인 · 드로어
+   개인 데이터는 이 파일에 담지 않는다. 화면이 열려 있는 동안에만 메모리에 둔다.
+   OS 기본 UI(alert·confirm·prompt·select)는 쓰지 않는다. */
+(function () {
+  "use strict";
+  var LC = window.LC || {};
+  var C = (window.Cart = window.Cart || {});
+
+  /* base: 저장소 루트(/cart/). 각 페이지가 <script>window.CART_BASE=''</script> 로 정한다. */
+  var BASE = window.CART_BASE == null ? "" : window.CART_BASE;
+  C.base = BASE;
+  /* 개인 조회 — Cloudflare Access 대신 lets-account 토큰으로 서버가 신원을 확인한다.
+     pages.dev 에서 Cloudflare Access 가 열어 둔 공개 경로(/tracker/*) 아래에 있다. */
+  C.apiBase = window.CART_API || "https://letscart.pages.dev/tracker/api/me";
+
+  C.url = function (p) { return BASE + String(p || "").replace(/^\.?\//, ""); };
+  C.media = function (p) {
+    if (!p) return "";
+    if (/^https?:/i.test(p)) return p;
+    return C.url(String(p).replace(/^\.?\//, ""));
+  };
+  C.num = function (n) { return LC.num ? LC.num(n) : (n == null ? "–" : String(n)); };
+  C.won = function (n) {
+    if (n == null || n === "" || isNaN(Number(n))) return "–";
+    return (LC.won ? LC.won(Number(n)) : Number(n).toLocaleString("ko-KR") + "원");
+  };
+  C.esc = function (s) { return LC.esc ? LC.esc(s == null ? "" : s) : String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]; }); };
+  C.ago = function (iso) {
+    if (!iso) return "";
+    var t = new Date(iso).getTime();
+    if (!t) return "";
+    var m = Math.round((Date.now() - t) / 60000);
+    if (m < 1) return "방금";
+    if (m < 60) return m + "분 전";
+    var h = Math.round(m / 60);
+    if (h < 24) return h + "시간 전";
+    var d = Math.round(h / 24);
+    return d === 1 ? "어제" : d + "일 전";
+  };
+  C.kstTime = function (iso) {
+    if (!iso) return "";
+    var d = new Date(iso);
+    if (!d.getTime()) return "";
+    var f = new Date(d.getTime() + 9 * 3600 * 1000);
+    var p = function (n) { return (n < 10 ? "0" : "") + n; };
+    return (f.getUTCMonth() + 1) + "월 " + f.getUTCDate() + "일 " + p(f.getUTCHours()) + ":" + p(f.getUTCMinutes());
+  };
+
+  /* ---------------------------------------------------------------- 인증 */
+  C.token = function () { var A = window.LetsAuth; return (A && A.token) || null; };
+  C.user = function () { var A = window.LetsAuth; return (A && A.user) || null; };
+  /* 로그인 준비·로그인·로그아웃 때마다 콜백. SDK 가 없으면 곧바로 null 로 한 번 부른다. */
+  C.onAuth = function (cb) {
+    var A = window.LetsAuth;
+    if (!A) { setTimeout(function () { cb(null); }, 0); return; }
+    var fire = function () { cb(A.user || null, A.token || null); };
+    A.on("ready", fire);
+    A.on("auth", fire);
+    A.on("logout", fire);
+    if (A.ready) fire();
+  };
+  C.openLogin = function () {
+    var A = window.LetsAuth;
+    if (A && typeof A.openLogin === "function") return A.openLogin();
+    var btn = document.querySelector('[data-lauth="login"]');
+    if (btn) btn.click();
+  };
+
+  C.me = function (path, params, opts) {
+    var t = C.token();
+    if (!t) return Promise.reject(new Error("login_required"));
+    var u = new URL(C.apiBase + path);
+    Object.keys(params || {}).forEach(function (k) {
+      var v = params[k];
+      if (v !== "" && v !== null && v !== undefined) u.searchParams.set(k, v);
+    });
+    var o = opts || {};
+    return fetch(u.toString(), {
+      method: o.method || "GET",
+      cache: "no-store",
+      headers: o.body
+        ? { Authorization: "Bearer " + t, "Content-Type": "application/json", Accept: "application/json" }
+        : { Authorization: "Bearer " + t, Accept: "application/json" },
+      body: o.body ? JSON.stringify(o.body) : undefined,
+    }).then(function (r) {
+      return r.json().catch(function () { return null; }).then(function (d) {
+        if (r.status === 401 || r.status === 403) throw new Error((d && d.error) || "login_required");
+        if (!r.ok || !d || d.ok === false) throw new Error((d && d.error) || ("HTTP " + r.status));
+        return d;
+      });
+    });
+  };
+
+  /* ---------------------------------------------------------------- 칩 계층
+     1차 대분류(7) → 2차 소분류. 소분류가 8개를 넘으면 주요 7개만 두고 나머지는 '더 보기'. */
+  /* 7 대분류 — 55개 소분류를 다나와·에누리식으로 묶는다. 분류가 없는 '확인 필요'는
+     대분류에 세우지 않고 '전체'와 검색에서만 나온다(데이터 품질 표시용). */
+  C.L1 = [
+    { code: "food", label: "식품·생수", cats: ["food"] },
+    { code: "daily", label: "생활·위생", cats: ["living", "interior"] },
+    { code: "digital", label: "가전·디지털", cats: ["digital"] },
+    { code: "fashion", label: "패션·뷰티", cats: ["beauty"] },
+    { code: "hobby", label: "취미·반려", cats: ["pet", "sports", "books"] },
+    { code: "auto", label: "자동차·공구", cats: ["auto"] },
+    { code: "pass", label: "이용권·서비스", cats: ["coupon"] },
+  ];
+
+  /* 품목군 56개를 대분류로 묶는다. 그룹의 category 값이 위 목록에 없으면 기타로. */
+  C.l1Of = function (cat) {
+    for (var i = 0; i < C.L1.length; i++) if (C.L1[i].cats.indexOf(cat) >= 0) return C.L1[i].code;
+    return "etc";
+  };
+  C.l1Label = function (code) {
+    for (var i = 0; i < C.L1.length; i++) if (C.L1[i].code === code) return C.L1[i].label;
+    return "기타";
+  };
+
+  /* ---------------------------------------------------------------- 스파크라인 */
+  /* points: [{d:'2026-12-09', p:7300}, ...] 또는 [['2026-12-09',7300], ...] */
+  C.spark = function (points, opts) {
+    opts = opts || {};
+    var pts = (points || []).map(function (x) {
+      return Array.isArray(x) ? { d: x[0], p: Number(x[1]) } : { d: x.d, p: Number(x.p) };
+    }).filter(function (x) { return isFinite(x.p) && x.p > 0; });
+    if (pts.length < 2) return '<span class="tagline">추이 없음</span>';
+    var w = 220, h = opts.height || 44, pad = 3;
+    var ps = pts.map(function (x) { return x.p; });
+    var lo = Math.min.apply(null, ps), hi = Math.max.apply(null, ps);
+    /* 값이 거의 변하지 않으면 선이 화면을 꽉 채워 '폭등'처럼 보인다 — 최소 폭을 준다 */
+    var mid = (hi + lo) / 2, minRange = Math.abs(mid) * 0.1 || 1;
+    if (hi - lo < minRange) { lo = mid - minRange / 2; hi = mid + minRange / 2; }
+    if (lo < 0 && mid != null) lo = Math.max(0, lo);
+    var X = function (i) { return pad + (i * (w - pad * 2)) / (pts.length - 1); };
+    var Y = function (p) { return h - pad - ((p - lo) * (h - pad * 2)) / (hi - lo); };
+    var line = pts.map(function (x, i) { return (i ? "L" : "M") + X(i).toFixed(1) + " " + Y(x.p).toFixed(1); }).join(" ");
+    var area = line + "L" + X(pts.length - 1).toFixed(1) + " " + (h - pad) + "L" + X(0).toFixed(1) + " " + (h - pad) + "Z";
+    var lastUp = pts[pts.length - 1].p > pts[0].p;
+    var color = opts.color || (lastUp ? "#d7263d" : "#4f8f00");
+    var id = "sg" + Math.random().toString(36).slice(2, 7);
+    return '<div class="spark" aria-hidden="true"><svg viewBox="0 0 ' + w + " " + h + '" preserveAspectRatio="none">' +
+      '<defs><linearGradient id="' + id + '" x1="0" y1="0" x2="0" y2="1">' +
+      '<stop offset="0" stop-color="' + color + '" stop-opacity=".18"/>' +
+      '<stop offset="1" stop-color="' + color + '" stop-opacity="0"/></linearGradient></defs>' +
+      '<path d="' + area + '" fill="url(#' + id + ')"/>' +
+      '<path d="' + line + '" fill="none" stroke="' + color + '" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>' +
+      '<circle cx="' + X(pts.length - 1).toFixed(1) + '" cy="' + Y(pts[pts.length - 1].p).toFixed(1) + '" r="2.4" fill="' + color + '"/></svg></div>';
+  };
+
+  /* ---------------------------------------------------------------- 드로어 */
+  var drawer = null;
+  /* 상품 상세 드로어 — 홈·카탈로그가 같은 부품을 쓴다 */
+  C.itemDrawer = function (it, grp) {
+    var pts = it.points || [];
+    var low = null, high = null;
+    pts.forEach(function (p) {
+      var v = Number(p[1]);
+      if (!isFinite(v) || v <= 0) return;
+      if (low === null || v < low) low = v;
+      if (high === null || v > high) high = v;
+    });
+    var icon = function (n) { return LC.icon ? LC.icon(n, "icon-sm") : "×"; };
+    return '<div class="draw-head"><h2>' + C.esc(grp ? grp.label : "상품") + '</h2>' +
+      '<button type="button" class="draw-close" data-draw-close aria-label="닫기">' + icon("close") + "</button></div>" +
+      (it.image ? '<div class="draw-pic"><img src="' + C.esc(C.media(it.image)) + '" alt=""></div>' : "") +
+      '<p class="draw-name">' + C.esc(it.name) + "</p>" +
+      '<div class="draw-price"><b>' + C.won(it.price) + "</b>" +
+      (it.shop ? "<span>" + C.esc(it.shop) + "</span>" : "") + "</div>" +
+      (pts.length > 1 ? '<div class="draw-sec"><h3>가격 추이</h3>' + C.spark(pts, { height: 54 }) +
+        '<div class="kv" style="border-top:0"><span>' + C.esc(pts[0][0]) + " → " + C.esc(pts[pts.length - 1][0]) + "</span><b>" +
+        C.won(low) + " ~ " + C.won(high) + "</b></div></div>" : "") +
+      '<div class="draw-sec"><h3>정보</h3>' +
+      (it.brand ? '<div class="kv"><span>브랜드</span><b>' + C.esc(it.brand) + "</b></div>" : "") +
+      (it.rating ? '<div class="kv"><span>평점</span><b>' + C.esc(it.rating) + " · 리뷰 " + C.num(it.reviews) + "</b></div>" : "") +
+      (it.groupRank ? '<div class="kv"><span>품목군 순위</span><b>' + it.groupRank + "위</b></div>" : "") +
+      "</div>" +
+      '<div class="draw-actions">' +
+      (it.url ? '<a class="btn btn-dark" href="' + C.esc(it.url) + '" target="_blank" rel="noopener">판매처에서 보기</a>' : "") +
+      (it.catalogUrl ? '<a class="btn btn-ghost" href="' + C.esc(it.catalogUrl) + '" target="_blank" rel="noopener">에누리 카탈로그</a>' : "") +
+      "</div>" +
+      (grp ? '<div class="draw-sec"><a class="btn btn-ghost" style="width:100%" href="' + C.url("catalog/?group=" + encodeURIComponent(grp.slug)) + '">' + C.esc(grp.label) + " 전체 보기</a></div>" : "");
+  };
+
+  C.openDrawer = function (html) {
+    if (!drawer) {
+      drawer = document.createElement("div");
+      drawer.className = "drawwrap";
+      drawer.hidden = true;
+      drawer.innerHTML = '<div class="bg" data-draw-close></div><aside class="panel" role="dialog" aria-modal="true" aria-label="상세"><div id="drawBody"></div></aside>';
+      document.body.appendChild(drawer);
+      drawer.addEventListener("click", function (e) {
+        if (e.target.closest("[data-draw-close]")) C.closeDrawer();
+      });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && drawer && !drawer.hidden) C.closeDrawer();
+      });
+    }
+    drawer.querySelector("#drawBody").innerHTML = html;
+    drawer.hidden = false;
+    document.body.classList.add("locked");
+    var panel = drawer.querySelector(".panel");
+    if (panel) panel.scrollTop = 0;
+    var close = drawer.querySelector(".draw-close");
+    if (close) close.focus({ preventScroll: true });
+    return drawer;
+  };
+  C.closeDrawer = function () {
+    if (!drawer) return;
+    drawer.hidden = true;
+    document.body.classList.remove("locked");
+  };
+  C.drawerOpen = function () { return !!(drawer && !drawer.hidden); };
+
+  /* ---------------------------------------------------------------- 공통 머리 */
+  C.initChrome = function () {
+    var page = document.body.getAttribute("data-page") || "home";
+    document.querySelectorAll("[data-nav]").forEach(function (a) {
+      if (a.getAttribute("data-nav") === page) a.setAttribute("aria-current", "page");
+      else a.removeAttribute("aria-current");
+    });
+    if (LC.paintIcons) LC.paintIcons(document);
+  };
+
+  /* 화면 아래 고정 탭바가 마지막 내용을 가리지 않게 */
+  C.padBottom = function (px) {
+    document.body.style.paddingBottom = px + "px";
+  };
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", C.initChrome);
+  else C.initChrome();
+})();

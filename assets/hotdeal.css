@@ -284,12 +284,12 @@
 }
 
 /* 다크 모드 — 마켓 칩(쿠팡·네이버·G마켓·카카오)의 파스텔 바탕을 어둡게, 글자는 밝게 */
-html[data-theme="dark"] .hd-market[data-m="coupang"] { background: #2C161C; color: #FF8FA8; }
-html[data-theme="dark"] .hd-market[data-m="naver"] { background: #10251A; color: #6FD39A; }
-html[data-theme="dark"] .hd-market[data-m="gmarket"],
-html[data-theme="dark"] .hd-market[data-m="auction"],
-html[data-theme="dark"] .hd-market[data-m="11st"] { background: #2A1E12; color: #F0B36A; }
-html[data-theme="dark"] .hd-market[data-m="kakao"] { background: #2A2410; color: #E6C95C; }
+html[data-lets-theme="dark"] .hd-market[data-m="coupang"] { background: #2C161C; color: #FF8FA8; }
+html[data-lets-theme="dark"] .hd-market[data-m="naver"] { background: #10251A; color: #6FD39A; }
+html[data-lets-theme="dark"] .hd-market[data-m="gmarket"],
+html[data-lets-theme="dark"] .hd-market[data-m="auction"],
+html[data-lets-theme="dark"] .hd-market[data-m="11st"] { background: #2A1E12; color: #F0B36A; }
+html[data-lets-theme="dark"] .hd-market[data-m="kakao"] { background: #2A2410; color: #E6C95C; }
 
 /* ---------------------------------------------------------------- 상세 2단 (768px+) */
 @media (min-width: 768px) {

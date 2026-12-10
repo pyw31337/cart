@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ko" data-lets-app="cart">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="theme-color" content="#f5f6f1" />
+<title>중고시세 · 렛츠카트</title>
+<meta name="description" content="아이폰·갤럭시·맥북·다이슨 등 중고 시세를 중고나라·헬로마켓·번개장터 표본으로 날짜별 중앙값까지 봅니다." />
+<script>window.LETS_SEARCH={more:'/cart/catalog/?q={q}'};window.CART_BASE='../';</script>
+<script defer src="https://pyw31337.github.io/lets/sdk/lets-auth.js?v=20261211b"></script>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<link rel="stylesheet" href="https://pyw31337.github.io/lets/css/lds-info.css" />
+<link rel="stylesheet" href="../assets/lc.css?v=3.4.1" />
+<link rel="stylesheet" href="../assets/cart.css?v=20261211a" />
+<link rel="icon" href="../favicon.ico?v=20261208" sizes="any">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg?v=20261208">
+<link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon-180.png?v=20261208">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="렛츠카트">
+<meta property="og:title" content="중고시세 · 렛츠카트">
+<meta property="og:url" content="https://pyw31337.github.io/cart/used/">
+<link rel="manifest" href="../manifest.webmanifest?v=20261211">
+</head>
+<body data-page="used">
+<a class="sr-only" href="#main">본문으로</a>
+
+<header class="appbar">
+  <div class="shell appbar-in">
+    <a class="app-brand" href="../" aria-label="렛츠카트 홈">
+      <img src="../favicon-64.png" alt="" width="22" height="22" decoding="async">
+      <b>렛츠카트</b>
+    </a>
+    <nav class="app-nav" aria-label="주요 메뉴">
+      <a href="../" data-nav="home">홈</a>
+      <a href="../catalog/" data-nav="catalog">카탈로그</a>
+      <a href="../hotdeal/" data-nav="hotdeal">핫딜</a>
+      <a href="./" data-nav="used">중고시세</a>
+      <a href="../me/" data-nav="me">내 것</a>
+    </nav>
+    <div class="lauth" data-lets-account></div>
+  </div>
+</header>
+
+<main class="shell page" id="main">
+  <div class="page-head">
+    <div class="grow">
+      <h1>중고시세</h1>
+      <p class="sub" id="usedSub">불러오는 중…</p>
+    </div>
+    <div class="act">
+      <button type="button" class="lds-info" id="usedInfo" data-info="중고나라·헬로마켓·번개장터 표본의 중앙값입니다.">i</button>
+    </div>
+  </div>
+
+  <div class="ugrid" id="usedList" style="margin-top:var(--s5)">
+    <article class="ucard"><div class="hd"><h3 class="skel" style="width:120px;height:15px"></h3></div>
+      <div class="big"><b class="skel" style="width:150px;height:22px;display:block"></b></div>
+      <div class="spark skel" style="border:0"></div></article>
+    <article class="ucard"><div class="hd"><h3 class="skel" style="width:100px;height:15px"></h3></div>
+      <div class="big"><b class="skel" style="width:130px;height:22px;display:block"></b></div>
+      <div class="spark skel" style="border:0"></div></article>
+  </div>
+
+  <footer class="footer" style="margin-top:var(--s10);padding-top:var(--s5);border-top:1px solid var(--c-border);font-size:11.5px;color:var(--c-text-3);line-height:1.8">
+    <div><a href="../catalog/">카탈로그</a> · <a href="../hotdeal/">핫딜</a> · <a href="../me/">내 것</a></div>
+  </footer>
+</main>
+
+<nav class="tabbar" aria-label="하단 메뉴">
+  <div class="tabbar-in">
+    <a class="tb" href="../" data-nav="home"><span data-icon="spark"></span><i>홈</i><span class="dot"></span></a>
+    <a class="tb" href="../catalog/" data-nav="catalog"><span data-icon="box"></span><i>카탈로그</i><span class="dot"></span></a>
+    <a class="tb" href="../hotdeal/" data-nav="hotdeal"><span data-icon="flame"></span><i>핫딜</i><span class="dot"></span></a>
+    <a class="tb" href="./" data-nav="used"><span data-icon="tag"></span><i>중고시세</i><span class="dot"></span></a>
+    <a class="tb" href="../me/" data-nav="me"><span data-icon="user"></span><i>내 것</i><span class="dot"></span></a>
+  </div>
+</nav>
+
+<script src="../assets/lc.js?v=3.4.1"></script>
+<script src="https://pyw31337.github.io/lets/js/lds-info.js" defer></script>
+<script src="../assets/cart.js?v=20261211a"></script>
+<script src="../assets/used-page.js?v=20261211a"></script>
+</body>
+</html>

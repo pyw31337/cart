@@ -7,7 +7,7 @@
 // DELETE → ?watchId= (status='deleted' 소프트 삭제 — 행·알림 이력 보존)
 //
 // 쓰기는 watch 1행 + link_change 1행이고, 삭제는 하지 않는다.
-import { requireAccess } from '../../_lib/access.js';
+import { requireUser } from '../../_lib/auth.js';
 import { json, fail, HttpError } from '../../_lib/http.js';
 import { loadWatches, bumpRevision } from '../../_lib/watch-db.js';
 import { probeProduct } from '../../_lib/probe.js';
@@ -65,7 +65,7 @@ function todayFromWatches(watches, today) {
 export async function onRequestGet(context) {
   const { request, env } = context;
   try {
-    await requireAccess(request, env);
+    await requireUser(request, env);
     const db = env.DB;
     if (!db) return fail(new Error('D1 binding missing'));
     const today = kstDate();
@@ -140,7 +140,7 @@ async function findProductByName(db, name) {
 export async function onRequestPost(context) {
   const { request, env } = context;
   try {
-    await requireAccess(request, env);
+    await requireUser(request, env);
     const db = env.DB;
     if (!db) return fail(new Error('D1 binding missing'));
     let body = {};
@@ -269,7 +269,7 @@ async function freshWatch(db, watchId) {
 export async function onRequestPatch(context) {
   const { request, env } = context;
   try {
-    await requireAccess(request, env);
+    await requireUser(request, env);
     const db = env.DB;
     let body = {};
     try { body = await request.json(); } catch (e) { throw new HttpError(400, 'JSON 본문이 필요합니다'); }
@@ -308,7 +308,7 @@ export async function onRequestPatch(context) {
 export async function onRequestDelete(context) {
   const { request, env } = context;
   try {
-    await requireAccess(request, env);
+    await requireUser(request, env);
     const db = env.DB;
     const u = new URL(request.url);
     const watchId = String(u.searchParams.get('watchId') || '');

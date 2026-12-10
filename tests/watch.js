@@ -147,7 +147,8 @@ function seed(db) {
   const push = await import(path.join(TMP, 'functions/api/private/push.mjs'));
   const db = makeDB();
   seed(db);
-  const env = { DB: db };
+  /* 통합 로그인 검증(auth.js)은 Access 스텁 신원을 그대로 받아들이도록 허용목록을 맞춘다 */
+  const env = { DB: db, CART_OWNER_EMAILS: 'test@letscart.local' };
   const call = (fn, url, opts) => fn({
     request: new Request(url, opts || {}), env,
   });

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ko" data-lets-app="cart">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="theme-color" content="#f5f6f1" />
+<meta name="robots" content="noindex, nofollow" />
+<title>내 것 · 렛츠카트</title>
+<meta name="description" content="내 주문·목표가·구매 주기·지출을 한 화면에서. 렛츠 통합 로그인 뒤에서만 열립니다." />
+<script>window.LETS_SEARCH={more:'/cart/catalog/?q={q}'};window.CART_BASE='../';</script>
+<script defer src="https://pyw31337.github.io/lets/sdk/lets-auth.js?v=20261211b"></script>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+<link rel="preconnect" href="https://letscart.pages.dev" crossorigin />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<link rel="stylesheet" href="https://pyw31337.github.io/lets/css/lds-info.css" />
+<link rel="stylesheet" href="../assets/lc.css?v=3.4.1" />
+<link rel="stylesheet" href="../assets/cart.css?v=20261211a" />
+<link rel="icon" href="../favicon.ico?v=20261208" sizes="any">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg?v=20261208">
+<link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon-180.png?v=20261208">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="렛츠카트">
+<meta property="og:title" content="내 것 · 렛츠카트">
+<meta property="og:url" content="https://pyw31337.github.io/cart/me/">
+<link rel="manifest" href="../manifest.webmanifest?v=20261211">
+</head>
+<body data-page="me">
+<a class="sr-only" href="#main">본문으로</a>
+
+<header class="appbar">
+  <div class="shell appbar-in">
+    <a class="app-brand" href="../" aria-label="렛츠카트 홈">
+      <img src="../favicon-64.png" alt="" width="22" height="22" decoding="async">
+      <b>렛츠카트</b>
+    </a>
+    <nav class="app-nav" aria-label="주요 메뉴">
+      <a href="../" data-nav="home">홈</a>
+      <a href="../catalog/" data-nav="catalog">카탈로그</a>
+      <a href="../hotdeal/" data-nav="hotdeal">핫딜</a>
+      <a href="../used/" data-nav="used">중고시세</a>
+      <a href="./" data-nav="me">내 것</a>
+    </nav>
+    <div class="lauth" data-lets-account></div>
+  </div>
+</header>
+
+<main class="shell page" id="main">
+  <div class="page-head">
+    <div class="grow">
+      <h1>내 것</h1>
+      <p class="sub" id="who">주문 · 목표가 · 구매 주기 · 지출</p>
+    </div>
+  </div>
+
+  <!-- 로그인 전 -->
+  <section class="gate" id="gate" hidden>
+    <h2>로그인하면 내 기록이 이어집니다</h2>
+    <p>주문·목표가·구매 주기는 <b>렛츠 통합 로그인(lets-account)</b> 계정에만 붙습니다. 다른 사람에게는 보이지 않습니다.</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button type="button" class="btn btn-dark" data-lauth="login">통합 로그인</button>
+      <a class="btn btn-ghost" href="../local/?demo=1">로그인 없이 체험</a>
+    </div>
+  </section>
+
+  <!-- 로그인 후 -->
+  <div id="body" hidden>
+    <div class="statrow" id="kpis" style="margin-top:var(--s4)"></div>
+
+    <div class="subnav" id="subnav" role="tablist" aria-label="내 것 하위 메뉴">
+      <button type="button" role="tab" data-pane="summary" aria-selected="true">요약</button>
+      <button type="button" role="tab" data-pane="watch" aria-selected="false">목표가</button>
+      <button type="button" role="tab" data-pane="rebuy" aria-selected="false">재구매</button>
+      <button type="button" role="tab" data-pane="orders" aria-selected="false">주문</button>
+      <button type="button" role="tab" data-pane="ledger" aria-selected="false">원장</button>
+    </div>
+
+    <section id="pane-summary" role="tabpanel" aria-label="요약">
+      <div class="sec-head" style="margin-top:0">
+        <h2>오늘 챙길 것</h2>
+        <span class="tagline">구매 주기 · 목표가</span>
+        <button type="button" class="lds-info" id="collectInfo" data-info="수집 상태">i</button>
+      </div>
+      <div class="list" id="dueList"></div>
+      <div class="sec-head"><h2>갈아타면 아끼는 곳</h2><span class="tagline">평균 구매가 − 최저 구매가</span></div>
+      <div class="list" id="saveList"></div>
+      <p class="tagline" style="margin-top:var(--s5)">
+        <a href="../tracker/">가격 트래커</a> · <a href="../local/">내 브라우저 기록</a>
+      </p>
+    </section>
+
+    <section id="pane-watch" role="tabpanel" aria-label="목표가" hidden>
+      <div class="sec-head" style="margin-top:0">
+        <h2>목표가 추적</h2>
+        <span class="tagline" id="watchSub"></span>
+      </div>
+      <div class="chips-wrap" id="watchChips" role="group" aria-label="추적 필터" style="margin-bottom:10px"></div>
+      <div class="list" id="watchList"></div>
+    </section>
+
+    <section id="pane-rebuy" role="tabpanel" aria-label="재구매" hidden>
+      <div id="rebuyBody"></div>
+    </section>
+
+    <section id="pane-orders" role="tabpanel" aria-label="주문" hidden>
+      <div class="sec-head" style="margin-top:0">
+        <h2>주문</h2>
+        <span class="tagline" id="orderSub"></span>
+      </div>
+      <div class="list" id="orderList"></div>
+    </section>
+
+    <section id="pane-ledger" role="tabpanel" aria-label="원장" hidden>
+      <div class="sec-head" style="margin-top:0">
+        <h2>가계부 원장</h2>
+        <span class="tagline" id="ledgerSub"></span>
+        <button type="button" class="lds-info" id="ledgerInfo" data-info="카드·계좌 명세 기반 온라인 쇼핑 지출입니다. 주문과 금액·날짜가 맞으면 대조됨으로 표시합니다.">i</button>
+      </div>
+      <div class="chips-wrap" id="ledgerChips" role="group" aria-label="대조 필터" style="margin-bottom:10px"></div>
+      <div class="list" id="ledgerList"></div>
+    </section>
+  </div>
+</main>
+
+<nav class="tabbar" aria-label="하단 메뉴">
+  <div class="tabbar-in">
+    <a class="tb" href="../" data-nav="home"><span data-icon="spark"></span><i>홈</i><span class="dot"></span></a>
+    <a class="tb" href="../catalog/" data-nav="catalog"><span data-icon="box"></span><i>카탈로그</i><span class="dot"></span></a>
+    <a class="tb" href="../hotdeal/" data-nav="hotdeal"><span data-icon="flame"></span><i>핫딜</i><span class="dot"></span></a>
+    <a class="tb" href="../used/" data-nav="used"><span data-icon="tag"></span><i>중고시세</i><span class="dot"></span></a>
+    <a class="tb" href="./" data-nav="me"><span data-icon="user"></span><i>내 것</i><span class="dot"></span></a>
+  </div>
+</nav>
+
+<script src="../assets/lc.js?v=3.4.1"></script>
+<script src="../assets/brand.js?v=20261211"></script>
+<script src="https://pyw31337.github.io/lets/js/lds-info.js" defer></script>
+<script src="../assets/cart.js?v=20261211a"></script>
+<script src="../assets/me-page.js?v=20261211a"></script>
+</body>
+</html>

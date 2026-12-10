@@ -1,0 +1,88 @@
+/* 렛츠카트 중고시세 — assets/used-page.js
+   중고나라·헬로마켓·번개장터에서 모은 모델별 중앙값과 날짜별 추이.
+   표본 < 8 은 값 대신 '표본 부족'. 부품·액세서리 글은 뺀 1.5×IQR 트림 중앙값. */
+(function () {
+  "use strict";
+  var C = window.Cart, LC = window.LC || {};
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = C.esc;
+  var S = { models: [], series: {}, policy: null, platformLabels: {} };
+
+  fetch(C.url("data/hotdeals/used/index.json"), { cache: "no-cache" })
+    .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+    .then(function (d) {
+      S.models = d.models || [];
+      S.policy = d.policy || {};
+      S.generatedAt = d.generatedAt;
+      (d.platforms || []).forEach(function () { /* 플랫폼 이름은 모델 안 platform 라벨을 쓴다 */ });
+      paint();
+      /* 날짜별 추이는 카드별로 필요할 때 받는다 */
+      S.models.forEach(function (m) { loadSeries(m.model); });
+    })
+    .catch(function (e) {
+      $("usedList").innerHTML = '<div class="empty2">중고 시세를 불러오지 못했습니다.<br>' + esc(e.message) + "</div>";
+    });
+
+  function loadSeries(model) {
+    return fetch(C.url("data/hotdeals/used/" + encodeURIComponent(model) + ".json"), { cache: "no-cache" })
+      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+      .then(function (d) {
+        var days = d.days || {};
+        var pts = Object.keys(days).sort().map(function (k) {
+          var a = days[k] && days[k].all;
+          return a && a.shown !== false ? { d: k, p: Number(a.median) } : null;
+        }).filter(Boolean);
+        S.series[model] = pts;
+        var box = $("spark-" + model);
+        if (box) box.innerHTML = C.spark(pts, { height: 46 });
+        var last = pts.length ? days[pts[pts.length - 1].d].all : null;
+        var rng = $("range-" + model);
+        if (rng && last) {
+          rng.innerHTML = "가운데 50% <b>" + C.won(last.p25) + "~" + C.won(last.p75) + "</b> · 최저 <b>" +
+            C.won(last.min) + "</b> · 최고 <b>" + C.won(last.max) + "</b>";
+        }
+      })
+      .catch(function () { /* 추이는 없어도 값은 보여 준다 */ });
+  }
+
+  function platformsHtml(m) {
+    var pr = m.platforms || {};
+    var keys = Object.keys(pr).filter(function (k) { return pr[k] && pr[k].kept > 0; });
+    if (!keys.length) return "";
+    return '<p class="meta2">' + keys.map(function (k) {
+      var p = pr[k];
+      var label = p.label || ({ joongna: "중고나라", hellomarket: "헬로마켓", bunjang: "번개장터" })[k] || k;
+      if (p.error) return esc(label) + ' <b class="mute">수집 실패</b>';
+      return esc(label) + " <b>" + C.num(p.kept) + "</b>";
+    }).join(" · ") + "</p>";
+  }
+
+  function card(m) {
+    var low = m.lowSample || !m.sample || m.sample < 8;
+    return '<article class="ucard">' +
+      '<div class="hd"><h3>' + esc(m.label || m.model) + "</h3>" +
+      '<span class="n">표본 ' + C.num(m.sample || 0) + "건</span></div>" +
+      '<div class="big"><b>' + (low ? "표본 부족" : C.won(m.median)) + "</b>" +
+      (low ? "" : "<span>중앙값</span>") + "</div>" +
+      '<div class="spark" id="spark-' + esc(m.model) + '"></div>' +
+      '<p class="meta2" id="range-' + esc(m.model) + '"></p>' +
+      platformsHtml(m) +
+      '<p class="meta2">관측 <b>' + esc(C.kstTime(m.observedAt || S.generatedAt)) + "</b></p>" +
+      "</article>";
+  }
+
+  function paint() {
+    var box = $("usedList");
+    box.innerHTML = S.models.length ? S.models.map(card).join("") : '<div class="empty2">오늘 수집된 중고 표본이 없습니다.</div>';
+    var info = $("usedInfo");
+    if (info) {
+      info.setAttribute("data-info",
+        "중고나라·헬로마켓·번개장터에서 같은 모델을 모아 1.5×IQR 트림 후 중앙값을 냅니다. " +
+        (S.policy && S.policy.exclude ? S.policy.exclude + ". " : "") +
+        (S.policy && S.policy.lowSample ? S.policy.lowSample + ". " : "") +
+        "마지막 관측 " + C.kstTime(S.generatedAt) + ".");
+    }
+    var sub = $("usedSub");
+    if (sub) sub.textContent = S.models.length + "개 모델 · 날짜별 중앙값";
+  }
+})();

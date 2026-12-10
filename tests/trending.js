@@ -146,11 +146,11 @@ const raw = JSON.stringify(D).toLowerCase();
 ok(!/00000원|가격 미정/.test(JSON.stringify(D)), '미정 가격 없음');
 
 /* 8. 화면 연결 */
-ok(idx.includes('id="trending"') && idx.includes('data-trending'), '공개 카탈로그에 인기 섹션');
-ok(idx.includes('assets/trending.js'), '공개 카탈로그가 모듈을 불러옴');
-ok(hub.includes('data-tab="trending"') && hub.includes('id="view-trending"'), '허브에 인기 탭·화면');
-ok(hub.includes('/assets/trending.css'), '허브가 인기 스타일을 불러옴');
-ok(!/<select[\s>]/i.test(idx) && !/<select[\s>]/i.test(hub), 'OS 기본 select 없음');
+const homejs = fs.readFileSync(path.join(ROOT, 'assets/home.js'), 'utf8');
+const catjs = fs.readFileSync(path.join(ROOT, 'assets/catalog-page.js'), 'utf8');
+ok(idx.includes('id="topGrid"') && homejs.includes('data/groups.json'), '홈이 잘 팔리는 품목(품목군)을 그린다');
+ok(catjs.includes('data/groups.json') && catjs.includes('groupRank'), '카탈로그가 품목군·순위를 그린다');
+ok(!/<select[\s>]/i.test(idx) && !/<select[\s>]/i.test(fs.readFileSync(path.join(ROOT, 'catalog/index.html'), 'utf8')), 'OS 기본 select 없음');
 ok(!/onclick=/i.test(idx), '인라인 onclick 없음');
 ok(!/\balert\(|\bconfirm\(|\bprompt\(/.test(js), 'alert/confirm/prompt 없음');
 ok(!/title="/.test(js), 'OS title 속성 없음');
@@ -216,7 +216,7 @@ ok(/관측 1일차/.test(js) && /구매 .*회/.test(js), '가격추이·구매 �
 const css = fs.readFileSync(path.join(ROOT, 'assets/trending.css'), 'utf8');
 ok(/\.tr-group\s*\{/.test(css) && /\.tr-origin\s*\{/.test(css), '품목군 스타일');
 ok(/\.tr-seg-btn/.test(css) && /\.tr-jump/.test(css), '보기 전환·바로가기 스타일');
-ok(idx.includes('품목군으로 묶고'), '공개 카탈로그 안내 문구에 품목군 설명');
+ok(fs.readFileSync(path.join(ROOT, 'assets/catalog-page.js'), 'utf8').includes('품목군으로 묶었습니다'), '카탈로그 ⓘ 에 품목군 설명');
 
 console.log(fail ? fail + ' FAILED' : 'TRENDING ALL PASS');
 process.exit(fail ? 1 : 0);

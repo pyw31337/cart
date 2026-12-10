@@ -1,42 +1,60 @@
-// functions/_middleware.js — 개인 허브(`/`)·개인 API 만 Cloudflare Access 로 잠근다.
-//   2026-11-30 Phase 4: 루트가 공개 카탈로그에서 개인 허브로 바뀌었다.
-//     /            → 개인 허브 (Access 필수)
-//     /my, /my/*   → 301 `/` (기존 링크·해시 보존, fragment 는 브라우저가 이어 붙인다)
-//     /catalog     → 302 공개 카탈로그(GitHub Pages)
-//     /api/private/* → Access 필수
-//     /api/link/v2/* → 자체 인증(서비스 토큰) — 미들웨어가 덮지 않는다
-//   공개로 남는 것: /assets · /data · /media · /thumbs · /local · /tracker · /sw.js · /manifest.webmanifest
+// functions/_middleware.js — 2026-12-11 통합 이후
+//
+// 렛츠카트의 화면은 한 곳(GitHub Pages 정본)에만 있다.
+//   정본  https://pyw31337.github.io/cart/   — 홈 · 카탈로그 · 핫딜 · 중고시세 · 내 것
+//   이 곳 letscart.pages.dev 는 데이터·수집·API 서버다. 화면 요청은 정본으로 302 한다.
+//
+// 남겨 두는 경로
+//   /data/*  /media/*  /thumbs/*  /local/*  /tracker/*   — 공개 자산·도구 (Access Bypass 목록)
+//   /api/link/*   — 라임리 연동(서비스 토큰 + 자체 Bearer 검증)
+//   /api/private/* — 기존 허브·스크립트 호출 (Cloudflare Access JWT 검증)
+//   /tracker/api/me/* — 통합 사이트가 쓰는 개인 조회 (lets-account 토큰을 서버가 검증)
 import { requireAccess } from './_lib/access.js';
 import { json, fail, html } from './_lib/http.js';
+
+const SITE = 'https://pyw31337.github.io/cart/';
 
 const SEC_HEADERS = {
   'X-Content-Type-Options': 'nosniff',
   'Referrer-Policy': 'no-referrer',
 };
 
-const CATALOG = 'https://pyw31337.github.io/cart/';
+/** 화면 경로 → 정본 주소. 데이터·도구 경로는 null(그대로 응답). */
+function canonicalFor(p) {
+  if (p === '/' || p === '/index.html') return SITE;
+  if (/^\/(hub|my|me)(\/|$)/.test(p)) return SITE + 'me/';
+  if (/^\/catalog(\/|$)/.test(p)) return SITE + 'catalog/';
+  if (/^\/used(\/|$)/.test(p)) return SITE + 'used/';
+  if (/^\/hotdeal(\/|$)/.test(p)) return SITE + 'hotdeal/' + p.replace(/^\/hotdeal\/?/, '');
+  if (p === '/taste.html') return SITE + 'taste.html';
+  if (p === '/manifest.webmanifest' || p === '/favicon.ico') return null;
+  // 남은 .html·확장자 없는 화면 주소는 홈으로
+  if (/\.html$/.test(p)) return SITE;
+  return null;
+}
 
 export async function onRequest(context) {
   const { request, env, next } = context;
   const url = new URL(request.url);
   const p = url.pathname;
+  const method = request.method;
 
-  // 구 링크: /my → / (해시·쿼리는 그대로 붙는다)
-  if (p === '/my' || p.startsWith('/my/')) {
-    const q = url.search || '';
-    return new Response(null, { status: 301, headers: { Location: '/' + q, 'Cache-Control': 'no-store' } });
-  }
-  // 공개 카탈로그는 GitHub Pages 가 정본이다.
-  if (p === '/catalog' || p === '/catalog/' || p === '/catalog/index.html') {
-    return new Response(null, { status: 302, headers: { Location: CATALOG, 'Cache-Control': 'no-store' } });
+  if (method === 'GET' || method === 'HEAD') {
+    const target = canonicalFor(p);
+    if (target) {
+      const q = url.search || '';
+      return new Response(null, {
+        status: 302,
+        headers: { Location: target + q, 'Cache-Control': 'no-store', ...SEC_HEADERS },
+      });
+    }
   }
 
   const isPrivateApi = p.startsWith('/api/private');
-  const isPrivate = p === '/' || isPrivateApi;
   const isApi = p.startsWith('/api/');
   const isLink = p.startsWith('/api/link/');
 
-  if (isPrivate) {
+  if (isPrivateApi) {
     try {
       const identity = await requireAccess(request, env);
       const res = await next();
@@ -46,22 +64,9 @@ export async function onRequest(context) {
       out.headers.set('X-LetsCart-Identity-Via', identity.via);
       return out;
     } catch (e) {
-      if (isApi) {
-        const r = fail(e);
-        r.headers.set('WWW-Authenticate', 'Cloudflare-Access');
-        return r;
-      }
-      return html(`<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>렛츠카트 · 인증 필요</title>
-<link rel="stylesheet" href="/assets/lc.css"></head>
-<body style="background:#f5f6f1"><div class="shell" style="max-width:560px;padding:48px 16px">
-<div class="hero-card"><div class="hero-kicker">Cloudflare Access</div>
-<h1 style="font-size:20px;margin:0 0 8px">내 허브는 인증이 필요합니다</h1>
-<p style="color:#4e5968;font-size:13.5px;margin:0 0 16px">${(e && e.message) ? String(e.message).replace(/[<>&]/g, '') : '인증이 필요합니다'}.
-가계부·주문·추적 정보는 Cloudflare Access 로 보호됩니다. 허용된 계정으로 로그인해 주세요.</p>
-<a class="btn btn-primary" href="/">다시 시도</a>
-<a class="btn btn-ghost" href="/catalog" style="margin-left:8px">공개 카탈로그</a></div></div></body></html>`, e && e.status ? e.status : 401);
+      const r = fail(e);
+      r.headers.set('WWW-Authenticate', 'Cloudflare-Access');
+      return r;
     }
   }
 
@@ -73,4 +78,4 @@ export async function onRequest(context) {
   return out;
 }
 
-export { json };
+export { json, html };

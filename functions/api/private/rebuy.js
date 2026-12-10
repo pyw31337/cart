@@ -1,11 +1,11 @@
 // GET /api/private/rebuy — 재구매 알림 + 절감 분석 (54개 상품군)
-import { requireAccess } from '../../_lib/access.js';
+import { requireUser } from '../../_lib/auth.js';
 import { json, fail } from '../../_lib/http.js';
 
 export async function onRequestGet(context) {
   const { request, env } = context;
   try {
-    await requireAccess(request, env);
+    await requireUser(request, env);
     const db = env.DB;
     if (!db) return fail(new Error('D1 binding missing'));
 

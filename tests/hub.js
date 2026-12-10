@@ -1,14 +1,14 @@
-// tests/hub.js — Phase 4 개인 허브: 라우팅·보안 경계·PWA·화면 구조 테스트.
+// tests/hub.js — 2026-12-11 통합 이후: 한 사이트(5메뉴) · 정본 리다이렉트 · 개인 조회 게이트
 //
-// · functions/_middleware.js 를 실제로 불러 `next()` 를 스텁으로 세워 라우팅을 확인한다.
-// · Access 검증은 Cloudflare 서명이라 흉내낼 수 없으므로 이 테스트에서만 통과/거부 스텁을 쓴다.
-//   (핸들러·미들웨어 코드는 그대로 실행된다.)
+// · 미들웨어(functions/_middleware.js)를 실제로 불러 next() 를 스텁으로 세워 라우팅을 확인한다.
+// · Access/lets-account 검증은 서명·네트워크라 흉내낼 수 없으므로 이 테스트에서만 통과/거부 스텁을 쓴다.
+//   (라우팅·CORS·응답 헤더 코드는 그대로 실행된다.)
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
 
 const ROOT = path.join(__dirname, '..');
-const TMP = fs.mkdtempSync(path.join(os.tmpdir(), 'cart-hub-'));
+const TMP = fs.mkdtempSync(path.join(os.tmpdir(), 'cart-unified-'));
 
 function copyTree(src, dst) {
   fs.mkdirSync(dst, { recursive: true });
@@ -16,7 +16,9 @@ function copyTree(src, dst) {
     const s = path.join(src, ent.name);
     const d = path.join(dst, ent.name);
     if (ent.isDirectory()) copyTree(s, d);
-    else if (ent.name.endsWith('.js')) {
+    else if (ent.name.endsWith('.mjs')) {
+      fs.writeFileSync(d, fs.readFileSync(s));
+    } else if (ent.name.endsWith('.js')) {
       const code = fs.readFileSync(s, 'utf8').replace(/(from\s+['"])(\.[^'"]+)\.js(['"])/g, '$1$2.mjs$3');
       fs.writeFileSync(d.replace(/\.js$/, '.mjs'), code);
     }
@@ -26,77 +28,92 @@ copyTree(path.join(ROOT, 'functions'), path.join(TMP, 'functions'));
 
 let fail = 0;
 const ok = (cond, msg) => { if (!cond) { fail++; console.log('FAIL', msg); } else console.log('ok  ', msg); };
+const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
 
-const html = fs.readFileSync(path.join(ROOT, 'hub/index.html'), 'utf8');
-const hubjs = fs.readFileSync(path.join(ROOT, 'hub/hub.js'), 'utf8');
-const watchjs = fs.readFileSync(path.join(ROOT, 'hub/watch.js'), 'utf8');
-const css = fs.readFileSync(path.join(ROOT, 'hub/hub.css'), 'utf8');
-const sw = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
-const mw = fs.readFileSync(path.join(ROOT, 'functions/_middleware.js'), 'utf8');
-const idx = fs.readFileSync(path.join(ROOT, 'functions/index.js'), 'utf8');
+const pages = {
+  home: read('index.html'),
+  catalog: read('catalog/index.html'),
+  hotdeal: read('hotdeal/index.html'),
+  used: read('used/index.html'),
+  me: read('me/index.html'),
+};
+const cartjs = read('assets/cart.js');
+const cartcss = read('assets/cart.css');
+const mw = read('functions/_middleware.js');
+const idx = read('functions/index.js');
+const gateway = read('functions/tracker/api/me/[[path]].js');
+const auth = read('functions/_lib/auth.js');
 
-/* ---------------------------------------------------------------- 1. 5탭 구조 */
-for (const v of ['today', 'watch', 'find', 'ledger', 'insight']) {
-  ok(html.includes(`data-tab="${v}"`), `탭 ${v} 있음`);
-  ok(html.includes(`id="view-${v}"`), `화면 ${v} 있음`);
+/* ---------------------------------------------------------------- 1. 5메뉴 한 사이트 */
+const MENUS = ['home', 'catalog', 'hotdeal', 'used', 'me'];
+for (const [name, html] of Object.entries(pages)) {
+  ok(new RegExp(`data-page="${name}"`).test(html), `${name} 페이지 표식`);
+  ok(/class="appbar"/.test(html) && /class="tabbar"/.test(html), `${name}: 상단 앱바 + 하단 탭바`);
+  const navs = [...html.matchAll(/data-nav="([a-z]+)"/g)].map((m) => m[1]);
+  ok(MENUS.every((v) => navs.includes(v)), `${name}: 5개 메뉴 모두 있음`);
+  ok((html.match(/class="tb"/g) || []).length === 5, `${name}: 하단 메뉴 정확히 5개`);
+  ok(html.includes('lets-auth.js?v=20261211b'), `${name}: SDK v20261211b`);
+  ok(html.includes('assets/cart.css'), `${name}: 공통 셸 CSS`);
+  ok(html.includes('lds-info.js') && html.includes('lds-info.css'), `${name}: LDS ⓘ 부품`);
+  ok(!/<select[\s>]/i.test(html), `${name}: OS 기본 select 없음`);
+  ok(!/onclick=/i.test(html), `${name}: 인라인 핸들러 없음`);
 }
-ok(/<nav class="tabbar"/.test(html) && (html.match(/class="tabbar"/g) || []).length === 1, '모바일 하단 탭바 1개');
-ok((watchjs.match(/\n/g) || []).length > 100, '추적 모듈 포함(Phase 2 이식)');
-for (const id of ['wkGrid', 'wkSummary', 'wkFilter', 'wkAdd', 'wkPush', 'rcpList', 'rcpPick', 'rcpPreview', 'rcpConfirm']) {
-  ok(html.includes(`id="${id}"`), `Phase 2/3 요소 ${id} 이식`);
-}
-ok(!/<select[\s>]/i.test(html), 'OS 기본 select 없음');
-ok(!/(^|[^.\w])(alert|confirm|prompt)\s*\(/.test(hubjs), 'OS 기본 alert/confirm/prompt 없음');
-ok(/class="info"/.test(html) && /data-tip=/.test(html), 'ⓘ 툴팁 사용');
-ok(html.includes('/manifest.webmanifest'), 'manifest 링크');
-ok(!/onclick=/i.test(html) && !/<style/.test(html), '인라인 핸들러·스타일 없음');
+ok(!/data-theme="dark"/.test(cartcss) && /data-lets-theme="dark"/.test(cartcss), '다크 선택자는 data-lets-theme 만');
+ok(!/data-theme="dark"/.test(read('assets/lc.css')), 'lc.css 다크 선택자 전환');
+ok(!/FAB|플로팅/.test(cartjs) || !/createElement\(['"]button['"]\)[\s\S]{0,40}fab/i.test(cartjs), '플로팅 버튼 없음');
 
-/* ---------------------------------------------------------------- 2. API 계약 */
-const apiCalls = [...hubjs.matchAll(/api\("([a-z]+)"/g)].map((m) => m[1]);
-const unique = [...new Set(apiCalls)];
-for (const name of unique) {
-  ok(fs.existsSync(path.join(ROOT, 'functions/api/private', name + '.js')), `api ${name} 핸들러 존재`);
-}
-ok(unique.includes('summary') && unique.includes('orders') && unique.includes('ledger') && unique.includes('rebuy') && unique.includes('watch') && unique.includes('search'), '핵심 API 호출 확인');
-ok(/credentials:\s*"include"/.test(hubjs), 'API 요청에 Access 쿠키 포함');
+/* ---------------------------------------------------------------- 2. 1·2차 카테고리 계층 */
+ok(/C\.L1 = \[/.test(cartjs), '대분류 표 정의');
+ok((cartjs.match(/\{ code: "/g) || []).length >= 7, '대분류 7개 이상');
+ok(/C\.l1Of = function/.test(cartjs), '소분류 → 대분류 매핑 함수');
+ok(/chiprow-scroll/.test(read('catalog/index.html')) && /paintL2/.test(read('assets/catalog-page.js')), '2차 소분류는 한 줄 가로 스크롤');
+ok(/60개|55개|품목군/.test(pages.catalog), '카탈로그가 품목군을 설명');
 
-/* ---------------------------------------------------------------- 3. PWA */
-const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, 'manifest.webmanifest'), 'utf8'));
+/* ---------------------------------------------------------------- 3. 개인 데이터 경계 */
+ok(/requireUser\(request, env\)/.test(auth) && /lets-account\.pages\.dev/.test(auth), 'auth: lets-account 토큰 검증');
+ok(/CART_OWNER_EMAILS/.test(auth) && /pyw31337@gmail\.com/.test(auth), 'auth: 허용 계정 목록');
+for (const f of ['summary', 'watch', 'rebuy', 'orders']) {
+  ok(/requireUser/.test(read(`functions/api/private/${f}.js`)), `${f} 핸들러가 requireUser 사용`);
+}
+ok(/Access-Control-Allow-Origin/.test(read('functions/_lib/auth.js')), 'CORS 허용 origin');
+ok(/OPTIONS/.test(gateway) && /204/.test(gateway), '게이트웨이 preflight 204');
+ok(!/access-control-allow-origin['"]?\s*,\s*['"]\*/.test(gateway), 'CORS 와일드카드 아님');
+ok(/summary[\s\S]{0,400}watch[\s\S]{0,400}rebuy[\s\S]{0,400}orders/.test(gateway), '게이트웨이 4개 조회 연결');
+
+/* ---------------------------------------------------------------- 4. 정본 리다이렉트 */
+ok(/canonicalFor/.test(mw) && /pyw31337\.github\.io\/cart\//.test(mw), '미들웨어가 정본 주소를 안다');
+ok(/SITE \+ 'me\/'/.test(mw) && /SITE \+ 'catalog\/'/.test(mw), '/me·/catalog → 정본');
+ok(/function onRequest\(\)/.test(idx) && /pyw31337\.github\.io\/cart\//.test(idx), '루트 함수도 정본으로');
+const hubStub = read('hub/index.html');
+ok(/location\.replace\("\.\.\/me\//.test(hubStub) && /canonical/.test(hubStub), '구 허브 주소는 내 것 으로');
+const myStub = read('my/index.html');
+ok(/location\.replace\("\.\.\/me\//.test(myStub), '구 /my 주소는 내 것 으로');
+
+/* ---------------------------------------------------------------- 5. PWA */
+const manifest = JSON.parse(read('manifest.webmanifest'));
 ok(manifest.display === 'standalone', 'manifest display standalone');
-ok(manifest.start_url && manifest.start_url.startsWith('/'), 'manifest start_url 루트');
-ok(manifest.scope === '/', 'manifest scope /');
+ok(manifest.start_url && manifest.start_url.startsWith('./'), 'manifest start_url 상대경로(하위 배포)');
+ok(manifest.scope === './', 'manifest scope 상대경로');
 for (const icon of manifest.icons) {
-  const p = path.join(ROOT, icon.src.replace(/^\//, ''));
-  ok(fs.existsSync(p), `아이콘 파일 ${icon.src}`);
+  ok(fs.existsSync(path.join(ROOT, icon.src.replace(/^\.?\//, ''))), `아이콘 파일 ${icon.src}`);
 }
 ok(manifest.icons.some((i) => i.purpose === 'maskable'), 'maskable 아이콘');
-ok(/self\.addEventListener\('install'/.test(sw) && /caches\.open/.test(sw), 'SW 셸 캐시');
-ok(/self\.addEventListener\('push'/.test(sw) && /notificationclick/.test(sw), 'SW 푸시 핸들러 유지');
-ok(/isApi\(url\)/.test(sw) && /API_MAX_AGE = 7 \* 24 \* 3600 \* 1000/.test(sw), 'SW 개인 API 7일 캐시');
-ok(/req\.method !== 'GET'/.test(sw), 'SW 는 쓰기 요청을 캐시하지 않음');
-ok(/X-LC-Offline/.test(sw) && /X-LC-Offline/.test(hubjs), '오프라인 캐시 표식 공유');
-ok(/navigator\.serviceWorker\.register\("\/sw\.js"/.test(hubjs), '허브에서 SW 등록');
+ok(manifest.shortcuts.every((s) => /catalog|hotdeal|me/.test(s.url)), 'manifest 단축키가 새 메뉴');
 
-/* ---------------------------------------------------------------- 4. 반응형 규칙 */
-ok(/@media \(max-width: 359px\)/.test(css) && /320/.test(css), '320px 보정 규칙');
-ok(/min-height: 44px|height: 44px/.test(css), '44px 터치 타깃 규칙');
-ok(!/overflow-x:\s*scroll/.test(css) || /overflow-x: auto/.test(css), '가로 스크롤은 의도된 스크롤러에만');
-ok(/position: fixed[\s\S]{0,80}\.tabbar/.test(css) || /\.tabbar \{[\s\S]{0,120}position: fixed/.test(css), '하단 탭바 고정');
-
-/* ---------------------------------------------------------------- 5. 미들웨어 라우팅 (실행) */
+/* ---------------------------------------------------------------- 6. 미들웨어 실행 */
 (async () => {
-  // Access 스텁: 헤더가 있으면 통과, 없으면 401 HttpError
   fs.writeFileSync(path.join(TMP, 'functions/_lib/access.mjs'), `
 import { HttpError } from './http.mjs';
 export async function requireAccess(request) {
   const jwt = request.headers.get('cf-access-jwt-assertion');
   if (!jwt) throw new HttpError(401, 'Cloudflare Access 인증이 필요합니다');
-  return { email: 'test@letscart.local', via: 'test' };
+  return { email: 'pyw31337@gmail.com', via: 'test' };
 }
 `);
   const mod = await import(path.join(TMP, 'functions/_middleware.mjs'));
+  const BASE = 'https://letscart.pages.dev';
   const call = async (url, headers, nextStatus) => {
-    const req = new Request(url, { headers: headers || {} });
+    const req = new Request(BASE + url, { headers: headers || {} });
     let nextCalled = false;
     const res = await mod.onRequest({
       request: req,
@@ -105,57 +122,97 @@ export async function requireAccess(request) {
     });
     return { res, nextCalled, body: await res.text() };
   };
+  const loc = (r) => r.res.headers.get('location') || '';
 
-  let r = await call('https://letscart.pages.dev/');
-  ok(!r.nextCalled && r.res.status === 401, '무인증 / 는 401 (허브 접근 차단)');
-  ok(/인증이 필요/.test(r.body), '무인증 / 는 안내 화면');
+  let r = await call('/');
+  ok(r.res.status === 302 && loc(r) === 'https://pyw31337.github.io/cart/', '/ → 정본 302');
+  r = await call('/?src=pwa');
+  ok(r.res.status === 302 && /src=pwa/.test(loc(r)), '쿼리 보존');
+  r = await call('/hub/');
+  ok(loc(r) === 'https://pyw31337.github.io/cart/me/', '/hub/ → 내 것');
+  r = await call('/my');
+  ok(loc(r) === 'https://pyw31337.github.io/cart/me/', '/my → 내 것');
+  r = await call('/catalog/');
+  ok(loc(r) === 'https://pyw31337.github.io/cart/catalog/', '/catalog/ → 정본 카탈로그');
+  r = await call('/used/');
+  ok(loc(r) === 'https://pyw31337.github.io/cart/used/', '/used/ → 정본 중고시세');
+  r = await call('/hotdeal/product.html?id=x');
+  ok(loc(r) === 'https://pyw31337.github.io/cart/hotdeal/product.html?id=x', '핫딜 딥링크 경로 보존');
+  r = await call('/taste.html');
+  ok(loc(r) === 'https://pyw31337.github.io/cart/taste.html', '취향 화면 → 정본');
 
-  r = await call('https://letscart.pages.dev/', { 'cf-access-jwt-assertion': 'x' });
-  ok(r.nextCalled && r.res.status === 200, '인증된 / 는 통과');
-  ok(r.res.headers.get('cache-control') === 'no-store', '허브 응답 no-store');
+  r = await call('/data/groups.json');
+  ok(r.nextCalled && r.body === 'NEXT', '/data 공개 유지');
+  r = await call('/media/products/00/x.webp');
+  ok(r.nextCalled, '/media 공개 유지');
+  r = await call('/tracker/');
+  ok(r.nextCalled, '/tracker 공개 유지');
+  r = await call('/tracker/api/me/summary');
+  ok(r.nextCalled, '/tracker/api/me 는 Access 없이 함수로');
+  r = await call('/api/link/v2/state');
+  ok(r.nextCalled, 'link v2 는 미들웨어가 가로막지 않음');
+  r = await call('/api/link/v2/state');
+  ok(r.res.headers.get('cache-control') !== 'no-store', 'link v2 캐시 지시자 보존');
+
+  r = await call('/api/private/summary');
+  ok(!r.nextCalled && r.res.status === 401, 'private API 는 미들웨어가 검증');
+  ok((r.res.headers.get('www-authenticate') || '') === 'Cloudflare-Access', 'private API WWW-Authenticate');
+  r = await call('/api/private/summary', { 'cf-access-jwt-assertion': 'x' });
+  ok(r.nextCalled, '인증된 private API 통과');
   ok(r.res.headers.get('x-letscart-identity-via') === 'test', '신원 경로 헤더');
 
-  r = await call('https://letscart.pages.dev/api/private/summary');
-  ok(!r.nextCalled && r.res.status === 401, '무인증 /api/private 401');
-  ok((r.res.headers.get('www-authenticate') || '') === 'Cloudflare-Access', 'private API WWW-Authenticate');
+  /* -------------------------------------------------------------- 7. 루트 함수 */
+  const root = await import(path.join(TMP, 'functions/index.mjs'));
+  const rr = await root.onRequest();
+  ok(rr.status === 302 && (rr.headers.get('location') || '').includes('pyw31337.github.io/cart/'), '루트 함수 302');
 
-  r = await call('https://letscart.pages.dev/my');
-  ok(r.res.status === 301 && r.res.headers.get('location') === '/', '/my → / 301');
-  r = await call('https://letscart.pages.dev/my/?x=1');
-  ok(r.res.status === 301 && r.res.headers.get('location') === '/?x=1', '/my/?x=1 → /?x=1 301');
-  r = await call('https://letscart.pages.dev/my/index.html');
-  ok(r.res.status === 301, '/my/* 301');
-  r = await call('https://letscart.pages.dev/catalog');
-  ok(r.res.status === 302 && /pyw31337\.github\.io\/cart\//.test(r.res.headers.get('location') || ''), '/catalog → 공개 카탈로그 302');
-  r = await call('https://letscart.pages.dev/assets/lc.css');
-  ok(r.nextCalled && r.body === 'NEXT', '공개 자산은 그대로');
-  r = await call('https://letscart.pages.dev/api/link/v2/state');
-  ok(r.nextCalled, 'link v2 는 미들웨어가 가로막지 않음');
-  ok(r.res.headers.get('cache-control') !== 'no-store', 'link v2 캐시 지시자 보존');
-  r = await call('https://letscart.pages.dev/thumbs/t/x.webp', {}, 201);
-  ok(r.nextCalled && r.res.status === 201, '/thumbs PUT 경로 통과(자체 인증)');
+  /* -------------------------------------------------------------- 8. 개인 조회 게이트 실행 */
+  fs.writeFileSync(path.join(TMP, 'functions/_lib/auth.mjs'), `
+import { HttpError } from './http.mjs';
+export async function requireUser(request, env) {
+  const auth = request.headers.get('authorization') || '';
+  if (!auth) throw new HttpError(401, '로그인이 필요합니다');
+  if (auth.indexOf('Bearer owner') === 0) return { email: 'pyw31337@gmail.com', via: 'lets-account' };
+  if (auth.indexOf('Bearer other') === 0) throw new HttpError(403, '이 계정에는 렛츠카트 개인 데이터가 없습니다');
+  throw new HttpError(401, '로그인이 만료되었습니다');
+}
+export function corsHeaders(request) {
+  const origin = request.headers.get('Origin') || '';
+  const h = new Headers({ Vary: 'Origin', 'Access-Control-Allow-Methods': 'GET, OPTIONS',
+    'Access-Control-Allow-Headers': 'Authorization, Content-Type, Accept' });
+  if (origin === 'https://pyw31337.github.io') h.set('Access-Control-Allow-Origin', origin);
+  return h;
+}
+`);
+  const gw = await import(path.join(TMP, 'functions/tracker/api/me/[[path]].mjs'));
+  const gwCall = async (sub, opts) => {
+    const o = opts || {};
+    const req = new Request(`${BASE}/tracker/api/me/${sub}`, {
+      method: o.method || 'GET',
+      headers: o.headers || {},
+    });
+    const res = await gw.onRequest({ request: req, env: {}, params: { path: sub.split('/') } });
+    return { res, body: await res.text() };
+  };
+  const ORIGIN = { Origin: 'https://pyw31337.github.io' };
 
-  /* -------------------------------------------------------------- 6. 허브 함수 */
-  ok(/requireAccess\(request, env\)/.test(idx), '허브 함수가 Access 를 한 번 더 검증');
-  ok(/\/hub\/index\.html/.test(idx) && /env\.ASSETS\.fetch/.test(idx), '허브 함수가 정적 자산을 그대로 사용');
+  let g = await gwCall('summary', { method: 'OPTIONS', headers: ORIGIN });
+  ok(g.res.status === 204 && g.res.headers.get('access-control-allow-origin') === 'https://pyw31337.github.io', 'preflight 204 + CORS');
+  g = await gwCall('summary', { headers: ORIGIN });
+  ok(g.res.status === 401, '토큰 없으면 401');
+  ok(g.res.headers.get('access-control-allow-origin') === 'https://pyw31337.github.io', '401 에도 CORS 헤더');
+  g = await gwCall('summary', { headers: { ...ORIGIN, Authorization: 'Bearer other' } });
+  ok(g.res.status === 403, '허용되지 않은 계정 403');
+  g = await gwCall('summary', { headers: { ...ORIGIN, Authorization: 'Bearer owner' } });
+  ok(g.res.status !== 401 && g.res.status !== 403, '허용 계정은 핸들러까지 감');
+  g = await gwCall('nope', { headers: { ...ORIGIN, Authorization: 'Bearer owner' } });
+  ok(g.res.status === 404, '없는 조회 404');
+  g = await gwCall('summary', { method: 'POST', headers: { ...ORIGIN, Authorization: 'Bearer owner' } });
+  ok(g.res.status === 405, '쓰기는 405');
+  g = await gwCall('summary', { headers: { Origin: 'https://evil.example', Authorization: 'Bearer owner' } });
+  ok(!g.res.headers.get('access-control-allow-origin'), '다른 origin 에는 CORS 미허용');
+  ok(g.res.headers.get('cache-control') === 'no-store', '개인 응답 no-store');
 
-  const hub = await import(path.join(TMP, 'functions/index.mjs'));
-  let assetsCalled = '';
-  const res = await hub.onRequestGet({
-    request: new Request('https://letscart.pages.dev/', { headers: { 'cf-access-jwt-assertion': 'x' } }),
-    env: { ASSETS: { fetch: async (u) => { assetsCalled = String(u); return new Response(html, { headers: { 'Content-Type': 'text/html' } }); } }, ACCESS_TEAM_DOMAIN: 'test.cloudflareaccess.com', ACCESS_AUD: 'aud' },
-    next: async () => new Response('', { status: 404 }),
-  });
-  ok(res.status === 200 && /\/hub\/index\.html$/.test(assetsCalled), '허브 함수는 /hub/index.html 을 응답');
-  ok(res.headers.get('x-letscart-hub') === '1' && res.headers.get('cache-control') === 'no-store', '허브 응답 헤더');
-
-  const denied = await hub.onRequestGet({
-    request: new Request('https://letscart.pages.dev/'),
-    env: { ASSETS: { fetch: async () => new Response('x') }, ACCESS_TEAM_DOMAIN: 'test.cloudflareaccess.com', ACCESS_AUD: 'aud' },
-    next: async () => new Response('', { status: 404 }),
-  });
-  ok(denied.status === 401, '허브 함수도 무인증 401');
-
-  console.log(fail ? `\n${fail} FAILED` : '\nALL PASS (hub)');
+  console.log(fail ? `\n${fail} FAILED` : '\nALL PASS (unified hub)');
   process.exit(fail ? 1 : 0);
 })().catch((e) => { console.log('FAIL 실행 오류', e && e.message); process.exit(1); });

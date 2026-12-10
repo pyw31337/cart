@@ -1,0 +1,234 @@
+/* 렛츠카트 카탈로그 — assets/catalog-page.js
+   55개 품목군을 1차 대분류(7) → 2차 소분류로 나눈다(§23). 소분류가 7개를 넘으면 '전체 보기'로 접는다.
+   상품은 data/groups.json 한 곳에서 온다(에누리 인기 + 내 구매 상품). */
+(function () {
+  "use strict";
+  var C = window.Cart, LC = window.LC || {};
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = C.esc;
+  var PAGE = 24;
+
+  var S = {
+    groups: [], items: [], byGroup: {}, l1: "", group: "", q: "", sort: "heat",
+    shown: PAGE,
+  };
+
+  var SORTS = [
+    { v: "heat", label: "인기 순" },
+    { v: "reviews", label: "리뷰 많은 순" },
+    { v: "price-asc", label: "가격 낮은 순" },
+    { v: "price-desc", label: "가격 높은 순" },
+    { v: "name", label: "이름 순" },
+  ];
+
+  /* 칩 한 줄 단일 선택 — .chip2 는 lc.js 의 .chip 규칙을 쓰지 않는다 */
+  function chipGroup2(root, cb) {
+    root.addEventListener("click", function (e) {
+      var c = e.target.closest && e.target.closest(".chip2");
+      if (!c || !root.contains(c)) return;
+      root.querySelectorAll(".chip2").forEach(function (x) { x.setAttribute("aria-pressed", "false"); });
+      c.setAttribute("aria-pressed", "true");
+      cb();
+    });
+  }
+
+  /* ---------------------------------------------------------------- 시작 */
+  var qs = new URLSearchParams(location.search);
+  S.q = (qs.get("q") || "").trim();
+  S.group = qs.get("group") || "";
+  S.l1 = qs.get("l1") || "";
+  if (S.group) {
+    S.l1 = "";
+  }
+
+  $("q").value = S.q;
+  $("qClear").hidden = !S.q;
+
+  fetch(C.url("data/groups.json"), { cache: "no-cache" })
+    .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+    .then(function (d) {
+      S.groups = (d.groups || []).slice();
+      S.groups.forEach(function (g) {
+        g.l1 = C.l1Of(g.category);
+        S.byGroup[g.slug] = g;
+        (g.items || []).forEach(function (it) {
+          it._g = g;
+          S.items.push(it);
+        });
+      });
+      if (S.group && S.byGroup[S.group]) S.l1 = S.byGroup[S.group].l1;
+      paintHead(d);
+      paintL1();
+      paintL2();
+      wire();
+      render();
+    })
+    .catch(function (e) {
+      $("grid").innerHTML = '<div class="empty2" style="grid-column:1/-1">카탈로그를 불러오지 못했습니다.<br>' + esc(e.message) + "</div>";
+    });
+
+  function paintHead(d) {
+    var t = d.totals || {};
+    $("catSub").innerHTML = C.num(t.items || S.items.length) + "개 상품 · " + (t.groups || S.groups.length) + "개 품목군";
+    var info = $("catInfo");
+    if (info) {
+      info.setAttribute("data-info",
+        "에누리 판매 인기 순위와 마켓 카테고리 순위에서 모은 상품을 품목군으로 묶었습니다. " +
+        "순위 = 리뷰 규모 45% + 에누리 HOT 25% + 판매순위 20% + 평점 10%. " +
+        "기준 " + (d.snapshot || d.date || "") + ".");
+    }
+  }
+
+  /* ---------------------------------------------------------------- 1차 대분류 */
+  function countOfL1(code) {
+    return S.groups.filter(function (g) { return g.l1 === code; })
+      .reduce(function (s, g) { return s + (g.items || []).length; }, 0);
+  }
+  function paintL1() {
+    var box = $("l1");
+    var html = '<button type="button" class="chip2" data-l1="" aria-pressed="' + (!S.l1) + '">전체</button>';
+    html += C.L1.map(function (l) {
+      return '<button type="button" class="chip2" data-l1="' + l.code + '" aria-pressed="' + (S.l1 === l.code) + '">' +
+        esc(l.label) + "</button>";
+    }).join("");
+    box.innerHTML = html;
+    chipGroup2(box, function () {
+      var on = box.querySelector('.chip2[aria-pressed="true"]');
+      S.l1 = on ? on.getAttribute("data-l1") : "";
+      S.group = "";
+        S.shown = PAGE;
+      paintL1();
+      paintL2();
+      render();
+      setUrl();
+    });
+  }
+
+  /* ---------------------------------------------------------------- 2차 소분류 */
+  function l2Groups() {
+    var list = S.groups.filter(function (g) { return !S.l1 || g.l1 === S.l1; });
+    return list.slice().sort(function (a, b) {
+      return (b.items || []).length - (a.items || []).length;
+    });
+  }
+  function paintL2() {
+    var row = $("l2row"), box = $("l2");
+    var list = l2Groups();
+    if (!S.l1) { row.hidden = true; return; }
+    row.hidden = false;
+    /* 소분류는 한 줄 가로 스크롤 — 390px에서 여러 줄로 접히지 않게(§23) */
+    var html = '<button type="button" class="chip2" data-group="" aria-pressed="' + (!S.group) + '">' + esc(C.l1Label(S.l1)) + " 전체</button>";
+    html += list.map(function (g) {
+      return '<button type="button" class="chip2" data-group="' + esc(g.slug) + '" aria-pressed="' + (S.group === g.slug) + '">' + esc(g.label) + "</button>";
+    }).join("");
+    box.innerHTML = html;
+    chipGroup2(box, function () {
+      var on = box.querySelector('.chip2[aria-pressed="true"]');
+      S.group = on ? on.getAttribute("data-group") : "";
+      S.shown = PAGE;
+      render();
+      setUrl();
+    });
+    /* 고른 칩이 화면 밖이면 보이게 */
+    var on = box.querySelector('.chip2[aria-pressed="true"]');
+    if (on && on.scrollIntoView) on.scrollIntoView({ block: "nearest", inline: "nearest" });
+  }
+
+  /* ---------------------------------------------------------------- 목록 */
+  function pick() {
+    var q = S.q.toLowerCase();
+    return S.items.filter(function (it) {
+      if (S.group && it._g.slug !== S.group) return false;
+      if (!S.group && S.l1 && it._g.l1 !== S.l1) return false;
+      if (q) {
+        var hay = (it.name || "") + " " + (it.brand || "") + " " + (it._g.label || "");
+        if (hay.toLowerCase().indexOf(q) < 0) return false;
+      }
+      return true;
+    });
+  }
+  function sorted(list) {
+    var arr = list.slice();
+    var by = S.sort;
+    arr.sort(function (a, b) {
+      if (by === "price-asc" || by === "price-desc") {
+        var pa = Number(a.price) || Infinity, pb = Number(b.price) || Infinity;
+        if (by === "price-desc") { pa = Number(a.price) || -1; pb = Number(b.price) || -1; }
+        return pa - pb;
+      }
+      if (by === "reviews") return (Number(b.reviews) || 0) - (Number(a.reviews) || 0);
+      if (by === "name") return String(a.name || "").localeCompare(String(b.name || ""), "ko");
+      return (Number(b.heat) || 0) - (Number(a.heat) || 0) || (Number(a.groupRank) || 99) - (Number(b.groupRank) || 99);
+    });
+    return arr;
+  }
+  function tile(it) {
+    var g = it._g;
+    return '<button type="button" class="ptile" data-item="' + esc(it.id) + '" data-group="' + esc(g.slug) + '">' +
+      '<span class="pic">' +
+      (it.image ? '<img src="' + esc(C.media(it.image)) + '" alt="" loading="lazy" decoding="async">' : (LC.icon ? LC.icon("box") : "")) +
+      '<span class="grp">' + esc(g.label) + "</span></span>" +
+      '<span class="nm">' + esc(it.name) + "</span>" +
+      '<span class="pr"><b>' + C.won(it.price) + "</b>" +
+      (it.reviews ? "<span>리뷰 " + C.num(it.reviews) + "</span>" : "") + "</span></button>";
+  }
+  function render() {
+    var list = sorted(pick());
+    var box = $("grid");
+    var head = S.group ? (S.byGroup[S.group] || {}).label : (S.l1 ? C.l1Label(S.l1) : "전체");
+    $("countLine").innerHTML = "<b>" + esc(head) + "</b> · " + C.num(list.length) + "개";
+    if (!list.length) {
+      box.innerHTML = '<div class="empty2" style="grid-column:1/-1">조건에 맞는 상품이 없습니다.<br>검색어를 줄이거나 분류를 바꿔 보세요.</div>';
+      $("more").hidden = true;
+      return;
+    }
+    box.innerHTML = list.slice(0, S.shown).map(tile).join("");
+    $("more").hidden = S.shown >= list.length;
+    $("more").textContent = "더 보기 (" + C.num(Math.min(S.shown, list.length)) + " / " + C.num(list.length) + ")";
+  }
+
+  function setUrl() {
+    var p = new URLSearchParams();
+    if (S.l1) p.set("l1", S.l1);
+    if (S.group) p.set("group", S.group);
+    if (S.q) p.set("q", S.q);
+    var s = p.toString();
+    try { history.replaceState(null, "", location.pathname + (s ? "?" + s : "")); } catch (e) { /* 무시 */ }
+  }
+
+  /* ---------------------------------------------------------------- 도구 */
+  function wire() {
+    var q = $("q"), clear = $("qClear");
+    var onQ = LC.debounce(function () {
+      S.q = q.value.trim();
+      S.shown = PAGE;
+      clear.hidden = !S.q;
+      render();
+      setUrl();
+    }, 170);
+    q.addEventListener("input", onQ);
+    clear.addEventListener("click", function () { q.value = ""; S.q = ""; clear.hidden = true; S.shown = PAGE; render(); setUrl(); q.focus(); });
+
+    var dd = $("sortDD");
+    if (dd) {
+      LC.dropdown(dd, function (v) {
+        var s = SORTS.filter(function (x) { return x.v === v; })[0];
+        S.sort = s ? s.v : "heat";
+        S.shown = PAGE;
+        render();
+      });
+    }
+    $("more").addEventListener("click", function () { S.shown += PAGE; render(); });
+
+    $("grid").addEventListener("click", function (e) {
+      var t = e.target.closest && e.target.closest("[data-item]");
+      if (!t) return;
+      var g = S.byGroup[t.getAttribute("data-group")];
+      var it = g && (g.items || []).filter(function (x) { return x.id === t.getAttribute("data-item"); })[0];
+      if (it) C.openDrawer(C.itemDrawer(it, g));
+    });
+
+    if (LC.paintIcons) LC.paintIcons(document);
+    if (LC.tips) LC.tips();
+  }
+})();

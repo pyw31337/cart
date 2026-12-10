@@ -217,18 +217,14 @@ TOTAL 13,210
   const missing = await call('GET', null, '?id=rcpt_0000000000000000');
   ok(missing.status === 404, '없는 영수증은 404');
 
-  /* ---------------------------------------------------------- 9. 화면 구조 */
-  const html = fs.readFileSync(path.join(ROOT, 'my/index.html'), 'utf8');
-  ok(/data-tab="receipts"/.test(html), '탭에 영수증 버튼이 있다');
-  ok(/id="view-receipts"/.test(html), '영수증 화면 섹션이 있다');
-  const ids = ['rcpFile', 'rcpPick', 'rcpPreview', 'rcpMarkets', 'rcpStore', 'rcpDate', 'rcpTotal',
-    'rcpLines', 'rcpAddLine', 'rcpSave', 'rcpConfirm', 'rcpDiscard', 'rcpList', 'rcpStatus'];
-  const missingIds = ids.filter((id) => !new RegExp('id="' + id + '"').test(html));
-  ok(!missingIds.length, '영수증 화면에 필요한 요소가 모두 있다' + (missingIds.length ? ' — 없음: ' + missingIds : ''));
-  ok(/receipt\.js/.test(html), '영수증 스크립트가 페이지에 연결돼 있다');
-  const js = fs.readFileSync(path.join(ROOT, 'my/my.js'), 'utf8');
-  ok(/tab === "receipts" && window\.LCReceipt/.test(js), '탭을 열 때 영수증 모듈을 부른다');
-  ok(/"receipts"\]/.test(js), '탭 전환 목록에 영수증이 들어 있다');
+  /* ---------------------------------------------------------- 9. 화면 (2026-12-11 통합) */
+  /* 영수증 화면은 개인 허브와 함께 내려갔다. 파이프라인(코어·API)은 그대로 살아 있고,
+     통합 사이트의 내 것 화면은 주문·목표가·주기·지출만 낸다. */
+  const me = fs.readFileSync(path.join(ROOT, 'me/index.html'), 'utf8');
+  ok(!/rcpPick/.test(me), '통합 내 것 화면에는 영수증 폼이 없다(의도)');
+  ok(/id="orderList"/.test(me) && /id="watchList"/.test(me), '내 것 화면은 주문·목표가를 낸다');
+  ok(fs.existsSync(path.join(ROOT, 'hub/receipt.js')), '영수증 모듈은 저장소에 보존');
+  ok(/영수증/.test(fs.readFileSync(path.join(ROOT, 'README.md'), 'utf8')), 'README 에 영수증 API 가 문서화');
 
   console.log(fail ? 'RECEIPTS FAIL ' + fail : 'RECEIPTS ALL PASS');
   process.exit(fail ? 1 : 0);

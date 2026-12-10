@@ -1,6 +1,6 @@
 // GET /api/private/ledger?q=&market=&match=&from=&to=&limit=&offset=
 // 가계부 온라인 쇼핑 지출 + 실주문 대조 정보
-import { requireAccess } from '../../_lib/access.js';
+import { requireUser } from '../../_lib/auth.js';
 import { json, fail } from '../../_lib/http.js';
 
 const colors = {
@@ -17,7 +17,7 @@ function int(v, def, max) {
 export async function onRequestGet(context) {
   const { request, env } = context;
   try {
-    await requireAccess(request, env);
+    await requireUser(request, env);
     const db = env.DB;
     if (!db) return fail(new Error('D1 binding missing'));
     const u = new URL(request.url);
