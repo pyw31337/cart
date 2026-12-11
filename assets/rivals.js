@@ -356,8 +356,8 @@
     });
 
     var table = '<div class="section"><div class="section-head"><h3>스펙 · 단위가격</h3>' +
-      info("다나와 상품 상세의 스펙을 그대로 옮겼습니다. 값이 없는 항목은 -로 둡니다.", "스펙 출처") +
-      '<span class="hint">' + date(group.observedAt) + '</span></div>' +
+      info("다나와 상품 상세의 스펙을 그대로 옮겼습니다. 값이 없는 항목은 -로 둡니다. (" + date(group.observedAt) + " 수집)", "스펙 출처") +
+      '</div>' +
       '<div style="overflow-x:auto"><table class="rv-table"><thead><tr><th>항목</th>' +
       '<th class="mine">내 상품</th>' + c.rivals.map(function (p, i) {
         return "<th>라이벌 " + String.fromCharCode(65 + i) + "</th>";
@@ -372,7 +372,6 @@
     var rangeChips = [[30, "1개월"], [90, "3개월"], [180, "6개월"], [365, "1년"]].map(function (x) {
       return '<button type="button" data-rv-range="' + x[0] + '" aria-pressed="' + (range === x[0]) + '">' + x[1] + "</button>";
     }).join("");
-    var obs = "다나와 주간 최저가 · " + date(group.observedAt) + " 수집";
     var cards = c.rows.map(function (r, i) { return cardHTML(r, group, c, i === 0); }).join("");
 
     return hero +
@@ -381,10 +380,10 @@
         '<div class="rv-cards">' + cards + '</div></div>' +
       (opts.compact ? "" : table) +
       '<div class="section"><div class="section-head"><h3>가격 추이</h3>' +
-        info("다나와 최저가 추이(주간)의 실제 관측값입니다. 내 구매 시점의 실제 결제가는 핑크 점으로 표시합니다. 관측이 1회뿐이면 점만 그리고, 다른 구성 상품으로 집계된 비정상 급락점은 제외합니다.", "가격 추이 기준") +
+        info("다나와 최저가 추이(주간)의 실제 관측값입니다. 내 구매 시점의 실제 결제가는 핑크 점으로 표시합니다. 관측이 1회뿐이면 점만 그리고, 다른 구성 상품으로 집계된 비정상 급락점은 제외합니다. (다나와 주간 최저가 · " + date(group.observedAt) + " 수집)", "가격 추이 기준") +
         '<span class="hint">' + esc(group.unitLabel) + ' 환산</span></div>' +
         '<div class="rv-range" data-rv-ranges>' + rangeChips + '</div>' +
-        '<div style="margin-top:8px" data-rv-chart>' + chart(series, { note: obs, label: group.label + " 가격 추이" }) + '</div></div>';
+        '<div style="margin-top:8px" data-rv-chart>' + chart(series, { label: group.label + " 가격 추이" }) + '</div></div>';
   }
 
   function bindRanges(box, group, my) {
@@ -396,7 +395,6 @@
         });
         var holder = box.querySelector("[data-rv-chart]");
         if (holder) holder.innerHTML = chart(trendSeries(group, my, r), {
-          note: "다나와 주간 최저가 · " + date(group.observedAt) + " 수집",
           label: group.label + " 가격 추이"
         });
       });
@@ -415,7 +413,6 @@
         bindRanges(box, group, my);
       },
       footer: '<a class="btn btn-primary btn-sm" href="' + esc(group.products[0].url) + '" target="_blank" rel="noopener">내 상품 다나와에서 보기 ↗</a>' +
-        '<span class="help" style="margin:0 0 0 auto">' + date(group.observedAt) + '</span>' +
         '<button class="btn btn-ghost btn-sm" type="button" data-act="close">닫기</button>' 
     });
   }
