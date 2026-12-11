@@ -27,7 +27,7 @@ export async function onRequestGet(context) {
 
     const rows = (res.results || []).map((a) => {
       const d = a.next_expected ? dayOf(a.next_expected.slice(0, 10)) : null;
-      const saving = (a.avg_price_krw && a.min_price_krw && a.avg_price_krw > a.min_price_krw)
+      /* 시세 대조 가드: 평균 구매가가 다나와 최저가(low_price_krw) 3배 초과 시 절감액은 0으로 하고 플래그를 단다. 기록 자체는 지우지 않는다. */ const priceFlagged = !!(a.low_price_krw && a.avg_price_krw && a.avg_price_krw > 3 * a.low_price_krw); const saving = priceFlagged ? 0 : (a.avg_price_krw && a.min_price_krw && a.avg_price_krw > a.min_price_krw)
         ? a.avg_price_krw - a.min_price_krw : 0;
       return {
         id: a.product_id,
@@ -46,7 +46,7 @@ export async function onRequestGet(context) {
         spec: a.spec_summary,
         url: a.product_url,
         media: a.match_product_id ? (mMap[a.match_product_id] || null) : null,
-        saving,
+        saving, priceFlagged,
         savingPct: a.avg_price_krw ? Math.round((1000 * saving) / a.avg_price_krw) / 10 : 0,
         state: d === null ? 'unknown'
           : d < -30 ? 'stale'
