@@ -280,8 +280,83 @@
     }
    },
    "platforms": {}
+  },
+  "2026-12-12": {
+   "all": {
+    "n": 82,
+    "median": 53500,
+    "p25": 35000,
+    "p75": 162500,
+    "min": 5500,
+    "max": 450000,
+    "lowSample": false,
+    "shown": true
+   },
+   "variants": {
+    "기본": {
+     "n": 50,
+     "median": 38000,
+     "p25": 31000,
+     "p75": 61000,
+     "min": 5500,
+     "max": 170000,
+     "lowSample": false,
+     "shown": true
+    },
+    "2세대": {
+     "n": 18,
+     "median": 475000,
+     "p25": 53750,
+     "p75": 667500,
+     "min": 30000,
+     "max": 1234567,
+     "lowSample": false,
+     "shown": true
+    },
+    "라이트": {
+     "n": 9,
+     "median": 155000,
+     "p25": 99500,
+     "p75": 200000,
+     "min": 90000,
+     "max": 210000,
+     "lowSample": false,
+     "shown": true
+    },
+    "oled": {
+     "n": 6,
+     "median": 211500,
+     "p25": 129250,
+     "p75": 241250,
+     "min": 100000,
+     "max": 260000,
+     "lowSample": true,
+     "shown": false
+    },
+    "256gb+2세대": {
+     "n": 1,
+     "median": 890000,
+     "p25": 890000,
+     "p75": 890000,
+     "min": 890000,
+     "max": 890000,
+     "lowSample": true,
+     "shown": false
+    },
+    "256gb+라이트": {
+     "n": 1,
+     "median": 197000,
+     "p25": 197000,
+     "p75": 197000,
+     "min": 197000,
+     "max": 197000,
+     "lowSample": true,
+     "shown": false
+    }
+   },
+   "platforms": {}
   }
  },
- "updatedAt": "2026-12-11T06:42:34+09:00",
+ "updatedAt": "2026-12-12T06:42:17+09:00",
  "label": "닌텐도 스위치"
 }

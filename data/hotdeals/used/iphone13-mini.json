@@ -220,8 +220,53 @@
     }
    },
    "platforms": {}
+  },
+  "2026-12-12": {
+   "all": {
+    "n": 78,
+    "median": 269000,
+    "p25": 219000,
+    "p75": 349250,
+    "min": 80000,
+    "max": 575000,
+    "lowSample": false,
+    "shown": true
+   },
+   "variants": {
+    "기본": {
+     "n": 33,
+     "median": 300000,
+     "p25": 230000,
+     "p75": 525000,
+     "min": 80000,
+     "max": 925000,
+     "lowSample": false,
+     "shown": true
+    },
+    "128gb": {
+     "n": 39,
+     "median": 250000,
+     "p25": 213000,
+     "p75": 290000,
+     "min": 140000,
+     "max": 400000,
+     "lowSample": false,
+     "shown": true
+    },
+    "256gb": {
+     "n": 6,
+     "median": 262500,
+     "p25": 195750,
+     "p75": 337500,
+     "min": 183000,
+     "max": 390000,
+     "lowSample": true,
+     "shown": false
+    }
+   },
+   "platforms": {}
   }
  },
- "updatedAt": "2026-12-11T06:42:28+09:00",
+ "updatedAt": "2026-12-12T06:42:12+09:00",
  "label": "아이폰 13 미니"
 }
