@@ -201,6 +201,47 @@ input:focus-visible {
   color: var(--color-text-primary);
 }
 
+/* (i) 정보 마크 — hover/click/touch 모두 열고, 바깥 클릭·Esc으로 닫는다 (tracker/app.js bindInfoTips 참고) */
+.info {
+  position: relative;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: inline-grid;
+  place-items: center;
+  color: var(--color-text-tertiary);
+  background: transparent;
+  border: 1px solid var(--color-border-strong);
+  font-size: 12px;
+  line-height: 1;
+  cursor: pointer;
+  flex: 0 0 auto;
+}
+.info::after { content: ""; position: absolute; inset: -10px; }
+.info:hover, .info:focus-visible, .info[aria-expanded="true"] {
+  color: var(--color-brand);
+  border-color: var(--color-brand);
+}
+.tip-pop {
+  position: fixed;
+  z-index: 90;
+  max-width: 280px;
+  padding: 9px 11px;
+  border-radius: 11px;
+  background: #191f28;
+  color: #fff;
+  font-size: 11.5px;
+  font-weight: 500;
+  line-height: 1.55;
+  box-shadow: var(--shadow-modal);
+  opacity: 0;
+  transform: translateY(-4px);
+  transition: opacity .13s ease, transform .13s ease;
+  pointer-events: none;
+  word-break: keep-all;
+}
+.tip-pop.on { opacity: 1; transform: none; }
+
 /* KPI Grid (320px safe: 2 cols with top span, 3 cols >= 380px) */
 .kpi-grid {
   display: grid;
