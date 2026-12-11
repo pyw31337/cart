@@ -360,8 +360,26 @@
       (state.shop.cat ? " · " + LC.esc(state.shop.cat) : "") +
       (state.shop.view === "rep" ? " · 두 번 이상 산 것" : "");
     if (!list.length) {
-      $("shopGrid").innerHTML = '<div class="empty" style="grid-column:1/-1"><h3>' + (all.length ? "조건에 맞는 품목이 없습니다" : "아직 분석할 구매 기록이 없습니다") + "</h3>" +
-        "<p>" + (all.length ? "분류 칩을 바꿔 보세요." : "데모로 먼저 보기 또는 .eml·백업 JSON으로 기록을 넣어 주세요.") + "</p></div>";
+      var noShopData = !all.length;
+      $("shopGrid").innerHTML = '<div class="empty" style="grid-column:1/-1"><h3>' + (noShopData ? "아직 분석할 구매 기록이 없습니다" : "조건에 맞는 품목이 없습니다") + "</h3>" +
+        "<p>" + (noShopData ? "데모로 먼저 보거나 .eml·백업 JSON으로 기록을 넣어 주세요." : "분류 칩을 바꿔 보세요.") + "</p>" +
+        '<div class="empty-actions">' + (noShopData
+          ? '<button type="button" class="btn btn-primary" data-empty="demo">데모로 먼저 보기</button><button type="button" class="btn btn-ghost" data-empty="paste">메일 붙여넣기</button>'
+          : '<button type="button" class="btn btn-primary" data-empty="reset-shop">분류 전체로 보기</button><button type="button" class="btn btn-ghost" data-empty="show-all">전체 상품 보기</button>') +
+        "</div></div>";
+      $("shopGrid").querySelectorAll("[data-empty]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          var k = b.dataset.empty;
+          if (k === "demo") { $("btnDemo").click(); return; }
+          if (k === "paste") { $("btnPaste").click(); return; }
+          if (k === "reset-shop") { state.shop.cat = null; state.shop.shown = PAGE; renderShop(); return; }
+          if (k === "show-all") {
+            state.shop.cat = null; state.shop.view = "all"; state.shop.shown = PAGE;
+            document.querySelectorAll("#shopView button").forEach(function (x) { x.setAttribute("aria-pressed", x.dataset.value === "all" ? "true" : "false"); });
+            renderShop();
+          }
+        });
+      });
       $("shopMore").innerHTML = "";
       return;
     }
@@ -616,8 +634,27 @@
       " · 합계 <b>" + LC.num(rows.reduce(function (s, o) { return s + (o.price || 0); }, 0)) + "</b>원";
 
     if (!rows.length) {
-      $("rList").innerHTML = '<div class="empty"><h3>' + (d.orders.length ? "조건에 맞는 기록이 없습니다" : "아직 구매 기록이 없습니다") + "</h3>" +
-        "<p>" + (d.orders.length ? "검색어나 필터를 바꿔 보세요." : ".eml을 끌어다 놓거나 백업 JSON을 불러오세요.") + "</p></div>";
+      var noRecData = !d.orders.length;
+      $("rList").innerHTML = '<div class="empty"><h3>' + (noRecData ? "아직 구매 기록이 없습니다" : "조건에 맞는 기록이 없습니다") + "</h3>" +
+        "<p>" + (noRecData ? ".eml을 끌어다 놓거나 백업 JSON을 불러오세요." : "검색어나 필터를 바꿔 보세요.") + "</p>" +
+        '<div class="empty-actions">' + (noRecData
+          ? '<button type="button" class="btn btn-primary" data-empty="paste">메일 붙여넣기</button><button type="button" class="btn btn-ghost" data-empty="import">백업 불러오기</button>'
+          : '<button type="button" class="btn btn-primary" data-empty="clear-q">검색어 지우기</button><button type="button" class="btn btn-ghost" data-empty="reset-filter">필터 전체로 보기</button>') +
+        "</div></div>";
+      $("rList").querySelectorAll("[data-empty]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          var k = b.dataset.empty;
+          if (k === "paste") { $("btnPaste").click(); return; }
+          if (k === "import") { $("btnJson").click(); return; }
+          if (k === "clear-q") { $("rQClear").click(); return; }
+          if (k === "reset-filter") {
+            state.records.q = ""; state.records.filter = "all"; state.records.shown = 40;
+            $("rQ").value = ""; $("rSearchBox").classList.remove("has-value");
+            document.querySelectorAll("#rFilter button").forEach(function (x) { x.setAttribute("aria-pressed", x.dataset.value === "all" ? "true" : "false"); });
+            renderRecords();
+          }
+        });
+      });
       $("rMore").innerHTML = "";
       return;
     }

@@ -69,7 +69,9 @@
   padding: 1px 5px; font-size: 11px; }
 
 /* ---------------------------------------------------------------- tabs */
-.tabs-wrap { margin-top: 6px; }
+/* 탭 줄이 첫 화면 하단에 반쯤 잘려 보이는 문제: 스크롤하면 상단에 달라붙어 온전히 보이고,
+   본문·푸터 하단에는 탭 높이 + safe-area 만큼 여백을 둔다. --safe-b는 lc.css(:root) 정의. */
+.tabs-wrap { margin-top: 6px; position: sticky; top: 0; z-index: 40; background: var(--c-canvas); padding-top: 4px; }
 .tabs { display: flex; gap: 4px; padding: 4px; background: var(--c-surface); border: 1px solid var(--c-border);
   border-radius: var(--r-md); margin: 4px 0 12px; overflow-x: auto; scrollbar-width: none; }
 .tabs::-webkit-scrollbar { display: none; }
@@ -78,7 +80,7 @@
 .tab[aria-selected="true"] { background: var(--c-text); color: #fff; }
 .tab .n { font-size: 10.5px; opacity: .7; font-variant-numeric: tabular-nums; }
 
-.local-main { padding-bottom: 32px; }
+.local-main { padding-bottom: calc(72px + var(--safe-b)); }
 .view-head { display: flex; align-items: flex-end; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
 .view-head > div:first-child { flex: 1 1 240px; min-width: 0; }
 .view-title { margin: 0; font-size: 18px; font-weight: 800; letter-spacing: -.03em; }
@@ -232,6 +234,10 @@
 .empty { text-align: center; padding: 36px 16px; color: var(--c-text-3); }
 .empty h3 { margin: 0 0 6px; color: var(--c-text); font-size: 14px; font-weight: 800; }
 .empty p { margin: 0; font-size: 12px; }
+/* 빈 상태 표준 패턴: 이유 + 다음 행동 버튼 2개 */
+.empty .empty-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 16px; }
+.empty .empty-actions .btn { height: 36px; font-size: 12.5px; }
+.footer { padding-bottom: calc(16px + var(--safe-b)); }
 .loadmore { text-align: center; margin-top: 14px; }
 .muted { color: var(--c-text-3); }
 .nowrap { white-space: nowrap; }

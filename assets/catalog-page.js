@@ -33,6 +33,12 @@
   }
 
   /* ---------------------------------------------------------------- 시작 */
+  /* 빈 상태 다시 불러오기 (카탈로그 로딩 실패) */
+  document.addEventListener("click", function (e) {
+    var r = e.target.closest && e.target.closest("[data-empty-retry]");
+    if (r) location.reload();
+  });
+
   var qs = new URLSearchParams(location.search);
   S.q = (qs.get("q") || "").trim();
   S.group = qs.get("group") || "";
@@ -64,7 +70,9 @@
       render();
     })
     .catch(function (e) {
-      $("grid").innerHTML = '<div class="empty2" style="grid-column:1/-1">카탈로그를 불러오지 못했습니다.<br>' + esc(e.message) + "</div>";
+      $("grid").innerHTML = '<div class="empty2" style="grid-column:1/-1"><h3>카탈로그를 불러오지 못했습니다</h3><p>' + esc(e.message) + "</p>" +
+        '<div class="empty-actions"><button type="button" class="btn btn-primary" data-empty-retry="1">다시 불러오기</button>' +
+        '<a class="btn btn-ghost" href="../">홈으로 가기</a></div></div>';
     });
 
   function paintHead(d) {
@@ -178,7 +186,23 @@
     var head = S.group ? (S.byGroup[S.group] || {}).label : (S.l1 ? C.l1Label(S.l1) : "전체");
     $("countLine").innerHTML = "<b>" + esc(head) + "</b> · " + C.num(list.length) + "개";
     if (!list.length) {
-      box.innerHTML = '<div class="empty2" style="grid-column:1/-1">조건에 맞는 상품이 없습니다.<br>검색어를 줄이거나 분류를 바꿔 보세요.</div>';
+      var clearBtn = S.q
+        ? '<button type="button" class="btn btn-primary" data-empty="clear-q">검색어 지우기</button>' : "";
+      box.innerHTML = '<div class="empty2" style="grid-column:1/-1"><h3>조건에 맞는 상품이 없습니다</h3><p>' +
+        (S.q ? "\u201c" + esc(S.q) + "\u201d에 맞는 상품이 없습니다. " : "") + "검색어를 줄이거나 분류를 바꿔 보세요.</p>" +
+        '<div class="empty-actions">' + clearBtn +
+        '<button type="button" class="btn btn-ghost" data-empty="reset-all">전체 카탈로그 보기</button></div></div>';
+      box.querySelectorAll("[data-empty]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          if (b.dataset.empty === "clear-q") {
+            S.q = ""; $("q").value = ""; $("qClear").hidden = true;
+          } else {
+            S.q = ""; S.l1 = ""; S.group = ""; $("q").value = ""; $("qClear").hidden = true;
+            paintL1(); paintL2();
+          }
+          S.shown = PAGE; render(); setUrl();
+        });
+      });
       $("more").hidden = true;
       return;
     }

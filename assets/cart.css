@@ -90,6 +90,8 @@ body { padding-bottom: calc(56px + var(--safe-b)); }
 }
 .home-hero h1 em { font-style: normal; color: var(--c-lime-text); }
 .home-hero .lead { margin: var(--s3) 0 0; font-size: 14px; color: var(--c-text-2); font-weight: 500; max-width: 46ch; }
+.home-cta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: var(--s5); }
+@media (max-width: 359px) { .home-cta .btn { flex: 1 1 100%; } }
 .kpis { display: flex; align-items: baseline; flex-wrap: wrap; gap: var(--s5) var(--s8); margin-top: var(--s5); }
 .kpi .k { font-size: 11.5px; font-weight: 700; color: var(--c-text-3); letter-spacing: -.01em; }
 .kpi { display: flex; align-items: baseline; gap: 5px; flex-wrap: wrap; }
@@ -280,6 +282,11 @@ html[data-lets-theme="dark"] .ptile .pic img { background: #fff; }
 .badge-state.due { background: var(--c-amber-weak); color: var(--c-amber-text); }
 .badge-state.mute { background: var(--c-subtle); color: var(--c-text-3); }
 .empty2 { padding: 40px 0; text-align: center; color: var(--c-text-3); font-size: 13px; font-weight: 600; }
+.empty2 h3 { margin: 0 0 6px; color: var(--c-text); font-size: 14px; font-weight: 800; }
+.empty2 p { margin: 0; font-size: 12.5px; }
+/* 빈 상태 표준 패턴: 이유 + 다음 행동 버튼 2개 */
+.empty-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 16px; }
+.empty-actions .btn { height: 36px; font-size: 12.5px; }
 
 /* 스파크라인 */
 .spark svg { display: block; width: 100%; height: 100%; overflow: visible; }
