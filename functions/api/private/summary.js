@@ -92,7 +92,7 @@ export async function onRequestGet(context) {
     const today = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
     const dayOf = (iso) => Math.round((new Date(iso + 'T00:00:00Z') - new Date(today + 'T00:00:00Z')) / 86400000);
     const due = [];
-    const savings = [];
+    const savings = []; const flagged = [];
     let overdue = 0;
     (alerts.results || []).forEach((a) => {
       const d = a.next_expected ? dayOf(a.next_expected.slice(0, 10)) : null;
@@ -103,7 +103,7 @@ export async function onRequestGet(context) {
       });
       if (d !== null && d >= -30 && d <= 21) due.push(row);
       else if (d !== null) overdue++;
-      if (a.avg_price_krw && a.min_price_krw && a.avg_price_krw > a.min_price_krw) {
+      /* 시세 대조 가드: 평균 구매가가 최저가(low_price_krw) 3배 초과 시 절감액에서 제외하고 flagged로 낸다. 기록 자체는 지우지 않는다. */ const danawaLow = a.low_price_krw; row.priceFlagged = !!(danawaLow && a.avg_price_krw && a.avg_price_krw > 3 * danawaLow); if (row.priceFlagged) { flagged.push(row); } else if (a.avg_price_krw && a.min_price_krw && a.avg_price_krw > a.min_price_krw) {
         row.saving = a.avg_price_krw - a.min_price_krw;
         row.saving_pct = Math.round((1000 * row.saving) / a.avg_price_krw) / 10;
         savings.push(row);
@@ -147,7 +147,7 @@ export async function onRequestGet(context) {
       })(),
       markets,
       due: due.slice(0, 8),
-      savings: savings.slice(0, 8),
+      savings: savings.slice(0, 8), flagged: flagged.slice(0, 8),
       collection: (collection.results || []).map((c) => Object.assign({}, c, {
         name: (MARKETS[c.market_code] || [c.market_code])[0],
       })),
