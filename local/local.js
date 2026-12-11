@@ -450,11 +450,11 @@
     var live = (p.series || []).filter(function (x) { return x && x.price && x.date; });
     var out = "";
     if (mine.length) {
-      out += '<div class="section-head" style="margin:0 0 4px"><h3 style="font-size:11.5px">내가 낸 가격</h3>' +
+      out += '<div class="section-head" style="margin:0 0 4px"><h3 style="font-size:12px">내가 낸 가격</h3>' +
         '<span class="hint">' + mine.length + "회</span></div>" + lineSvg(mine, 300, 88, "#8B95A1", true);
     }
     if (live.length >= 2) {
-      out += '<div class="section-head" style="margin:10px 0 4px"><h3 style="font-size:11.5px">최근 최저가</h3>' +
+      out += '<div class="section-head" style="margin:10px 0 4px"><h3 style="font-size:12px">최근 최저가</h3>' +
         '<span class="hint">' + live.length + "일</span></div>" + lineSvg(live, 300, 88, "#3182f6", false);
     }
     if (!out) out = '<div class="notice">가격 기록이 2개 이상 쌓이면 추이가 보입니다.</div>';
@@ -504,7 +504,7 @@
           '<div class="section"><div class="section-head"><h3>내 구매 기록</h3><span class="hint">' + p.count + "회</span></div>" +
             ((p.prices || []).slice().reverse().slice(0, 12).map(function (o) {
               return '<div class="mkt-row"><span class="logo-row">' + logo(o.mall, 16) + "<span>" + LC.esc(o.mall) + "</span></span>" +
-                '<span class="muted tnum" style="font-size:11px">' + LC.date(o.date) + '</span><b class="tnum">' + LC.won(o.price) + "</b></div>";
+                '<span class="muted tnum" style="font-size:12px">' + LC.date(o.date) + '</span><b class="tnum">' + LC.won(o.price) + "</b></div>";
             }).join("") || '<div class="notice">가격이 기록된 구매가 없습니다.</div>') +
           "</div>" +
           '<div class="section"><div class="notice"><b>' + LC.esc(p.profile.reason || "") + "</b> — " + SCOPE_NOTE +
@@ -577,7 +577,7 @@
       ? '<div class="table-scroll"><table class="utable"><thead><tr><th>품목</th><th style="text-align:right">낸 값</th><th style="text-align:right">단위가격</th></tr></thead><tbody>' +
         units.slice(0, 12).map(function (u) {
           return "<tr><td><span class=\"tn\">" + LC.text(u.name) + "</span></td>" +
-            '<td class="num">' + LC.won(u.price) + '</td><td class="num">' + LC.won(u.unit.value) + "<br><span class=\"muted\" style=\"font-weight:600;font-size:10px\">" + LC.esc(u.unit.label) + "</span></td></tr>";
+            '<td class="num">' + LC.won(u.price) + '</td><td class="num">' + LC.won(u.unit.value) + "<br><span class=\"muted\" style=\"font-weight:600;font-size:12px\">" + LC.esc(u.unit.label) + "</span></td></tr>";
         }).join("") + "</tbody></table></div>"
       : '<div class="notice">상품명에 용량·개수가 있는 품목이 아직 없습니다.</div>';
 

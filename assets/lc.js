@@ -179,7 +179,7 @@
         '<div class="sheet-headrow">' +
           '<div style="flex:1 1 auto;min-width:0">' +
             '<h2 class="sheet-title">' + LC.esc(opts.title || "") + "</h2>" +
-            (opts.subtitle ? '<div class="muted" style="font-size:11.5px;font-weight:600;margin-top:2px">' + LC.esc(opts.subtitle) + "</div>" : "") +
+            (opts.subtitle ? '<div class="muted" style="font-size:12px;font-weight:600;margin-top:2px">' + LC.esc(opts.subtitle) + "</div>" : "") +
           "</div>" +
           '<button type="button" class="sheet-close" aria-label="닫기">' + LC.icon("close") + "</button>" +
         "</div>" +

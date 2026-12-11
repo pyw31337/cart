@@ -463,7 +463,7 @@
             '<h3 class="detail-name">' + LC.text(p.danawaName || p.name) + "</h3>" +
             '<div class="detail-meta">' + meta.join("") + "</div>" +
             detailActs(p, p.media ? LC.mediaUrl(state.mediaBase, p.media) : "") +
-            (p.category ? '<div class="muted" style="font-size:11.5px;margin-top:8px;line-height:1.5">' + LC.esc(p.category) + "</div>" : "") +
+            (p.category ? '<div class="muted" style="font-size:12px;margin-top:8px;line-height:1.5">' + LC.esc(p.category) + "</div>" : "") +
           "</div></div>" +
           '<div class="price-hero">' +
             '<div class="price-hero-main"><b class="tnum">' + LC.num(price) + "</b><span>원" +

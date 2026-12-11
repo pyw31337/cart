@@ -446,7 +446,7 @@
             '<span class="row-v ' + (x.r.saving > 0 ? "down" : "") + '">' + (x.r.saving > 0 ? "아낄 수 " + LC.num(x.r.saving) + "원" : LC.ddayLabel(x.r.daysLeft)) + "</span></button>";
         }).join("") + "</div>"
         : notice("지금 판정할 상품이 없습니다", "구매 주기가 가까운 상품이 생기면 여기에 뜹니다.")) +
-      '<p style="margin:10px 2px 0;font-size:11px;font-weight:600;color:var(--c-text-3)">' +
+      '<p style="margin:10px 2px 0;font-size:12px;font-weight:600;color:var(--c-text-3)">' +
       "<b>" + LC.num(windowed.length) + "</b> / " + LC.num(rows.length) + "개 품목 · D-21 안에서만 판정합니다" + (rows.length < (d.rows || []).length ? " (정산·디지털 제외)" : "") + "</p>";
   }
 
@@ -473,7 +473,7 @@
       '<div class="mini-kpi"><b class="tnum">' + LC.num(t.orders) + "</b><span>전체 실주문</span></div>" +
       '<div class="mini-kpi"><b class="tnum">' + (t.matchPct != null ? t.matchPct + "%" : "–") + "</b><span>가계부 대조</span></div>" +
       "</div>" +
-      '<p style="margin:10px 2px 0;font-size:11px;font-weight:600;color:var(--c-text-3)">' + foot + "</p>";
+      '<p style="margin:10px 2px 0;font-size:12px;font-weight:600;color:var(--c-text-3)">' + foot + "</p>";
   }
 
   function renderSavings() {

@@ -41,7 +41,7 @@
         }
         #letsbuy-widget .hd b { font-size: 13px; font-weight: 700; letter-spacing: -.2px; }
         #letsbuy-widget .hd .tag {
-          font-size: 11px; background: rgba(255,255,255,.18); padding: 2px 7px;
+          font-size: 12px; background: rgba(255,255,255,.18); padding: 2px 7px;
           border-radius: 999px; margin-left: 8px; font-weight: 500;
         }
         #letsbuy-widget .close {
