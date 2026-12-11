@@ -78,6 +78,11 @@
     return list.map(function (s) { return '<span class="src-badge"><i></i>' + esc(s.label) + "</span>"; }).join("") +
       (rest > 0 ? '<span class="tagline">+' + rest + "</span>" : "");
   }
+  function dealSearchQ(d) {
+    if (d.group && d.group.label) return d.group.label;
+    var w = String(d.title || "").replace(/[\[\](){}<>]/g, " ").split(/\s+/).filter(Boolean);
+    return w.slice(0, 2).join(" ");
+  }
   function dealRow(d) {
     var p = dealPrice(d);
     var img = d.image ? '<img src="' + esc(d.image) + '" alt="" loading="lazy" decoding="async">' : (LC.icon ? LC.icon("box") : "");
@@ -95,7 +100,10 @@
     var box = $("dealList");
     if (!box) return;
     var list = (d.deals || []).filter(function (x) { return x.primary !== false; }).slice(0, 4);
-    box.innerHTML = list.length ? list.map(dealRow).join("") : '<div class="empty2">오늘 수집된 딜이 아직 없습니다.</div>';
+    box.innerHTML = list.length ? list.map(dealRow).join("") :
+      '<div class="empty2"><h3>오늘 수집된 딜이 아직 없습니다</h3><p>아직 오늘 딜이 모이지 않았습니다.</p>' +
+      '<div class="empty-actions"><a class="btn btn-primary" href="' + C.url("hotdeal/") + '">핫딜 전체 보기</a>' +
+      '<a class="btn btn-ghost" href="' + C.url("catalog/") + '">카탈로그 보기</a></div></div>';
     var info = $("infoDeals");
     if (info) {
       info.setAttribute("data-info",
@@ -105,7 +113,15 @@
   }
   loadDeals().then(paintDeals).catch(function () {
     var box = $("dealList");
-    if (box) box.innerHTML = '<div class="empty2">핫딜을 불러오지 못했습니다. 잠시 뒤 다시 열어 주세요.</div>';
+    if (box) box.innerHTML = '<div class="empty2"><h3>핫딜을 불러오지 못했습니다</h3><p>잠시 뒤 다시 열어 주세요.</p>' +
+      '<div class="empty-actions"><button type="button" class="btn btn-primary" data-empty-retry="1">다시 불러오기</button>' +
+      '<a class="btn btn-ghost" href="' + C.url("hotdeal/") + '">핫딜 전체 보기</a></div></div>';
+  });
+
+  /* 빈 상태 다시 불러오기 (핫딜·품목 로딩 실패) */
+  document.addEventListener("click", function (e) {
+    var r = e.target.closest && e.target.closest("[data-empty-retry]");
+    if (r) location.reload();
   });
 
   /* 딜 상세 드로어 — 가격·출처·에누리 매칭·추이 */
@@ -124,6 +140,8 @@
       '<p class="draw-name">' + esc(d.title) + "</p>" +
       '<div class="draw-price"><b>' + (p == null ? "가격 미상" : C.won(p)) + "</b>" +
       (d.shipping ? "<span>배송 " + C.won(d.shipping) + "</span>" : "") + "</div>" +
+      (p == null ? '<p class="tagline">원문에서 가격을 확인하지 못했습니다.' +
+        (d.enuri && d.enuri.lowPrice ? " 에누리 최저가는 아래에서 확인하세요." : " 가격·재고는 원문에서 확인하세요.") + "</p>" : "") +
       '<div class="draw-sec"><h3>출처</h3>' +
       sources.map(function (s) {
         return '<div class="kv"><span>' + esc(s.label) + "</span><b>" +
@@ -134,7 +152,8 @@
       (d.group && d.group.label ? '<div class="kv"><span>품목군</span><b>' + esc(d.group.label) + "</b></div>" : "") +
       '<div class="kv"><span>처음 본 때</span><b>' + esc(C.kstTime(d.firstSeen)) + "</b></div>" +
       "</div>" +
-      '<div class="draw-actions"><a class="btn btn-dark" href="' + esc(d.url || "#") + '" target="_blank" rel="noopener">원문에서 보기</a></div>' +
+      '<div class="draw-actions"><a class="btn btn-dark" href="' + esc(d.url || "#") + '" target="_blank" rel="noopener">원문에서 보기</a>' +
+      '<a class="btn btn-ghost" href="' + C.url("catalog/?q=" + encodeURIComponent(dealSearchQ(d))) + '">카탈로그에서 찾기</a></div>' +
       '<div class="draw-sec"><p class="tagline">가격·재고는 원문에서 확인하세요. 딜은 3일간 보관합니다.</p></div>'
     );
   });
@@ -187,7 +206,9 @@
     })
     .catch(function () {
       var box = $("topGrid");
-      if (box) box.innerHTML = '<div class="empty2" style="grid-column:1/-1">품목을 불러오지 못했습니다.</div>';
+      if (box) box.innerHTML = '<div class="empty2" style="grid-column:1/-1"><h3>품목을 불러오지 못했습니다</h3><p>잠시 뒤 다시 열어 주세요.</p>' +
+        '<div class="empty-actions"><button type="button" class="btn btn-primary" data-empty-retry="1">다시 불러오기</button>' +
+        '<a class="btn btn-ghost" href="' + C.url("catalog/") + '">카탈로그 보기</a></div></div>';
     });
 
   if (LC.paintIcons) LC.paintIcons(document);
