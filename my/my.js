@@ -641,7 +641,7 @@
               (i.product.rating ? " · ★" + Number(i.product.rating).toFixed(1) : "") +
               (i.product.reviews ? " (" + LC.num(i.product.reviews) + ")" : "") + "</div>" : "") +
             (specLine ? '<div class="item-spec">' + LC.text(specLine) + "</div>" : "") +
-            (i.product && i.product.url ? '<a href="' + LC.esc(i.product.url) + '" target="_blank" rel="noopener" style="font-size:11.5px;font-weight:700">다나와 스펙 보기</a>' : "") +
+            (i.product && i.product.url ? '<a href="' + LC.esc(i.product.url) + '" target="_blank" rel="noopener" style="font-size:12px;font-weight:700">다나와 스펙 보기</a>' : "") +
             "</div><div><div class=\"item-paid tnum\">" + LC.num(i.paid) + "원</div>" +
             '<div class="orow-meta">' + (i.qty || 1) + "개" + (i.unit ? " · 개당 " + LC.num(i.unit) + "원" : "") + "</div></div></div>";
         }).join("");
