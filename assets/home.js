@@ -99,9 +99,9 @@
   function paintDeals(d) {
     var box = $("dealList");
     if (!box) return;
-    var list = (d.deals || []).filter(function (x) { return x.primary !== false; }).slice(0, 4);
-    box.innerHTML = list.length ? list.map(dealRow).join("") :
-      '<div class="empty2"><h3>오늘 수집된 딜이 아직 없습니다</h3><p>아직 오늘 딜이 모이지 않았습니다.</p>' +
+    /* 핫딜은 가격이 제일 중요하다: 가격 있는 딜만, 최신순으로 보여준다. 가격 없는 딜로 빈자리를 채우지 않는다 (2026-12-12). */ var all = (d.deals || []).filter(function (x) { return x.primary !== false; });
+    var list = all.filter(function (x) { return dealPrice(x) != null; }).slice(0, 4);     box.innerHTML = list.length ? list.map(dealRow).join("") :
+      '<div class="empty2"><h3>' + (all.length ? "오늘 가격 있는 딜이 아직 없습니다" : "오늘 수집된 딜이 아직 없습니다") + '</h3><p>' + (all.length ? "가격이 확인된 딜이 아직 없습니다. 전체 목록에서 가격 미상 딜까지 볼 수 있습니다." : "아직 오늘 딜이 모이지 않았습니다.") + '</p>' +
       '<div class="empty-actions"><a class="btn btn-primary" href="' + C.url("hotdeal/") + '">핫딜 전체 보기</a>' +
       '<a class="btn btn-ghost" href="' + C.url("catalog/") + '">카탈로그 보기</a></div></div>';
     var info = $("infoDeals");
