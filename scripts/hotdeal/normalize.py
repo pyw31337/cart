@@ -104,6 +104,54 @@ URL_RE = re.compile(r"https?://[^\s\)\]<>\"']+")
 TRACK_PARAM_RE = re.compile(r"^(utm_[a-z]+|aff|affiliate|ref|referrer|source|utm|scid|srsltid|gclid|fbclid)$", re.I)
 
 PRICE_RE = re.compile(r"([0-9][0-9,\.]{1,9})\s*원")
+# 만·천원 표기: "6만", "8.7만", "25.2만원", "6천원", "16만" (2026-12-12 추가).
+# 룩어헤드: 뒤에 원·공백·쉼표·마침표·괄호·끝이 와야 한다. "1만개" 같은 수량은 안 잡힌다.
+MAN_RE = re.compile(r"(\d+(?:\.\d+)?)\s*만\s*(?:원)?(?=[\s,./)~원]|$)")
+CHUN_RE = re.compile(r"(\d+(?:\.\d+)?)\s*천\s*원")
+# 만·천원 금액 바로 뒤에 오면 그 금액은 딜가가 아니라 증정·할인·쿠폰액이다.
+# 예: "5만원증정" → 버림 (구조화 가격 419,000원이 산다), "8천원 할인 쿠폰" → 버림.
+# 단, "6천원+추가 할인"은 + 뒤에 할인이 와서 가드에 안 걸리고 살린다 (6,000원이 맞다).
+NOT_PRICE_AFTER_RE = re.compile(r"^\s{0,2}(증정|할인|쿠폰|적립|캐시백)")
+
+
+def _find_prices(text):
+    """텍스트에서 가격 후보를 위치 순 리스트로 뽑는다.
+
+    - "34,280원" 같은 원 표기 + "6만/8.7만/25.2만원/6천원" 같은 만·천원 표기.
+    - 만/천원 패턴 뒤에 증정·할인·쿠폰 등이 바로 오면 그 값은 딜가가 아니라서 버린다.
+    - "18.8"처럼 단위가 없는 소수는 살리지 않는다 (18.8만원인지 18,800원인지 알 수 없다).
+    """
+    cands = []
+    for m in PRICE_RE.finditer(text):
+        v = to_int(m.group(1))
+        if v:
+            cands.append((m.start(), v))
+    for m in MAN_RE.finditer(text):
+        # 가드: 매치 직후(남은 "원"이 있으면 떼고 본다)에 증정·할인·쿠폰 등이 오면
+        # 그 값은 딜가가 아니라 증정·할인·쿠폰액이다. ("5만원증정"의 만 매치는
+        # "원"을 안 먹고 끝나서 뒤가 "원증정"으로 보이므로 원부터 뗀다.)
+        after = text[m.end():]
+        if after.startswith("원"):
+            after = after[1:]
+        if NOT_PRICE_AFTER_RE.match(after):
+            continue
+        try:
+            v = int(round(float(m.group(1)) * 10000))
+        except Exception:
+            continue
+        if v:
+            cands.append((m.start(), v))
+    for m in CHUN_RE.finditer(text):
+        if NOT_PRICE_AFTER_RE.match(text[m.end():]):
+            continue
+        try:
+            v = int(round(float(m.group(1)) * 1000))
+        except Exception:
+            continue
+        if v:
+            cands.append((m.start(), v))
+    cands.sort(key=lambda c: c[0])
+    return [v for _, v in cands]
 DOLLAR_RE = re.compile(r"([$¥€])\s*([0-9][0-9,\.]{0,8})")
 
 
@@ -150,6 +198,8 @@ def parse_prices(title: str):
     `[마켓] 상품명 34,280원 (38,800원/무료)` → 34280, 38800, 0
     `(11,900원/무배)` → 11900, None, 0
     제목에 가격이 하나뿐이면 그것이 딜가다.
+    만·천원 표기도 딜가로 뽑는다 ("6만" → 60000). 단, 괄호 안의 만·천원은 안 뽑는다 —
+    체감가·정가 근사값이라 딜가로 쓰면 안 된다 ("(체감가 34만원대)"는 딜가가 아니다).
     """
     t = nfkc(title)
     paren = re.findall(r"\(([^()]{0,40})\)", t)
@@ -168,8 +218,8 @@ def parse_prices(title: str):
             if sm:
                 ship = to_int(sm.group(1))
     # 괄호 밖 가격 — 마지막 것이 이 딜의 가격이다(예: `최대혜택 34,280원`).
-    outside = [to_int(x) for x in PRICE_RE.findall(re.sub(r"\([^()]*\)", " ", t))]
-    outside = [x for x in outside if x]
+    # 만·천원 표기도 여기서만 뽑는다 (_find_prices; 괄호 안은 위 루프가 원 표기만 본다).
+    outside = _find_prices(re.sub(r"\([^()]*\)", " ", t))
     if outside:
         deal = outside[-1]
     elif listp is not None:
