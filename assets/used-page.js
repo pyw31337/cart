@@ -41,6 +41,28 @@
           rng.innerHTML = "가운데 50% <b>" + C.won(last.p25) + "~" + C.won(last.p75) + "</b> · 최저 <b>" +
             C.won(last.min) + "</b> · 최고 <b>" + C.won(last.max) + "</b>";
         }
+        /* 대표 이미지 + 변형별 중앙값 (2026-12-12: 중고시세 이미지 없음·변형 혼합 문제).
+           데이터는 히스토리 days[날짜].representative / .variants에 있다. */
+        var dayKey = pts.length ? pts[pts.length - 1].d : null;
+        var day = dayKey ? days[dayKey] : null;
+        var img = $("img-" + model);
+        if (img && day && day.representative && day.representative.length) {
+          var rep0 = day.representative[0];
+          img.innerHTML = '<img src="' + esc(rep0.image) + '" alt="" loading="lazy" referrerpolicy="no-referrer" ' +
+            'style="width:100%;height:120px;object-fit:cover;border-radius:8px;display:block">';
+        }
+        var vr = $("variants-" + model);
+        if (vr && day && day.variants) {
+          var parts = Object.keys(day.variants).filter(function (k) {
+            var v = day.variants[k];
+            return v && v.shown !== false && v.median != null;
+          }).map(function (k) {
+            var v = day.variants[k];
+            var label = k === "기본" ? "기본" : k.replace(/gb$/i, "GB");
+            return esc(label) + " " + C.won(v.median);
+          });
+          vr.textContent = parts.length ? parts.join(" · ") : "";
+        }
       })
       .catch(function () { /* 추이는 없어도 값은 보여 준다 */ });
   }
@@ -62,10 +84,12 @@
     return '<article class="ucard">' +
       '<div class="hd"><h3>' + esc(m.label || m.model) + "</h3>" +
       '<span class="n">표본 ' + C.num(m.sample || 0) + "건</span></div>" +
+      '<div class="uthumb" id="img-' + esc(m.model) + '"></div>' +
       '<div class="big"><b>' + (low ? "표본 부족" : C.won(m.median)) + "</b>" +
       (low ? "" : "<span>중앙값</span>") + "</div>" +
       '<div class="spark" id="spark-' + esc(m.model) + '"></div>' +
       '<p class="meta2" id="range-' + esc(m.model) + '"></p>' +
+      '<p class="meta2" id="variants-' + esc(m.model) + '"></p>' +
       platformsHtml(m) +
       '<p class="meta2">관측 <b>' + esc(C.kstTime(m.observedAt || S.generatedAt)) + "</b></p>" +
       "</article>";
@@ -77,7 +101,7 @@
     var info = $("usedInfo");
     if (info) {
       info.setAttribute("data-info",
-        "중고나라·헬로마켓·번개장터에서 같은 모델을 모아 1.5×IQR 트림 후 중앙값을 냅니다. " +
+        "중고나라·헬로마켓·번개장터에서 같은 모델을 모아 1.5×IQR 트림 + 중앙값 0.2~3배 범위 후 중앙값을 냅니다. " +
         (S.policy && S.policy.exclude ? S.policy.exclude + ". " : "") +
         (S.policy && S.policy.lowSample ? S.policy.lowSample + ". " : "") +
         "마지막 관측 " + C.kstTime(S.generatedAt) + ".");
