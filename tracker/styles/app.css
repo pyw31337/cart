@@ -204,8 +204,8 @@ input:focus-visible {
 /* (i) 정보 마크 — hover/click/touch 모두 열고, 바깥 클릭·Esc으로 닫는다 (tracker/app.js bindInfoTips 참고) */
 .info {
   position: relative;
-  width: 20px;
-  height: 20px;
+  width: 16px;
+  height: 16px;
   border-radius: 50%;
   display: inline-grid;
   place-items: center;
