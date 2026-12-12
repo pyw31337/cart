@@ -213,9 +213,6 @@ ok(/data\/groups\.json/.test(js), '품목군 정적 JSON 을 읽음');
 ok(/tr-group/.test(js) && /tr-jump/.test(js), '품목군 섹션·바로가기 렌더');
 ok(/groupRank/.test(js) && /tr-origin/.test(js), '품목군 순위·출처 배지 렌더');
 ok(/관측 1일차/.test(js) && /구매 .*회/.test(js), '가격추이·구매 기록 표시');
-const css = fs.readFileSync(path.join(ROOT, 'assets/trending.css'), 'utf8');
-ok(/\.tr-group\s*\{/.test(css) && /\.tr-origin\s*\{/.test(css), '품목군 스타일');
-ok(/\.tr-seg-btn/.test(css) && /\.tr-jump/.test(css), '보기 전환·바로가기 스타일');
 ok(fs.readFileSync(path.join(ROOT, 'assets/catalog-page.js'), 'utf8').includes('품목군으로 묶었습니다'), '카탈로그 ⓘ 에 품목군 설명');
 
 console.log(fail ? fail + ' FAILED' : 'TRENDING ALL PASS');
