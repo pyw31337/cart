@@ -1,9 +1,45 @@
 {
  "ok": true,
  "schema": "letscart.hotdeal.detail.v1",
- "generatedAt": "2026-12-13T07:06:28+09:00",
- "feedGeneratedAt": "2026-12-13T07:06:27+09:00",
+ "generatedAt": "2026-12-13T07:35:37+09:00",
+ "feedGeneratedAt": "2026-12-13T07:35:35+09:00",
  "products": {
+  "enuri-88032777": {
+   "n": "SK하이닉스 Platinum P41 M.2 NVMe [2TB]",
+   "p": 680000,
+   "i": "https://pyw31337.github.io/cart/assets/trending-media/enuri-88032777.webp",
+   "u": "https://mobile.enuri.com/catalog/88032777",
+   "s": "에누리",
+   "r": 4.9,
+   "v": 3095
+  },
+  "enuri-122239702": {
+   "n": "삼성전자 micro SD EVO Plus 2024 [512GB]",
+   "p": 139700,
+   "i": "https://pyw31337.github.io/cart/assets/trending-media/enuri-122239702.webp",
+   "u": "https://mobile.enuri.com/catalog/122239702",
+   "s": "에누리",
+   "r": 4.8,
+   "v": 2656
+  },
+  "enuri-112955858": {
+   "n": "삼성전자 PD PPS 25W C타입 충전기 EP-T2510 [케이블미포함, 1개]",
+   "p": 12730,
+   "i": "https://pyw31337.github.io/cart/assets/trending-media/enuri-112955858.webp",
+   "u": "https://mobile.enuri.com/catalog/112955858",
+   "s": "에누리",
+   "r": 4.8,
+   "v": 2839
+  },
+  "enuri-143974458": {
+   "n": "APPLE Pencil Pro MX2D3KH/A [정품]",
+   "p": 169910,
+   "i": "https://pyw31337.github.io/cart/assets/trending-media/enuri-143974458.webp",
+   "u": "https://mobile.enuri.com/catalog/143974458",
+   "s": "에누리",
+   "r": 4.9,
+   "v": 1770
+  },
   "enuri-1647800": {
    "n": "매일유업 매일우유 오리지널 3.4% (멸균) 200ml [24개]",
    "p": 16900,
@@ -372,42 +408,6 @@
    "s": "G마켓",
    "r": 4.8,
    "v": 10182
-  },
-  "enuri-88032777": {
-   "n": "SK하이닉스 Platinum P41 M.2 NVMe [2TB]",
-   "p": 680000,
-   "i": "https://pyw31337.github.io/cart/assets/trending-media/enuri-88032777.webp",
-   "u": "https://mobile.enuri.com/catalog/88032777",
-   "s": "에누리",
-   "r": 4.9,
-   "v": 3095
-  },
-  "enuri-122239702": {
-   "n": "삼성전자 micro SD EVO Plus 2024 [512GB]",
-   "p": 139700,
-   "i": "https://pyw31337.github.io/cart/assets/trending-media/enuri-122239702.webp",
-   "u": "https://mobile.enuri.com/catalog/122239702",
-   "s": "에누리",
-   "r": 4.8,
-   "v": 2656
-  },
-  "enuri-112955858": {
-   "n": "삼성전자 PD PPS 25W C타입 충전기 EP-T2510 [케이블미포함, 1개]",
-   "p": 12730,
-   "i": "https://pyw31337.github.io/cart/assets/trending-media/enuri-112955858.webp",
-   "u": "https://mobile.enuri.com/catalog/112955858",
-   "s": "에누리",
-   "r": 4.8,
-   "v": 2839
-  },
-  "enuri-143974458": {
-   "n": "APPLE Pencil Pro MX2D3KH/A [정품]",
-   "p": 169910,
-   "i": "https://pyw31337.github.io/cart/assets/trending-media/enuri-143974458.webp",
-   "u": "https://mobile.enuri.com/catalog/143974458",
-   "s": "에누리",
-   "r": 4.9,
-   "v": 1770
   },
   "enuri-141367122": {
    "n": "알참참 자유방사 난각번호 1번 유정란 30구 [2개]",
@@ -987,6 +987,27 @@
   }
  },
  "items": {
+  "dc915c2ef4da4": {
+   "gallery": [
+    {
+     "src": "https://pyw31337.github.io/cart/assets/hotdeal-media/lg/dc915c2ef4da4.webp",
+     "small": "https://pyw31337.github.io/cart/assets/hotdeal-media/dc915c2ef4da4.webp",
+     "kind": "source",
+     "caption": null,
+     "alt": "1+2 에어캡슐 범퍼 젤리케이스 휴대폰케이스 S26 울트라 아이폰18 17 16 15 액정보호필름 갤럭시S25 S24"
+    }
+   ],
+   "specs": [],
+   "match": null,
+   "reviews": null,
+   "series": null,
+   "similar": [
+    "enuri-88032777",
+    "enuri-122239702",
+    "enuri-112955858",
+    "enuri-143974458"
+   ]
+  },
   "d17a35f7f04e8": {
    "gallery": [
     {
@@ -5370,11 +5391,11 @@
   }
  },
  "stats": {
-  "deals": 124,
+  "deals": 125,
   "matched": 28,
   "reviews": 22,
   "series": 1,
-  "photos": 75,
+  "photos": 76,
   "specs": 38,
   "enuriScraped": 28,
   "reviewItems": 76
