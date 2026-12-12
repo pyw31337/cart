@@ -143,23 +143,23 @@
   },
   "2026-12-12": {
    "all": {
-    "n": 106,
-    "median": 39000,
+    "n": 104,
+    "median": 39500,
     "p25": 30000,
     "p75": 55000,
-    "min": 6000,
+    "min": 8000,
     "max": 110000,
     "lowSample": false,
     "shown": true
    },
    "variants": {
     "기본": {
-     "n": 106,
+     "n": 103,
      "median": 39000,
      "p25": 30000,
-     "p75": 56225,
-     "min": 6000,
-     "max": 125000,
+     "p75": 55000,
+     "min": 8000,
+     "max": 110000,
      "lowSample": false,
      "shown": true
     },
@@ -174,9 +174,81 @@
      "shown": false
     }
    },
-   "platforms": {}
+   "platforms": {
+    "joongna": 30000,
+    "hellomarket": 33000,
+    "bunjang": 49900
+   },
+   "representative": [
+    {
+     "platform": "joongna",
+     "id": "234779642",
+     "title": "박스 미개봉 새제품 원팟 글라스 에어프라이어 4L",
+     "price": 40000,
+     "variant": "기본",
+     "postedAt": "2026-12-12T08:04:02+09:00",
+     "region": null,
+     "url": "https://web.joongna.com/product/234779642",
+     "image": "https://img2.joongna.com/media/original/2026/12/11/1796983180306fp6_O07rj.jpg?impolicy=thumb&size=150"
+    },
+    {
+     "platform": "hellomarket",
+     "id": "184805047",
+     "title": "스트로만 에어프라이어 JJ-AF003 12L 블랙",
+     "price": 40000,
+     "variant": "기본",
+     "postedAt": "2026-12-10T20:50:28+09:00",
+     "region": null,
+     "url": "https://www.hellomarket.com/item/184805047",
+     "image": "https://ccimg.hellomarket.com/images/2026/item/09/02/15/5957762_258009_1.jpg?size=s4"
+    },
+    {
+     "platform": "hellomarket",
+     "id": "185255550",
+     "title": "에어프라이어",
+     "price": 40000,
+     "variant": "기본",
+     "postedAt": "2026-12-10T17:50:03+09:00",
+     "region": null,
+     "url": "https://www.hellomarket.com/item/185255550",
+     "image": "https://ccimg.hellomarket.com/images/2026/item/11/22/23/1107047_138793_1.jpg?size=s4"
+    },
+    {
+     "platform": "hellomarket",
+     "id": "185215361",
+     "title": "코코젤리 에어프라이어",
+     "price": 39000,
+     "variant": "기본",
+     "postedAt": "2026-11-29T12:34:23+09:00",
+     "region": null,
+     "url": "https://www.hellomarket.com/item/185215361",
+     "image": "https://ccimg.hellomarket.com/images/2026/item/11/17/08/0506302_6276115_1.jpg?size=s4"
+    },
+    {
+     "platform": "bunjang",
+     "id": "292200076",
+     "title": "키첸 에어프라이어 (KCAF 100)",
+     "price": 39000,
+     "variant": "기본",
+     "postedAt": null,
+     "region": null,
+     "url": "https://m.bunjang.co.kr/products/292200076?imp_id=01M9HH5W5F6F06Z1FM5EGWTMJ3&content_position=15",
+     "image": "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+    },
+    {
+     "platform": "bunjang",
+     "id": "459194720",
+     "title": "에어프라이어레드. 2.2L+포트메리온 접시2p",
+     "price": 40000,
+     "variant": "기본",
+     "postedAt": null,
+     "region": null,
+     "url": "https://m.bunjang.co.kr/products/459194720?imp_id=01M9HH5W5F6F06Z1FM5EGWTMJ9&content_position=21",
+     "image": "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+    }
+   ]
   }
  },
- "updatedAt": "2026-12-12T06:42:19+09:00",
+ "updatedAt": "2026-12-12T10:53:22+09:00",
  "label": "에어프라이어"
 }

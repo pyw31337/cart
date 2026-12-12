@@ -283,35 +283,75 @@
   },
   "2026-12-12": {
    "all": {
-    "n": 82,
-    "median": 53500,
-    "p25": 35000,
-    "p75": 162500,
-    "min": 5500,
-    "max": 450000,
+    "n": 68,
+    "median": 70500,
+    "p25": 40000,
+    "p75": 159750,
+    "min": 19000,
+    "max": 260000,
     "lowSample": false,
     "shown": true
    },
    "variants": {
-    "기본": {
-     "n": 50,
-     "median": 38000,
-     "p25": 31000,
-     "p75": 61000,
-     "min": 5500,
-     "max": 170000,
+    "oled": {
+     "n": 9,
+     "median": 220000,
+     "p25": 169500,
+     "p75": 247500,
+     "min": 100000,
+     "max": 260000,
      "lowSample": false,
      "shown": true
     },
+    "512gb+oled": {
+     "n": 2,
+     "median": 350000,
+     "p25": 330000,
+     "p75": 370000,
+     "min": 330000,
+     "max": 370000,
+     "lowSample": true,
+     "shown": false
+    },
     "2세대": {
-     "n": 18,
-     "median": 475000,
-     "p25": 53750,
-     "p75": 667500,
+     "n": 12,
+     "median": 57000,
+     "p25": 47750,
+     "p75": 106250,
      "min": 30000,
-     "max": 1234567,
+     "max": 280000,
      "lowSample": false,
      "shown": true
+    },
+    "기본": {
+     "n": 31,
+     "median": 38000,
+     "p25": 32000,
+     "p75": 45000,
+     "min": 9000,
+     "max": 100000,
+     "lowSample": false,
+     "shown": true
+    },
+    "256gb+2세대": {
+     "n": 1,
+     "median": 75000,
+     "p25": 75000,
+     "p75": 75000,
+     "min": 75000,
+     "max": 75000,
+     "lowSample": true,
+     "shown": false
+    },
+    "512gb": {
+     "n": 1,
+     "median": 160000,
+     "p25": 160000,
+     "p75": 160000,
+     "min": 160000,
+     "max": 160000,
+     "lowSample": true,
+     "shown": false
     },
     "라이트": {
      "n": 9,
@@ -322,26 +362,6 @@
      "max": 210000,
      "lowSample": false,
      "shown": true
-    },
-    "oled": {
-     "n": 6,
-     "median": 211500,
-     "p25": 129250,
-     "p75": 241250,
-     "min": 100000,
-     "max": 260000,
-     "lowSample": true,
-     "shown": false
-    },
-    "256gb+2세대": {
-     "n": 1,
-     "median": 890000,
-     "p25": 890000,
-     "p75": 890000,
-     "min": 890000,
-     "max": 890000,
-     "lowSample": true,
-     "shown": false
     },
     "256gb+라이트": {
      "n": 1,
@@ -354,9 +374,81 @@
      "shown": false
     }
    },
-   "platforms": {}
+   "platforms": {
+    "joongna": 73000,
+    "hellomarket": 200000,
+    "bunjang": 40000
+   },
+   "representative": [
+    {
+     "platform": "hellomarket",
+     "id": "182640897",
+     "title": "닌텐도 스위치 아미보",
+     "price": 70000,
+     "variant": "기본",
+     "postedAt": "2025-06-05T02:18:11+09:00",
+     "region": null,
+     "url": "https://www.hellomarket.com/item/182640897",
+     "image": "https://ccimg.hellomarket.com/images/2025/item/06/05/02/1811397_6156427_1.jpg?size=s4"
+    },
+    {
+     "platform": "bunjang",
+     "id": "457362077",
+     "title": "미개봉 닌텐도 스위치 젤다의 전설 시간의 오카리나 한글판",
+     "price": 71000,
+     "variant": "기본",
+     "postedAt": null,
+     "region": null,
+     "url": "https://m.bunjang.co.kr/products/457362077?imp_id=01M9BGXEZ60YC1JG870KNWA0EE&content_position=17",
+     "image": "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+    },
+    {
+     "platform": "joongna",
+     "id": "234773824",
+     "title": "미개봉)닌텐도 스위치 돌연변이 닌자 거북이 슈레더의 복수 리미티드 에디션 한정판",
+     "price": 73000,
+     "variant": "기본",
+     "postedAt": "2026-12-12T09:15:50+09:00",
+     "region": "서울특별시 강북구",
+     "url": "https://web.joongna.com/product/234773824",
+     "image": "https://img2.joongna.com/media/original/2026/12/11/1796970326575oCC_LNEM2.jpg?impolicy=thumb&size=150"
+    },
+    {
+     "platform": "joongna",
+     "id": "234643939",
+     "title": "닌텐도 스위치2 삼성 익스프레스 마이크로 SD 카드 256GB",
+     "price": 75000,
+     "variant": "256gb+2세대",
+     "postedAt": "2026-12-12T10:33:44+09:00",
+     "region": null,
+     "url": "https://web.joongna.com/product/234643939",
+     "image": "https://img2.joongna.com/media/original/2026/12/06/1796544547648vDq_Ubqnh.jpg?impolicy=thumb&size=150"
+    },
+    {
+     "platform": "joongna",
+     "id": "234502457",
+     "title": "닌텐도 스위치 스위치2 독 멀티독100w 100와트 gc313 에버미디어 코어고 core go",
+     "price": 65000,
+     "variant": "2세대",
+     "postedAt": "2026-12-12T10:25:02+09:00",
+     "region": null,
+     "url": "https://web.joongna.com/product/234502457",
+     "image": "https://img2.joongna.com/media/original/2026/12/01/1796093952723wDu_aMovX.jpg?impolicy=thumb&size=150"
+    },
+    {
+     "platform": "bunjang",
+     "id": "458448882",
+     "title": "닌텐도 스위치 젤다의 전설 시간의 오카리나",
+     "price": 64000,
+     "variant": "기본",
+     "postedAt": null,
+     "region": null,
+     "url": "https://m.bunjang.co.kr/products/458448882?imp_id=01M9BGXEZ60YC1JG870KNWA0E9&content_position=11",
+     "image": "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+    }
+   ]
   }
  },
- "updatedAt": "2026-12-12T06:42:17+09:00",
+ "updatedAt": "2026-12-12T10:53:20+09:00",
  "label": "닌텐도 스위치"
 }

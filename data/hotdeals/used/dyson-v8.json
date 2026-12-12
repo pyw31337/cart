@@ -103,30 +103,102 @@
   },
   "2026-12-12": {
    "all": {
-    "n": 33,
+    "n": 26,
     "median": 45000,
-    "p25": 22500,
-    "p75": 99000,
-    "min": 4321,
-    "max": 190000,
+    "p25": 23750,
+    "p75": 87500,
+    "min": 10000,
+    "max": 110000,
     "lowSample": false,
     "shown": true
    },
    "variants": {
     "기본": {
-     "n": 33,
+     "n": 26,
      "median": 45000,
-     "p25": 22500,
-     "p75": 99000,
-     "min": 4321,
-     "max": 190000,
+     "p25": 23750,
+     "p75": 87500,
+     "min": 10000,
+     "max": 110000,
      "lowSample": false,
      "shown": true
     }
    },
-   "platforms": {}
+   "platforms": {
+    "joongna": 35000,
+    "hellomarket": 45000,
+    "bunjang": 99000
+   },
+   "representative": [
+    {
+     "platform": "joongna",
+     "id": "233762874",
+     "title": "다이슨 v8 본체만",
+     "price": 45000,
+     "variant": "기본",
+     "postedAt": "2026-12-10T19:45:41+09:00",
+     "region": "서울특별시 성북구",
+     "url": "https://web.joongna.com/product/233762874",
+     "image": "https://img2.joongna.com/media/original/2026/11/03/1793684545861mKw_cutuX.jpg?impolicy=thumb&size=150"
+    },
+    {
+     "platform": "hellomarket",
+     "id": "182844440",
+     "title": "다이슨 v8 본체만팝니다ㅡ방전",
+     "price": 45000,
+     "variant": "기본",
+     "postedAt": "2026-12-02T23:51:37+09:00",
+     "region": null,
+     "url": "https://www.hellomarket.com/item/182844440",
+     "image": "https://ccimg.hellomarket.com/images/2025/item/07/09/18/5329259_6116002_1.jpg?size=s4"
+    },
+    {
+     "platform": "bunjang",
+     "id": "413817885",
+     "title": "다이슨 무선 청소기 V81달 전96",
+     "price": 45000,
+     "variant": "기본",
+     "postedAt": null,
+     "region": null,
+     "url": "https://m.bunjang.co.kr/products/413817885?imp_id=01M9ARWJ41HZM3H5V7TCBY0WRS&content_position=59",
+     "image": "https://media.bunjang.co.kr/product/413817885_1_1786171796_w360.jpg?crop=0"
+    },
+    {
+     "platform": "hellomarket",
+     "id": "185152269",
+     "title": "다이슨 V8 무선청소기 본체만 23년형 24년도구입 (세척완료)",
+     "price": 48000,
+     "variant": "기본",
+     "postedAt": "2026-11-24T22:15:03+09:00",
+     "region": null,
+     "url": "https://www.hellomarket.com/item/185152269",
+     "image": "https://ccimg.hellomarket.com/images/2026/item/11/06/17/4450587_3176724_1.jpg?size=s4"
+    },
+    {
+     "platform": "joongna",
+     "id": "234372628",
+     "title": "다이슨 무선청소기 V8",
+     "price": 40000,
+     "variant": "기본",
+     "postedAt": "2026-12-12T09:26:26+09:00",
+     "region": null,
+     "url": "https://web.joongna.com/product/234372628",
+     "image": "https://img2.joongna.com/media/original/2026/11/26/17956668760489B6_xeY69.jpg?impolicy=thumb&size=150"
+    },
+    {
+     "platform": "bunjang",
+     "id": "431780272",
+     "title": "다이슨 V8 무선 청소기 본체만",
+     "price": 50000,
+     "variant": "기본",
+     "postedAt": null,
+     "region": null,
+     "url": "https://m.bunjang.co.kr/products/431780272?imp_id=01M9ARWJ41HZM3H5V7TCBY0WQS&content_position=23",
+     "image": "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+    }
+   ]
   }
  },
- "updatedAt": "2026-12-12T06:42:21+09:00",
+ "updatedAt": "2026-12-12T10:53:24+09:00",
  "label": "다이슨 V8"
 }

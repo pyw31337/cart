@@ -503,81 +503,101 @@
   },
   "2026-12-12": {
    "all": {
-    "n": 63,
-    "median": 680000,
-    "p25": 530000,
-    "p75": 760000,
+    "n": 62,
+    "median": 690000,
+    "p25": 552500,
+    "p75": 805000,
     "min": 220000,
-    "max": 1050000,
+    "max": 1080000,
     "lowSample": false,
     "shown": true
    },
    "variants": {
-    "128gb+프로": {
+    "256gb+프로": {
      "n": 8,
-     "median": 660000,
-     "p25": 630000,
-     "p75": 687500,
-     "min": 600000,
-     "max": 690000,
+     "median": 705000,
+     "p25": 692500,
+     "p75": 752500,
+     "min": 690000,
+     "max": 760000,
      "lowSample": false,
      "shown": true
+    },
+    "128gb": {
+     "n": 7,
+     "median": 490000,
+     "p25": 460000,
+     "p75": 530000,
+     "min": 430000,
+     "max": 530000,
+     "lowSample": true,
+     "shown": false
     },
     "프로": {
      "n": 9,
-     "median": 570000,
-     "p25": 360000,
-     "p75": 675000,
-     "min": 30000,
-     "max": 850000,
-     "lowSample": false,
-     "shown": true
-    },
-    "256gb+프로": {
-     "n": 13,
-     "median": 700000,
-     "p25": 535000,
-     "p75": 745000,
-     "min": 445000,
-     "max": 1000000,
+     "median": 670000,
+     "p25": 595000,
+     "p75": 785000,
+     "min": 420000,
+     "max": 830000,
      "lowSample": false,
      "shown": true
     },
     "프로맥스": {
      "n": 6,
-     "median": 875000,
-     "p25": 617500,
-     "p75": 1025000,
-     "min": 10000,
+     "median": 900000,
+     "p25": 842500,
+     "p75": 1160000,
+     "min": 820000,
      "max": 1400000,
+     "lowSample": true,
+     "shown": false
+    },
+    "512gb": {
+     "n": 3,
+     "median": 620000,
+     "p25": 530000,
+     "p75": 1050000,
+     "min": 530000,
+     "max": 1050000,
+     "lowSample": true,
+     "shown": false
+    },
+    "512gb+프로": {
+     "n": 2,
+     "median": 770000,
+     "p25": 660000,
+     "p75": 880000,
+     "min": 660000,
+     "max": 880000,
+     "lowSample": true,
+     "shown": false
+    },
+    "128gb+프로": {
+     "n": 7,
+     "median": 680000,
+     "p25": 630000,
+     "p75": 690000,
+     "min": 600000,
+     "max": 700000,
      "lowSample": true,
      "shown": false
     },
     "기본": {
      "n": 6,
      "median": 560000,
-     "p25": 264250,
+     "p25": 432500,
      "p75": 962499,
-     "min": 7000,
+     "min": 350000,
      "max": 999999,
      "lowSample": true,
      "shown": false
     },
-    "128gb": {
-     "n": 5,
-     "median": 490000,
-     "p25": 460000,
-     "p75": 515000,
-     "min": 440000,
-     "max": 530000,
-     "lowSample": true,
-     "shown": false
-    },
     "256gb": {
-     "n": 5,
-     "median": 540000,
-     "p25": 314999,
-     "p75": 610000,
+     "n": 3,
+     "median": 560000,
+     "p25": 299999,
+     "p75": 620000,
      "min": 299999,
      "max": 620000,
      "lowSample": true,
@@ -585,38 +605,90 @@
     },
     "256gb+프로맥스": {
      "n": 8,
-     "median": 760000,
-     "p25": 705000,
-     "p75": 842500,
+     "median": 790000,
+     "p25": 715000,
+     "p75": 850000,
      "min": 620000,
      "max": 870000,
      "lowSample": false,
      "shown": true
-    },
-    "512gb": {
-     "n": 3,
-     "median": 799000,
-     "p25": 620000,
-     "p75": 1050000,
-     "min": 620000,
-     "max": 1050000,
-     "lowSample": true,
-     "shown": false
-    },
-    "512gb+프로": {
-     "n": 1,
-     "median": 880000,
-     "p25": 880000,
-     "p75": 880000,
-     "min": 880000,
-     "max": 880000,
-     "lowSample": true,
-     "shown": false
     }
    },
-   "platforms": {}
+   "platforms": {
+    "joongna": 695000,
+    "hellomarket": 690000,
+    "bunjang": 660000
+   },
+   "representative": [
+    {
+     "platform": "joongna",
+     "id": "234790079",
+     "title": "아이폰 15프로 256GB 블루 티타늄 박스 보유",
+     "price": 690000,
+     "variant": "256gb+프로",
+     "postedAt": "2026-12-12T09:00:54+09:00",
+     "region": "서울특별시 중랑구",
+     "url": "https://web.joongna.com/product/234790079",
+     "image": "https://img2.joongna.com/media/original/2026/12/12/1797033653455gkC_E9CNv.jpg?impolicy=thumb&size=150"
+    },
+    {
+     "platform": "joongna",
+     "id": "234623027",
+     "title": "아이폰15 Pro 128GB 화이트 티타늄",
+     "price": 690000,
+     "variant": "128gb",
+     "postedAt": "2026-12-11T23:16:23+09:00",
+     "region": "서울특별시 양천구",
+     "url": "https://web.joongna.com/product/234623027",
+     "image": "https://img2.joongna.com/media/original/2026/12/05/1796467919964H5X_3eybj.jpg?impolicy=thumb&size=150"
+    },
+    {
+     "platform": "hellomarket",
+     "id": "185284005",
+     "title": "아이폰15프로 256기가 화이트 (S급) / 0825",
+     "price": 690000,
+     "variant": "256gb+프로",
+     "postedAt": "2026-12-11T18:45:02+09:00",
+     "region": null,
+     "url": "https://www.hellomarket.com/item/185284005",
+     "image": "https://ccimg.hellomarket.com/images/2026/item/11/26/18/2838892_5884056_1.jpg?size=s4"
+    },
+    {
+     "platform": "hellomarket",
+     "id": "179079253",
+     "title": "아이폰15프로 128기가  자급제폰 무찍힘 상태최상 풀박스 ^^",
+     "price": 690000,
+     "variant": "128gb+프로",
+     "postedAt": "2026-12-11T15:39:47+09:00",
+     "region": null,
+     "url": "https://www.hellomarket.com/item/179079253",
+     "image": "https://ccimg.hellomarket.com/images/2026/item/10/14/15/4405542_5009825_1.jpg?size=s4"
+    },
+    {
+     "platform": "hellomarket",
+     "id": "180014858",
+     "title": "아이폰15프로 128기가 밧데리86프로  무잔상 상태굿 ^^",
+     "price": 690000,
+     "variant": "128gb+프로",
+     "postedAt": "2026-12-10T19:34:33+09:00",
+     "region": null,
+     "url": "https://www.hellomarket.com/item/180014858",
+     "image": "https://ccimg.hellomarket.com/images/2026/item/10/04/17/3845330_5009825_1.jpg?size=s4"
+    },
+    {
+     "platform": "joongna",
+     "id": "234787190",
+     "title": "아이폰 15프로",
+     "price": 700000,
+     "variant": "프로",
+     "postedAt": "2026-12-12T00:52:36+09:00",
+     "region": "경기도 안산시",
+     "url": "https://web.joongna.com/product/234787190",
+     "image": "https://img2.joongna.com/media/original/2026/12/12/1797004355357G4x_x9hMT.jpg?impolicy=thumb&size=150"
+    }
+   ]
   }
  },
- "updatedAt": "2026-12-12T06:42:13+09:00",
+ "updatedAt": "2026-12-12T10:53:17+09:00",
  "label": "아이폰 15"
 }

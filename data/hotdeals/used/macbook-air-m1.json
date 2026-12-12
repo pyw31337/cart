@@ -224,7 +224,7 @@
   "2026-12-12": {
    "all": {
     "n": 70,
-    "median": 565000,
+    "median": 560000,
     "p25": 500000,
     "p75": 645500,
     "min": 299000,
@@ -233,6 +233,16 @@
     "shown": true
    },
    "variants": {
+    "256gb": {
+     "n": 22,
+     "median": 540000,
+     "p25": 500000,
+     "p75": 622500,
+     "min": 350000,
+     "max": 700000,
+     "lowSample": false,
+     "shown": true
+    },
     "512gb": {
      "n": 8,
      "median": 595000,
@@ -244,10 +254,10 @@
      "shown": true
     },
     "기본": {
-     "n": 32,
+     "n": 31,
      "median": 550000,
-     "p25": 522500,
-     "p75": 615000,
+     "p25": 520000,
+     "p75": 620000,
      "min": 350000,
      "max": 780000,
      "lowSample": false,
@@ -262,21 +272,83 @@
      "max": 1490000,
      "lowSample": false,
      "shown": true
-    },
-    "256gb": {
-     "n": 21,
-     "median": 550000,
-     "p25": 500000,
-     "p75": 625000,
-     "min": 350000,
-     "max": 700000,
-     "lowSample": false,
-     "shown": true
     }
    },
-   "platforms": {}
+   "platforms": {
+    "joongna": 555000,
+    "hellomarket": 622000,
+    "bunjang": 550000
+   },
+   "representative": [
+    {
+     "platform": "joongna",
+     "id": "233968281",
+     "title": "2020 맥북 에어 M1 8/256",
+     "price": 560000,
+     "variant": "기본",
+     "postedAt": "2026-11-29T14:04:31+09:00",
+     "region": "서울특별시 관악구",
+     "url": "https://web.joongna.com/product/233968281",
+     "image": "https://img2.joongna.com/media/original/2026/11/10/1794320828849Vr4_RC7SI.jpg?impolicy=thumb&size=150"
+    },
+    {
+     "platform": "joongna",
+     "id": "232070678",
+     "title": "맥북 에어 m1 8gb/256gb",
+     "price": 560000,
+     "variant": "256gb",
+     "postedAt": "2026-09-05T11:34:09+09:00",
+     "region": "서울특별시 광진구",
+     "url": "https://web.joongna.com/product/232070678",
+     "image": "https://img2.joongna.com/media/original/2026/09/02/17883193761798T0_vObdK.jpeg?impolicy=thumb&size=150"
+    },
+    {
+     "platform": "bunjang",
+     "id": "457595345",
+     "title": "애플 맥북 에어 M1 8GB 256",
+     "price": 560000,
+     "variant": "기본",
+     "postedAt": null,
+     "region": null,
+     "url": "https://m.bunjang.co.kr/products/457595345?imp_id=01M9A0VKYXRE6N502EPPS6TDEB&content_position=26",
+     "image": "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+    },
+    {
+     "platform": "joongna",
+     "id": "233835450",
+     "title": "애플 맥북 에어 M1 실버",
+     "price": 550000,
+     "variant": "기본",
+     "postedAt": "2026-11-05T23:28:23+09:00",
+     "region": "경기도 양주시",
+     "url": "https://web.joongna.com/product/233835450",
+     "image": "https://img2.joongna.com/media/original/2026/11/05/1793888903222UqK_sM34x.jpg?impolicy=thumb&size=150"
+    },
+    {
+     "platform": "joongna",
+     "id": "233330784",
+     "title": "맥북 m1 에어",
+     "price": 550000,
+     "variant": "기본",
+     "postedAt": "2026-10-18T19:25:42+09:00",
+     "region": "부산광역시 해운대구",
+     "url": "https://web.joongna.com/product/233330784",
+     "image": "https://img2.joongna.com/media/original/2026/10/18/1792319142577XDV_vnPC9.jpg?impolicy=thumb&size=150"
+    },
+    {
+     "platform": "joongna",
+     "id": "233191829",
+     "title": "맥북에어m1 256gb 매직마우스 일괄",
+     "price": 570000,
+     "variant": "256gb",
+     "postedAt": "2026-10-13T18:17:56+09:00",
+     "region": null,
+     "url": "https://web.joongna.com/product/233191829",
+     "image": "https://img2.joongna.com/media/original/2026/10/13/1791883075359n92_YnGQZ.jpg?impolicy=thumb&size=150"
+    }
+   ]
   }
  },
- "updatedAt": "2026-12-12T06:42:22+09:00",
+ "updatedAt": "2026-12-12T10:53:25+09:00",
  "label": "맥북 에어 M1"
 }
