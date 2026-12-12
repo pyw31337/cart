@@ -108,6 +108,12 @@ def iqr_filter(values: list[int]) -> list[int]:
 
 def stats_of(prices: list[int]) -> dict:
     vals = iqr_filter([p for p in prices if p and p > 500])
+    # IQR 하한이 음수면 1,111원 같은 미끼·오타 가격이 살아남는다
+    # (아이폰 13: Q1 260,000원, IQR 213,250원 → 하한 -59,875원).
+    # 중앙값 기준 비율 가드를 한 번 더 건다: 0.2×중앙값 미만 / 3×중앙값 초과는 버린다.
+    if len(vals) >= 4:
+        med = statistics.median(vals)
+        vals = [v for v in vals if 0.2 * med <= v <= 3 * med]
     n = len(vals)
     if n == 0:
         return {"n": 0, "median": None, "p25": None, "p75": None, "lowSample": True}
@@ -180,11 +186,22 @@ def aggregate(model: dict, by_platform: dict) -> dict:
         entry["all"] = stats_of(pooled)
         vstats[v] = entry
     overall = stats_of(all_prices)
+    # 플랫폼별(변형 무관) 중앙값 — 히스토리에 저장해 화면에서 플랫폼 비교에 쓴다.
+    plat_all = {}
+    for p, res in by_platform.items():
+        plat_all[p] = stats_of([it["price"] for it in res.get("listings") or []])
+    # 대표 매물: 중앙값에 가장 가까운 가격 순, 이미지가 있는 것만 최대 6건.
+    # (카드 썸네일용. 이미지 없는 매물은 빈칸 — 지어내지 않는다.)
+    med = overall.get("median")
+    with_img = [r for r in rows if r.get("image") and r.get("price")]
+    with_img.sort(key=lambda r: abs(r["price"] - med) if med else 0)
     return {
         "model": model["key"], "label": model["label"], "query": model["query"],
         "observedAt": C.now_iso(),
         "variants": vstats,
         "all": overall,
+        "platformStats": plat_all,
+        "representative": with_img[:6],
         "platforms": {p: {"label": r.get("label"), "fetched": r.get("fetched"),
                           "kept": r.get("kept"), "status": r.get("status"), "error": r.get("error")}
                       for p, r in by_platform.items()},
@@ -203,7 +220,8 @@ def append_history(model_key: str, day: str, snap: dict) -> dict:
     hist["days"][day] = {
         "all": snap["all"],
         "variants": {v: e["all"] for v, e in snap["variants"].items()},
-        "platforms": {p: e.get("median") for p, e in (snap.get("all", {}) or {}).items() if isinstance(e, dict)},
+        "platforms": {p: st.get("median") for p, st in (snap.get("platformStats") or {}).items()},
+        "representative": snap.get("representative") or [],
     }
     hist["updatedAt"] = C.now_iso()
     hist["label"] = snap["label"]
@@ -223,7 +241,7 @@ def run(models=None, platforms=None, pages: int = 1, export: bool = True) -> dic
     prev_models = {m["model"]: m for m in prev.get("models", [])}
     index = {"generatedAt": C.now_iso(), "models": [], "platforms": platforms, "policy": {
         "exclude": "부품·액세서리·업자·매입 글 제외",
-        "outlier": "1.5×IQR 트림 후 중앙값",
+        "outlier": "1.5×IQR 트림 + 중앙값 0.2~3배 범위 후 중앙값",
         "lowSample": f"n<{LOW_SAMPLE} 이면 표본 부족으로 값 숨김",
     }}
     results = {}
