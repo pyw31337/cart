@@ -280,7 +280,8 @@
     var t = S.data.totals || {};
     if ($('#statDeals')) $('#statDeals').textContent = (t.deals || 0).toLocaleString('ko-KR');
     if ($('#statMulti')) $('#statMulti').textContent = (t.multiSource || 0).toLocaleString('ko-KR');
-    if ($('#statAt')) $('#statAt').textContent = hm(S.data.generatedAt);
+    var hdInfo = document.querySelector('.hd-hero-desc .lds-info');
+    if (hdInfo && S.data.generatedAt) { if (!hdInfo.dataset.baseInfo) hdInfo.dataset.baseInfo = hdInfo.getAttribute('data-info') || ''; hdInfo.setAttribute('data-info', hdInfo.dataset.baseInfo + ' · 마지막 수집 ' + hm(S.data.generatedAt)); }
     var nSrc = Object.keys(S.data.sources || {}).filter(function (k) { return (S.data.sources[k].status === 200); }).length;
     if ($('#hdSrcCount')) $('#hdSrcCount').textContent = nSrc || '—';
   }
