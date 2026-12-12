@@ -70,6 +70,15 @@ def fetch(keyword: str, pages: int = 1) -> dict:
         if locs:
             parts = str(locs[0]).split()
             region = " ".join(parts[:2]) if len(parts) >= 2 else parts[0]
+        # image: RSC 페이로드의 `url` 필드가 썸네일 이미지 URL인지 상품 페이지 URL인지
+        # 미검증 (2026-12-12: 이 VM에서 web.joongna.com은 차단 페이지가 돌아와 확인 불가).
+        # 이미지 URL로 보이는 값만 남기고, 아니면 비운다 — 상품 페이지 URL을
+        # <img src>에 넣으면 깨진다. 한국 IP 러너에서 원본 아이템 1건을 로그로
+        # 확인한 뒤, 실제 썸네일 필드명을 여기에 적을 것.
+        img = it.get("url") or ""
+        if img and not (img.lower().endswith((".jpg", ".jpeg", ".png", ".webp", ".gif"))
+                        or "image" in img.lower() or "thumb" in img.lower()):
+            img = None
         listings.append({
             "id": seq,
             "title": (it.get("title") or "").strip(),
@@ -77,7 +86,7 @@ def fetch(keyword: str, pages: int = 1) -> dict:
             "postedAt": (it.get("sortDate") or "").replace(" ", "T") + "+09:00" if it.get("sortDate") else None,
             "region": region,
             "url": f"{BASE}/product/{seq}",
-            "image": it.get("url"),
+            "image": img,
             "wish": it.get("wishCount"),
         })
     return {"source": "joongna", "status": 200, "url": url, "listings": listings,
