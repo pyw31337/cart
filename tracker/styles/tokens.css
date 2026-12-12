@@ -3,7 +3,10 @@
   color-scheme: light;
 
   /* Typography */
-  --font-sans: 'Pretendard Variable', 'Pretendard', 'Noto Sans KR', sans-serif;
+  --font-sans: var(--lds-font-sans, 'Pretendard Variable', Pretendard, sans-serif);
+  /* 디자인시스템 이행: 액센트 배리에이션(브랜드 블루)만 토큰으로 덮는다. */
+  --lds-accent: var(--color-brand); --lds-accent-deep: var(--color-brand-hover);
+  --lds-accent-soft: var(--color-brand-weak); --lds-focus: var(--color-brand);
 
   /* Neutral Palette */
   --color-bg-canvas: #f4f6f9;
@@ -37,21 +40,21 @@
   --color-danger-weak: #fff5f5;
 
   /* Spacing (4px base grid) */
-  --space-1: 4px;
-  --space-1_5: 6px;
-  --space-2: 8px;
-  --space-3: 12px;
-  --space-4: 16px;
-  --space-5: 20px;
-  --space-6: 24px;
-  --space-8: 32px;
+  --space-1: var(--lds-sp-1, 4px);
+  --space-1_5: var(--lds-sp-2, 8px);
+  --space-2: var(--lds-sp-2, 8px);
+  --space-3: var(--lds-sp-3, 12px);
+  --space-4: var(--lds-sp-4, 16px);
+  --space-5: var(--lds-sp-5, 20px);
+  --space-6: var(--lds-sp-6, 24px);
+  --space-8: var(--lds-sp-8, 32px);
 
   /* Radius */
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 16px;
-  --radius-xl: 22px;
-  --radius-pill: 9999px;
+  --radius-sm: var(--lds-r-md, 10px);
+  --radius-md: var(--lds-r-lg, 16px);
+  --radius-lg: var(--lds-r-lg, 16px);
+  --radius-xl: var(--lds-r-xl, 24px);
+  --radius-pill: var(--lds-r-full, 999px);
 
   /* Elevation */
   --shadow-card: 0 2px 10px rgba(25, 31, 40, 0.045);
@@ -59,21 +62,11 @@
   --shadow-toast: 0 8px 24px rgba(25, 31, 40, 0.22);
 
   /* Layout */
-  --container-max: 1200px;
-  --gutter: 12px;
+  --container-max: var(--lds-page-max, 1320px);
+  --gutter: var(--lds-gutter, clamp(16px, 4vw, 32px));
 }
 
-@media (min-width: 375px) {
-  :root {
-    --gutter: 16px;
-  }
-}
-
-@media (min-width: 768px) {
-  :root {
-    --gutter: 24px;
-  }
-}
+/* 거터는 --lds-gutter clamp 하나로 수렴했다(단계별 덮어쓰기 제거). */
 
 
 /* ---------- 다크 모드 (피클 앱 기준: 바탕 #121212 · 서피스 #1C1C1E · 본문 #F4F4F5) ---------- */
