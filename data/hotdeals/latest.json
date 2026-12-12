@@ -1,111 +1,113 @@
 {
  "ok": true,
  "schema": "letscart.hotdeals.v1",
- "generatedAt": "2026-12-12T09:35:51+09:00",
+ "generatedAt": "2026-12-12T10:05:53+09:00",
  "date": "2026-12-12",
  "sources": {
   "ppomppu": {
    "source": "ppomppu",
    "label": "뽐뿌",
-   "lastRun": "2026-12-12T09:34:38+09:00",
+   "lastRun": "2026-12-12T10:04:45+09:00",
    "status": 200,
    "count": 0,
    "error": "XML no element found: line 1, column 0",
    "lastSuccess": "2026-12-11T08:05:00+09:00",
-   "fails": 12
+   "fails": 13
   },
   "ppomppu2": {
    "source": "ppomppu2",
    "label": "뽐뿌(휴대폰)",
-   "lastRun": "2026-12-12T09:34:39+09:00",
+   "lastRun": "2026-12-12T10:04:46+09:00",
    "status": 200,
    "count": 0,
    "error": "XML no element found: line 1, column 0",
    "lastSuccess": "2026-12-11T08:05:00+09:00",
-   "fails": 12
+   "fails": 13
   },
   "clien": {
    "source": "clien",
    "label": "클리앙",
-   "lastRun": "2026-12-12T09:34:40+09:00",
+   "lastRun": "2026-12-12T10:04:46+09:00",
    "status": 200,
    "count": 16,
    "error": null,
-   "lastSuccess": "2026-12-12T09:34:40+09:00",
+   "lastSuccess": "2026-12-12T10:04:46+09:00",
    "fails": 0
   },
   "dealbada": {
    "source": "dealbada",
    "label": "딜바다",
-   "lastRun": "2026-12-12T09:34:47+09:00",
+   "lastRun": "2026-12-12T10:04:48+09:00",
    "status": 200,
    "count": 14,
    "error": null,
-   "lastSuccess": "2026-12-12T09:34:47+09:00",
+   "lastSuccess": "2026-12-12T10:04:48+09:00",
    "fails": 0
   },
   "quasarzone": {
    "source": "quasarzone",
    "label": "퀘이사존",
-   "lastRun": "2026-12-12T09:34:49+09:00",
+   "lastRun": "2026-12-12T10:04:50+09:00",
    "status": 200,
    "count": 16,
    "error": null,
-   "lastSuccess": "2026-12-12T09:34:49+09:00",
+   "lastSuccess": "2026-12-12T10:04:50+09:00",
    "fails": 0
   },
   "ruliweb": {
    "source": "ruliweb",
    "label": "루리웹",
-   "lastRun": "2026-12-12T09:34:48+09:00",
+   "lastRun": "2026-12-12T10:04:49+09:00",
    "status": 200,
    "count": 32,
    "error": null,
    "fails": 0,
-   "lastSuccess": "2026-12-12T09:34:48+09:00"
+   "lastSuccess": "2026-12-12T10:04:49+09:00"
   },
   "algumon": {
    "source": "algumon",
    "label": "알구몬",
-   "lastRun": "2026-12-12T09:34:48+09:00",
+   "lastRun": "2026-12-12T10:04:49+09:00",
    "status": 200,
    "count": 20,
    "error": null,
    "fails": 0,
-   "lastSuccess": "2026-12-12T09:34:48+09:00"
+   "lastSuccess": "2026-12-12T10:04:49+09:00"
   },
   "eomisae": {
    "source": "eomisae",
    "label": "어미새",
-   "lastRun": "2026-12-12T09:34:48+09:00",
+   "lastRun": "2026-12-12T10:04:49+09:00",
    "status": 200,
    "count": 35,
    "error": null,
    "fails": 0,
-   "lastSuccess": "2026-12-12T09:34:48+09:00"
+   "lastSuccess": "2026-12-12T10:04:49+09:00"
   }
  },
  "stats": {
-  "classified": 127,
-  "coverage": 0.8194,
+  "classified": 137,
+  "coverage": 0.8253,
   "groups": {
-   "etc": 28,
-   "fashion": 27,
+   "fashion": 30,
+   "etc": 29,
    "digital": 21,
    "gift-card": 14,
    "meat": 10,
+   "soda": 7,
    "beauty": 6,
    "fruit": 6,
-   "soda": 4,
    "game-sw": 4,
+   "snack": 3,
    "hobby": 3,
    "vacuum": 3,
+   "nuts": 2,
    "supplement": 2,
    "ticket": 2,
-   "snack": 2,
    "frozen-meal": 2,
    "dessert": 2,
    "home-goods": 2,
+   "oral": 1,
    "instant-rice": 1,
    "mask": 1,
    "freshener": 1,
@@ -125,6 +127,10 @@
    "sports": 1
   },
   "unclassified": [
+   {
+    "id": "d89dd3d4078cb",
+    "title": "닥터페퍼 , 350ml"
+   },
    {
     "id": "dddc7e8211b9c",
     "title": "카스테라 꽈배기 50g 10개입"
@@ -241,6 +247,156 @@
  },
  "deals": [
   {
+   "id": "dcba74e6d8ba3",
+   "signature": "cba74e6d8ba392f507e9",
+   "sigs": [
+    "cba74e6d8ba392f507e9"
+   ],
+   "market": "11st",
+   "marketLabel": "11번가",
+   "marketFrom": "prefix",
+   "title": "트렉스타 르까프 코몽트 후리스 경량패딩 외",
+   "titleRaw": "[11번가] 트렉스타 르까프 코몽트 후리스 경량패딩 외 (6,930원~/무배)",
+   "price": 6930,
+   "listPrice": null,
+   "shipping": 0,
+   "url": "https://www.dealbada.com/bbs/board.php?bo_table=deal_domestic&wr_id=573299&page=1",
+   "source": "dealbada",
+   "sourceLabel": "딜바다",
+   "sources": [
+    {
+     "source": "dealbada",
+     "label": "딜바다",
+     "url": "https://www.dealbada.com/bbs/board.php?bo_table=deal_domestic&wr_id=573299&page=1",
+     "postedAt": "2026-12-12T10:00:00+09:00",
+     "price": 6930
+    }
+   ],
+   "postedAt": "2026-12-12T10:00:00+09:00",
+   "firstSeen": "2026-12-12T10:04:48+09:00",
+   "author": "쿨하게",
+   "board": "국내핫딜",
+   "categoryHint": "의류/잡화",
+   "body": "",
+   "image": "https://pyw31337.github.io/cart/assets/hotdeal-media/dcba74e6d8ba3.webp",
+   "tokens": [
+    "경량패딩",
+    "르까프",
+    "코몽트",
+    "트렉스타",
+    "후리스"
+   ],
+   "qty": [],
+   "variant": [],
+   "pkey": "txt:5045ae81132ddbb4",
+   "primary": true,
+   "lastSeen": "2026-12-12T10:04:48+09:00",
+   "obs": [
+    {
+     "t": "2026-12-12T10:04:48+09:00",
+     "p": 6930
+    }
+   ],
+   "group": {
+    "slug": "fashion",
+    "label": "패션·의류",
+    "emoji": "👕",
+    "score": 4.0
+   },
+   "imageKind": "source",
+   "imageAlt": "트렉스타 르까프 코몽트 후리스 경량패딩 외",
+   "enuri": {
+    "miss": true,
+    "keyword": "트렉스타 르까프"
+   },
+   "baseline": {
+    "label": null,
+    "days": 0,
+    "low": 6930,
+    "current": 6930,
+    "hist": [
+     {
+      "t": "2026-12-12T10:04:48+09:00",
+      "p": 6930
+     }
+    ]
+   }
+  },
+  {
+   "id": "d6c85477f2771",
+   "signature": "6c85477f2771579c9915",
+   "sigs": [
+    "6c85477f2771579c9915"
+   ],
+   "market": "etc",
+   "marketLabel": "기타",
+   "marketFrom": null,
+   "title": "코트니 생리대(중/대형) 4팩",
+   "titleRaw": "코트니 생리대(중/대형) 4팩",
+   "price": null,
+   "listPrice": null,
+   "shipping": null,
+   "url": "https://www.algumon.com/n/deal/1088512",
+   "source": "algumon",
+   "sourceLabel": "알구몬",
+   "sources": [
+    {
+     "source": "algumon",
+     "label": "알구몬",
+     "url": "https://www.algumon.com/n/deal/1088512",
+     "postedAt": "2026-12-12T09:35:38",
+     "price": null
+    }
+   ],
+   "postedAt": "2026-12-12T09:35:38",
+   "firstSeen": "2026-12-12T10:04:49+09:00",
+   "author": null,
+   "board": "핫딜 모음",
+   "categoryHint": null,
+   "body": "",
+   "image": "https://pyw31337.github.io/cart/assets/hotdeal-media/d6c85477f2771.webp",
+   "tokens": [
+    "4팩",
+    "대형",
+    "생리대",
+    "코트니"
+   ],
+   "qty": [
+    "4팩"
+   ],
+   "variant": [],
+   "pkey": "txt:a7a28604d7055bca",
+   "primary": true,
+   "lastSeen": "2026-12-12T10:04:49+09:00",
+   "obs": [
+    {
+     "t": "2026-12-12T10:04:49+09:00",
+     "p": null
+    }
+   ],
+   "group": {
+    "slug": "oral",
+    "label": "구강·욕실",
+    "emoji": "🪥",
+    "score": 5.0
+   },
+   "imageKind": "source",
+   "imageAlt": "코트니 생리대(중/대형) 4팩",
+   "enuri": {
+    "miss": true,
+    "keyword": "코트니 생리대"
+   },
+   "baseline": {
+    "label": null,
+    "days": 0
+   },
+   "spec": {
+    "total": 4.0,
+    "dim": "팩",
+    "totalText": "4팩"
+   }
+  },
+  {
    "id": "d9e78f82210f3",
    "signature": "9e78f82210f35321d479",
    "sigs": [
@@ -284,7 +440,7 @@
    "variant": [],
    "pkey": "txt:b7cd61829f1801de",
    "primary": true,
-   "lastSeen": "2026-12-12T09:34:48+09:00",
+   "lastSeen": "2026-12-12T10:04:49+09:00",
    "obs": [
     {
      "t": "2026-12-12T09:34:48+09:00",
@@ -313,7 +469,8 @@
       "p": 160000
      }
     ]
-   }
+   },
+   "lastPrice": 160000
   },
   {
    "id": "d893441d05e56",
@@ -362,7 +519,7 @@
    "variant": [],
    "pkey": "txt:8fdd4c2d2bf183d8",
    "primary": true,
-   "lastSeen": "2026-12-12T09:34:48+09:00",
+   "lastSeen": "2026-12-12T10:04:49+09:00",
    "obs": [
     {
      "t": "2026-12-12T09:34:48+09:00",
@@ -403,7 +560,8 @@
     "total": 1906000.0,
     "dim": "ml",
     "totalText": "1,906L"
-   }
+   },
+   "lastPrice": 87000
   },
   {
    "id": "dc22690fb5928",
@@ -449,7 +607,7 @@
    "variant": [],
    "pkey": "txt:04e0d38a795b3e54",
    "primary": true,
-   "lastSeen": "2026-12-12T09:34:48+09:00",
+   "lastSeen": "2026-12-12T10:04:49+09:00",
    "obs": [
     {
      "t": "2026-12-12T09:34:48+09:00",
@@ -478,7 +636,8 @@
       "p": 60000
      }
     ]
-   }
+   },
+   "lastPrice": 60000
   },
   {
    "id": "ddf396050a10a",
@@ -607,7 +766,7 @@
    "variant": [],
    "pkey": "txt:011e14bcc0fea1c6",
    "primary": true,
-   "lastSeen": "2026-12-12T09:34:48+09:00",
+   "lastSeen": "2026-12-12T10:04:49+09:00",
    "obs": [
     {
      "t": "2026-12-12T09:34:48+09:00",
@@ -636,6 +795,674 @@
       "p": 6000
      }
     ]
+   },
+   "lastPrice": 6000
+  },
+  {
+   "id": "d326ab4a7cc52",
+   "signature": "326ab4a7cc520c6a8db5",
+   "sigs": [
+    "326ab4a7cc520c6a8db5"
+   ],
+   "market": "etc",
+   "marketLabel": "기타",
+   "marketFrom": null,
+   "title": "투데이넛 너트한줌 프리미엄 견과 선물세트 30개입 600g",
+   "titleRaw": "투데이넛 너트한줌 프리미엄 견과 선물세트 30개입 600g",
+   "price": null,
+   "listPrice": null,
+   "shipping": null,
+   "url": "https://www.algumon.com/n/deal/1088511",
+   "source": "algumon",
+   "sourceLabel": "알구몬",
+   "sources": [
+    {
+     "source": "algumon",
+     "label": "알구몬",
+     "url": "https://www.algumon.com/n/deal/1088511",
+     "postedAt": "2026-12-12T09:33:00",
+     "price": null
+    }
+   ],
+   "postedAt": "2026-12-12T09:33:00",
+   "firstSeen": "2026-12-12T10:04:49+09:00",
+   "author": null,
+   "board": "핫딜 모음",
+   "categoryHint": null,
+   "body": "",
+   "image": "https://pyw31337.github.io/cart/assets/hotdeal-media/d326ab4a7cc52.webp",
+   "tokens": [
+    "30개입",
+    "600g",
+    "견과",
+    "너트한줌",
+    "선물세트",
+    "투데이넛",
+    "프리미엄"
+   ],
+   "qty": [
+    "30개입",
+    "600g"
+   ],
+   "variant": [],
+   "pkey": "txt:5151ff3d741e0398",
+   "primary": true,
+   "lastSeen": "2026-12-12T10:04:49+09:00",
+   "obs": [
+    {
+     "t": "2026-12-12T10:04:49+09:00",
+     "p": null
+    }
+   ],
+   "group": {
+    "slug": "nuts",
+    "label": "견과·건과",
+    "emoji": "🥜",
+    "score": 4.0
+   },
+   "imageKind": "source",
+   "imageAlt": "투데이넛 너트한줌 프리미엄 견과 선물세트 30개입 600g",
+   "enuri": {
+    "sku": "14208072",
+    "name": "자연루 투데이넛 너트한줌 프리미엄 20g",
+    "lowPrice": 32560,
+    "highPrice": 269610,
+    "image": "https://image.enuri.info/webimage_300/17838800000/17838860000/17838865108",
+    "url": "https://price.enuri.com/catalog/14208072",
+    "rating": 4.8,
+    "reviews": 1251,
+    "brand": "자연루"
+   },
+   "baseline": {
+    "label": null,
+    "days": 0
+   },
+   "spec": {
+    "total": 600.0,
+    "dim": "g",
+    "totalText": "600g"
+   }
+  },
+  {
+   "id": "d9b0fa13e62c4",
+   "signature": "9b0fa13e62c43c3a0424",
+   "sigs": [
+    "9b0fa13e62c43c3a0424"
+   ],
+   "market": "etc",
+   "marketLabel": "기타",
+   "marketFrom": null,
+   "title": "콜루시 통밀 크래커, 250g, 2개",
+   "titleRaw": "콜루시 통밀 크래커, 250g, 2개",
+   "price": null,
+   "listPrice": null,
+   "shipping": null,
+   "url": "https://www.algumon.com/n/deal/1088510",
+   "source": "algumon",
+   "sourceLabel": "알구몬",
+   "sources": [
+    {
+     "source": "algumon",
+     "label": "알구몬",
+     "url": "https://www.algumon.com/n/deal/1088510",
+     "postedAt": "2026-12-12T09:33:00",
+     "price": null
+    }
+   ],
+   "postedAt": "2026-12-12T09:33:00",
+   "firstSeen": "2026-12-12T10:04:49+09:00",
+   "author": null,
+   "board": "핫딜 모음",
+   "categoryHint": null,
+   "body": "",
+   "image": "https://pyw31337.github.io/cart/assets/hotdeal-media/d9b0fa13e62c4.webp",
+   "tokens": [
+    "250g",
+    "2개",
+    "콜루시",
+    "크래커",
+    "통밀"
+   ],
+   "qty": [
+    "250g",
+    "2개"
+   ],
+   "variant": [],
+   "pkey": "txt:accd8d1492477a3b",
+   "primary": true,
+   "lastSeen": "2026-12-12T10:04:49+09:00",
+   "obs": [
+    {
+     "t": "2026-12-12T10:04:49+09:00",
+     "p": null
+    }
+   ],
+   "group": {
+    "slug": "snack",
+    "label": "과자·스낵",
+    "emoji": "🍪",
+    "score": 5.0
+   },
+   "imageKind": "source",
+   "imageAlt": "콜루시 통밀 크래커, 250g, 2개",
+   "enuri": {
+    "sku": "111636431",
+    "name": "콜루시  통밀크래커 250g 2개",
+    "lowPrice": 14200,
+    "highPrice": 151770,
+    "image": "https://image.enuri.info/webimage_300/18041900000/18041910000/18041910710",
+    "url": "https://price.enuri.com/catalog/111636431",
+    "rating": null,
+    "reviews": null,
+    "brand": "콜루시"
+   },
+   "baseline": {
+    "label": null,
+    "days": 0
+   },
+   "spec": {
+    "total": 500.0,
+    "dim": "g",
+    "totalText": "500g"
+   }
+  },
+  {
+   "id": "d89dd3d4078cb",
+   "signature": "89dd3d4078cb5e0e8818",
+   "sigs": [
+    "89dd3d4078cb5e0e8818"
+   ],
+   "market": "etc",
+   "marketLabel": "기타",
+   "marketFrom": null,
+   "title": "닥터페퍼 , 350ml",
+   "titleRaw": "닥터페퍼 , 350ml",
+   "price": null,
+   "listPrice": null,
+   "shipping": null,
+   "url": "https://www.algumon.com/n/deal/1088509",
+   "source": "algumon",
+   "sourceLabel": "알구몬",
+   "sources": [
+    {
+     "source": "algumon",
+     "label": "알구몬",
+     "url": "https://www.algumon.com/n/deal/1088509",
+     "postedAt": "2026-12-12T09:33:00",
+     "price": null
+    }
+   ],
+   "postedAt": "2026-12-12T09:33:00",
+   "firstSeen": "2026-12-12T10:04:49+09:00",
+   "author": null,
+   "board": "핫딜 모음",
+   "categoryHint": null,
+   "body": "",
+   "image": "https://pyw31337.github.io/cart/assets/hotdeal-media/d89dd3d4078cb.webp",
+   "tokens": [
+    "350ml",
+    "닥터페퍼"
+   ],
+   "qty": [
+    "350ml"
+   ],
+   "variant": [],
+   "pkey": "txt:bcd3beee0d9a5678",
+   "primary": true,
+   "lastSeen": "2026-12-12T10:04:49+09:00",
+   "obs": [
+    {
+     "t": "2026-12-12T10:04:49+09:00",
+     "p": null
+    }
+   ],
+   "group": {
+    "slug": "etc",
+    "label": "확인 필요",
+    "emoji": "❓",
+    "score": 0
+   },
+   "imageKind": "source",
+   "imageAlt": "닥터페퍼 , 350ml",
+   "enuri": {
+    "sku": "129129779",
+    "name": "코카콜라음료 닥터페퍼 350ml",
+    "lowPrice": 33800,
+    "highPrice": 83020,
+    "image": "https://image.enuri.info/webimage_300/24173600000/24173620000/24173623690",
+    "url": "https://price.enuri.com/catalog/129129779",
+    "rating": 4.8,
+    "reviews": 1551,
+    "brand": "코카콜라음료"
+   },
+   "baseline": {
+    "label": null,
+    "days": 0
+   },
+   "spec": {
+    "total": 350.0,
+    "dim": "ml",
+    "totalText": "350ml"
+   }
+  },
+  {
+   "id": "de24a5893f7e0",
+   "signature": "e24a5893f7e05b8ca449",
+   "sigs": [
+    "e24a5893f7e05b8ca449"
+   ],
+   "market": "etc",
+   "marketLabel": "기타",
+   "marketFrom": null,
+   "title": "환타 제로 오렌지 탄산음료",
+   "titleRaw": "환타 제로 오렌지 탄산음료",
+   "price": null,
+   "listPrice": null,
+   "shipping": null,
+   "url": "https://www.algumon.com/n/deal/1088508",
+   "source": "algumon",
+   "sourceLabel": "알구몬",
+   "sources": [
+    {
+     "source": "algumon",
+     "label": "알구몬",
+     "url": "https://www.algumon.com/n/deal/1088508",
+     "postedAt": "2026-12-12T09:33:00",
+     "price": null
+    }
+   ],
+   "postedAt": "2026-12-12T09:33:00",
+   "firstSeen": "2026-12-12T10:04:49+09:00",
+   "author": null,
+   "board": "핫딜 모음",
+   "categoryHint": null,
+   "body": "",
+   "image": "https://pyw31337.github.io/cart/assets/hotdeal-media/de24a5893f7e0.webp",
+   "tokens": [
+    "오렌지",
+    "제로",
+    "탄산음료",
+    "환타"
+   ],
+   "qty": [],
+   "variant": [],
+   "pkey": "txt:5b3a899ab67e62c2",
+   "primary": true,
+   "lastSeen": "2026-12-12T10:04:49+09:00",
+   "obs": [
+    {
+     "t": "2026-12-12T10:04:49+09:00",
+     "p": null
+    }
+   ],
+   "group": {
+    "slug": "soda",
+    "label": "탄산·음료",
+    "emoji": "🥤",
+    "score": 12.0
+   },
+   "imageKind": "source",
+   "imageAlt": "환타 제로 오렌지 탄산음료",
+   "enuri": {
+    "miss": true,
+    "keyword": "환타 제로"
+   },
+   "baseline": {
+    "label": null,
+    "days": 0
+   }
+  },
+  {
+   "id": "de83721fdbb56",
+   "signature": "e83721fdbb56a0e711a8",
+   "sigs": [
+    "e83721fdbb56a0e711a8"
+   ],
+   "market": "etc",
+   "marketLabel": "기타",
+   "marketFrom": null,
+   "title": "포스트 크랜베리 아몬드 그래놀라",
+   "titleRaw": "포스트 크랜베리 아몬드 그래놀라",
+   "price": null,
+   "listPrice": null,
+   "shipping": null,
+   "url": "https://www.algumon.com/n/deal/1088507",
+   "source": "algumon",
+   "sourceLabel": "알구몬",
+   "sources": [
+    {
+     "source": "algumon",
+     "label": "알구몬",
+     "url": "https://www.algumon.com/n/deal/1088507",
+     "postedAt": "2026-12-12T09:33:00",
+     "price": null
+    }
+   ],
+   "postedAt": "2026-12-12T09:33:00",
+   "firstSeen": "2026-12-12T10:04:49+09:00",
+   "author": null,
+   "board": "핫딜 모음",
+   "categoryHint": null,
+   "body": "",
+   "image": "https://pyw31337.github.io/cart/assets/hotdeal-media/de83721fdbb56.webp",
+   "tokens": [
+    "그래놀라",
+    "아몬드",
+    "크랜베리",
+    "포스트"
+   ],
+   "qty": [],
+   "variant": [],
+   "pkey": "txt:a44273ac20f1cd39",
+   "primary": true,
+   "lastSeen": "2026-12-12T10:04:49+09:00",
+   "obs": [
+    {
+     "t": "2026-12-12T10:04:49+09:00",
+     "p": null
+    }
+   ],
+   "group": {
+    "slug": "nuts",
+    "label": "견과·건과",
+    "emoji": "🥜",
+    "score": 11.0
+   },
+   "imageKind": "source",
+   "imageAlt": "포스트 크랜베리 아몬드 그래놀라",
+   "enuri": {
+    "sku": "34012972",
+    "name": "동서식품 포스트 그래놀라 크랜베리 아몬드 570g",
+    "lowPrice": 14840,
+    "highPrice": 90540,
+    "image": "https://image.enuri.info/webimage_300/4373200000/4373230000/4373236506",
+    "url": "https://price.enuri.com/catalog/34012972",
+    "rating": 4.9,
+    "reviews": 12663,
+    "brand": "포스트"
+   },
+   "baseline": {
+    "label": null,
+    "days": 0
+   }
+  },
+  {
+   "id": "d4a6cdc3604d0",
+   "signature": "4a6cdc3604d020a54dc0",
+   "sigs": [
+    "4a6cdc3604d020a54dc0"
+   ],
+   "market": "etc",
+   "marketLabel": "기타",
+   "marketFrom": null,
+   "title": "토레타 무라벨 이온음료, 340ml",
+   "titleRaw": "토레타 무라벨 이온음료, 340ml",
+   "price": null,
+   "listPrice": null,
+   "shipping": null,
+   "url": "https://www.algumon.com/n/deal/1088506",
+   "source": "algumon",
+   "sourceLabel": "알구몬",
+   "sources": [
+    {
+     "source": "algumon",
+     "label": "알구몬",
+     "url": "https://www.algumon.com/n/deal/1088506",
+     "postedAt": "2026-12-12T09:32:59",
+     "price": null
+    }
+   ],
+   "postedAt": "2026-12-12T09:32:59",
+   "firstSeen": "2026-12-12T10:04:49+09:00",
+   "author": null,
+   "board": "핫딜 모음",
+   "categoryHint": null,
+   "body": "",
+   "image": "https://pyw31337.github.io/cart/assets/hotdeal-media/d4a6cdc3604d0.webp",
+   "tokens": [
+    "340ml",
+    "무라벨",
+    "이온음료",
+    "토레타"
+   ],
+   "qty": [
+    "340ml"
+   ],
+   "variant": [],
+   "pkey": "txt:2f30bcd455262073",
+   "primary": true,
+   "lastSeen": "2026-12-12T10:04:49+09:00",
+   "obs": [
+    {
+     "t": "2026-12-12T10:04:49+09:00",
+     "p": null
+    }
+   ],
+   "group": {
+    "slug": "soda",
+    "label": "탄산·음료",
+    "emoji": "🥤",
+    "score": 6.0
+   },
+   "imageKind": "source",
+   "imageAlt": "토레타 무라벨 이온음료, 340ml",
+   "enuri": {
+    "miss": true,
+    "keyword": "토레타 무라벨"
+   },
+   "baseline": {
+    "label": null,
+    "days": 0
+   },
+   "spec": {
+    "total": 340.0,
+    "dim": "ml",
+    "totalText": "340ml"
+   }
+  },
+  {
+   "id": "da5ba06f57fd7",
+   "signature": "a5ba06f57fd72d568680",
+   "sigs": [
+    "a5ba06f57fd72d568680"
+   ],
+   "market": "etc",
+   "marketLabel": "기타",
+   "marketFrom": null,
+   "title": "폴햄키즈 겨울 기모 맨투맨",
+   "titleRaw": "폴햄키즈 겨울 기모 맨투맨",
+   "price": null,
+   "listPrice": null,
+   "shipping": null,
+   "url": "https://www.algumon.com/n/deal/1088505",
+   "source": "algumon",
+   "sourceLabel": "알구몬",
+   "sources": [
+    {
+     "source": "algumon",
+     "label": "알구몬",
+     "url": "https://www.algumon.com/n/deal/1088505",
+     "postedAt": "2026-12-12T09:30:39",
+     "price": null
+    }
+   ],
+   "postedAt": "2026-12-12T09:30:39",
+   "firstSeen": "2026-12-12T10:04:49+09:00",
+   "author": null,
+   "board": "핫딜 모음",
+   "categoryHint": null,
+   "body": "",
+   "image": "https://pyw31337.github.io/cart/assets/hotdeal-media/da5ba06f57fd7.webp",
+   "tokens": [
+    "겨울",
+    "기모",
+    "맨투맨",
+    "폴햄키즈"
+   ],
+   "qty": [],
+   "variant": [],
+   "pkey": "txt:8c3bdc38ad42a148",
+   "primary": true,
+   "lastSeen": "2026-12-12T10:04:49+09:00",
+   "obs": [
+    {
+     "t": "2026-12-12T10:04:49+09:00",
+     "p": null
+    }
+   ],
+   "group": {
+    "slug": "fashion",
+    "label": "패션·의류",
+    "emoji": "👕",
+    "score": 5.0
+   },
+   "imageKind": "source",
+   "imageAlt": "폴햄키즈 겨울 기모 맨투맨",
+   "enuri": {
+    "miss": true,
+    "keyword": "폴햄키즈 겨울"
+   },
+   "baseline": {
+    "label": null,
+    "days": 0
+   }
+  },
+  {
+   "id": "d3b6f61983ce4",
+   "signature": "3b6f61983ce4a30aa5e2",
+   "sigs": [
+    "3b6f61983ce4a30aa5e2",
+    "eb0cf5fbd24e2ae3635f"
+   ],
+   "market": "etc",
+   "marketLabel": "기타",
+   "marketFrom": null,
+   "title": "젤리팝 폴로 반팔티",
+   "titleRaw": "젤리팝 폴로 반팔티",
+   "price": null,
+   "listPrice": null,
+   "shipping": null,
+   "url": "https://www.algumon.com/n/deal/1088504",
+   "source": "algumon",
+   "sourceLabel": "알구몬",
+   "sources": [
+    {
+     "source": "algumon",
+     "label": "알구몬",
+     "url": "https://www.algumon.com/n/deal/1088504",
+     "postedAt": "2026-12-12T09:26:09",
+     "price": null
+    },
+    {
+     "source": "eomisae",
+     "label": "어미새",
+     "url": "https://eomisae.co.kr/215628374",
+     "postedAt": null,
+     "price": null
+    }
+   ],
+   "postedAt": "2026-12-12T09:26:09",
+   "firstSeen": "2026-12-12T10:04:49+09:00",
+   "author": null,
+   "board": "핫딜 모음",
+   "categoryHint": null,
+   "body": "",
+   "image": "https://pyw31337.github.io/cart/assets/hotdeal-media/d3b6f61983ce4.webp",
+   "tokens": [
+    "반팔티",
+    "젤리팝",
+    "폴로"
+   ],
+   "qty": [],
+   "variant": [],
+   "pkey": "txt:f72da73ea754395d",
+   "primary": true,
+   "lastSeen": "2026-12-12T10:04:49+09:00",
+   "obs": [
+    {
+     "t": "2026-12-12T10:04:49+09:00",
+     "p": null
+    }
+   ],
+   "group": {
+    "slug": "fashion",
+    "label": "패션·의류",
+    "emoji": "👕",
+    "score": 4.0
+   },
+   "imageKind": "source",
+   "imageAlt": "젤리팝 폴로 반팔티",
+   "enuri": {
+    "miss": true,
+    "keyword": "젤리팝 폴로"
+   },
+   "baseline": {
+    "label": null,
+    "days": 0
+   }
+  },
+  {
+   "id": "db6941a5f5a3c",
+   "signature": "b6941a5f5a3cc86ad1b9",
+   "sigs": [
+    "b6941a5f5a3cc86ad1b9"
+   ],
+   "market": "etc",
+   "marketLabel": "기타",
+   "marketFrom": null,
+   "title": "나랑드사이다 제로",
+   "titleRaw": "나랑드사이다 제로",
+   "price": null,
+   "listPrice": null,
+   "shipping": null,
+   "url": "https://www.algumon.com/n/deal/1088503",
+   "source": "algumon",
+   "sourceLabel": "알구몬",
+   "sources": [
+    {
+     "source": "algumon",
+     "label": "알구몬",
+     "url": "https://www.algumon.com/n/deal/1088503",
+     "postedAt": "2026-12-12T09:20:38",
+     "price": null
+    }
+   ],
+   "postedAt": "2026-12-12T09:20:38",
+   "firstSeen": "2026-12-12T10:04:49+09:00",
+   "author": null,
+   "board": "핫딜 모음",
+   "categoryHint": null,
+   "body": "",
+   "image": null,
+   "tokens": [
+    "나랑드사이다",
+    "제로"
+   ],
+   "qty": [],
+   "variant": [],
+   "pkey": "txt:d2734042f4ed065a",
+   "primary": true,
+   "lastSeen": "2026-12-12T10:04:49+09:00",
+   "obs": [
+    {
+     "t": "2026-12-12T10:04:49+09:00",
+     "p": null
+    }
+   ],
+   "group": {
+    "slug": "soda",
+    "label": "탄산·음료",
+    "emoji": "🥤",
+    "score": 9.0
+   },
+   "imageKind": null,
+   "enuri": {
+    "miss": true,
+    "keyword": "나랑드사이다 제로"
+   },
+   "baseline": {
+    "label": null,
+    "days": 0
    }
   },
   {
@@ -769,7 +1596,7 @@
    "variant": [],
    "pkey": "txt:f4e6368f8e987b27",
    "primary": true,
-   "lastSeen": "2026-12-12T09:34:48+09:00",
+   "lastSeen": "2026-12-12T10:04:49+09:00",
    "obs": [
     {
      "t": "2026-12-12T09:34:48+09:00",
@@ -796,7 +1623,8 @@
     "total": 50.0,
     "dim": "g",
     "totalText": "50g"
-   }
+   },
+   "lastPrice": null
   },
   {
    "id": "ddb43ad4d8c0c",
@@ -840,7 +1668,7 @@
    "variant": [],
    "pkey": "txt:45c92c734a660aad",
    "primary": true,
-   "lastSeen": "2026-12-12T09:34:48+09:00",
+   "lastSeen": "2026-12-12T10:04:49+09:00",
    "obs": [
     {
      "t": "2026-12-12T09:34:48+09:00",
@@ -862,7 +1690,8 @@
    "baseline": {
     "label": null,
     "days": 0
-   }
+   },
+   "lastPrice": null
   },
   {
    "id": "d19f442081c3a",
@@ -907,7 +1736,7 @@
    "variant": [],
    "pkey": "txt:6c16966a2808e84d",
    "primary": true,
-   "lastSeen": "2026-12-12T09:34:47+09:00",
+   "lastSeen": "2026-12-12T10:04:48+09:00",
    "obs": [
     {
      "t": "2026-12-12T09:06:20+09:00",
@@ -990,7 +1819,7 @@
    "variant": [],
    "pkey": "txt:72d342b0f7ea67c6",
    "primary": true,
-   "lastSeen": "2026-12-12T09:34:48+09:00",
+   "lastSeen": "2026-12-12T10:04:49+09:00",
    "obs": [
     {
      "t": "2026-12-12T09:34:48+09:00",
@@ -1012,7 +1841,8 @@
    "baseline": {
     "label": null,
     "days": 0
-   }
+   },
+   "lastPrice": null
   },
   {
    "id": "dcab340084d3a",
@@ -1060,7 +1890,7 @@
    "variant": [],
    "pkey": "txt:a5376b2f1f5ecf06",
    "primary": true,
-   "lastSeen": "2026-12-12T09:34:48+09:00",
+   "lastSeen": "2026-12-12T10:04:49+09:00",
    "obs": [
     {
      "t": "2026-12-12T09:34:48+09:00",
@@ -1094,7 +1924,8 @@
     "total": 11.0,
     "dim": "매",
     "totalText": "11매"
-   }
+   },
+   "lastPrice": null
   },
   {
    "id": "d354e62a15495",
@@ -1141,7 +1972,7 @@
    "variant": [],
    "pkey": "txt:37e1ab5b7798a608",
    "primary": true,
-   "lastSeen": "2026-12-12T09:34:48+09:00",
+   "lastSeen": "2026-12-12T10:04:49+09:00",
    "obs": [
     {
      "t": "2026-12-12T08:34:50+09:00",
@@ -1234,7 +2065,7 @@
    "variant": [],
    "pkey": "txt:bccf7d10b83d883c",
    "primary": true,
-   "lastSeen": "2026-12-12T09:34:48+09:00",
+   "lastSeen": "2026-12-12T10:04:49+09:00",
    "obs": [
     {
      "t": "2026-12-12T09:06:21+09:00",
@@ -1317,7 +2148,7 @@
    "variant": [],
    "pkey": "txt:513a31fc948ee3c2",
    "primary": true,
-   "lastSeen": "2026-12-12T09:34:48+09:00",
+   "lastSeen": "2026-12-12T10:04:49+09:00",
    "obs": [
     {
      "t": "2026-12-12T09:06:21+09:00",
@@ -1388,7 +2219,7 @@
    "variant": [],
    "pkey": "txt:2a6fd28512fab970",
    "primary": true,
-   "lastSeen": "2026-12-12T09:34:48+09:00",
+   "lastSeen": "2026-12-12T10:04:49+09:00",
    "obs": [
     {
      "t": "2026-12-12T08:34:50+09:00",
@@ -1465,7 +2296,7 @@
    "variant": [],
    "pkey": "txt:57a9bf1c507acc97",
    "primary": true,
-   "lastSeen": "2026-12-12T09:34:48+09:00",
+   "lastSeen": "2026-12-12T10:04:49+09:00",
    "obs": [
     {
      "t": "2026-12-12T08:34:50+09:00",
@@ -1544,7 +2375,7 @@
    "variant": [],
    "pkey": "txt:b25f25dd88557647",
    "primary": true,
-   "lastSeen": "2026-12-12T09:34:48+09:00",
+   "lastSeen": "2026-12-12T10:04:49+09:00",
    "obs": [
     {
      "t": "2026-12-12T08:34:50+09:00",
@@ -1623,7 +2454,7 @@
    "variant": [],
    "pkey": "txt:ddc27848284b1e9a",
    "primary": true,
-   "lastSeen": "2026-12-12T09:34:48+09:00",
+   "lastSeen": "2026-12-12T10:04:49+09:00",
    "obs": [
     {
      "t": "2026-12-12T08:34:50+09:00",
@@ -2357,7 +3188,7 @@
    "variant": [],
    "pkey": "txt:70707b87d94596fc",
    "primary": true,
-   "lastSeen": "2026-12-12T09:34:48+09:00",
+   "lastSeen": "2026-12-12T10:04:49+09:00",
    "obs": [
     {
      "t": "2026-12-12T04:06:03+09:00",
@@ -2440,7 +3271,7 @@
    "variant": [],
    "pkey": "txt:e336ad75454622dd",
    "primary": true,
-   "lastSeen": "2026-12-12T09:34:48+09:00",
+   "lastSeen": "2026-12-12T10:04:49+09:00",
    "obs": [
     {
      "t": "2026-12-12T04:06:03+09:00",
@@ -2516,7 +3347,7 @@
    "variant": [],
    "pkey": "txt:552f061260eb6e7a",
    "primary": true,
-   "lastSeen": "2026-12-12T09:34:48+09:00",
+   "lastSeen": "2026-12-12T10:04:49+09:00",
    "obs": [
     {
      "t": "2026-12-12T04:06:03+09:00",
@@ -2593,7 +3424,7 @@
    "variant": [],
    "pkey": "txt:ce5fcc181702aa08",
    "primary": true,
-   "lastSeen": "2026-12-12T09:34:48+09:00",
+   "lastSeen": "2026-12-12T10:04:49+09:00",
    "obs": [
     {
      "t": "2026-12-12T04:06:03+09:00",
@@ -2675,7 +3506,7 @@
    "variant": [],
    "pkey": "txt:f1d882836e19990e",
    "primary": true,
-   "lastSeen": "2026-12-12T09:34:48+09:00",
+   "lastSeen": "2026-12-12T10:04:49+09:00",
    "obs": [
     {
      "t": "2026-12-12T04:06:03+09:00",
@@ -2771,7 +3602,7 @@
    "variant": [],
    "pkey": "txt:6b5ccea3e70409af",
    "primary": true,
-   "lastSeen": "2026-12-12T09:34:48+09:00",
+   "lastSeen": "2026-12-12T10:04:49+09:00",
    "obs": [
     {
      "t": "2026-12-12T04:06:03+09:00",
@@ -2852,7 +3683,7 @@
    "variant": [],
    "pkey": "txt:0ee8428efc649d98",
    "primary": true,
-   "lastSeen": "2026-12-12T09:34:48+09:00",
+   "lastSeen": "2026-12-12T10:04:49+09:00",
    "obs": [
     {
      "t": "2026-12-12T04:06:03+09:00",
@@ -2948,7 +3779,7 @@
    "variant": [],
    "pkey": "txt:c444a7905571466f",
    "primary": true,
-   "lastSeen": "2026-12-12T09:34:48+09:00",
+   "lastSeen": "2026-12-12T10:04:49+09:00",
    "obs": [
     {
      "t": "2026-12-12T04:06:03+09:00",
@@ -3023,7 +3854,7 @@
    "variant": [],
    "pkey": "txt:be82121ce54f8e3d",
    "primary": true,
-   "lastSeen": "2026-12-12T09:34:48+09:00",
+   "lastSeen": "2026-12-12T10:04:49+09:00",
    "obs": [
     {
      "t": "2026-12-12T04:06:03+09:00",
@@ -3187,7 +4018,7 @@
    "variant": [],
    "pkey": "txt:8e762e11c9726073",
    "primary": true,
-   "lastSeen": "2026-12-12T09:34:48+09:00",
+   "lastSeen": "2026-12-12T10:04:49+09:00",
    "obs": [
     {
      "t": "2026-12-12T04:06:03+09:00",
@@ -3275,7 +4106,7 @@
    "variant": [],
    "pkey": "txt:407a3aceab14e899",
    "primary": true,
-   "lastSeen": "2026-12-12T09:34:48+09:00",
+   "lastSeen": "2026-12-12T10:04:49+09:00",
    "obs": [
     {
      "t": "2026-12-12T04:06:03+09:00",
@@ -3353,7 +4184,7 @@
    "variant": [],
    "pkey": "txt:04a892d6be7515ec",
    "primary": true,
-   "lastSeen": "2026-12-12T09:34:48+09:00",
+   "lastSeen": "2026-12-12T10:04:49+09:00",
    "obs": [
     {
      "t": "2026-12-12T04:06:03+09:00",
@@ -3512,7 +4343,7 @@
    "variant": [],
    "pkey": "txt:c81b2380112fdfb3",
    "primary": true,
-   "lastSeen": "2026-12-12T09:34:48+09:00",
+   "lastSeen": "2026-12-12T10:04:49+09:00",
    "obs": [
     {
      "t": "2026-12-12T04:06:03+09:00",
@@ -3589,7 +4420,7 @@
    "variant": [],
    "pkey": "txt:7dd2b50bd7d76db2",
    "primary": true,
-   "lastSeen": "2026-12-12T09:34:48+09:00",
+   "lastSeen": "2026-12-12T10:04:49+09:00",
    "obs": [
     {
      "t": "2026-12-12T04:06:03+09:00",
@@ -3725,7 +4556,7 @@
    "variant": [],
    "pkey": "txt:3e75d57d08a88fae",
    "primary": true,
-   "lastSeen": "2026-12-12T09:34:48+09:00",
+   "lastSeen": "2026-12-12T10:04:49+09:00",
    "obs": [
     {
      "t": "2026-12-12T04:06:03+09:00",
@@ -3861,7 +4692,7 @@
    "variant": [],
    "pkey": "txt:80cb9c9daf96eca8",
    "primary": true,
-   "lastSeen": "2026-12-12T09:34:48+09:00",
+   "lastSeen": "2026-12-12T10:04:49+09:00",
    "obs": [
     {
      "t": "2026-12-12T04:06:03+09:00",
@@ -3927,7 +4758,7 @@
    "variant": [],
    "pkey": "txt:1cfe418a46d7cbb2",
    "primary": true,
-   "lastSeen": "2026-12-12T09:34:48+09:00",
+   "lastSeen": "2026-12-12T10:04:49+09:00",
    "obs": [
     {
      "t": "2026-12-12T04:06:03+09:00",
@@ -3997,7 +4828,7 @@
    "variant": [],
    "pkey": "txt:38ae5a32f2af29b0",
    "primary": true,
-   "lastSeen": "2026-12-12T09:34:48+09:00",
+   "lastSeen": "2026-12-12T10:04:49+09:00",
    "obs": [
     {
      "t": "2026-12-12T04:06:03+09:00",
@@ -4067,7 +4898,7 @@
    "variant": [],
    "pkey": "txt:8c3b31f76aa17618",
    "primary": true,
-   "lastSeen": "2026-12-12T09:34:48+09:00",
+   "lastSeen": "2026-12-12T10:04:49+09:00",
    "obs": [
     {
      "t": "2026-12-12T04:06:03+09:00",
@@ -4135,7 +4966,7 @@
    "variant": [],
    "pkey": "txt:f1868d3b510e7397",
    "primary": true,
-   "lastSeen": "2026-12-12T09:34:48+09:00",
+   "lastSeen": "2026-12-12T10:04:49+09:00",
    "obs": [
     {
      "t": "2026-12-12T04:06:03+09:00",
@@ -4209,7 +5040,7 @@
    "variant": [],
    "pkey": "txt:9f0aabf5f03bfcda",
    "primary": true,
-   "lastSeen": "2026-12-12T09:34:48+09:00",
+   "lastSeen": "2026-12-12T10:04:49+09:00",
    "obs": [
     {
      "t": "2026-12-12T04:06:03+09:00",
@@ -4284,7 +5115,7 @@
    "variant": [],
    "pkey": "txt:49427eeda10aff31",
    "primary": true,
-   "lastSeen": "2026-12-12T09:34:48+09:00",
+   "lastSeen": "2026-12-12T10:04:49+09:00",
    "obs": [
     {
      "t": "2026-12-12T04:06:03+09:00",
@@ -4849,7 +5680,7 @@
    "variant": [],
    "pkey": "txt:4e449ac94cbc4166",
    "primary": true,
-   "lastSeen": "2026-12-12T09:34:48+09:00",
+   "lastSeen": "2026-12-12T10:04:49+09:00",
    "obs": [
     {
      "t": "2026-12-12T04:06:03+09:00",
@@ -4927,7 +5758,7 @@
    "variant": [],
    "pkey": "txt:49167a3dcd9d94aa",
    "primary": true,
-   "lastSeen": "2026-12-12T09:34:48+09:00",
+   "lastSeen": "2026-12-12T10:04:49+09:00",
    "obs": [
     {
      "t": "2026-12-12T04:06:03+09:00",
@@ -5011,7 +5842,7 @@
    "variant": [],
    "pkey": "txt:ae74b4bc4d60fe27",
    "primary": true,
-   "lastSeen": "2026-12-12T09:34:48+09:00",
+   "lastSeen": "2026-12-12T10:04:49+09:00",
    "obs": [
     {
      "t": "2026-12-12T04:06:03+09:00",
@@ -5232,13 +6063,6 @@
      "url": "https://eomisae.co.kr/215614231",
      "postedAt": null,
      "price": 3500
-    },
-    {
-     "source": "algumon",
-     "label": "알구몬",
-     "url": "https://www.algumon.com/n/deal/1088482",
-     "postedAt": "2026-12-12T04:01:11",
-     "price": null
     }
    ],
    "postedAt": "2026-12-12T04:01:11",
@@ -5260,7 +6084,7 @@
    "variant": [],
    "pkey": "txt:96cbbfa751c868fa",
    "primary": true,
-   "lastSeen": "2026-12-12T09:34:48+09:00",
+   "lastSeen": "2026-12-12T10:04:49+09:00",
    "obs": [
     {
      "t": "2026-12-12T04:35:19+09:00",
@@ -5884,7 +6708,7 @@
    "variant": [],
    "pkey": "txt:33dc59e0870856cf",
    "primary": true,
-   "lastSeen": "2026-12-12T09:34:48+09:00",
+   "lastSeen": "2026-12-12T10:04:49+09:00",
    "obs": [
     {
      "t": "2026-12-12T04:06:03+09:00",
@@ -6995,7 +7819,7 @@
    "variant": [],
    "pkey": "txt:67b22501ad61245e",
    "primary": true,
-   "lastSeen": "2026-12-12T09:34:47+09:00",
+   "lastSeen": "2026-12-12T10:04:48+09:00",
    "obs": [
     {
      "t": "2026-12-12T04:06:02+09:00",
@@ -7218,7 +8042,7 @@
      "source": "quasarzone",
      "label": "퀘이사존",
      "url": "https://quasarzone.com/bbs/qb_saleinfo/views/2008182",
-     "postedAt": "2026-12-11T15:38:21+00:00",
+     "postedAt": "2026-12-11T15:38:28+00:00",
      "price": 12
     }
    ],
@@ -7241,7 +8065,7 @@
    "variant": [],
    "pkey": "txt:7d7a244e1f399d49",
    "primary": true,
-   "lastSeen": "2026-12-12T09:34:49+09:00",
+   "lastSeen": "2026-12-12T10:04:50+09:00",
    "obs": [
     {
      "t": "2026-12-12T04:06:04+09:00",
@@ -7296,7 +8120,7 @@
      "source": "quasarzone",
      "label": "퀘이사존",
      "url": "https://quasarzone.com/bbs/qb_saleinfo/views/2008158",
-     "postedAt": "2026-12-11T13:38:21+00:00",
+     "postedAt": "2026-12-11T13:38:28+00:00",
      "price": 3579900
     }
    ],
@@ -7316,7 +8140,7 @@
    "variant": [],
    "pkey": "txt:35f8ff02f1b12f4c",
    "primary": true,
-   "lastSeen": "2026-12-12T09:34:49+09:00",
+   "lastSeen": "2026-12-12T10:04:50+09:00",
    "obs": [
     {
      "t": "2026-12-12T04:06:04+09:00",
@@ -7371,7 +8195,7 @@
      "source": "quasarzone",
      "label": "퀘이사존",
      "url": "https://quasarzone.com/bbs/qb_saleinfo/views/2008161",
-     "postedAt": "2026-12-11T13:38:21+00:00",
+     "postedAt": "2026-12-11T13:38:28+00:00",
      "price": 15920
     }
    ],
@@ -7393,7 +8217,7 @@
    "variant": [],
    "pkey": "txt:2b34af0cdc76c2f9",
    "primary": true,
-   "lastSeen": "2026-12-12T09:34:49+09:00",
+   "lastSeen": "2026-12-12T10:04:50+09:00",
    "obs": [
     {
      "t": "2026-12-12T04:06:04+09:00",
@@ -7469,7 +8293,7 @@
    "variant": [],
    "pkey": "txt:7044d3d712dfe3ed",
    "primary": true,
-   "lastSeen": "2026-12-12T09:34:47+09:00",
+   "lastSeen": "2026-12-12T10:04:48+09:00",
    "obs": [
     {
      "t": "2026-12-12T04:06:02+09:00",
@@ -7516,7 +8340,7 @@
      "source": "quasarzone",
      "label": "퀘이사존",
      "url": "https://quasarzone.com/bbs/qb_saleinfo/views/2008143",
-     "postedAt": "2026-12-11T11:38:21+00:00",
+     "postedAt": "2026-12-11T11:38:28+00:00",
      "price": 862080
     }
    ],
@@ -7538,7 +8362,7 @@
    "variant": [],
    "pkey": "txt:042d11b824ede557",
    "primary": true,
-   "lastSeen": "2026-12-12T09:34:49+09:00",
+   "lastSeen": "2026-12-12T10:04:50+09:00",
    "obs": [
     {
      "t": "2026-12-12T04:06:04+09:00",
@@ -7600,7 +8424,7 @@
      "source": "quasarzone",
      "label": "퀘이사존",
      "url": "https://quasarzone.com/bbs/qb_saleinfo/views/2008145",
-     "postedAt": "2026-12-11T11:38:21+00:00",
+     "postedAt": "2026-12-11T11:38:28+00:00",
      "price": 35550
     }
    ],
@@ -7622,7 +8446,7 @@
    "variant": [],
    "pkey": "txt:c28a35c8cbee9c74",
    "primary": true,
-   "lastSeen": "2026-12-12T09:34:49+09:00",
+   "lastSeen": "2026-12-12T10:04:50+09:00",
    "obs": [
     {
      "t": "2026-12-12T04:06:04+09:00",
@@ -7677,7 +8501,7 @@
      "source": "quasarzone",
      "label": "퀘이사존",
      "url": "https://quasarzone.com/bbs/qb_saleinfo/views/2008137",
-     "postedAt": "2026-12-11T10:38:21+00:00",
+     "postedAt": "2026-12-11T10:38:28+00:00",
      "price": 9970
     }
    ],
@@ -7699,7 +8523,7 @@
    "variant": [],
    "pkey": "txt:f8df4c461b6ebe8c",
    "primary": true,
-   "lastSeen": "2026-12-12T09:34:49+09:00",
+   "lastSeen": "2026-12-12T10:04:50+09:00",
    "obs": [
     {
      "t": "2026-12-12T04:06:04+09:00",
@@ -7765,7 +8589,7 @@
      "source": "quasarzone",
      "label": "퀘이사존",
      "url": "https://quasarzone.com/bbs/qb_saleinfo/views/2008123",
-     "postedAt": "2026-12-11T09:38:21+00:00",
+     "postedAt": "2026-12-11T09:38:28+00:00",
      "price": 59000
     }
    ],
@@ -7790,7 +8614,7 @@
    "variant": [],
    "pkey": "txt:4e0f8119467fb656",
    "primary": true,
-   "lastSeen": "2026-12-12T09:34:49+09:00",
+   "lastSeen": "2026-12-12T10:04:50+09:00",
    "obs": [
     {
      "t": "2026-12-12T04:06:04+09:00",
@@ -7845,7 +8669,7 @@
      "source": "quasarzone",
      "label": "퀘이사존",
      "url": "https://quasarzone.com/bbs/qb_saleinfo/views/2008118",
-     "postedAt": "2026-12-11T09:38:21+00:00",
+     "postedAt": "2026-12-11T09:38:28+00:00",
      "price": 33000
     }
    ],
@@ -7873,7 +8697,7 @@
    "variant": [],
    "pkey": "txt:2fc213b6a9069225",
    "primary": true,
-   "lastSeen": "2026-12-12T09:34:49+09:00",
+   "lastSeen": "2026-12-12T10:04:50+09:00",
    "obs": [
     {
      "t": "2026-12-12T04:06:04+09:00",
@@ -7933,7 +8757,7 @@
      "source": "quasarzone",
      "label": "퀘이사존",
      "url": "https://quasarzone.com/bbs/qb_saleinfo/views/2008111",
-     "postedAt": "2026-12-11T08:38:21+00:00",
+     "postedAt": "2026-12-11T08:38:28+00:00",
      "price": 495473
     }
    ],
@@ -7955,7 +8779,7 @@
    "variant": [],
    "pkey": "txt:6e77ce8b219bb1d3",
    "primary": true,
-   "lastSeen": "2026-12-12T09:34:49+09:00",
+   "lastSeen": "2026-12-12T10:04:50+09:00",
    "obs": [
     {
      "t": "2026-12-12T04:06:04+09:00",
@@ -8017,7 +8841,7 @@
      "source": "quasarzone",
      "label": "퀘이사존",
      "url": "https://quasarzone.com/bbs/qb_saleinfo/views/2008105",
-     "postedAt": "2026-12-11T08:38:21+00:00",
+     "postedAt": "2026-12-11T08:38:28+00:00",
      "price": 419000
     }
    ],
@@ -8042,7 +8866,7 @@
    "variant": [],
    "pkey": "txt:464203ca1c8d4ac1",
    "primary": true,
-   "lastSeen": "2026-12-12T09:34:49+09:00",
+   "lastSeen": "2026-12-12T10:04:50+09:00",
    "obs": [
     {
      "t": "2026-12-12T04:06:04+09:00",
@@ -8097,7 +8921,7 @@
      "source": "quasarzone",
      "label": "퀘이사존",
      "url": "https://quasarzone.com/bbs/qb_saleinfo/views/2008091",
-     "postedAt": "2026-12-11T08:38:21+00:00",
+     "postedAt": "2026-12-11T08:38:28+00:00",
      "price": 174930
     }
    ],
@@ -8127,7 +8951,7 @@
    ],
    "pkey": "txt:fc70ed4f211a69ce",
    "primary": true,
-   "lastSeen": "2026-12-12T09:34:49+09:00",
+   "lastSeen": "2026-12-12T10:04:50+09:00",
    "obs": [
     {
      "t": "2026-12-12T04:06:04+09:00",
@@ -8189,7 +9013,7 @@
      "source": "quasarzone",
      "label": "퀘이사존",
      "url": "https://quasarzone.com/bbs/qb_saleinfo/views/2008083",
-     "postedAt": "2026-12-11T07:38:21+00:00",
+     "postedAt": "2026-12-11T07:38:28+00:00",
      "price": 20900
     }
    ],
@@ -8210,7 +9034,7 @@
    "variant": [],
    "pkey": "txt:b399ef94b4d6b802",
    "primary": true,
-   "lastSeen": "2026-12-12T09:34:49+09:00",
+   "lastSeen": "2026-12-12T10:04:50+09:00",
    "obs": [
     {
      "t": "2026-12-12T04:06:04+09:00",
@@ -8272,7 +9096,7 @@
      "source": "quasarzone",
      "label": "퀘이사존",
      "url": "https://quasarzone.com/bbs/qb_saleinfo/views/2008089",
-     "postedAt": "2026-12-11T07:38:21+00:00",
+     "postedAt": "2026-12-11T07:38:28+00:00",
      "price": 9000
     }
    ],
@@ -8294,7 +9118,7 @@
    "variant": [],
    "pkey": "txt:e2628a6adb862896",
    "primary": true,
-   "lastSeen": "2026-12-12T09:34:49+09:00",
+   "lastSeen": "2026-12-12T10:04:50+09:00",
    "obs": [
     {
      "t": "2026-12-12T04:06:04+09:00",
@@ -8361,7 +9185,7 @@
      "source": "quasarzone",
      "label": "퀘이사존",
      "url": "https://quasarzone.com/bbs/qb_saleinfo/views/2008079",
-     "postedAt": "2026-12-11T07:38:21+00:00",
+     "postedAt": "2026-12-11T07:38:28+00:00",
      "price": 8450
     }
    ],
@@ -8382,7 +9206,7 @@
    "variant": [],
    "pkey": "txt:e7ab86e6712fa2bb",
    "primary": true,
-   "lastSeen": "2026-12-12T09:34:49+09:00",
+   "lastSeen": "2026-12-12T10:04:50+09:00",
    "obs": [
     {
      "t": "2026-12-12T04:06:04+09:00",
@@ -8437,7 +9261,7 @@
      "source": "quasarzone",
      "label": "퀘이사존",
      "url": "https://quasarzone.com/bbs/qb_saleinfo/views/2008072",
-     "postedAt": "2026-12-11T06:38:21+00:00",
+     "postedAt": "2026-12-11T06:38:28+00:00",
      "price": 18000
     }
    ],
@@ -8461,7 +9285,7 @@
    "variant": [],
    "pkey": "txt:f2ff2004b3887dac",
    "primary": true,
-   "lastSeen": "2026-12-12T09:34:49+09:00",
+   "lastSeen": "2026-12-12T10:04:50+09:00",
    "obs": [
     {
      "t": "2026-12-12T04:06:04+09:00",
@@ -8516,7 +9340,7 @@
      "source": "quasarzone",
      "label": "퀘이사존",
      "url": "https://quasarzone.com/bbs/qb_saleinfo/views/2008050",
-     "postedAt": "2026-12-11T05:38:21+00:00",
+     "postedAt": "2026-12-11T05:38:28+00:00",
      "price": 57010
     }
    ],
@@ -8540,7 +9364,7 @@
    "variant": [],
    "pkey": "txt:3f0ed630e23ffbfd",
    "primary": true,
-   "lastSeen": "2026-12-12T09:34:49+09:00",
+   "lastSeen": "2026-12-12T10:04:50+09:00",
    "obs": [
     {
      "t": "2026-12-12T04:06:04+09:00",
@@ -8681,7 +9505,7 @@
    "variant": [],
    "pkey": "txt:d15173b91066a587",
    "primary": true,
-   "lastSeen": "2026-12-12T09:34:48+09:00",
+   "lastSeen": "2026-12-12T10:04:49+09:00",
    "obs": [
     {
      "t": "2026-12-11T04:08:01+09:00",
@@ -8831,7 +9655,7 @@
    "variant": [],
    "pkey": "url:b5d42b3b2e70ce2c",
    "primary": true,
-   "lastSeen": "2026-12-12T09:34:47+09:00",
+   "lastSeen": "2026-12-12T10:04:48+09:00",
    "obs": [
     {
      "t": "2026-12-11T04:08:00+09:00",
@@ -8911,7 +9735,7 @@
    "variant": [],
    "pkey": "txt:7d5355c0b8d9c711",
    "primary": true,
-   "lastSeen": "2026-12-12T09:34:47+09:00",
+   "lastSeen": "2026-12-12T10:04:48+09:00",
    "obs": [
     {
      "t": "2026-12-12T04:06:02+09:00",
@@ -8989,7 +9813,7 @@
    "variant": [],
    "pkey": "txt:95b3a48e47fe2f89",
    "primary": true,
-   "lastSeen": "2026-12-12T09:34:47+09:00",
+   "lastSeen": "2026-12-12T10:04:48+09:00",
    "obs": [
     {
      "t": "2026-12-12T04:06:02+09:00",
@@ -9065,7 +9889,7 @@
    "variant": [],
    "pkey": "txt:d9edc43c38e8702e",
    "primary": true,
-   "lastSeen": "2026-12-12T09:34:47+09:00",
+   "lastSeen": "2026-12-12T10:04:48+09:00",
    "obs": [
     {
      "t": "2026-12-12T04:06:02+09:00",
@@ -9143,7 +9967,7 @@
    "variant": [],
    "pkey": "txt:8ac09f9b705764a9",
    "primary": true,
-   "lastSeen": "2026-12-12T09:34:47+09:00",
+   "lastSeen": "2026-12-12T10:04:48+09:00",
    "obs": [
     {
      "t": "2026-12-12T04:06:02+09:00",
@@ -9232,7 +10056,7 @@
    "variant": [],
    "pkey": "txt:57f1b945daaa2700",
    "primary": true,
-   "lastSeen": "2026-12-12T09:34:47+09:00",
+   "lastSeen": "2026-12-12T10:04:48+09:00",
    "obs": [
     {
      "t": "2026-12-12T04:06:02+09:00",
@@ -9416,7 +10240,7 @@
    "variant": [],
    "pkey": "txt:0090426e3316f05a",
    "primary": true,
-   "lastSeen": "2026-12-12T09:34:47+09:00",
+   "lastSeen": "2026-12-12T10:04:48+09:00",
    "obs": [
     {
      "t": "2026-12-12T04:06:02+09:00",
@@ -9508,7 +10332,7 @@
    "variant": [],
    "pkey": "txt:85b83b838d6041e8",
    "primary": true,
-   "lastSeen": "2026-12-12T09:34:47+09:00",
+   "lastSeen": "2026-12-12T10:04:48+09:00",
    "obs": [
     {
      "t": "2026-12-12T04:06:02+09:00",
@@ -9594,7 +10418,7 @@
    "variant": [],
    "pkey": "txt:c6130e5687f38db2",
    "primary": true,
-   "lastSeen": "2026-12-12T09:34:47+09:00",
+   "lastSeen": "2026-12-12T10:04:48+09:00",
    "obs": [
     {
      "t": "2026-12-12T04:06:02+09:00",
@@ -9692,7 +10516,7 @@
    "variant": [],
    "pkey": "txt:5def42af262aa12e",
    "primary": true,
-   "lastSeen": "2026-12-12T09:34:47+09:00",
+   "lastSeen": "2026-12-12T10:04:48+09:00",
    "obs": [
     {
      "t": "2026-12-12T04:06:02+09:00",
@@ -9775,7 +10599,7 @@
    "variant": [],
    "pkey": "txt:8f5e0e9bc90f0ca9",
    "primary": true,
-   "lastSeen": "2026-12-12T09:34:47+09:00",
+   "lastSeen": "2026-12-12T10:04:48+09:00",
    "obs": [
     {
      "t": "2026-12-12T04:06:02+09:00",
@@ -9855,7 +10679,7 @@
    "variant": [],
    "pkey": "txt:854b612159da2c7e",
    "primary": true,
-   "lastSeen": "2026-12-12T09:34:47+09:00",
+   "lastSeen": "2026-12-12T10:04:48+09:00",
    "obs": [
     {
      "t": "2026-12-12T04:06:02+09:00",
@@ -9932,7 +10756,7 @@
    "variant": [],
    "pkey": "txt:297ee7be1b5aeb54",
    "primary": true,
-   "lastSeen": "2026-12-12T09:34:47+09:00",
+   "lastSeen": "2026-12-12T10:04:48+09:00",
    "obs": [
     {
      "t": "2026-12-12T04:06:02+09:00",
@@ -10006,7 +10830,7 @@
    "variant": [],
    "pkey": "txt:d18a74d2633e2333",
    "primary": true,
-   "lastSeen": "2026-12-12T09:34:48+09:00",
+   "lastSeen": "2026-12-12T10:04:49+09:00",
    "obs": [
     {
      "t": "2026-12-12T04:06:03+09:00",
@@ -10082,7 +10906,7 @@
    "variant": [],
    "pkey": "txt:b271cd0bd887cd16",
    "primary": true,
-   "lastSeen": "2026-12-12T09:34:48+09:00",
+   "lastSeen": "2026-12-12T10:04:49+09:00",
    "obs": [
     {
      "t": "2026-12-12T04:06:03+09:00",
@@ -10155,7 +10979,7 @@
    "variant": [],
    "pkey": "txt:884ee0d210a02128",
    "primary": true,
-   "lastSeen": "2026-12-12T09:34:48+09:00",
+   "lastSeen": "2026-12-12T10:04:49+09:00",
    "obs": [
     {
      "t": "2026-12-12T04:06:03+09:00",
@@ -10228,7 +11052,7 @@
    "variant": [],
    "pkey": "txt:46e82a38d5f82b31",
    "primary": true,
-   "lastSeen": "2026-12-12T09:34:48+09:00",
+   "lastSeen": "2026-12-12T10:04:49+09:00",
    "obs": [
     {
      "t": "2026-12-12T04:06:03+09:00",
@@ -10305,7 +11129,7 @@
    "variant": [],
    "pkey": "txt:775ce98f533b4d63",
    "primary": true,
-   "lastSeen": "2026-12-12T09:34:48+09:00",
+   "lastSeen": "2026-12-12T10:04:49+09:00",
    "obs": [
     {
      "t": "2026-12-12T04:06:03+09:00",
@@ -10379,7 +11203,7 @@
    "variant": [],
    "pkey": "txt:8e21bd1f12e9244e",
    "primary": true,
-   "lastSeen": "2026-12-12T09:34:48+09:00",
+   "lastSeen": "2026-12-12T10:04:49+09:00",
    "obs": [
     {
      "t": "2026-12-12T04:06:03+09:00",
@@ -10462,7 +11286,7 @@
    "variant": [],
    "pkey": "txt:515163818c792e03",
    "primary": true,
-   "lastSeen": "2026-12-12T09:34:48+09:00",
+   "lastSeen": "2026-12-12T10:04:49+09:00",
    "obs": [
     {
      "t": "2026-12-12T04:06:03+09:00",
@@ -10540,7 +11364,7 @@
    "variant": [],
    "pkey": "txt:10f611454b3c00d2",
    "primary": true,
-   "lastSeen": "2026-12-12T09:34:48+09:00",
+   "lastSeen": "2026-12-12T10:04:49+09:00",
    "obs": [
     {
      "t": "2026-12-12T04:06:03+09:00",
@@ -10615,7 +11439,7 @@
    "variant": [],
    "pkey": "txt:d546766981b8af56",
    "primary": true,
-   "lastSeen": "2026-12-12T09:34:48+09:00",
+   "lastSeen": "2026-12-12T10:04:49+09:00",
    "obs": [
     {
      "t": "2026-12-12T04:06:03+09:00",
@@ -10700,7 +11524,7 @@
    "variant": [],
    "pkey": "txt:2047e900753a2209",
    "primary": true,
-   "lastSeen": "2026-12-12T09:34:48+09:00",
+   "lastSeen": "2026-12-12T10:04:49+09:00",
    "obs": [
     {
      "t": "2026-12-12T04:06:03+09:00",
@@ -10786,7 +11610,7 @@
    "variant": [],
    "pkey": "txt:3f0f6f43435f0d0c",
    "primary": true,
-   "lastSeen": "2026-12-12T09:34:48+09:00",
+   "lastSeen": "2026-12-12T10:04:49+09:00",
    "obs": [
     {
      "t": "2026-12-12T04:06:03+09:00",
@@ -10864,7 +11688,7 @@
    "variant": [],
    "pkey": "txt:51422edc27595f35",
    "primary": true,
-   "lastSeen": "2026-12-12T09:34:48+09:00",
+   "lastSeen": "2026-12-12T10:04:49+09:00",
    "obs": [
     {
      "t": "2026-12-12T04:06:03+09:00",
@@ -10938,7 +11762,7 @@
    "variant": [],
    "pkey": "txt:c0c9e35b5405bc8d",
    "primary": true,
-   "lastSeen": "2026-12-12T09:34:48+09:00",
+   "lastSeen": "2026-12-12T10:04:49+09:00",
    "obs": [
     {
      "t": "2026-12-12T04:06:03+09:00",
@@ -11011,7 +11835,7 @@
    "variant": [],
    "pkey": "txt:e5c4ca166747bc3e",
    "primary": true,
-   "lastSeen": "2026-12-12T09:34:48+09:00",
+   "lastSeen": "2026-12-12T10:04:49+09:00",
    "obs": [
     {
      "t": "2026-12-12T04:06:03+09:00",
@@ -11083,7 +11907,7 @@
    "variant": [],
    "pkey": "txt:3327b904d8053cec",
    "primary": true,
-   "lastSeen": "2026-12-12T09:34:48+09:00",
+   "lastSeen": "2026-12-12T10:04:49+09:00",
    "obs": [
     {
      "t": "2026-12-12T04:06:03+09:00",
@@ -11157,7 +11981,7 @@
    "variant": [],
    "pkey": "txt:6f0ceae47a6d4327",
    "primary": true,
-   "lastSeen": "2026-12-12T09:34:48+09:00",
+   "lastSeen": "2026-12-12T10:04:49+09:00",
    "obs": [
     {
      "t": "2026-12-12T04:06:03+09:00",
@@ -11225,7 +12049,7 @@
    "variant": [],
    "pkey": "txt:747369250477ce4c",
    "primary": true,
-   "lastSeen": "2026-12-12T09:34:48+09:00",
+   "lastSeen": "2026-12-12T10:04:49+09:00",
    "obs": [
     {
      "t": "2026-12-12T04:06:03+09:00",
@@ -11291,7 +12115,7 @@
    "variant": [],
    "pkey": "txt:61439d1c97b0029a",
    "primary": true,
-   "lastSeen": "2026-12-12T09:34:48+09:00",
+   "lastSeen": "2026-12-12T10:04:49+09:00",
    "obs": [
     {
      "t": "2026-12-12T04:06:03+09:00",
@@ -11355,7 +12179,7 @@
    "variant": [],
    "pkey": "txt:89dfffef15dbde3b",
    "primary": true,
-   "lastSeen": "2026-12-12T09:34:48+09:00",
+   "lastSeen": "2026-12-12T10:04:49+09:00",
    "obs": [
     {
      "t": "2026-12-12T04:06:03+09:00",
@@ -11424,7 +12248,7 @@
    "variant": [],
    "pkey": "txt:5c94bf39e50543cd",
    "primary": true,
-   "lastSeen": "2026-12-12T09:34:48+09:00",
+   "lastSeen": "2026-12-12T10:04:49+09:00",
    "obs": [
     {
      "t": "2026-12-12T04:06:03+09:00",
@@ -11503,7 +12327,7 @@
    "variant": [],
    "pkey": "txt:ead6b4fbf572d62d",
    "primary": true,
-   "lastSeen": "2026-12-12T09:34:48+09:00",
+   "lastSeen": "2026-12-12T10:04:49+09:00",
    "obs": [
     {
      "t": "2026-12-12T04:35:19+09:00",
@@ -11571,7 +12395,7 @@
    ],
    "pkey": "txt:718f938bca27f6d8",
    "primary": true,
-   "lastSeen": "2026-12-12T09:34:47+09:00",
+   "lastSeen": "2026-12-12T10:04:48+09:00",
    "obs": [
     {
      "t": "2026-12-11T04:08:00+09:00",
@@ -11642,7 +12466,7 @@
    "variant": [],
    "pkey": "txt:6cab2a28d78e8afb",
    "primary": true,
-   "lastSeen": "2026-12-12T09:34:47+09:00",
+   "lastSeen": "2026-12-12T10:04:48+09:00",
    "obs": [
     {
      "t": "2026-12-09T04:07:52+09:00",
@@ -11717,7 +12541,7 @@
    "variant": [],
    "pkey": "txt:fb994941f1d19b7e",
    "primary": true,
-   "lastSeen": "2026-12-12T09:34:47+09:00",
+   "lastSeen": "2026-12-12T10:04:48+09:00",
    "obs": [
     {
      "t": "2026-12-09T04:07:52+09:00",
@@ -11770,7 +12594,7 @@
     {
      "source": "eomisae",
      "label": "어미새",
-     "url": "https://eomisae.co.kr/215617027",
+     "url": "https://eomisae.co.kr/215627471",
      "postedAt": null,
      "price": null
     }
@@ -11794,7 +12618,7 @@
    "variant": [],
    "pkey": "txt:ecbaac8033c03465",
    "primary": true,
-   "lastSeen": "2026-12-12T07:06:30+09:00",
+   "lastSeen": "2026-12-12T10:04:49+09:00",
    "obs": [
     {
      "t": "2026-12-08T08:12:28+09:00",
@@ -11861,7 +12685,7 @@
    "qty": [],
    "variant": [],
    "pkey": "txt:35988253bbab8415",
-   "lastSeen": "2026-12-12T09:34:47+09:00",
+   "lastSeen": "2026-12-12T10:04:48+09:00",
    "obs": [
     {
      "t": "2026-12-08T06:10:44+09:00",
@@ -11935,7 +12759,7 @@
    ],
    "pkey": "txt:6f97b0e4608f974f",
    "primary": true,
-   "lastSeen": "2026-12-12T09:34:47+09:00",
+   "lastSeen": "2026-12-12T10:04:48+09:00",
    "obs": [
     {
      "t": "2026-12-09T09:49:29+09:00",
@@ -12001,7 +12825,7 @@
    "qty": [],
    "variant": [],
    "pkey": "txt:eac94c20da64f459",
-   "lastSeen": "2026-12-12T09:34:47+09:00",
+   "lastSeen": "2026-12-12T10:04:48+09:00",
    "obs": [
     {
      "t": "2026-12-08T06:10:44+09:00",
@@ -12071,7 +12895,7 @@
    "variant": [],
    "pkey": "txt:761953a1343ed4c0",
    "primary": true,
-   "lastSeen": "2026-12-12T09:34:47+09:00",
+   "lastSeen": "2026-12-12T10:04:48+09:00",
    "obs": [
     {
      "t": "2026-12-09T09:49:29+09:00",
@@ -12136,7 +12960,7 @@
    "qty": [],
    "variant": [],
    "pkey": "txt:2eaf72903bde7989",
-   "lastSeen": "2026-12-12T09:34:47+09:00",
+   "lastSeen": "2026-12-12T10:04:48+09:00",
    "obs": [
     {
      "t": "2026-12-08T06:10:44+09:00",
@@ -12215,7 +13039,7 @@
    "variant": [],
    "pkey": "txt:ad1e0005d97fb3e2",
    "primary": true,
-   "lastSeen": "2026-12-12T09:34:47+09:00",
+   "lastSeen": "2026-12-12T10:04:48+09:00",
    "obs": [
     {
      "t": "2026-12-09T09:49:29+09:00",
@@ -12249,14 +13073,14 @@
   }
  ],
  "totals": {
-  "deals": 155,
+  "deals": 166,
   "multiSource": 7,
-  "withImage": 81,
+  "withImage": 91,
   "withUnitPrice": 16,
   "imageKinds": {
-   "none": 74,
-   "keep": 39,
-   "cached": 42
+   "keep": 44,
+   "none": 75,
+   "cached": 47
   }
  }
 }
