@@ -844,8 +844,605 @@
     "saved": 60,
     "method": "변형 비례 배분(최소 4건) 후 가격순 등간격 추출, 최대 60건"
    }
+  },
+  "2026-12-14": {
+   "all": {
+    "n": 107,
+    "median": 45000,
+    "p25": 30000,
+    "p75": 70000,
+    "min": 10800,
+    "max": 130000,
+    "lowSample": false,
+    "shown": true
+   },
+   "newRef": null,
+   "headlineVariant": null,
+   "sanity": null,
+   "variants": {
+    "기본": {
+     "n": 105,
+     "median": 45000,
+     "p25": 30000,
+     "p75": 70275,
+     "min": 10800,
+     "max": 130000,
+     "lowSample": false,
+     "shown": true
+    },
+    "050gb": {
+     "n": 2,
+     "median": 44550,
+     "p25": 39100,
+     "p75": 50000,
+     "min": 39100,
+     "max": 50000,
+     "lowSample": true,
+     "shown": false
+    }
+   },
+   "platforms": {
+    "joongna": 45000,
+    "hellomarket": 33000,
+    "bunjang": 50150
+   },
+   "representative": [
+    {
+     "platform": "joongna",
+     "id": "234825631",
+     "title": "박스 미개봉 새제품 로얄슈미츠 오븐형 에어프라이어 18L",
+     "price": 45000,
+     "variant": "기본",
+     "postedAt": "2026-12-14T06:13:18+09:00",
+     "region": null,
+     "url": "https://web.joongna.com/product/234825631",
+     "image": "https://img2.joongna.com/media/original/2026/12/13/1797150448731AkD_i1iYO.jpg?impolicy=thumb&size=150"
+    },
+    {
+     "platform": "joongna",
+     "id": "234825643",
+     "title": "박스 미개봉 새제품 로얄슈미츠 오븐형 에어프라이어 18L",
+     "price": 45000,
+     "variant": "기본",
+     "postedAt": "2026-12-14T06:12:54+09:00",
+     "region": null,
+     "url": "https://web.joongna.com/product/234825643",
+     "image": "https://img2.joongna.com/media/original/2026/12/13/1797150473816hGM_xmXdT.jpg?impolicy=thumb&size=150"
+    },
+    {
+     "platform": "joongna",
+     "id": "234688177",
+     "title": "박스 미개봉 새제품 로얄슈미츠 오븐형 에어프라이어 18L",
+     "price": 45000,
+     "variant": "기본",
+     "postedAt": "2026-12-14T06:12:42+09:00",
+     "region": null,
+     "url": "https://web.joongna.com/product/234688177",
+     "image": "https://img2.joongna.com/media/original/2026/12/08/1796697896167RlG_QmCKq.jpg?impolicy=thumb&size=150"
+    },
+    {
+     "platform": "joongna",
+     "id": "233462936",
+     "title": "새제품 보다쿡 에어프라이어 배송비포함 4만5천원 팝니다",
+     "price": 45000,
+     "variant": "기본",
+     "postedAt": "2026-12-10T12:57:09+09:00",
+     "region": null,
+     "url": "https://web.joongna.com/product/233462936",
+     "image": "https://img2.joongna.com/media/original/2026/10/23/1792731485264glt_CVcDz.jpg?impolicy=thumb&size=150"
+    },
+    {
+     "platform": "bunjang",
+     "id": "447206482",
+     "title": "새제품 보다쿡 에어프라이어 배송비포함 4만5천원 팝니다",
+     "price": 45000,
+     "variant": "기본",
+     "postedAt": null,
+     "region": null,
+     "url": "https://m.bunjang.co.kr/products/447206482?imp_id=01M9QHE6JHMHHEECDYK8S52KRQ&content_position=1",
+     "image": "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+    },
+    {
+     "platform": "bunjang",
+     "id": "441092888",
+     "title": "[새상품]키친아트 아크바 디지털 에어프라이어 5.6L",
+     "price": 45000,
+     "variant": "기본",
+     "postedAt": null,
+     "region": null,
+     "url": "https://m.bunjang.co.kr/products/441092888?imp_id=01M9QHE6JHMHHEECDYK8S52KS7&content_position=19",
+     "image": "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+    }
+   ],
+   "auditSample": [
+    {
+     "platform": "bunjang",
+     "id": "428099736",
+     "title": "쿠첸 에어프라이어 5L 그레이 COV-D050G",
+     "price": 39100,
+     "variant": "050gb",
+     "url": "https://m.bunjang.co.kr/products/428099736?imp_id=01M9QHE6JHMHHEECDYK8S52KT1&content_position=48"
+    },
+    {
+     "platform": "hellomarket",
+     "id": "185299251",
+     "title": "[S급] 쿠첸 에어프라이어 COV-D050G",
+     "price": 50000,
+     "variant": "050gb",
+     "url": "https://www.hellomarket.com/item/185299251"
+    },
+    {
+     "platform": "joongna",
+     "id": "230549407",
+     "title": "실리만 실리콘 에어프라이어 팟 (대)",
+     "price": 6000,
+     "variant": "기본",
+     "url": "https://web.joongna.com/product/230549407"
+    },
+    {
+     "platform": "joongna",
+     "id": "234656552",
+     "title": "독일 라이녹스 클라인 에어프라이어 1.6L RXJL-D36",
+     "price": 8000,
+     "variant": "기본",
+     "url": "https://web.joongna.com/product/234656552"
+    },
+    {
+     "platform": "joongna",
+     "id": "234798297",
+     "title": "오븐,에어프라이어",
+     "price": 15000,
+     "variant": "기본",
+     "url": "https://web.joongna.com/product/234798297"
+    },
+    {
+     "platform": "hellomarket",
+     "id": "185158352",
+     "title": "강블리라이프 바삭 에어프라이어 2L",
+     "price": 19000,
+     "variant": "기본",
+     "url": "https://www.hellomarket.com/item/185158352"
+    },
+    {
+     "platform": "joongna",
+     "id": "234812088",
+     "title": "에어프라이어",
+     "price": 20000,
+     "variant": "기본",
+     "url": "https://web.joongna.com/product/234812088"
+    },
+    {
+     "platform": "joongna",
+     "id": "234760211",
+     "title": "제니퍼룸 에어프라이어 12L",
+     "price": 20000,
+     "variant": "기본",
+     "url": "https://web.joongna.com/product/234760211"
+    },
+    {
+     "platform": "joongna",
+     "id": "234737496",
+     "title": "박스미개봉 새제품 모던하임 에어프라이어 2.2",
+     "price": 25000,
+     "variant": "기본",
+     "url": "https://web.joongna.com/product/234737496"
+    },
+    {
+     "platform": "joongna",
+     "id": "234082583",
+     "title": "스벤 에어프라이어 SAF-6500T 화이트",
+     "price": 25000,
+     "variant": "기본",
+     "url": "https://web.joongna.com/product/234082583"
+    },
+    {
+     "platform": "bunjang",
+     "id": "370921351",
+     "title": "박스 미개봉 새제품 스트로만 JJ-AF100 에어프라이어 4리터",
+     "price": 25000,
+     "variant": "기본",
+     "url": "https://m.bunjang.co.kr/products/370921351?imp_id=01M9QHE6JHMHHEECDYK8S52KS8&content_position=20"
+    },
+    {
+     "platform": "hellomarket",
+     "id": "17729136",
+     "title": "에어프라이어 커버",
+     "price": 29000,
+     "variant": "기본",
+     "url": "https://www.hellomarket.com/item/17729136"
+    },
+    {
+     "platform": "hellomarket",
+     "id": "169544710",
+     "title": "에어프라이어 커버, 전자제품덮개 제작",
+     "price": 29000,
+     "variant": "기본",
+     "url": "https://www.hellomarket.com/item/169544710"
+    },
+    {
+     "platform": "joongna",
+     "id": "234499900",
+     "title": "박스 미개봉 새제품 1.5l용량 에어프라이어",
+     "price": 30000,
+     "variant": "기본",
+     "url": "https://web.joongna.com/product/234499900"
+    },
+    {
+     "platform": "joongna",
+     "id": "234634519",
+     "title": "6167 쿠비녹스 12L 에어프라이어(블랙)",
+     "price": 30000,
+     "variant": "기본",
+     "url": "https://web.joongna.com/product/234634519"
+    },
+    {
+     "platform": "joongna",
+     "id": "227617481",
+     "title": "테팔 에어프라이어 이지프라이 컴팩트 3L",
+     "price": 30000,
+     "variant": "기본",
+     "url": "https://web.joongna.com/product/227617481"
+    },
+    {
+     "platform": "hellomarket",
+     "id": "185246578",
+     "title": "무선 청소기, 침구 청소기, 에어프라이어, 체중계 팝니다",
+     "price": 30000,
+     "variant": "기본",
+     "url": "https://www.hellomarket.com/item/185246578"
+    },
+    {
+     "platform": "hellomarket",
+     "id": "182019565",
+     "title": "에어프라이어",
+     "price": 30000,
+     "variant": "기본",
+     "url": "https://www.hellomarket.com/item/182019565"
+    },
+    {
+     "platform": "bunjang",
+     "id": "433858791",
+     "title": "박스 미개봉 새제품 1.5l용량 에어프라이어 (ADG-AF150)",
+     "price": 30000,
+     "variant": "기본",
+     "url": "https://m.bunjang.co.kr/products/433858791?imp_id=01M9QHE6JHMHHEECDYK8S52KS9&content_position=21"
+    },
+    {
+     "platform": "joongna",
+     "id": "234430680",
+     "title": "리하스 올스텐 에어프라이어 16L",
+     "price": 30800,
+     "variant": "기본",
+     "url": "https://web.joongna.com/product/234430680"
+    },
+    {
+     "platform": "hellomarket",
+     "id": "169835815",
+     "title": "에어프라이어 커버, 에어프라이어 덮개",
+     "price": 32000,
+     "variant": "기본",
+     "url": "https://www.hellomarket.com/item/169835815"
+    },
+    {
+     "platform": "hellomarket",
+     "id": "169845846",
+     "title": "에어프라이어 커버 제작",
+     "price": 33000,
+     "variant": "기본",
+     "url": "https://www.hellomarket.com/item/169845846"
+    },
+    {
+     "platform": "joongna",
+     "id": "234647648",
+     "title": "이마트 일렉트로맨 5L 에어프라이어바",
+     "price": 37000,
+     "variant": "기본",
+     "url": "https://web.joongna.com/product/234647648"
+    },
+    {
+     "platform": "hellomarket",
+     "id": "185215361",
+     "title": "코코젤리 에어프라이어",
+     "price": 39000,
+     "variant": "기본",
+     "url": "https://www.hellomarket.com/item/185215361"
+    },
+    {
+     "platform": "hellomarket",
+     "id": "185255550",
+     "title": "에어프라이어",
+     "price": 40000,
+     "variant": "기본",
+     "url": "https://www.hellomarket.com/item/185255550"
+    },
+    {
+     "platform": "bunjang",
+     "id": "457285967",
+     "title": "크루거 글라스 에어프라이어 아이보리 3.5L",
+     "price": 40000,
+     "variant": "기본",
+     "url": "https://m.bunjang.co.kr/products/457285967?imp_id=01M9QHE6JHMHHEECDYK8S52KS3&content_position=15"
+    },
+    {
+     "platform": "bunjang",
+     "id": "459594369",
+     "title": "풀글라스 에어프라이어 4.5L 화이트",
+     "price": 40000,
+     "variant": "기본",
+     "url": "https://m.bunjang.co.kr/products/459594369?imp_id=01M9QHE6JHMHHEECDYK8S52KSG&content_position=29"
+    },
+    {
+     "platform": "joongna",
+     "id": "234635039",
+     "title": "한경희생활과학 글라스 에어프라이어 4.3L",
+     "price": 44000,
+     "variant": "기본",
+     "url": "https://web.joongna.com/product/234635039"
+    },
+    {
+     "platform": "joongna",
+     "id": "234825631",
+     "title": "박스 미개봉 새제품 로얄슈미츠 오븐형 에어프라이어 18L",
+     "price": 45000,
+     "variant": "기본",
+     "url": "https://web.joongna.com/product/234825631"
+    },
+    {
+     "platform": "joongna",
+     "id": "234688177",
+     "title": "박스 미개봉 새제품 로얄슈미츠 오븐형 에어프라이어 18L",
+     "price": 45000,
+     "variant": "기본",
+     "url": "https://web.joongna.com/product/234688177"
+    },
+    {
+     "platform": "bunjang",
+     "id": "447206482",
+     "title": "새제품 보다쿡 에어프라이어 배송비포함 4만5천원 팝니다",
+     "price": 45000,
+     "variant": "기본",
+     "url": "https://m.bunjang.co.kr/products/447206482?imp_id=01M9QHE6JHMHHEECDYK8S52KRQ&content_position=1"
+    },
+    {
+     "platform": "joongna",
+     "id": "234834942",
+     "title": "프로피쿡 에어프라이어 새상품",
+     "price": 50000,
+     "variant": "기본",
+     "url": "https://web.joongna.com/product/234834942"
+    },
+    {
+     "platform": "joongna",
+     "id": "234627379",
+     "title": "보이는 에어프라이어 새상품 5L",
+     "price": 50000,
+     "variant": "기본",
+     "url": "https://web.joongna.com/product/234627379"
+    },
+    {
+     "platform": "joongna",
+     "id": "233326378",
+     "title": "[새상품]키친아트 아크바 디지털 에어프라이어 5.6L",
+     "price": 50000,
+     "variant": "기본",
+     "url": "https://web.joongna.com/product/233326378"
+    },
+    {
+     "platform": "hellomarket",
+     "id": "170016640",
+     "title": "THE 에어프라이어 플러스 5.2리터",
+     "price": 50000,
+     "variant": "기본",
+     "url": "https://www.hellomarket.com/item/170016640"
+    },
+    {
+     "platform": "bunjang",
+     "id": "459662333",
+     "title": "쿠첸 투명 미니 에어프라이어 3L COV-B030W",
+     "price": 50000,
+     "variant": "기본",
+     "url": "https://m.bunjang.co.kr/products/459662333?imp_id=01M9QHE6JHMHHEECDYK8S52KSN&content_position=35"
+    },
+    {
+     "platform": "hellomarket",
+     "id": "178337857",
+     "title": "새상품 에어프라이어 대용량 독일 튀김기 에어프라이기",
+     "price": 55000,
+     "variant": "기본",
+     "url": "https://www.hellomarket.com/item/178337857"
+    },
+    {
+     "platform": "bunjang",
+     "id": "460285201",
+     "title": "(새제품) 풀글라스 에어프라이어 4.5L 화이트",
+     "price": 55000,
+     "variant": "기본",
+     "url": "https://m.bunjang.co.kr/products/460285201?imp_id=01M9QHE6JHMHHEECDYK8S52KRT&content_position=5"
+    },
+    {
+     "platform": "joongna",
+     "id": "234777788",
+     "title": "크레타 5L 글래스 에어프라이어 미개봉 새상품",
+     "price": 63500,
+     "variant": "기본",
+     "url": "https://web.joongna.com/product/234777788"
+    },
+    {
+     "platform": "bunjang",
+     "id": "459349256",
+     "title": "락앤락 에어프라이어 화이트",
+     "price": 65000,
+     "variant": "기본",
+     "url": "https://m.bunjang.co.kr/products/459349256?imp_id=01M9QHE6JHMHHEECDYK8S52KSV&content_position=42"
+    },
+    {
+     "platform": "bunjang",
+     "id": "460328585",
+     "title": "도무스 에어프라이어 오븐",
+     "price": 69000,
+     "variant": "기본",
+     "url": "https://m.bunjang.co.kr/products/460328585?imp_id=01M9QHE6JHMHHEECDYK8S52KRS&content_position=3"
+    },
+    {
+     "platform": "joongna",
+     "id": "232742586",
+     "title": "AGK 글라스 에어프라이어 (AK-AF150W)",
+     "price": 70000,
+     "variant": "기본",
+     "url": "https://web.joongna.com/product/232742586"
+    },
+    {
+     "platform": "hellomarket",
+     "id": "184090606",
+     "title": "새상품 독일 스텐 에어프라이어 18L 대용량 오븐기 튀김기 급처",
+     "price": 70000,
+     "variant": "기본",
+     "url": "https://www.hellomarket.com/item/184090606"
+    },
+    {
+     "platform": "bunjang",
+     "id": "456831800",
+     "title": "새상품 / 쿠첸 전자식 다이얼 에어프라이어 COV-BBN040B",
+     "price": 75000,
+     "variant": "기본",
+     "url": "https://m.bunjang.co.kr/products/456831800?imp_id=01M9QHE6JHMHHEECDYK8S52KS4&content_position=16"
+    },
+    {
+     "platform": "joongna",
+     "id": "233236544",
+     "title": "대용량 에어프라이어 20리터",
+     "price": 77000,
+     "variant": "기본",
+     "url": "https://web.joongna.com/product/233236544"
+    },
+    {
+     "platform": "hellomarket",
+     "id": "185044925",
+     "title": "파벡스 오븐형 에어프라이어 18L 미개봉 새상품",
+     "price": 80000,
+     "variant": "기본",
+     "url": "https://www.hellomarket.com/item/185044925"
+    },
+    {
+     "platform": "bunjang",
+     "id": "459596358",
+     "title": "필립스 에어프라이어 모델명:HD-9743/",
+     "price": 80000,
+     "variant": "기본",
+     "url": "https://m.bunjang.co.kr/products/459596358?imp_id=01M9QHE6JHMHHEECDYK8S52KSH&content_position=30"
+    },
+    {
+     "platform": "bunjang",
+     "id": "459530672",
+     "title": "에어프라이어 오븐 20L 블랙파인 블랙쉐프 새상품",
+     "price": 80000,
+     "variant": "기본",
+     "url": "https://m.bunjang.co.kr/products/459530672?imp_id=01M9QHE6JHMHHEECDYK8S52KT5&content_position=53"
+    },
+    {
+     "platform": "bunjang",
+     "id": "428122575",
+     "title": "쿠진아트 에어프라이어 오븐 17L TOA-60KR",
+     "price": 83300,
+     "variant": "기본",
+     "url": "https://m.bunjang.co.kr/products/428122575?imp_id=01M9QHE6JHMHHEECDYK8S52KT0&content_position=47"
+    },
+    {
+     "platform": "joongna",
+     "id": "228995796",
+     "title": "4.5L유리에어프라이어",
+     "price": 85000,
+     "variant": "기본",
+     "url": "https://web.joongna.com/product/228995796"
+    },
+    {
+     "platform": "bunjang",
+     "id": "459573036",
+     "title": "스퀘어가든 모이스트 스팀 에어프라이어 오븐 18L",
+     "price": 85000,
+     "variant": "기본",
+     "url": "https://m.bunjang.co.kr/products/459573036?imp_id=01M9QHE6JHMHHEECDYK8S52KT6&content_position=54"
+    },
+    {
+     "platform": "joongna",
+     "id": "234816939",
+     "title": "보랄/더셰프 25L 대용량 올스텐 오븐형 에어프라이어 BR-AF240M",
+     "price": 90000,
+     "variant": "기본",
+     "url": "https://web.joongna.com/product/234816939"
+    },
+    {
+     "platform": "bunjang",
+     "id": "441857473",
+     "title": "풀무원건강생활 스팀쿡 고메 에어프라이어 AV10C10WG",
+     "price": 93500,
+     "variant": "기본",
+     "url": "https://m.bunjang.co.kr/products/441857473?imp_id=01M9QHE6JHMHHEECDYK8S52KT8&content_position=56"
+    },
+    {
+     "platform": "joongna",
+     "id": "234682376",
+     "title": "에어프라이어 5리터",
+     "price": 99000,
+     "variant": "기본",
+     "url": "https://web.joongna.com/product/234682376"
+    },
+    {
+     "platform": "joongna",
+     "id": "234447513",
+     "title": "브라운 멀티프라이3 저소음 에어프라이어 4.3L 터치스크린",
+     "price": 100000,
+     "variant": "기본",
+     "url": "https://web.joongna.com/product/234447513"
+    },
+    {
+     "platform": "hellomarket",
+     "id": "182981826",
+     "title": "쿠비독스 에어프라이어 3.5L 미개봉",
+     "price": 130000,
+     "variant": "기본",
+     "url": "https://www.hellomarket.com/item/182981826"
+    },
+    {
+     "platform": "bunjang",
+     "id": "368742291",
+     "title": "가이타이너 에어프라이어 3.5L GTKAF-",
+     "price": 150000,
+     "variant": "기본",
+     "url": "https://m.bunjang.co.kr/products/368742291?imp_id=01M9QHE6JHMHHEECDYK8S52KSB&content_position=24"
+    },
+    {
+     "platform": "bunjang",
+     "id": "388930413",
+     "title": "보토 올스텐 오븐형 스팀 에어프라이어 CA-S20L",
+     "price": 176000,
+     "variant": "기본",
+     "url": "https://m.bunjang.co.kr/products/388930413?imp_id=01M9QHE6JHMHHEECDYK8S52KT2&content_position=50"
+    },
+    {
+     "platform": "joongna",
+     "id": "234800698",
+     "title": "샤크 닌자 더블 스택 에어프라이어 7.6L 미개봉",
+     "price": 200000,
+     "variant": "기본",
+     "url": "https://web.joongna.com/product/234800698"
+    },
+    {
+     "platform": "joongna",
+     "id": "234024924",
+     "title": "닌자 에어프라이어 에어그릴 푸디스마트 AG551KR",
+     "price": 280000,
+     "variant": "기본",
+     "url": "https://web.joongna.com/product/234024924"
+    }
+   ],
+   "auditSampleMeta": {
+    "kept": 118,
+    "saved": 60,
+    "method": "변형 비례 배분(최소 4건) 후 가격순 등간격 추출, 최대 60건"
+   }
   }
  },
- "updatedAt": "2026-12-13T14:42:23+09:00",
+ "updatedAt": "2026-12-14T06:42:25+09:00",
  "label": "에어프라이어"
 }
