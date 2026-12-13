@@ -3,10 +3,10 @@
  "service_id": "cart",
  "service_name": "렛츠카트",
  "repo": "pyw31337/cart",
- "generated_at": "2026-12-12T09:32:11+00:00",
+ "generated_at": "2026-12-13T04:24:07+00:00",
  "build": {
-  "id": "9c378843a599",
-  "built_at": "2026-12-12T09:32:11+00:00"
+  "id": "89d8e319f3bb",
+  "built_at": "2026-12-13T04:24:07+00:00"
  },
  "overall": {
   "level": "attn",
@@ -53,7 +53,7 @@
    "bytes": 408514,
    "records": 302,
    "last_at": "2026-12-12T09:04:06+09:00",
-   "age_hours": 9.5,
+   "age_hours": 28.3,
    "cadence_hours": 72,
    "stale": null,
    "error": null,
@@ -66,8 +66,8 @@
    "files": 1,
    "bytes": 236251,
    "records": 20,
-   "last_at": "2026-11-30T06:12:23+09:00",
-   "age_hours": 300.3,
+   "last_at": "2026-12-01T01:10:43Z",
+   "age_hours": 291.2,
    "cadence_hours": 168,
    "stale": "medium",
    "error": null,
@@ -80,8 +80,8 @@
    "files": 1,
    "bytes": 277266,
    "records": 302,
-   "last_at": "2026-12-12T00:04:23Z",
-   "age_hours": 9.5,
+   "last_at": "2026-12-13T00:17:25Z",
+   "age_hours": 4.1,
    "cadence_hours": 36,
    "stale": null,
    "error": null,
@@ -92,10 +92,10 @@
    "label": "가격 트래커(data.json)",
    "paths": "data.json",
    "files": 1,
-   "bytes": 63236,
+   "bytes": 63081,
    "records": 39,
-   "last_at": "2026-12-12T09:04:06+09:00",
-   "age_hours": 9.5,
+   "last_at": "2026-12-13T09:16:59+09:00",
+   "age_hours": 4.1,
    "cadence_hours": 36,
    "stale": null,
    "error": null,
@@ -109,7 +109,7 @@
    "bytes": 830,
    "records": null,
    "last_at": "2026-12-12T09:23:44+09:00",
-   "age_hours": 9.1,
+   "age_hours": 28.0,
    "cadence_hours": 72,
    "stale": null,
    "error": null,
@@ -127,7 +127,7 @@
    "id": "catalog-fresh",
    "label": "공개 카탈로그(상품) — 갱신 주기 72시간",
    "ok": true,
-   "detail": "마지막 커밋 10시간 전"
+   "detail": "마지막 커밋 28시간 전"
   },
   {
    "id": "rivals",
@@ -139,7 +139,7 @@
    "id": "rivals-fresh",
    "label": "라이벌 가격 비교(다나와) — 갱신 주기 168시간",
    "ok": false,
-   "detail": "마지막 커밋 300시간 전"
+   "detail": "마지막 커밋 291시간 전"
   },
   {
    "id": "limery-feed",
@@ -151,7 +151,7 @@
    "id": "limery-feed-fresh",
    "label": "라임리 연동 피드 — 갱신 주기 36시간",
    "ok": true,
-   "detail": "마지막 커밋 10시간 전"
+   "detail": "마지막 커밋 4시간 전"
   },
   {
    "id": "tracker",
@@ -163,7 +163,7 @@
    "id": "tracker-fresh",
    "label": "가격 트래커(data.json) — 갱신 주기 36시간",
    "ok": true,
-   "detail": "마지막 커밋 10시간 전"
+   "detail": "마지막 커밋 4시간 전"
   },
   {
    "id": "d1-baseline",
@@ -175,13 +175,13 @@
    "id": "d1-baseline-fresh",
    "label": "D1 원격 행 수 기준선 — 갱신 주기 72시간",
    "ok": true,
-   "detail": "마지막 커밋 9시간 전"
+   "detail": "마지막 커밋 28시간 전"
   },
   {
    "id": "obs",
    "label": "관측 원장(허브가 읽는 파일) 형식",
    "ok": true,
-   "detail": "schema=lets_observability_v1 · run_id=cart-20261211T092459Z"
+   "detail": "schema=lets_observability_v1 · run_id=cart-20261212T095321Z"
   }
  ],
  "coverage": [],
@@ -206,15 +206,15 @@
     "artifact": true
    }
   },
-  "last_success_at": "2026-12-11T09:24:59.158529+00:00",
-  "age_hours": 24.1,
-  "observed_at": "2026-12-11T09:24:59.158529+00:00",
-  "run_id": "cart-20261211T092459Z",
+  "last_success_at": "2026-12-12T09:53:21.898989+00:00",
+  "age_hours": 18.5,
+  "observed_at": "2026-12-12T09:53:21.898989+00:00",
+  "run_id": "cart-20261212T095321Z",
   "counts": {
    "records": 39,
    "catalog_products": 302,
-   "increment": 0,
-   "increment_date": "2026-12-11",
+   "increment": 18,
+   "increment_date": "2026-12-12",
    "reviews": 997520
   }
  },
@@ -224,7 +224,7 @@
    "severity": "medium",
    "key": "stale-rivals",
    "title": "라이벌 가격 비교(다나와) 갱신이 늦어요",
-   "detail": "마지막 커밋 300시간 전 (기대 주기 168시간)",
+   "detail": "마지막 커밋 291시간 전 (기대 주기 168시간)",
    "count": null,
    "action": {
     "label": "실행 기록 보기",
@@ -233,13 +233,13 @@
   }
  ],
  "storage": {
-  "bytes": 34820012,
+  "bytes": 36656278,
   "limit_bytes": 1000000000,
   "breakdown": {
-   "카탈로그·피드(JSON)": 6094902,
-   "가격 시계열": 159470,
-   "화면·확장": 710274,
-   "기타": 27855366
+   "카탈로그·피드(JSON)": 6094903,
+   "가격 시계열": 160573,
+   "화면·확장": 710235,
+   "기타": 29690567
   }
  },
  "links": {
