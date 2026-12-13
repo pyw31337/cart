@@ -66,11 +66,14 @@ PY
 # 그 결과로 상세 JSON(큰 사진·스펙·후기·추이)을 다시 만든다.
 python3 scripts/hotdeal/images.py --cache-media 60 --write || true
 python3 scripts/hotdeal/detail.py --build || true
+# 홈 규모 수치(data/totals.json)도 같은 수집분으로 맞춘다 — 안 맞추면 홈 '오늘 핫딜'
+# 건수가 핫딜 페이지와 어긋난다(2026-12-13 실측: 홈 142 vs 페이지 136, totals는 12-12자).
+python3 scripts/hotdeal/totals.py > /dev/null || true
 node scripts/hotdeal/d1_sync.mjs --write || true
 node scripts/hotdeal/alerts.mjs --write || true
 python3 scripts/hotdeal/watchdog.py --write || true
 
-git add data/hotdeals assets/hotdeal-media
+git add data/hotdeals assets/hotdeal-media data/totals.json
 if git diff --cached --quiet; then
   echo "변경 없음"
   exit 0
