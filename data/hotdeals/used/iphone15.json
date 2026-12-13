@@ -690,25 +690,65 @@
   },
   "2026-12-13": {
    "all": {
-    "n": 58,
-    "median": 690000,
-    "p25": 567500,
-    "p75": 820000,
+    "n": 55,
+    "median": 680000,
+    "p25": 530000,
+    "p75": 790000,
     "min": 220000,
-    "max": 1250000,
+    "max": 1050000,
     "lowSample": false,
     "shown": true
    },
    "variants": {
+    "512gb": {
+     "n": 3,
+     "median": 620000,
+     "p25": 530000,
+     "p75": 1050000,
+     "min": 530000,
+     "max": 1050000,
+     "lowSample": true,
+     "shown": false
+    },
+    "256gb+프로": {
+     "n": 9,
+     "median": 690000,
+     "p25": 595000,
+     "p75": 705000,
+     "min": 435000,
+     "max": 760000,
+     "lowSample": false,
+     "shown": true
+    },
+    "256gb": {
+     "n": 5,
+     "median": 560000,
+     "p25": 490000,
+     "p75": 605000,
+     "min": 450000,
+     "max": 630000,
+     "lowSample": true,
+     "shown": false
+    },
     "256gb+프로맥스": {
-     "n": 14,
-     "median": 825000,
-     "p25": 782500,
-     "p75": 850000,
-     "min": 680000,
+     "n": 10,
+     "median": 805000,
+     "p25": 740000,
+     "p75": 855000,
+     "min": 620000,
      "max": 870000,
      "lowSample": false,
      "shown": true
+    },
+    "기본": {
+     "n": 4,
+     "median": 440000,
+     "p25": 367500,
+     "p75": 512500,
+     "min": 350000,
+     "max": 530000,
+     "lowSample": true,
+     "shown": false
     },
     "프로": {
      "n": 7,
@@ -730,26 +770,6 @@
      "lowSample": true,
      "shown": false
     },
-    "기본": {
-     "n": 3,
-     "median": 460000,
-     "p25": 350000,
-     "p75": 530000,
-     "min": 350000,
-     "max": 530000,
-     "lowSample": true,
-     "shown": false
-    },
-    "256gb+프로": {
-     "n": 9,
-     "median": 700000,
-     "p25": 650000,
-     "p75": 705000,
-     "min": 570000,
-     "max": 760000,
-     "lowSample": false,
-     "shown": true
-    },
     "512gb+프로": {
      "n": 2,
      "median": 785000,
@@ -757,26 +777,6 @@
      "p75": 880000,
      "min": 690000,
      "max": 880000,
-     "lowSample": true,
-     "shown": false
-    },
-    "512gb": {
-     "n": 2,
-     "median": 835000,
-     "p25": 620000,
-     "p75": 1050000,
-     "min": 620000,
-     "max": 1050000,
-     "lowSample": true,
-     "shown": false
-    },
-    "256gb": {
-     "n": 3,
-     "median": 560000,
-     "p25": 450000,
-     "p75": 580000,
-     "min": 450000,
-     "max": 580000,
      "lowSample": true,
      "shown": false
     },
@@ -793,20 +793,53 @@
     "128gb": {
      "n": 6,
      "median": 495000,
-     "p25": 467500,
+     "p25": 377500,
      "p75": 507500,
-     "min": 430000,
+     "min": 220000,
      "max": 530000,
      "lowSample": true,
      "shown": false
     }
    },
    "platforms": {
-    "joongna": 755000,
+    "joongna": 685000,
     "hellomarket": 685000,
     "bunjang": 660000
    },
    "representative": [
+    {
+     "platform": "joongna",
+     "id": "234757857",
+     "title": "아이폰 15프로맥스 256GB 화이트",
+     "price": 680000,
+     "variant": "256gb+프로맥스",
+     "postedAt": "2026-12-12T19:41:18+09:00",
+     "region": null,
+     "url": "https://web.joongna.com/product/234757857",
+     "image": "https://img2.joongna.com/media/original/2026/12/10/1796905763697LAO_fJ6Cd.jpg?impolicy=thumb&size=150"
+    },
+    {
+     "platform": "joongna",
+     "id": "234781673",
+     "title": "(완전깔끔)아이폰 15프로 256GB 화이트",
+     "price": 680000,
+     "variant": "256gb+프로",
+     "postedAt": "2026-12-12T19:41:27+09:00",
+     "region": null,
+     "url": "https://web.joongna.com/product/234781673",
+     "image": "https://img2.joongna.com/media/original/2026/12/11/1796988637116IUH_WGg1g.jpg?impolicy=thumb&size=150"
+    },
+    {
+     "platform": "hellomarket",
+     "id": "185293980",
+     "title": "아이폰15프로 128기가 블랙 / 1127",
+     "price": 680000,
+     "variant": "128gb+프로",
+     "postedAt": "2026-12-11T18:25:04+09:00",
+     "region": null,
+     "url": "https://www.hellomarket.com/item/185293980",
+     "image": "https://ccimg.hellomarket.com/images/2026/item/11/28/17/2253278_5884056_1.jpg?size=s4"
+    },
     {
      "platform": "joongna",
      "id": "234749049",
@@ -839,43 +872,10 @@
      "region": null,
      "url": "https://www.hellomarket.com/item/181091288",
      "image": "https://ccimg.hellomarket.com/images/2026/item/10/14/16/4429969_6031968_1.jpg?size=s4"
-    },
-    {
-     "platform": "hellomarket",
-     "id": "185284005",
-     "title": "아이폰15프로 256기가 화이트 (S급) / 0825",
-     "price": 690000,
-     "variant": "256gb+프로",
-     "postedAt": "2026-12-11T18:45:02+09:00",
-     "region": null,
-     "url": "https://www.hellomarket.com/item/185284005",
-     "image": "https://ccimg.hellomarket.com/images/2026/item/11/26/18/2838892_5884056_1.jpg?size=s4"
-    },
-    {
-     "platform": "joongna",
-     "id": "234757857",
-     "title": "아이폰 15프로맥스 256GB 화이트",
-     "price": 680000,
-     "variant": "256gb+프로맥스",
-     "postedAt": "2026-12-12T19:41:18+09:00",
-     "region": null,
-     "url": "https://web.joongna.com/product/234757857",
-     "image": "https://img2.joongna.com/media/original/2026/12/10/1796905763697LAO_fJ6Cd.jpg?impolicy=thumb&size=150"
-    },
-    {
-     "platform": "joongna",
-     "id": "234781673",
-     "title": "(완전깔끔)아이폰 15프로 256GB 화이트",
-     "price": 680000,
-     "variant": "256gb+프로",
-     "postedAt": "2026-12-12T19:41:27+09:00",
-     "region": null,
-     "url": "https://web.joongna.com/product/234781673",
-     "image": "https://img2.joongna.com/media/original/2026/12/11/1796988637116IUH_WGg1g.jpg?impolicy=thumb&size=150"
     }
    ]
   }
  },
- "updatedAt": "2026-12-13T06:42:16+09:00",
+ "updatedAt": "2026-12-13T10:52:27+09:00",
  "label": "아이폰 15"
 }
