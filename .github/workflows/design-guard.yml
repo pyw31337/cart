@@ -1,0 +1,31 @@
+name: Design guard
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+    paths:
+      - "**/*.html"
+      - "**/*.css"
+      - "**/*.js"
+      - "**/*.jsx"
+      - "**/*.ts"
+      - "**/*.tsx"
+      - "**/*.vue"
+
+permissions:
+  contents: read
+
+jobs:
+  design-guard:
+    name: Design guard (warning)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: lets 디자인 가드 실행 (경고 모드)
+        continue-on-error: true
+        run: |
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/pyw31337/lets/main/sdk/check-design.mjs -o "$RUNNER_TEMP/check-design.mjs"
+          sha256sum "$RUNNER_TEMP/check-design.mjs"
+          node "$RUNNER_TEMP/check-design.mjs" .
