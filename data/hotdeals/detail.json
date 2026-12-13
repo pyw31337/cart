@@ -1,9 +1,45 @@
 {
  "ok": true,
  "schema": "letscart.hotdeal.detail.v1",
- "generatedAt": "2026-12-14T06:37:40+09:00",
- "feedGeneratedAt": "2026-12-14T06:37:38+09:00",
+ "generatedAt": "2026-12-14T07:27:45+09:00",
+ "feedGeneratedAt": "2026-12-14T07:27:44+09:00",
  "products": {
+  "enuri-101581028": {
+   "n": "슈베스 입는 오버나이트 특대형 5개 [1팩(5개)]",
+   "p": 6900,
+   "i": "https://pyw31337.github.io/cart/assets/trending-media/enuri-101581028.webp",
+   "u": "https://mobile.enuri.com/catalog/101581028",
+   "s": "현대Hmall",
+   "r": 4.8,
+   "v": 3234
+  },
+  "enuri-11373455": {
+   "n": "코콤 KDP-502A/502D + DS-2N",
+   "p": 24490,
+   "i": "https://pyw31337.github.io/cart/assets/trending-media/enuri-11373455.webp",
+   "u": "https://mobile.enuri.com/catalog/11373455",
+   "s": "에누리",
+   "r": 4.7,
+   "v": 84
+  },
+  "enuri-106014789": {
+   "n": "뽁뽁이나라 3중 7중 단열뽁뽁이 창문에어캡 단열시트 5.5T 5m 1+1 외",
+   "p": 11250,
+   "i": "https://pyw31337.github.io/cart/assets/trending-media/enuri-106014789.webp",
+   "u": "https://mobile.enuri.com/catalog/106014789",
+   "s": "에누리",
+   "r": 4.5,
+   "v": 330
+  },
+  "enuri-52356856": {
+   "n": "코멕스 네오박스 600 (60L) [1개]",
+   "p": 34730,
+   "i": "https://pyw31337.github.io/cart/assets/trending-media/enuri-52356856.webp",
+   "u": "https://mobile.enuri.com/catalog/52356856",
+   "s": "에누리",
+   "r": 4.8,
+   "v": 75
+  },
   "enuri-147347544": {
    "n": "Lapiaf 헤링본 팬츠 3종 2264749",
    "p": 17580,
@@ -111,42 +147,6 @@
    "s": "에누리",
    "r": 4.9,
    "v": 1770
-  },
-  "enuri-101581028": {
-   "n": "슈베스 입는 오버나이트 특대형 5개 [1팩(5개)]",
-   "p": 6900,
-   "i": "https://pyw31337.github.io/cart/assets/trending-media/enuri-101581028.webp",
-   "u": "https://mobile.enuri.com/catalog/101581028",
-   "s": "현대Hmall",
-   "r": 4.8,
-   "v": 3234
-  },
-  "enuri-11373455": {
-   "n": "코콤 KDP-502A/502D + DS-2N",
-   "p": 24490,
-   "i": "https://pyw31337.github.io/cart/assets/trending-media/enuri-11373455.webp",
-   "u": "https://mobile.enuri.com/catalog/11373455",
-   "s": "에누리",
-   "r": 4.7,
-   "v": 84
-  },
-  "enuri-106014789": {
-   "n": "뽁뽁이나라 3중 7중 단열뽁뽁이 창문에어캡 단열시트 5.5T 5m 1+1 외",
-   "p": 11250,
-   "i": "https://pyw31337.github.io/cart/assets/trending-media/enuri-106014789.webp",
-   "u": "https://mobile.enuri.com/catalog/106014789",
-   "s": "에누리",
-   "r": 4.5,
-   "v": 330
-  },
-  "enuri-52356856": {
-   "n": "코멕스 네오박스 600 (60L) [1개]",
-   "p": 34730,
-   "i": "https://pyw31337.github.io/cart/assets/trending-media/enuri-52356856.webp",
-   "u": "https://mobile.enuri.com/catalog/52356856",
-   "s": "에누리",
-   "r": 4.8,
-   "v": 75
   },
   "enuri-67489406": {
    "n": "크리스찬디올 어딕트 립글로우 3.2g [1개]",
@@ -735,6 +735,19 @@
   }
  },
  "items": {
+  "dfa56cf7ccf86": {
+   "gallery": [],
+   "specs": [],
+   "match": null,
+   "reviews": null,
+   "series": null,
+   "similar": [
+    "enuri-101581028",
+    "enuri-11373455",
+    "enuri-106014789",
+    "enuri-52356856"
+   ]
+  },
   "db9dc703162f7": {
    "gallery": [],
    "specs": [],
@@ -2050,11 +2063,46 @@
      "kind": "source",
      "caption": null,
      "alt": "세이코 S시리즈 역대가 SBTH009, SBTH011"
+    },
+    {
+     "src": "https://img.danuri.io/catalog-image/570/220/121/4fc00366c2534b2cb3a38f9c22aefe68.jpg",
+     "small": null,
+     "kind": "catalog",
+     "caption": "에누리 카탈로그 사진 — 같은 상품으로 검색된 상품",
+     "alt": "세이코 셀렉션 S시리즈 SBTH009 시계 워치"
     }
    ],
-   "specs": [],
-   "match": null,
-   "reviews": null,
+   "specs": [
+    [
+     "브랜드",
+     "세이코"
+    ],
+    [
+     "분류",
+     "스포츠용품 · 잡화"
+    ]
+   ],
+   "match": {
+    "id": "enuri-130618689",
+    "how": "sku",
+    "score": 1.0,
+    "name": "세이코 셀렉션 S시리즈 SBTH009 시계 워치"
+   },
+   "reviews": {
+    "source": "에누리",
+    "rating": 5.0,
+    "count": 1,
+    "url": "https://price.enuri.com/catalog/130618689",
+    "items": [
+     {
+      "rating": 5,
+      "date": "2025-06-25",
+      "author": "webdol***",
+      "mall": "G마켓",
+      "text": "2번째 주문인데 정말 믿음이 가고 만족합니다"
+     }
+    ]
+   },
    "series": null,
    "similar": [
     "enuri-147347544",
@@ -2134,6 +2182,13 @@
      "kind": "source",
      "caption": null,
      "alt": "농심 신라면 X 20개_선물용 / 네멤"
+    },
+    {
+     "src": "https://img.danuri.io/catalog-image/296/416/103/14aaf894fc694db3a38f3cd0c1df3bb3.jpg",
+     "small": null,
+     "kind": "catalog",
+     "caption": "에누리 카탈로그 사진 — 같은 상품으로 검색된 상품",
+     "alt": "농심 신라면 골드 125g [12개]"
     }
    ],
    "specs": [
@@ -2144,10 +2199,98 @@
     [
      "단위가격",
      "개당 598원"
+    ],
+    [
+     "브랜드",
+     "농심"
+    ],
+    [
+     "품목",
+     "봉지라면"
+    ],
+    [
+     "라면종류",
+     "국물라면"
+    ],
+    [
+     "면",
+     "기본면"
+    ],
+    [
+     "맛",
+     "매운맛"
+    ],
+    [
+     "열량",
+     "540kcal"
+    ],
+    [
+     "나트륨",
+     "1790mg · 90%"
+    ],
+    [
+     "탄수화물",
+     "82g · 25%"
+    ],
+    [
+     "당류",
+     "5g · 5%"
+    ],
+    [
+     "콜레스테롤",
+     "6mg · 2%"
+    ],
+    [
+     "구성",
+     "12개"
+    ],
+    [
+     "분류",
+     "봉지라면"
     ]
    ],
-   "match": null,
-   "reviews": null,
+   "match": {
+    "id": "enuri-141353400",
+    "how": "sku",
+    "score": 1.0,
+    "name": "농심 신라면 골드 125g [12개]"
+   },
+   "reviews": {
+    "source": "에누리",
+    "rating": 4.7,
+    "count": 1358,
+    "url": "https://price.enuri.com/catalog/141353400",
+    "items": [
+     {
+      "rating": 5,
+      "date": "2026-08-06",
+      "author": "mi****",
+      "mall": "G마켓",
+      "text": "신라면 이후로 대박~ 블랙 나왔을때 먹어보고 그냥 신라면이 더 나은듯하네 했는데 골드가 나왔길래 이것도 그냥 그렇겠지 했어요. 그래도 신제품이니 한번 먹어보자 하고 한팩만 사봤는데 온 식구가 대만족~바로 박스로 구매해서 먹고 이번엔 여기가 가장 저렴해서 주문했어요. 신라면의 매운맛은 그대로이고 거기에 매콤한 카레맛이 섞여 더 맛있어요. 중독성 있으니 조심^^"
+     },
+     {
+      "rating": 5,
+      "date": "2026-09-07",
+      "author": "cr****",
+      "mall": "G마켓",
+      "text": "다른 제품과 스타배송으로 주문했는데, 작은 박스 하나에 따로 포장된 상태로 도착했습니다. 소비기한은 2026년 12월 28일까지로 괜찮은 편이었습니다. 조미유를 마지막에 넣을 수 있게 되어있는데, 조미유로 달라지는 게 맵기 정도 외엔 크게 없어보여서 조미유 첨가 없이 먹어도 괜찮지 않을까 생각했습니다. 보통 2봉을 1끼로 먹으니 한 번에 2550원 쓰는 셈인데 일반 신라면과 맛이 좀 다르긴 해도 가격 차이가 심하게 느껴지는 아쉬움이 있는 것 같습니다."
+     },
+     {
+      "rating": 5,
+      "date": "2026-12-04",
+      "author": "sc****",
+      "mall": "G마켓",
+      "text": "먹어 보니 맛있어서 또 구매했네요. 마트에서는 좀 비싼데 지마켓은 빨리 오고 가격도 좋아서 만족합니다. 가족들이 맛있다고 금방 먹어 버리네요. 김장겉절이에 먹으면 끝장납니다."
+     },
+     {
+      "rating": 5,
+      "date": "2026-12-04",
+      "author": "sc****",
+      "mall": "G마켓",
+      "text": "맛있는 라면이네요. 오리지널 보다 덜 맵고 단백하지만 느끼하지 않게 맛있어요. 아무래도 조만간 또 구매각입니다. 마트보다 훨씬 저렴합니다."
+     }
+    ]
+   },
    "series": null,
    "similar": [
     "enuri-1015442",
@@ -3594,13 +3737,13 @@
   }
  },
  "stats": {
-  "deals": 120,
-  "matched": 12,
-  "reviews": 6,
+  "deals": 121,
+  "matched": 14,
+  "reviews": 8,
   "series": 0,
   "photos": 63,
-  "specs": 31,
-  "enuriScraped": 12,
-  "reviewItems": 24
+  "specs": 32,
+  "enuriScraped": 14,
+  "reviewItems": 29
  }
 }
