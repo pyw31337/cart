@@ -150,7 +150,7 @@ def collect(model: dict, platforms: list[str], pages: int = 1) -> dict:
             kept.append({
                 "platform": p,
                 "id": str(r.get("id")),
-                "title": r.get("title")[:120],
+                "title": (r.get("title") or "")[:120],
                 "price": int(r.get("price") or 0),
                 "variant": variant,
                 "postedAt": r.get("postedAt"),
@@ -162,6 +162,62 @@ def collect(model: dict, platforms: list[str], pages: int = 1) -> dict:
                   "kept": len(kept), "dropped": dropped, "listings": kept,
                   "error": res.get("error")}
     return out
+
+
+def audit_sample(rows: list, limit: int = 60) -> list:
+    """제목 감사 표본: 변형별 가격순 정렬, 전체 limit 이하면 전수, 아니면 변형 비례(최소 4건) 등간격 추출."""
+    groups: dict[str, list] = {}
+    for r in rows:
+        groups.setdefault(r.get("variant") or "기본", []).append(r)
+    for group in groups.values():
+        group.sort(key=lambda r: r.get("price") or 0)
+    if len(rows) <= limit:
+        selected = [r for variant in sorted(groups) for r in groups[variant]]
+    else:
+        alloc = {
+            variant: min(len(group), max(4, round(limit * len(group) / len(rows))))
+            for variant, group in groups.items()
+        }
+        while sum(alloc.values()) > limit:
+            candidates = [v for v in alloc if alloc[v] > 1]
+            if not candidates:
+                break
+            variant = max(candidates, key=lambda v: (alloc[v], len(groups[v])))
+            alloc[variant] -= 1
+        while sum(alloc.values()) < limit:
+            candidates = [v for v in alloc if alloc[v] < len(groups[v])]
+            if not candidates:
+                break
+            variant = max(
+                candidates,
+                key=lambda v: (limit * len(groups[v]) / len(rows) - alloc[v], len(groups[v])),
+            )
+            alloc[variant] += 1
+        selected = []
+        for variant in sorted(groups):
+            group = groups[variant]
+            count = alloc[variant]
+            if count >= len(group):
+                selected.extend(group)
+            elif count == 1:
+                selected.append(group[len(group) // 2])
+            else:
+                selected.extend(
+                    group[round(i * (len(group) - 1) / (count - 1))] for i in range(count)
+                )
+    sample = [
+        {
+            "platform": r.get("platform"),
+            "id": r.get("id"),
+            "title": (r.get("title") or "")[:120],
+            "price": r.get("price"),
+            "variant": r.get("variant") or "기본",
+            "url": r.get("url"),
+        }
+        for r in selected
+    ]
+    sample.sort(key=lambda r: (r["variant"], r["price"] or 0))
+    return sample
 
 
 def aggregate(model: dict, by_platform: dict) -> dict:
@@ -206,6 +262,8 @@ def aggregate(model: dict, by_platform: dict) -> dict:
                           "kept": r.get("kept"), "status": r.get("status"), "error": r.get("error")}
                       for p, r in by_platform.items()},
         "listings": sorted(rows, key=lambda r: r["price"])[:40],
+        "auditSample": audit_sample(rows),
+        "auditSampleMeta": {"kept": len(rows), "saved": min(len(rows), 60), "method": "전체 60건 이하 전수" if len(rows) <= 60 else "변형 비례 배분(최소 4건) 후 가격순 등간격 추출, 최대 60건"},
         "sample": len(rows),
     }
 
@@ -222,6 +280,8 @@ def append_history(model_key: str, day: str, snap: dict) -> dict:
         "variants": {v: e["all"] for v, e in snap["variants"].items()},
         "platforms": {p: st.get("median") for p, st in (snap.get("platformStats") or {}).items()},
         "representative": snap.get("representative") or [],
+        "auditSample": snap.get("auditSample") or [],
+        "auditSampleMeta": snap.get("auditSampleMeta") or {},
     }
     hist["updatedAt"] = C.now_iso()
     hist["label"] = snap["label"]
