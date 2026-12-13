@@ -79,18 +79,30 @@
     }).join(" · ") + "</p>";
   }
 
+  var NEW_REF_FALLBACK = {
+    "iphone13": [1090000, 0.15], "iphone13-mini": [950000, 0.15],
+    "iphone15": [1250000, 0.15], "galaxy-s23": [1155000, 0.15],
+    "switch": [410000, 0.20], "dyson-v8": [399000, 0.10],
+    "macbook-air-m1": [1290000, 0.15]
+  };
+
   function card(m) {
     var low = m.lowSample || !m.sample || m.sample < 8;
+    var fb = NEW_REF_FALLBACK[m.model] || [];
+    var newRef = m.newRef || fb[0] || null;
+    var sanity = m.sanity || (newRef && m.median != null && fb[1] && m.median / newRef < fb[1]
+      ? "below-new-ref" : null);
     return '<article class="ucard">' +
       '<div class="hd"><h3>' + esc(m.label || m.model) + "</h3>" +
       '<span class="n">표본 ' + C.num(m.sample || 0) + "건</span></div>" +
       '<div class="uthumb" id="img-' + esc(m.model) + '"></div>' +
-      '<div class="big"><b>' + (low ? "표본 부족" : C.won(m.median)) + "</b>" +
-      (low ? "" : "<span>중앙값</span>") + "</div>" +
+      '<div class="big"><b>' + (sanity ? "확인 필요" : low ? "표본 부족" : C.won(m.median)) + "</b>" +
+      (sanity || low ? "" : "<span>중앙값</span>") + "</div>" +
+      (newRef ? '<p class="meta2">신제품 기준가 <b>' + C.won(newRef) + "</b></p>" : "") +
       '<div class="spark" id="spark-' + esc(m.model) + '"></div>' +
       '<p class="meta2" id="range-' + esc(m.model) + '"></p>' +
       '<p class="meta2" id="variants-' + esc(m.model) + '"></p>' +
-      platformsHtml(m) +
+      (sanity ? "" : platformsHtml(m)) +
       '<p class="meta2">관측 <b>' + esc(C.kstTime(m.observedAt || S.generatedAt)) + "</b></p>" +
       "</article>";
   }

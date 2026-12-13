@@ -34,15 +34,58 @@ LOW_SAMPLE = 8
 
 # 시세를 볼 모델 — 사용자가 찾을 만한 것만. (키, 표시, 검색어, 필수 토큰)
 MODELS = [
-    {"key": "iphone13", "label": "아이폰 13", "query": "아이폰 13", "need": ["아이폰", "13"]},
-    {"key": "iphone13-mini", "label": "아이폰 13 미니", "query": "아이폰 13 미니", "need": ["아이폰", "13", "미니"]},
-    {"key": "iphone15", "label": "아이폰 15", "query": "아이폰 15", "need": ["아이폰", "15"]},
-    {"key": "galaxy-s23", "label": "갤럭시 S23", "query": "갤럭시 S23", "need": ["갤럭시", "s23"]},
-    {"key": "switch", "label": "닌텐도 스위치", "query": "닌텐도 스위치", "need": ["스위치"]},
+    {"key": "iphone13", "label": "아이폰 13", "query": "아이폰 13", "need": ["아이폰", "13"],
+     "newRef": 1090000, "exclude": ["프로"]},
+    {"key": "iphone13-mini", "label": "아이폰 13 미니", "query": "아이폰 13 미니", "need": ["아이폰", "13", "미니"],
+     "newRef": 950000},
+    {"key": "iphone15", "label": "아이폰 15", "query": "아이폰 15", "need": ["아이폰", "15"],
+     "newRef": 1250000, "exclude": ["프로", "플러스"]},
+    {"key": "galaxy-s23", "label": "갤럭시 S23", "query": "갤럭시 S23", "need": ["갤럭시", "s23"],
+     "newRef": 1155000, "exclude": ["플러스", "울트라"]},
+    {"key": "switch", "label": "닌텐도 스위치", "query": "닌텐도 스위치", "need": ["스위치"],
+     "newRef": 410000, "floorRatio": 0.25, "sanityRatio": 0.20,
+     "variantRefs": {"기본": 410000, "oled": 465000, "라이트": 279800, "2세대": 758000},
+     "exclude": ["젤다의 전설", "포켓몬스터", "동물의 숲", "마리오카트", "마리오 카트",
+                 "스플래툰", "커비", "아미보", "sd카드", "sd 카드", "메모리카드", "메모리 카드"]},
     {"key": "airfryer", "label": "에어프라이어", "query": "에어프라이어", "need": ["에어프라이어"]},
-    {"key": "dyson-v8", "label": "다이슨 V8", "query": "다이슨 v8", "need": ["다이슨", "v8"]},
-    {"key": "macbook-air-m1", "label": "맥북 에어 M1", "query": "맥북 에어 m1", "need": ["맥북", "에어"]},
+    {"key": "dyson-v8", "label": "다이슨 V8", "query": "다이슨 v8", "need": ["다이슨", "v8"],
+     "newRef": 399000, "floorRatio": 0.08, "sanityRatio": 0.10, "exclude": ["본체만", "본체 만"]},
+    {"key": "macbook-air-m1", "label": "맥북 에어 M1", "query": "맥북 에어 m1", "need": ["맥북", "에어"],
+     "newRef": 1290000, "exclude": ["프로"]},
 ]
+
+DEFAULT_FLOOR_RATIO = 0.12
+DEFAULT_SANITY_RATIO = 0.15
+
+
+def ref_of(model: dict, variant: str | None = None):
+    """신제품 기준가. variantRefs 키가 변형명에 부분 일치하면 그 값, 아니면 모델 기준가."""
+    refs = model.get("variantRefs") or {}
+    if variant:
+        for name, ref in refs.items():
+            if name != "기본" and name in variant:
+                return ref
+        if variant in refs:
+            return refs[variant]
+    return model.get("newRef")
+
+
+def sanity_of(model: dict, stats: dict, variant: str | None = None) -> dict:
+    """중앙값이 신제품 기준가의 sanityRatio 미만이면 오염으로 보고 값을 숨긴다."""
+    ref = ref_of(model, variant)
+    if not ref:
+        return stats
+    stats = dict(stats)
+    stats["newRef"] = ref
+    median = stats.get("median")
+    if median is not None:
+        ratio = median / ref
+        stats["refRatio"] = round(ratio, 4)
+        if ratio < model.get("sanityRatio", DEFAULT_SANITY_RATIO):
+            stats["shown"] = False
+            stats["sanity"] = "below-new-ref"
+    return stats
+
 
 
 def _tokens(text: str) -> str:
@@ -141,11 +184,20 @@ def collect(model: dict, platforms: list[str], pages: int = 1) -> dict:
             out[p] = {"status": 0, "error": f"{type(e).__name__}: {e}", "listings": []}
             continue
         rows = res.get("listings") or []
-        kept, dropped = [], 0
+        kept, dropped, dropped_floor = [], 0, 0
         for r in rows:
-            key, variant = model_of(r.get("title") or "")
-            if key != model["key"] or excluded(r.get("title") or ""):
+            title = r.get("title") or ""
+            key, variant = model_of(title)
+            tokens = _tokens(title)
+            if key != model["key"] or excluded(title) or any(
+                    tok.lower() in tokens for tok in model.get("exclude") or []):
                 dropped += 1
+                continue
+            price = int(r.get("price") or 0)
+            ref = ref_of(model, variant)
+            if ref and price < ref * model.get("floorRatio", DEFAULT_FLOOR_RATIO):
+                dropped += 1
+                dropped_floor += 1
                 continue
             kept.append({
                 "platform": p,
@@ -159,8 +211,8 @@ def collect(model: dict, platforms: list[str], pages: int = 1) -> dict:
                 "image": r.get("image"),
             })
         out[p] = {"status": res.get("status"), "label": label, "fetched": len(rows),
-                  "kept": len(kept), "dropped": dropped, "listings": kept,
-                  "error": res.get("error")}
+                  "kept": len(kept), "dropped": dropped, "droppedBelowFloor": dropped_floor,
+                  "listings": kept, "error": res.get("error")}
     return out
 
 
@@ -239,9 +291,14 @@ def aggregate(model: dict, by_platform: dict) -> dict:
             st = stats_of(prices)
             entry["platforms"][p] = st
             pooled.extend(prices)
-        entry["all"] = stats_of(pooled)
+        entry["all"] = sanity_of(model, stats_of(pooled), v)
         vstats[v] = entry
-    overall = stats_of(all_prices)
+    overall = sanity_of(model, stats_of(all_prices))
+    # variantRefs 모델은 변형 혼합 중앙값이 오염되기 쉬워 기본 변형 중앙값을 대표값으로 쓴다.
+    headline_variant = None
+    if model.get("variantRefs") and "기본" in vstats:
+        headline_variant = "기본"
+        overall = dict(vstats["기본"]["all"])
     # 플랫폼별(변형 무관) 중앙값 — 히스토리에 저장해 화면에서 플랫폼 비교에 쓴다.
     plat_all = {}
     for p, res in by_platform.items():
@@ -249,17 +306,23 @@ def aggregate(model: dict, by_platform: dict) -> dict:
     # 대표 매물: 중앙값에 가장 가까운 가격 순, 이미지가 있는 것만 최대 6건.
     # (카드 썸네일용. 이미지 없는 매물은 빈칸 — 지어내지 않는다.)
     med = overall.get("median")
-    with_img = [r for r in rows if r.get("image") and r.get("price")]
+    rep_rows = ([r for r in rows if (r.get("variant") or "기본") == headline_variant]
+                if headline_variant else rows)
+    with_img = [r for r in rep_rows if r.get("image") and r.get("price")]
     with_img.sort(key=lambda r: abs(r["price"] - med) if med else 0)
     return {
         "model": model["key"], "label": model["label"], "query": model["query"],
         "observedAt": C.now_iso(),
         "variants": vstats,
         "all": overall,
+        "newRef": model.get("newRef"),
+        "headlineVariant": headline_variant,
+        "sanity": overall.get("sanity"),
         "platformStats": plat_all,
         "representative": with_img[:6],
         "platforms": {p: {"label": r.get("label"), "fetched": r.get("fetched"),
-                          "kept": r.get("kept"), "status": r.get("status"), "error": r.get("error")}
+                          "kept": r.get("kept"), "droppedBelowFloor": r.get("droppedBelowFloor"),
+                          "status": r.get("status"), "error": r.get("error")}
                       for p, r in by_platform.items()},
         "listings": sorted(rows, key=lambda r: r["price"])[:40],
         "auditSample": audit_sample(rows),
@@ -277,6 +340,9 @@ def append_history(model_key: str, day: str, snap: dict) -> dict:
     hist["days"] = {k: v for k, v in hist.get("days", {}).items() if k >= _days_ago(30)}
     hist["days"][day] = {
         "all": snap["all"],
+        "newRef": snap.get("newRef"),
+        "headlineVariant": snap.get("headlineVariant"),
+        "sanity": snap.get("sanity"),
         "variants": {v: e["all"] for v, e in snap["variants"].items()},
         "platforms": {p: st.get("median") for p, st in (snap.get("platformStats") or {}).items()},
         "representative": snap.get("representative") or [],
@@ -303,6 +369,7 @@ def run(models=None, platforms=None, pages: int = 1, export: bool = True) -> dic
         "exclude": "부품·액세서리·업자·매입 글 제외",
         "outlier": "1.5×IQR 트림 + 중앙값 0.2~3배 범위 후 중앙값",
         "lowSample": f"n<{LOW_SAMPLE} 이면 표본 부족으로 값 숨김",
+        "sanity": "중앙값이 신제품 기준가의 모델별 하한 비율 미만이면 오염으로 보고 값 숨김(확인 필요)",
     }}
     results = {}
     for m in models:
@@ -315,6 +382,8 @@ def run(models=None, platforms=None, pages: int = 1, export: bool = True) -> dic
         prev_models[m["key"]] = {
             "model": m["key"], "label": m["label"], "sample": snap["sample"],
             "median": snap["all"].get("median"), "lowSample": snap["all"].get("lowSample"),
+            "newRef": snap.get("newRef"), "sanity": snap.get("sanity"),
+            "headlineVariant": snap.get("headlineVariant"),
             "platforms": snap["platforms"], "observedAt": snap["observedAt"],
         }
     index["models"] = [prev_models[m["key"]] for m in MODELS if m["key"] in prev_models]
