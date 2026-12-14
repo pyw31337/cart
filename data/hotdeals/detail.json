@@ -1,8 +1,8 @@
 {
  "ok": true,
  "schema": "letscart.hotdeal.detail.v1",
- "generatedAt": "2026-12-15T05:06:20+09:00",
- "feedGeneratedAt": "2026-12-15T05:06:18+09:00",
+ "generatedAt": "2026-12-15T05:58:32+09:00",
+ "feedGeneratedAt": "2026-12-15T05:58:30+09:00",
  "products": {
   "enuri-147347544": {
    "n": "Lapiaf 헤링본 팬츠 3종 2264749",
@@ -888,6 +888,19 @@
   }
  },
  "items": {
+  "d05416cdbba63": {
+   "gallery": [],
+   "specs": [],
+   "match": null,
+   "reviews": null,
+   "series": null,
+   "similar": [
+    "enuri-147347544",
+    "enuri-148576081",
+    "enuri-8196315",
+    "enuri-148403038"
+   ]
+  },
   "da0aeb1127ec3": {
    "gallery": [],
    "specs": [],
@@ -2056,14 +2069,51 @@
    ]
   },
   "ddfe6aa2a4ae3": {
-   "gallery": [],
+   "gallery": [
+    {
+     "src": "https://img.danuri.io/catalog-image/343/517/125/8e0b4b3c388a426b81d5f9ec9d4d493b.jpeg",
+     "small": null,
+     "kind": "catalog",
+     "caption": "에누리 카탈로그 사진 — 같은 상품으로 검색된 상품",
+     "alt": "원씽 병풀 수딩 인텐시브 밤 크림 100ml [1개]"
+    }
+   ],
    "specs": [
     [
      "용량·중량",
      "20ml"
+    ],
+    [
+     "브랜드",
+     "원씽"
+    ],
+    [
+     "품목",
+     "크림"
+    ],
+    [
+     "피부타입",
+     "모든피부 · 민감성"
+    ],
+    [
+     "효과",
+     "붉은기완화 · 수분공급 · 피부장벽강화"
+    ],
+    [
+     "구성",
+     "1개"
+    ],
+    [
+     "분류",
+     "크림/수딩젤 · 크림"
     ]
    ],
-   "match": null,
+   "match": {
+    "id": "enuri-149291651",
+    "how": "sku",
+    "score": 1.0,
+    "name": "원씽 병풀 수딩 인텐시브 밤 크림 100ml [1개]"
+   },
    "reviews": null,
    "series": null,
    "similar": [
@@ -3681,13 +3731,13 @@
   }
  },
  "stats": {
-  "deals": 108,
-  "matched": 13,
+  "deals": 109,
+  "matched": 14,
   "reviews": 10,
   "series": 1,
-  "photos": 54,
-  "specs": 28,
-  "enuriScraped": 12,
+  "photos": 55,
+  "specs": 29,
+  "enuriScraped": 13,
   "reviewItems": 31
  }
 }
