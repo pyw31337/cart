@@ -1,8 +1,8 @@
 {
  "ok": true,
  "schema": "letscart.hotdeal.detail.v1",
- "generatedAt": "2026-12-15T04:37:14+09:00",
- "feedGeneratedAt": "2026-12-15T04:37:12+09:00",
+ "generatedAt": "2026-12-15T05:06:20+09:00",
+ "feedGeneratedAt": "2026-12-15T05:06:18+09:00",
  "products": {
   "enuri-147347544": {
    "n": "Lapiaf 헤링본 팬츠 3종 2264749",
@@ -1842,10 +1842,76 @@
    ]
   },
   "d403a7d02fa77": {
-   "gallery": [],
-   "specs": [],
-   "match": null,
-   "reviews": null,
+   "gallery": [
+    {
+     "src": "https://img.danuri.io/catalog-image/815/219/090/7dd3b65e40d14002ad5f85f9e735d05f.jpg",
+     "small": null,
+     "kind": "catalog",
+     "caption": "에누리 카탈로그 사진 — 같은 상품으로 검색된 상품",
+     "alt": "클락스 남성 왈라비 스웨이드_CLAOXC3635MF3"
+    }
+   ],
+   "specs": [
+    [
+     "브랜드",
+     "클락스"
+    ],
+    [
+     "품목",
+     "컴포트화"
+    ],
+    [
+     "굽높이",
+     "3cm"
+    ],
+    [
+     "색상",
+     "브라운"
+    ],
+    [
+     "소재",
+     "스웨이드 · 천연가죽"
+    ],
+    [
+     "분류",
+     "남성스니커즈/운동화"
+    ]
+   ],
+   "match": {
+    "id": "enuri-110217319",
+    "how": "sku",
+    "score": 1.0,
+    "name": "클락스 남성 왈라비 스웨이드_CLAOXC3635MF3"
+   },
+   "reviews": {
+    "source": "에누리",
+    "rating": 5.0,
+    "count": 24,
+    "url": "https://price.enuri.com/catalog/110217319",
+    "items": [
+     {
+      "rating": 5,
+      "date": "2024-11-15",
+      "author": "or***",
+      "mall": "현대Hmall",
+      "text": "남자친구랑 같이 신을라고 샀어요 너무 이뻐요"
+     },
+     {
+      "rating": 5,
+      "date": "2024-11-03",
+      "author": "****",
+      "mall": "주식회사 신세계라이브쇼핑",
+      "text": "남자친구 선물로 주문했는데 너무 마음에 들어하네요, 색상도 사이즈도 잘 맞습니다! 밑바닥도 많이 보완되어서 나온건지 튼튼해보이고 좋아요 겨울에 손이 자주 갈 것 같아요! 감사합니다 :)"
+     },
+     {
+      "rating": 5,
+      "date": "2024-10-04",
+      "author": "z****",
+      "mall": "SSG.COM",
+      "text": "평소 사이즈보다 한사이즈 작게 구매했는데 편안하게 잘 맞아요. 색감도 예쁘고 스웨이드 관리가 조금 걱정되긴 하지만 넘 예뻐서ㅎㅎㅎ 만족합니당"
+     }
+    ]
+   },
    "series": null,
    "similar": [
     "enuri-147056893",
@@ -3616,12 +3682,12 @@
  },
  "stats": {
   "deals": 108,
-  "matched": 12,
-  "reviews": 9,
+  "matched": 13,
+  "reviews": 10,
   "series": 1,
-  "photos": 53,
-  "specs": 27,
-  "enuriScraped": 11,
-  "reviewItems": 28
+  "photos": 54,
+  "specs": 28,
+  "enuriScraped": 12,
+  "reviewItems": 31
  }
 }
