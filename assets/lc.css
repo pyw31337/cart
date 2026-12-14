@@ -617,7 +617,6 @@ a:hover { text-decoration: underline; text-underline-offset: 2px; }
 .rv-tile:active { transform: scale(.99); }
 .rv-vs { display: grid; grid-template-columns: 1fr 1fr; position: relative; background:var(--lds-surface-1); }
 .rv-shot { position: relative; aspect-ratio: 1 / 1; overflow: hidden; background:var(--lds-surface-1); }
-.rv-shot + .rv-shot { border-left: 1px solid var(--c-border); }
 .rv-shot img { width: 100%; height: 100%; object-fit: contain; }
 .rv-shot-tag { position: absolute; left: 5px; top: 5px; font-size: var(--lds-fs-caption, 12px); font-weight: 800; line-height: 1.7;
   background: var(--c-ink-surface); color: #fff; border-radius: var(--lds-r-sm, 6px); padding: 0 var(--lds-sp-1, 4px); }
@@ -632,7 +631,7 @@ a:hover { text-decoration: underline; text-underline-offset: 2px; }
 .rv-tile-price { display: flex; align-items: baseline; gap: var(--lds-sp-1, 4px); font-size: var(--lds-fs-caption, 12px); font-weight: 700;
   color: var(--c-text-3); min-width: 0; }
 .rv-tile-price b { font-size: var(--lds-fs-body, 15px); font-weight: 800; letter-spacing: -.03em; color: var(--c-text); }
-.rv-tile-price b + b { border-left: 1px solid var(--c-border-strong); padding-left: var(--lds-sp-2, 8px); }
+.rv-tile-price b + b { padding-left: var(--lds-sp-2, 8px); }
 .rv-tile-price b.best { color: var(--c-lime-text); }
 .rv-tile-price i { font-style: normal; font-size: var(--lds-fs-caption, 12px); font-weight: 700; color: var(--c-text-3);
   margin-left: auto; white-space: nowrap; }
