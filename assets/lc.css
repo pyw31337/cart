@@ -698,8 +698,7 @@ a:hover { text-decoration: underline; text-underline-offset: 2px; }
 .sheet .rv-hero-stage { max-width: 100%; }
 .sheet .rv-cards { grid-template-columns: minmax(0, 1fr); }
 .sheet .rv-card { display: grid; grid-template-columns: 104px minmax(0, 1fr); align-items: stretch; }
-.sheet .rv-card-shot { aspect-ratio: auto; height: 100%; min-height: 104px; border-bottom: 0;
-  border-right: 1px solid var(--c-border); }
+.sheet .rv-card-shot { aspect-ratio: auto; height: 100%; min-height: 104px; border-bottom: 0; }
 .sheet .rv-card-body { padding: var(--lds-sp-2, 8px) var(--lds-sp-3, 12px) var(--lds-sp-3, 12px); }
 .sheet .rv-card-name { font-size: var(--lds-fs-caption, 12px); }
 .sheet .rv-card-price .v { font-size: var(--lds-fs-lg, 17px); }
@@ -713,8 +712,7 @@ a:hover { text-decoration: underline; text-underline-offset: 2px; }
 @media (max-width: 700px) { .filterbar { position: static; } }
 @media (max-width: 620px) {
   .sample-canvas .rv-card { display: grid; grid-template-columns: 88px minmax(0, 1fr); }
-  .sample-canvas .rv-card-shot { aspect-ratio: auto; height: 100%; min-height: 88px; border-bottom: 0;
-    border-right: 1px solid var(--c-border); }
+  .sample-canvas .rv-card-shot { aspect-ratio: auto; height: 100%; min-height: 88px; border-bottom: 0; }
   .sample-canvas .rv-card-body { padding: var(--lds-sp-2, 8px) var(--lds-sp-3, 12px) var(--lds-sp-2, 8px); }
   .sample-canvas .rv-card-name { font-size: var(--lds-fs-caption, 12px); }
 }
