@@ -98,9 +98,11 @@ def gmail_get(account: str, mid: str) -> dict:
 
 
 # ------------------------------------------------------------------ parsing helpers
-def lines_of(body: str) -> list[str]:
+def lines_of(body: str | dict | None) -> list[str]:
+    if isinstance(body, dict):
+        body = body.get("text") or body.get("plain") or body.get("html") or body.get("body") or ""
     out = []
-    for raw in re.split(r"\r?\n", body or ""):
+    for raw in re.split(r"\r?\n", str(body or "")):
         s = re.sub(r"[\u200b\xa0]", " ", raw).strip()
         s = re.sub(r"\s{2,}", " ", s)
         if s:
