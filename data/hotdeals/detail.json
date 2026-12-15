@@ -1,8 +1,8 @@
 {
  "ok": true,
  "schema": "letscart.hotdeal.detail.v1",
- "generatedAt": "2026-12-16T04:09:56+09:00",
- "feedGeneratedAt": "2026-12-16T04:09:51+09:00",
+ "generatedAt": "2026-12-16T04:37:43+09:00",
+ "feedGeneratedAt": "2026-12-16T04:37:41+09:00",
  "products": {
   "enuri-147347544": {
    "n": "Lapiaf 헤링본 팬츠 3종 2264749",
@@ -933,6 +933,19 @@
   }
  },
  "items": {
+  "d0ce67cb26f72": {
+   "gallery": [],
+   "specs": [],
+   "match": null,
+   "reviews": null,
+   "series": null,
+   "similar": [
+    "enuri-147347544",
+    "enuri-148576081",
+    "enuri-8196315",
+    "enuri-148403038"
+   ]
+  },
   "d994828556cdd": {
    "gallery": [
     {
@@ -1442,9 +1455,35 @@
    ]
   },
   "da0c7cdcc0d1d": {
-   "gallery": [],
-   "specs": [],
-   "match": null,
+   "gallery": [
+    {
+     "src": "https://img.danuri.io/catalog-image/794/552/078/338a47afb8564d6c822a001ab4c53159.jpg",
+     "small": null,
+     "kind": "catalog",
+     "caption": "에누리 카탈로그 사진 — 같은 상품으로 검색된 상품",
+     "alt": "GU 지유 드라이 웨이스트 턱 T 356410"
+    }
+   ],
+   "specs": [
+    [
+     "브랜드",
+     "GU"
+    ],
+    [
+     "품목(AI)",
+     "여성의류 · 티셔츠 · 티셔츠"
+    ],
+    [
+     "분류",
+     "티셔츠"
+    ]
+   ],
+   "match": {
+    "id": "enuri-133125430",
+    "how": "sku",
+    "score": 1.0,
+    "name": "GU 지유 드라이 웨이스트 턱 T 356410"
+   },
    "reviews": null,
    "series": null,
    "similar": [
@@ -1468,9 +1507,35 @@
    ]
   },
   "d2abc75417215": {
-   "gallery": [],
-   "specs": [],
-   "match": null,
+   "gallery": [
+    {
+     "src": "https://img.danuri.io/catalog-image/937/950/123/1246fa3543a841dea50de68612401747.webp",
+     "small": null,
+     "kind": "catalog",
+     "caption": "에누리 카탈로그 사진 — 같은 상품으로 검색된 상품",
+     "alt": "리바이스 555 릴렉스 스트레이트진 A7223 0007"
+    }
+   ],
+   "specs": [
+    [
+     "브랜드",
+     "리바이스"
+    ],
+    [
+     "품목(AI)",
+     "남성의류 · 바지 · 청바지"
+    ],
+    [
+     "분류",
+     "바지 · 청바지"
+    ]
+   ],
+   "match": {
+    "id": "enuri-148245282",
+    "how": "sku",
+    "score": 1.0,
+    "name": "리바이스 555 릴렉스 스트레이트진 A7223 0007"
+   },
    "reviews": null,
    "series": null,
    "similar": [
@@ -3281,13 +3346,13 @@
   }
  },
  "stats": {
-  "deals": 108,
-  "matched": 7,
+  "deals": 109,
+  "matched": 9,
   "reviews": 5,
   "series": 2,
-  "photos": 51,
-  "specs": 19,
-  "enuriScraped": 6,
+  "photos": 53,
+  "specs": 21,
+  "enuriScraped": 8,
   "reviewItems": 20
  }
 }
