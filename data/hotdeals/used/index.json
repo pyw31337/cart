@@ -1,11 +1,11 @@
 {
- "generatedAt": "2026-12-15T06:42:02+09:00",
+ "generatedAt": "2026-12-16T06:42:09+09:00",
  "models": [
   {
    "model": "iphone13",
    "label": "아이폰 13",
    "sample": 12,
-   "median": 347500,
+   "median": 335000,
    "lowSample": false,
    "newRef": 1090000,
    "sanity": null,
@@ -15,7 +15,7 @@
      "label": "중고나라",
      "fetched": 50,
      "kept": 5,
-     "droppedBelowFloor": 1,
+     "droppedBelowFloor": 0,
      "status": 200,
      "error": null
     },
@@ -36,13 +36,13 @@
      "error": null
     }
    },
-   "observedAt": "2026-12-15T06:42:04+09:00"
+   "observedAt": "2026-12-16T06:42:10+09:00"
   },
   {
    "model": "iphone13-mini",
    "label": "아이폰 13 미니",
-   "sample": 77,
-   "median": 270000,
+   "sample": 74,
+   "median": 280000,
    "lowSample": false,
    "newRef": 950000,
    "sanity": null,
@@ -51,8 +51,8 @@
     "joongna": {
      "label": "중고나라",
      "fetched": 50,
-     "kept": 26,
-     "droppedBelowFloor": 0,
+     "kept": 23,
+     "droppedBelowFloor": 1,
      "status": 200,
      "error": null
     },
@@ -73,12 +73,12 @@
      "error": null
     }
    },
-   "observedAt": "2026-12-15T06:42:06+09:00"
+   "observedAt": "2026-12-16T06:42:11+09:00"
   },
   {
    "model": "iphone15",
    "label": "아이폰 15",
-   "sample": 17,
+   "sample": 21,
    "median": 530000,
    "lowSample": false,
    "newRef": 1250000,
@@ -88,7 +88,7 @@
     "joongna": {
      "label": "중고나라",
      "fetched": 50,
-     "kept": 1,
+     "kept": 4,
      "droppedBelowFloor": 0,
      "status": 200,
      "error": null
@@ -96,7 +96,7 @@
     "hellomarket": {
      "label": "헬로마켓",
      "fetched": 30,
-     "kept": 8,
+     "kept": 9,
      "droppedBelowFloor": 0,
      "status": 200,
      "error": null
@@ -110,13 +110,13 @@
      "error": null
     }
    },
-   "observedAt": "2026-12-15T06:42:08+09:00"
+   "observedAt": "2026-12-16T06:42:13+09:00"
   },
   {
    "model": "galaxy-s23",
    "label": "갤럭시 S23",
    "sample": 58,
-   "median": 340000,
+   "median": 345000,
    "lowSample": false,
    "newRef": 1155000,
    "sanity": null,
@@ -147,13 +147,13 @@
      "error": null
     }
    },
-   "observedAt": "2026-12-15T06:42:10+09:00"
+   "observedAt": "2026-12-16T06:42:14+09:00"
   },
   {
    "model": "switch",
    "label": "닌텐도 스위치",
    "sample": 42,
-   "median": 300000,
+   "median": 250000,
    "lowSample": false,
    "newRef": 410000,
    "sanity": null,
@@ -163,7 +163,7 @@
      "label": "중고나라",
      "fetched": 50,
      "kept": 12,
-     "droppedBelowFloor": 20,
+     "droppedBelowFloor": 28,
      "status": 200,
      "error": null
     },
@@ -184,13 +184,13 @@
      "error": null
     }
    },
-   "observedAt": "2026-12-15T06:42:11+09:00"
+   "observedAt": "2026-12-16T06:42:15+09:00"
   },
   {
    "model": "airfryer",
    "label": "에어프라이어",
-   "sample": 118,
-   "median": 44000,
+   "sample": 116,
+   "median": 38000,
    "lowSample": false,
    "newRef": null,
    "sanity": null,
@@ -215,18 +215,18 @@
     "bunjang": {
      "label": "번개장터",
      "fetched": 53,
-     "kept": 44,
+     "kept": 42,
      "droppedBelowFloor": 0,
      "status": 200,
      "error": null
     }
    },
-   "observedAt": "2026-12-15T06:42:13+09:00"
+   "observedAt": "2026-12-16T06:42:17+09:00"
   },
   {
    "model": "dyson-v8",
    "label": "다이슨 V8",
-   "sample": 18,
+   "sample": 16,
    "median": 99000,
    "lowSample": false,
    "newRef": 399000,
@@ -236,8 +236,8 @@
     "joongna": {
      "label": "중고나라",
      "fetched": 50,
-     "kept": 6,
-     "droppedBelowFloor": 8,
+     "kept": 4,
+     "droppedBelowFloor": 9,
      "status": 200,
      "error": null
     },
@@ -258,12 +258,12 @@
      "error": null
     }
    },
-   "observedAt": "2026-12-15T06:42:15+09:00"
+   "observedAt": "2026-12-16T06:42:19+09:00"
   },
   {
    "model": "macbook-air-m1",
    "label": "맥북 에어 M1",
-   "sample": 75,
+   "sample": 77,
    "median": 550000,
    "lowSample": false,
    "newRef": 1290000,
@@ -273,15 +273,15 @@
     "joongna": {
      "label": "중고나라",
      "fetched": 50,
-     "kept": 35,
+     "kept": 36,
      "droppedBelowFloor": 1,
      "status": 200,
      "error": null
     },
     "hellomarket": {
      "label": "헬로마켓",
-     "fetched": 10,
-     "kept": 9,
+     "fetched": 11,
+     "kept": 10,
      "droppedBelowFloor": 0,
      "status": 200,
      "error": null
@@ -295,7 +295,7 @@
      "error": null
     }
    },
-   "observedAt": "2026-12-15T06:42:16+09:00"
+   "observedAt": "2026-12-16T06:42:20+09:00"
   }
  ],
  "platforms": [
