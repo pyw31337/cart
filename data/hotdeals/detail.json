@@ -1,8 +1,8 @@
 {
  "ok": true,
  "schema": "letscart.hotdeal.detail.v1",
- "generatedAt": "2026-12-16T04:37:43+09:00",
- "feedGeneratedAt": "2026-12-16T04:37:41+09:00",
+ "generatedAt": "2026-12-16T05:07:28+09:00",
+ "feedGeneratedAt": "2026-12-16T05:07:26+09:00",
  "products": {
   "enuri-147347544": {
    "n": "Lapiaf 헤링본 팬츠 3종 2264749",
@@ -1585,9 +1585,31 @@
    ]
   },
   "de99f5b394c96": {
-   "gallery": [],
-   "specs": [],
-   "match": null,
+   "gallery": [
+    {
+     "src": "https://img.danuri.io/catalog-image/263/962/122/1071f72aa78a4018b8b5853868c1e6a4.webp",
+     "small": null,
+     "kind": "catalog",
+     "caption": "에누리 카탈로그 사진 — 같은 상품으로 검색된 상품",
+     "alt": "띠어리 릴렉스드 크루넥 스웻셔츠 라이트 빌렌 156120708"
+    }
+   ],
+   "specs": [
+    [
+     "브랜드",
+     "띠어리"
+    ],
+    [
+     "품목(AI)",
+     "남성의류"
+    ]
+   ],
+   "match": {
+    "id": "enuri-147369559",
+    "how": "sku",
+    "score": 1.0,
+    "name": "띠어리 릴렉스드 크루넥 스웻셔츠 라이트 빌렌 156120708"
+   },
    "reviews": null,
    "series": null,
    "similar": [
@@ -1637,9 +1659,31 @@
    ]
   },
   "d43e913c584c8": {
-   "gallery": [],
-   "specs": [],
-   "match": null,
+   "gallery": [
+    {
+     "src": "https://img.danuri.io/catalog-image/553/613/125/0f6bbdc1e3064f2096e8b5a6b620c4b3.jpg",
+     "small": null,
+     "kind": "catalog",
+     "caption": "에누리 카탈로그 사진 — 같은 상품으로 검색된 상품",
+     "alt": "베이프 베이비 마일로 키링 002GDM801001M"
+    }
+   ],
+   "specs": [
+    [
+     "브랜드",
+     "베이프"
+    ],
+    [
+     "분류",
+     "펜슬/기타 액세서리 · 스마트폰 기타액세서리"
+    ]
+   ],
+   "match": {
+    "id": "enuri-149369064",
+    "how": "sku",
+    "score": 1.0,
+    "name": "베이프 베이비 마일로 키링 002GDM801001M"
+   },
    "reviews": null,
    "series": null,
    "similar": [
@@ -1867,6 +1911,22 @@
    "similar": [
     "부동산등기-열람발급-수수료"
    ]
+  },
+  "d7a53c7246e5f": {
+   "gallery": [
+    {
+     "src": "https://img2.quasarzone.com/qb_saleinfo/2026/12/16/qt_7505b109201b7634723a5703a4fa1cd0.webp?",
+     "small": null,
+     "kind": "source",
+     "caption": null,
+     "alt": "Magic Madness VR (앞서 해보기 게임_무료)"
+    }
+   ],
+   "specs": [],
+   "match": null,
+   "reviews": null,
+   "series": null,
+   "similar": []
   },
   "d966046fcc3c8": {
    "gallery": [
@@ -3346,13 +3406,13 @@
   }
  },
  "stats": {
-  "deals": 109,
-  "matched": 9,
+  "deals": 110,
+  "matched": 11,
   "reviews": 5,
   "series": 2,
-  "photos": 53,
-  "specs": 21,
-  "enuriScraped": 8,
+  "photos": 56,
+  "specs": 23,
+  "enuriScraped": 10,
   "reviewItems": 20
  }
 }
