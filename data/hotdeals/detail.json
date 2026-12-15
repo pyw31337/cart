@@ -1,8 +1,8 @@
 {
  "ok": true,
  "schema": "letscart.hotdeal.detail.v1",
- "generatedAt": "2026-12-16T06:03:01+09:00",
- "feedGeneratedAt": "2026-12-16T06:02:59+09:00",
+ "generatedAt": "2026-12-16T06:06:18+09:00",
+ "feedGeneratedAt": "2026-12-16T06:06:16+09:00",
  "products": {
   "enuri-147347544": {
    "n": "Lapiaf 헤링본 팬츠 3종 2264749",
@@ -2054,11 +2054,97 @@
      "kind": "source",
      "caption": null,
      "alt": "PowerColor 라데온 RX 9070 XT Reaper D6 16GB"
+    },
+    {
+     "src": "https://img.danuri.io/catalog-image/483/381/077/912a9ed377374b809873a33369068101.jpg",
+     "small": null,
+     "kind": "catalog",
+     "caption": "에누리 카탈로그 사진 — 같은 상품으로 검색된 상품",
+     "alt": "PowerColor 라데온 RX 9070 XT Reaper D6 16GB 대원씨티에스"
     }
    ],
-   "specs": [],
-   "match": null,
-   "reviews": null,
+   "specs": [
+    [
+     "브랜드",
+     "PowerColor"
+    ],
+    [
+     "칩셋 제조사",
+     "AMD(ATi)"
+    ],
+    [
+     "제품 유형",
+     "Radeon"
+    ],
+    [
+     "제품 시리즈",
+     "라데온 RX 9000"
+    ],
+    [
+     "GPU 제조 공정",
+     "4"
+    ],
+    [
+     "AMD 칩셋",
+     "RX 9070 XT"
+    ],
+    [
+     "인터페이스",
+     "PCIe5.0x16"
+    ],
+    [
+     "권장 파워용량",
+     "750W 이상"
+    ],
+    [
+     "전원 포트",
+     "8핀 x2"
+    ],
+    [
+     "가로(길이)",
+     "289mm"
+    ],
+    [
+     "부스트클럭",
+     "2970MHz"
+    ],
+    [
+     "스트림 프로세서",
+     "4096"
+    ],
+    [
+     "분류",
+     "AMD 라데온"
+    ]
+   ],
+   "match": {
+    "id": "enuri-132587697",
+    "how": "sku",
+    "score": 1.0,
+    "name": "PowerColor 라데온 RX 9070 XT Reaper D6 16GB 대원씨티에스"
+   },
+   "reviews": {
+    "source": "에누리",
+    "rating": 5.0,
+    "count": 2,
+    "url": "https://price.enuri.com/catalog/132587697",
+    "items": [
+     {
+      "rating": 5,
+      "date": "2026-07-15",
+      "author": "my****",
+      "mall": "11번가",
+      "text": "꼼꼼하게 포장에 빠른발송 감사드립니다. 잘 사용하습니다."
+     },
+     {
+      "rating": 5,
+      "date": "2026-05-17",
+      "author": "q***",
+      "mall": "옥션",
+      "text": "감사합니다. 감사합니다."
+     }
+    ]
+   },
    "series": null,
    "similar": [
     "enuri-88032777",
@@ -3445,12 +3531,12 @@
  },
  "stats": {
   "deals": 111,
-  "matched": 11,
-  "reviews": 5,
+  "matched": 12,
+  "reviews": 6,
   "series": 2,
   "photos": 56,
-  "specs": 23,
-  "enuriScraped": 11,
-  "reviewItems": 20
+  "specs": 24,
+  "enuriScraped": 12,
+  "reviewItems": 22
  }
 }
