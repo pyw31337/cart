@@ -1,20 +1,23 @@
-/* 렛츠카트 service worker — Phase 4 (2026-11-30)
- *   ① 앱 셸 오프라인 캐시(허브 화면이 네트워크 없이 뜬다)
+/* 렛츠카트 service worker — /cart/ 스코프 (GitHub Pages 하위 경로)
+ *   ① 앱 셸 오프라인 캐시(네트워크 없이 화면이 뜬다)
  *   ② 개인 API 최근 응답 7일 캐시(읽기 GET 만 · 기기 안에서만)
- *   ③ 웹 푸시 수신·알림 클릭(Phase 2 그대로)
+ *   ③ 웹 푸시 수신·알림 클릭
  *
  * 경계: 이 파일은 공개지만 캐시는 이 기기의 브라우저에만 남는다. 쓰기(POST/PATCH/DELETE)는
  * 절대 캐시하지 않고, 7일이 지난 개인 응답은 버린 뒤 네트워크 오류를 그대로 돌려준다.
+ * 경로는 모두 이 워커의 위치(scope) 기준 상대경로다 — 루트 "/sw.js" 로 등록하면
+ * 다른 서비스까지 덮는 사고가 난다(2026-12-17 수정).
  */
-const VERSION = 'lc-v4-1';
+const VERSION = 'lc-v4-2';
 const SHELL = `${VERSION}-shell`;
 const RUNTIME = `${VERSION}-rt`;
 const API = `${VERSION}-api`;
+const PREFIX = 'lc-v4-';
+const SCOPE = new URL('./', self.location.href);
+const ROOT = SCOPE.href;
 const SHELL_FILES = [
-  '/', '/hub/hub.css', '/hub/hub.js', '/hub/watch.js', '/hub/receipt.js',
-  '/assets/lc.css', '/assets/lc.js', '/assets/rivals.js', '/assets/thumbs.js',
-  '/assets/engine/core.js', '/assets/engine/insights.js', '/assets/engine/action.js',
-  '/manifest.webmanifest', '/assets/pwa/icon-192.png', '/assets/pwa/icon-512.png',
+  './', './assets/lc.css', './assets/cart.css', './assets/lc.js', './assets/cart.js', './assets/home.js',
+  './manifest.webmanifest', './assets/pwa/icon-192.png', './assets/pwa/icon-512.png',
 ];
 const API_MAX_AGE = 7 * 24 * 3600 * 1000;
 const CACHE_CONTROL = { 'X-LC-Offline': '1' };
@@ -31,15 +34,19 @@ self.addEventListener('install', (e) => {
 self.addEventListener('activate', (e) => {
   e.waitUntil((async () => {
     const keys = await caches.keys();
-    await Promise.all(keys.filter((k) => !k.startsWith(VERSION)).map((k) => caches.delete(k)));
+    // 이 앱의 캐시만 정리한다(github.io 한 출처에 다른 렛츠 서비스 캐시가 함께 있다).
+    await Promise.all(keys.filter((k) => k.startsWith(PREFIX) && !k.startsWith(VERSION)).map((k) => caches.delete(k)));
     await self.clients.claim();
   })());
 });
 
-function isApi(url) { return url.pathname.startsWith('/api/private/'); }
+function isApi(url) { return url.pathname.includes('/api/private/'); }
+function relPath(url) {
+  return url.pathname.startsWith(SCOPE.pathname) ? url.pathname.slice(SCOPE.pathname.length) : '';
+}
 function isStatic(url) {
-  return /\.(css|js|mjs|webp|png|jpg|svg|woff2?)$/.test(url.pathname) ||
-    url.pathname.startsWith('/assets/') || url.pathname.startsWith('/hub/');
+  const rel = relPath(url);
+  return /\.(css|js|mjs|webp|png|jpg|svg|woff2?)$/.test(rel) || rel.startsWith('assets/') || rel.startsWith('hub/');
 }
 
 self.addEventListener('fetch', (event) => {
@@ -77,19 +84,19 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // 화면 이동 — 네트워크 우선, 끊기면 셸(마지막으로 본 허브 HTML)
+  // 화면 이동 — 네트워크 우선, 끊기면 셸(마지막으로 본 화면 HTML)
   if (req.mode === 'navigate') {
     event.respondWith((async () => {
       try {
         const res = await fetch(req);
-        if (res.ok && (new URL(req.url).pathname === '/')) {
+        if (res.ok && url.pathname === SCOPE.pathname) {
           const c = await caches.open(SHELL);
-          c.put('/', res.clone());
+          c.put(new Request(ROOT), res.clone());
         }
         return res;
       } catch (err) {
         const c = await caches.open(SHELL);
-        const hit = (await c.match('/')) || (await c.match(req));
+        const hit = (await c.match(req)) || (await c.match(new Request(ROOT)));
         if (hit) return hit;
         throw err;
       }
@@ -98,7 +105,7 @@ self.addEventListener('fetch', (event) => {
   }
 
   // 정적 자산 — 캐시 우선 + 뒤에서 갱신. 네트워크가 없으면 설치 때 프리캐시한 셸에서 찾는다
-  // (?v= 쿼리가 붙은 요청도 /hub/hub.js 같은 셸 파일과 같은 내용이라 쿼리를 떼고 한 번 더 찾는다).
+  // (?v= 쿼리가 붙은 요청도 assets/lc.js 같은 셸 파일과 같은 내용이라 쿼리를 떼고 한 번 더 찾는다).
   if (isStatic(url)) {
     event.respondWith((async () => {
       const c = await caches.open(RUNTIME);
@@ -128,21 +135,22 @@ self.addEventListener('push', (event) => {
   let data = {};
   try { data = event.data ? event.data.json() : {}; } catch (e) { data = { body: event.data ? event.data.text() : '' }; }
   const title = data.title || '렛츠카트 추적 알림';
+  const icon = new URL('./assets/pwa/icon-192.png', self.location.href).href;
   const options = {
     body: data.body || '',
-    icon: '/assets/pwa/icon-192.png',
-    badge: '/assets/pwa/icon-192.png',
+    icon: icon,
+    badge: icon,
     tag: data.tag || 'letscart-alert',
     renotify: false,
-    data: { url: data.url || '/#watch', ...(data.data || {}) },
+    data: { url: data.url || './#watch', ...(data.data || {}) },
   };
   event.waitUntil(self.registration.showNotification(title, options));
 });
 
 self.addEventListener('notificationclick', (event) => {
   event.notification.close();
-  const target = (event.notification.data && event.notification.data.url) || '/#watch';
-  const abs = new URL(target, self.location.origin).toString();
+  const target = (event.notification.data && event.notification.data.url) || './#watch';
+  const abs = new URL(target, self.location.href).toString();
   event.waitUntil((async () => {
     const all = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
     for (const c of all) {

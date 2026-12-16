@@ -384,3 +384,18 @@
     return out;
   };
 })();
+
+/* 서비스 워커 등록 — /cart/ 스코프. manifest 위치를 기준으로 sw.js 주소를 잡아
+   하위 페이지(me/, catalog/, hotdeal/, used/)에서도 같은 워커를 쓴다. */
+(function () {
+  if (!('serviceWorker' in navigator)) return;
+  var go = function () {
+    var link = document.querySelector('link[rel="manifest"]');
+    var url = 'sw.js';
+    if (link && link.href) {
+      try { url = new URL('../sw.js', link.href).href; } catch (e) { url = 'sw.js'; }
+    }
+    navigator.serviceWorker.register(url).catch(function () {});
+  };
+  if (document.readyState === 'complete') go(); else window.addEventListener('load', go);
+})();

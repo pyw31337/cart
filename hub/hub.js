@@ -1510,7 +1510,7 @@
     loadToday();
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", function () {
-        navigator.serviceWorker.register("/sw.js", { scope: "/" }).then(function () {
+        navigator.serviceWorker.register("../sw.js").then(function () {
           // 첫 방문에는 컨트롤러가 아직 없다. 붙은 뒤 한 번만 다시 읽어 자산·API 까지 캐시한다.
           if (navigator.serviceWorker.controller) return;
           try { if (sessionStorage.getItem("lc-sw-reloaded") === "1") return; } catch (e) { /* ignore */ }

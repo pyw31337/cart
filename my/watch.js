@@ -585,7 +585,7 @@
   }
 
   function doSubscribe(publicKey) {
-    navigator.serviceWorker.register("/sw.js", { scope: "/" }).then(function (reg) {
+    navigator.serviceWorker.register("../sw.js").then(function (reg) {
       return reg.pushManager.getSubscription().then(function (sub) {
         if (sub) return sub;
         return reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64ToU8(publicKey) });
