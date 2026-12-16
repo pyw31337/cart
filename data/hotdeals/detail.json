@@ -1,8 +1,8 @@
 {
  "ok": true,
  "schema": "letscart.hotdeal.detail.v1",
- "generatedAt": "2026-12-17T04:36:38+09:00",
- "feedGeneratedAt": "2026-12-17T04:36:37+09:00",
+ "generatedAt": "2026-12-17T05:08:40+09:00",
+ "feedGeneratedAt": "2026-12-17T05:08:39+09:00",
  "products": {
   "enuri-147347544": {
    "n": "Lapiaf 헤링본 팬츠 3종 2264749",
@@ -1417,9 +1417,63 @@
    ]
   },
   "d6b854e635430": {
-   "gallery": [],
-   "specs": [],
-   "match": null,
+   "gallery": [
+    {
+     "src": "https://img.danuri.io/catalog-image/826/747/106/7a86b1d94f8e4390b529cd371149e979.jpeg",
+     "small": null,
+     "kind": "catalog",
+     "caption": "에누리 카탈로그 사진 — 같은 상품으로 검색된 상품",
+     "alt": "프린트엑스 진격의 거인 장패드 [900x400x4]"
+    }
+   ],
+   "specs": [
+    [
+     "제품 분류",
+     "마우스패드"
+    ],
+    [
+     "제품 형태",
+     "장패드"
+    ],
+    [
+     "표면 재질",
+     "패브릭"
+    ],
+    [
+     "기능",
+     "방수처리 · 올풀림방지 · 미끄럼방지"
+    ],
+    [
+     "디자인/캐릭터",
+     "디자인/캐릭터"
+    ],
+    [
+     "가로",
+     "900mm"
+    ],
+    [
+     "세로",
+     "400mm"
+    ],
+    [
+     "두께",
+     "4mm"
+    ],
+    [
+     "구성",
+     "900x400x4"
+    ],
+    [
+     "분류",
+     "주변용품 · 마우스패드"
+    ]
+   ],
+   "match": {
+    "id": "enuri-142945060",
+    "how": "sku",
+    "score": 1.0,
+    "name": "프린트엑스 진격의 거인 장패드 [900x400x4]"
+   },
    "reviews": null,
    "series": null,
    "similar": [
@@ -1485,9 +1539,31 @@
    "similar": []
   },
   "d08bdac22d810": {
-   "gallery": [],
-   "specs": [],
-   "match": null,
+   "gallery": [
+    {
+     "src": "https://img.danuri.io/catalog-image/883/934/125/991efe84d88044a89c4d4927448b74f2.jpg",
+     "small": null,
+     "kind": "catalog",
+     "caption": "에누리 카탈로그 사진 — 같은 상품으로 검색된 상품",
+     "alt": "아크테릭스 고딕 글러브 26FW"
+    }
+   ],
+   "specs": [
+    [
+     "브랜드",
+     "아크테릭스"
+    ],
+    [
+     "분류",
+     "장갑/토시 · 장갑"
+    ]
+   ],
+   "match": {
+    "id": "enuri-149640844",
+    "how": "sku",
+    "score": 1.0,
+    "name": "아크테릭스 고딕 글러브 26FW"
+   },
    "reviews": null,
    "series": null,
    "similar": [
@@ -3019,12 +3095,12 @@
  },
  "stats": {
   "deals": 106,
-  "matched": 5,
+  "matched": 7,
   "reviews": 4,
   "series": 1,
-  "photos": 46,
-  "specs": 19,
-  "enuriScraped": 5,
+  "photos": 48,
+  "specs": 21,
+  "enuriScraped": 7,
   "reviewItems": 16
  }
 }
