@@ -859,7 +859,7 @@
           '<div class="spec-row"><div class="k">다음 예상</div><div class="v">' + LC.date(r.next) +
           (r.daysLeft !== null ? " (" + (r.daysLeft <= 0 ? "도래" : "D-" + r.daysLeft) + ")" : "") + "</div></div></div></div>" +
           (r.saving ? '<div class="note">절감 여지 <b>' + LC.num(r.saving) + "원(" + r.savingPct +
-            "%)</b> — 최저 구매가 기준으로 다시 살 수 있으면 이만큼 아낄 수 있습니다.</div>" : "") +
+            "%)</b> — 지금 최저가로 다시 사면 이만큼 아납니다(내 평균 구매가 대비).</div>" : "") +
           (r.spec ? '<div class="section"><div class="section-head"><h3>다나와 스펙</h3>' +
             (r.url ? '<span class="hint"><a href="' + LC.esc(r.url) + '" target="_blank" rel="noopener">원문</a></span>' : "") +
             '</div><div class="note">' + LC.esc(r.spec) + "</div></div>" : "");

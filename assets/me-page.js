@@ -131,7 +131,7 @@
       { k: "목표가 이하", v: hit, u: "개", m: "지금 사도 되는 것" },
       { k: "2주 내 주기", v: t.dueSoon || 0, u: "개", m: "다음 예상일 기준" },
       { k: "이번 달 지출", v: Math.round((mo.orderSum || 0) / 10000), u: "만원", m: (mo.orders || 0) + "건 주문" },
-      { k: "갈아타면 아끼는 돈", v: Math.round((t.savingPotential || 0) / 10000), u: "만원", m: "평균 − 최저 구매가" },
+      { k: "싸게 사면 아끼는 돈", v: Math.round((t.savingPotential || 0) / 10000), u: "만원", m: "내 평균 − 현재 최저가" },
     ];
     $("kpis").innerHTML = cells.map(function (c) {
       return '<div class="s"><div class="k">' + esc(c.k) + '</div><div class="v">' + C.num(c.v) + "<small>" + esc(c.u) + "</small></div>" +
@@ -154,9 +154,9 @@
     var sav = d.savings || [];
     $("saveList").innerHTML = sav.length ? sav.map(function (r) {
       return '<div class="item"><span class="body"><span class="t">' + esc(r.label) + "</span>" +
-        '<span class="meta"><span>평균 ' + C.won(r.avg_price_krw) + "</span><span>최저 " + C.won(r.min_price_krw) + "</span></span></span>" +
+        '<span class="meta"><span>평균 ' + C.won(r.avg_price_krw) + "</span><span>지금 최저 " + C.won(r.low_price_krw) + "</span></span></span>" +
         '<span class="price"><b class="saving">' + C.won(r.saving) + "</b><span>" + (r.saving_pct || 0) + "% 아낌</span></span></div>";
-    }).join("") : '<div class="empty2">아낄 곳을 찾지 못했습니다.</div>';
+    }).join("") : '<div class="empty2">지금 더 싸게 살 수 있는 상품이 없습니다.</div>';
 
     var col = d.collection || [];
     var okCount = col.filter(function (c) { return c.status === "ok" || c.last_ok; }).length;
@@ -218,19 +218,24 @@
       return (list || []).map(function (r) {
         var label = kind === "due" ? dday(r.daysLeft) : "-" + C.won(r.saving);
         var cls = kind === "due" ? (r.daysLeft !== null && r.daysLeft <= 14 ? "due" : "mute") : "hit";
+        /* 가격 칸은 '지금 최저가'를 앞에, 내 평균을 뒤에 — 절감액이 두 값의 차이라는 것이 그대로 보이게 */
+        var price = r.now
+          ? '<b>' + C.won(r.now) + "</b><span>평균 " + C.won(r.avg) + "</span>"
+          : '<b>' + C.won(r.avg) + "</b><span>평균 구매가</span>";
         return '<div class="item"><span class="thumb">' + thumb(r.media) + "</span>" +
           '<span class="body"><span class="t">' + esc(r.label) + "</span>" +
           '<span class="meta"><span class="badge-state ' + cls + '">' + esc(label) + "</span>" +
           "<span>주기 " + (r.cycle ? r.cycle + "일" : "—") + "</span>" +
           "<span>구매 " + (r.buys || 0) + "회</span></span></span>" +
-          '<span class="price"><b>' + C.won(r.now) + "</b><span>평균 " + C.won(r.avg) + "</span></span></div>";
+          '<span class="price">' + price + "</span></div>";
       }).join("");
     }
     if (LC.paintIcons) LC.paintIcons(document);
     $("rebuyBody").innerHTML =
       '<div class="sec-head" style="margin-top:0"><h2>주기 도래</h2><span class="tagline">' + (d.due || 0) + "개</span></div>" +
       '<div class="list">' + (rows(d.byDue, "due") || '<div class="empty2">해당 없음</div>') + "</div>" +
-      '<div class="sec-head"><h2>갈아타면 아끼는 곳</h2><span class="tagline">' + (d.potential ? C.won(d.potential) : "") + "</span></div>" +
+      '<div class="sec-head"><h2>지금 더 싸게 살 수 있는 곳</h2><span class="tagline">' +
+        (d.potential ? C.won(d.potential) + " · " : "") + "내 평균 − 현재 최저가</span></div>" +
       '<div class="list">' + (rows(d.bySaving, "save") || '<div class="empty2">해당 없음</div>') + "</div>";
     if (LC.paintIcons) LC.paintIcons(document);
   }
