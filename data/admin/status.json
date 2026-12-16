@@ -3,10 +3,10 @@
  "service_id": "cart",
  "service_name": "렛츠카트",
  "repo": "pyw31337/cart",
- "generated_at": "2026-12-15T13:55:12+00:00",
+ "generated_at": "2026-12-16T08:32:05+00:00",
  "build": {
-  "id": "a906b5dc2949",
-  "built_at": "2026-12-15T13:55:12+00:00"
+  "id": "f631a12454ca",
+  "built_at": "2026-12-16T08:32:05+00:00"
  },
  "overall": {
   "level": "ok",
@@ -50,10 +50,10 @@
    "label": "공개 카탈로그(상품)",
    "paths": "data/catalog.json",
    "files": 1,
-   "bytes": 409338,
+   "bytes": 409339,
    "records": 302,
-   "last_at": "2026-12-14T09:14:15+09:00",
-   "age_hours": 37.7,
+   "last_at": "2026-12-16T09:16:54+09:00",
+   "age_hours": 8.3,
    "cadence_hours": 72,
    "stale": null,
    "error": null,
@@ -66,8 +66,8 @@
    "files": 1,
    "bytes": 236251,
    "records": 20,
-   "last_at": "2026-12-07T00:34:38Z",
-   "age_hours": 205.3,
+   "last_at": "2026-12-08T06:28:05+09:00",
+   "age_hours": 203.1,
    "cadence_hours": 168,
    "stale": null,
    "error": null,
@@ -78,10 +78,10 @@
    "label": "라임리 연동 피드",
    "paths": "data/limery.json",
    "files": 1,
-   "bytes": 277266,
+   "bytes": 277263,
    "records": 302,
-   "last_at": "2026-12-15T00:08:05Z",
-   "age_hours": 13.8,
+   "last_at": "2026-12-16T00:17:37Z",
+   "age_hours": 8.2,
    "cadence_hours": 36,
    "stale": null,
    "error": null,
@@ -92,10 +92,10 @@
    "label": "가격 트래커(data.json)",
    "paths": "data.json",
    "files": 1,
-   "bytes": 63774,
+   "bytes": 63772,
    "records": 39,
-   "last_at": "2026-12-15T09:07:47+09:00",
-   "age_hours": 13.8,
+   "last_at": "2026-12-16T09:16:54+09:00",
+   "age_hours": 8.3,
    "cadence_hours": 36,
    "stale": null,
    "error": null,
@@ -109,7 +109,7 @@
    "bytes": 830,
    "records": null,
    "last_at": "2026-12-15T09:26:42+09:00",
-   "age_hours": 13.5,
+   "age_hours": 32.1,
    "cadence_hours": 72,
    "stale": null,
    "error": null,
@@ -127,7 +127,7 @@
    "id": "catalog-fresh",
    "label": "공개 카탈로그(상품) — 갱신 주기 72시간",
    "ok": true,
-   "detail": "마지막 커밋 38시간 전"
+   "detail": "마지막 커밋 8시간 전"
   },
   {
    "id": "rivals",
@@ -139,7 +139,7 @@
    "id": "rivals-fresh",
    "label": "라이벌 가격 비교(다나와) — 갱신 주기 168시간",
    "ok": true,
-   "detail": "마지막 커밋 205시간 전"
+   "detail": "마지막 커밋 203시간 전"
   },
   {
    "id": "limery-feed",
@@ -151,7 +151,7 @@
    "id": "limery-feed-fresh",
    "label": "라임리 연동 피드 — 갱신 주기 36시간",
    "ok": true,
-   "detail": "마지막 커밋 14시간 전"
+   "detail": "마지막 커밋 8시간 전"
   },
   {
    "id": "tracker",
@@ -163,7 +163,7 @@
    "id": "tracker-fresh",
    "label": "가격 트래커(data.json) — 갱신 주기 36시간",
    "ok": true,
-   "detail": "마지막 커밋 14시간 전"
+   "detail": "마지막 커밋 8시간 전"
   },
   {
    "id": "d1-baseline",
@@ -175,13 +175,13 @@
    "id": "d1-baseline-fresh",
    "label": "D1 원격 행 수 기준선 — 갱신 주기 72시간",
    "ok": true,
-   "detail": "마지막 커밋 14시간 전"
+   "detail": "마지막 커밋 32시간 전"
   },
   {
    "id": "obs",
    "label": "관측 원장(허브가 읽는 파일) 형식",
    "ok": true,
-   "detail": "schema=lets_observability_v1 · run_id=cart-20261214T081306Z"
+   "detail": "schema=lets_observability_v1 · run_id=cart-20261215T142214Z"
   }
  ],
  "coverage": [],
@@ -206,28 +206,28 @@
     "artifact": true
    }
   },
-  "last_success_at": "2026-12-14T08:13:06.432725+00:00",
-  "age_hours": 29.7,
-  "observed_at": "2026-12-14T08:13:06.432725+00:00",
-  "run_id": "cart-20261214T081306Z",
+  "last_success_at": "2026-12-15T14:22:14.460041+00:00",
+  "age_hours": 18.2,
+  "observed_at": "2026-12-15T14:22:14.460041+00:00",
+  "run_id": "cart-20261215T142214Z",
   "counts": {
    "records": 39,
    "catalog_products": 302,
-   "increment": 21,
-   "increment_date": "2026-12-14",
+   "increment": 0,
+   "increment_date": "2026-12-15",
    "reviews": 997520
   }
  },
  "workflow_filter": "observability|ledger|limery|Limery",
  "issues": [],
  "storage": {
-  "bytes": 39592530,
+  "bytes": 40731216,
   "limit_bytes": 1000000000,
   "breakdown": {
-   "카탈로그·피드(JSON)": 6095726,
-   "가격 시계열": 161676,
-   "화면·확장": 710235,
-   "기타": 32624893
+   "카탈로그·피드(JSON)": 6095724,
+   "가격 시계열": 162777,
+   "화면·확장": 710245,
+   "기타": 33762470
   }
  },
  "links": {
