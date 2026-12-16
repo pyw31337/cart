@@ -393,7 +393,7 @@
     var link = document.querySelector('link[rel="manifest"]');
     var url = 'sw.js';
     if (link && link.href) {
-      try { url = new URL('../sw.js', link.href).href; } catch (e) { url = 'sw.js'; }
+      try { url = new URL('./sw.js', link.href).href; } catch (e) { url = 'sw.js'; }
     }
     navigator.serviceWorker.register(url).catch(function () {});
   };
