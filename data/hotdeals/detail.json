@@ -1,8 +1,8 @@
 {
  "ok": true,
  "schema": "letscart.hotdeal.detail.v1",
- "generatedAt": "2026-12-18T04:08:26+09:00",
- "feedGeneratedAt": "2026-12-18T04:08:23+09:00",
+ "generatedAt": "2026-12-18T04:36:45+09:00",
+ "feedGeneratedAt": "2026-12-18T04:36:44+09:00",
  "products": {
   "enuri-147347544": {
    "n": "Lapiaf 헤링본 팬츠 3종 2264749",
@@ -600,6 +600,19 @@
   }
  },
  "items": {
+  "dc32bc85a8bc5": {
+   "gallery": [],
+   "specs": [],
+   "match": null,
+   "reviews": null,
+   "series": null,
+   "similar": [
+    "enuri-147347544",
+    "enuri-148576081",
+    "enuri-8196315",
+    "enuri-148403038"
+   ]
+  },
   "d388724b39619": {
    "gallery": [],
    "specs": [],
@@ -972,7 +985,15 @@
    ]
   },
   "d1754b67e2fe3": {
-   "gallery": [],
+   "gallery": [
+    {
+     "src": "https://img.danuri.io/catalog-image/667/961/125/d4ac16bee4844b7580bd740c79d95136.jpeg",
+     "small": null,
+     "kind": "catalog",
+     "caption": "에누리 카탈로그 사진 — 같은 상품으로 검색된 상품",
+     "alt": "제주 고당도 노지 타이벡 대과 감귤 5kg/10kg"
+    }
+   ],
    "specs": [
     [
      "용량·중량",
@@ -981,9 +1002,18 @@
     [
      "단위가격",
      "100g당 115원"
+    ],
+    [
+     "분류",
+     "과일 · 감귤/한라봉/만감류"
     ]
    ],
-   "match": null,
+   "match": {
+    "id": "enuri-149667605",
+    "how": "sku",
+    "score": 1.0,
+    "name": "제주 고당도 노지 타이벡 대과 감귤 5kg/10kg"
+   },
    "reviews": null,
    "series": null,
    "similar": [
@@ -2656,7 +2686,7 @@
    "reviews": {
     "source": "에누리",
     "rating": 4.8,
-    "count": 2142,
+    "count": 2149,
     "url": "https://price.enuri.com/catalog/137949939",
     "items": [
      {
@@ -2794,13 +2824,13 @@
   }
  },
  "stats": {
-  "deals": 108,
-  "matched": 4,
+  "deals": 109,
+  "matched": 5,
   "reviews": 3,
   "series": 0,
-  "photos": 48,
+  "photos": 49,
   "specs": 17,
-  "enuriScraped": 4,
+  "enuriScraped": 5,
   "reviewItems": 11
  }
 }
