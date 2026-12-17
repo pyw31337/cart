@@ -1,5 +1,5 @@
 importScripts('core.js');
-// 긴급 중지: 맥미니 쿠팡 수집 장치를 중지한다. 쿠팡 가격·주문 사진 수집은 하지 않는다.
+// 긴급 중지: 맥미니 쿠팡 수집 장치를 중지한다. 쿠팡 가격·주문 사진 수집은 하지 않는다. 가격추이는 다나와·에누리·네이버쇼핑 대체 수집원으로 계속한다.
 const COUPANG_COLLECTION_STOPPED = true;
 const diag = (step, ok, info) => chrome.storage.local.get('diag', d => { const a = (d.diag || []).slice(-199); a.push({ t: new Date().toISOString(), step, ok, info: String(info || '').slice(0, 200), where: 'background' }); chrome.storage.local.set({ diag: a }); });
 const todayStr = () => new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10); // 한국 날짜
@@ -22,7 +22,7 @@ async function resumeThumbJob() {
 chrome.alarms.onAlarm.addListener(async a => {
   if (a.name === 'daily') {
     const { pricedAt } = await chrome.storage.local.get('pricedAt');
-    if (pricedAt !== todayStr()) { if (!COUPANG_COLLECTION_STOPPED) await collectPrices(); await notify(); }
+    if (pricedAt !== todayStr()) { await collectPrices(); await notify(); }
     return;
   }
   // 긴 사진 채우기는 MV3 서비스 워커가 중간에 종료돼도 다음 묶음부터 이어 간다.
@@ -245,7 +245,7 @@ async function catalogLookup(lowerName) {
 }
 async function fetchText(u) { const c = new AbortController(); const t = setTimeout(() => c.abort(), 15000); try { const r = await fetch(u, { signal: c.signal }); if (!r.ok) throw new Error('HTTP ' + r.status); return await r.text(); } finally { clearTimeout(t); } }
 
-// 쿠팡·네이버쇼핑: 내 브라우저에서 검색 결과를 읽음. 먼저 조용히 요청, 막히면 비활성 탭으로 열어 읽고 닫음
+// 네이버쇼핑: 내 브라우저에서 검색 결과를 읽음. 먼저 조용히 요청, 막히면 비활성 탭으로 열어 읽고 닫음
 const SHOPS = [
   // 쿠팡 수집 중지 — SHOPS 에 넣지 않는다.
 
@@ -268,14 +268,14 @@ async function shopSearch(shop, q, state) {
   return list;
 }
 
-async function collectPrices() {
+const isCoupangSource = s => /쿠팡|coupang/i.test(s.name || ''); async function collectPrices() {   /* 쿠팡 중지가 가격추이 전체를 멈추지 않도록, 중지 중에는 쿠팡만 제외하고 대체 수집원을 쓴다. */   const priceSources = COUPANG_COLLECTION_STOPPED ? SOURCES.filter(s => !isCoupangSource(s)) : SOURCES;   const priceShops = COUPANG_COLLECTION_STOPPED ? SHOPS.filter(s => !isCoupangSource(s)) : SHOPS;
   const { orders = [], prices = {}, aliases = {}, cats = {} } = await chrome.storage.local.get(['orders', 'prices', 'aliases', 'cats']);
   const today = todayStr(), items = LetsBuy.analyze(orders, today, aliases, { all: true }).filter(it => LetsBuy.profileWithCategory(it.name, cats[it.key]).priceTrack).sort((a, b) => b.count - a.count).slice(0, 60); let ok = 0; const fails = {}, st = {};
-  SHOPS.forEach(s => st[s.name] = { tab: false, tabs: 0, off: false });
+  priceShops.forEach(s => st[s.name] = { tab: false, tabs: 0, off: false });
   for (const it of items) {
     const q = encodeURIComponent(LetsBuy.tokens(it.name).slice(0, 5).join(' ') || it.name);
     const arr = (prices[it.key] || []).slice(), have = new Set(arr.filter(p => p.date === today).map(p => p.src || p.mall));
-    for (const s of SOURCES) {
+    for (const s of priceSources) {
       if (have.has(s.name) || have.has(s.name + ' 최저')) continue;
       try {
         const html = await fetchText(s.url(q)), v = s.parse(html), im = s.img && s.img(html);
@@ -285,7 +285,7 @@ async function collectPrices() {
       } catch (e) { fails[s.name] = (fails[s.name] || 0) + 1; }
       await new Promise(r => setTimeout(r, 1200));
     }
-    for (const s of SHOPS) {
+    for (const s of priceShops) {
       if (have.has(s.name)) continue;
       try {
         const m = LetsBuy.bestMatch(it.name, await shopSearch(s, q, st[s.name]));

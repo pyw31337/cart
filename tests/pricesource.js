@@ -1,0 +1,15 @@
+'use strict';
+const fs = require('fs');
+const path = require('path');
+const bg = fs.readFileSync(path.join(__dirname, '..', 'extension', 'background.js'), 'utf8');
+let pass = 0, fail = 0;
+const ok = (cond, msg) => { if (cond) pass++; else { fail++; console.log('  FAIL', msg); } };
+ok(/COUPANG_COLLECTION_STOPPED = true/.test(bg), '쿠팡 수집은 중지 상태 유지');
+ok(!/if \(!COUPANG_COLLECTION_STOPPED\) await collectPrices/.test(bg), '쿠팡 중지가 일일 가격추이 수집 전체를 막지 않음');
+ok(bg.includes('await collectPrices(); await notify();'), '일일 알람이 대체 수집원으로 가격추이 수집');
+ok(bg.includes("name: '다나와'") && bg.includes("name: '에누리'") && bg.includes("name: '네이버'"), '다나와·에누리·네이버 대체 수집원 연결');
+ok(bg.includes('SOURCES.filter(s => !isCoupangSource(s))') && bg.includes('SHOPS.filter(s => !isCoupangSource(s))'), '중지 중 쿠팡 출처만 제외');
+const shops = bg.slice(bg.indexOf('const SHOPS'), bg.indexOf('const waiters'));
+ok(!/coupang\.com|name: '쿠팡'/.test(shops), 'SHOPS에 쿠팡 수집원 없음');
+console.log(`pricesource: ${pass} pass, ${fail} fail`);
+if (fail) process.exit(1);
