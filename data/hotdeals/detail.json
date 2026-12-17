@@ -1,8 +1,8 @@
 {
  "ok": true,
  "schema": "letscart.hotdeal.detail.v1",
- "generatedAt": "2026-12-18T04:36:45+09:00",
- "feedGeneratedAt": "2026-12-18T04:36:44+09:00",
+ "generatedAt": "2026-12-18T05:06:41+09:00",
+ "feedGeneratedAt": "2026-12-18T05:06:40+09:00",
  "products": {
   "enuri-147347544": {
    "n": "Lapiaf 헤링본 팬츠 3종 2264749",
@@ -600,6 +600,22 @@
   }
  },
  "items": {
+  "da2338b351800": {
+   "gallery": [
+    {
+     "src": "https://img2.quasarzone.com/editor/2026/12/18/qt_4a3aea837eb067d839bd6d3d615ec613.webp?",
+     "small": null,
+     "kind": "source",
+     "caption": null,
+     "alt": "스팀 맞춤 대기열 스티커 아이템 무료"
+    }
+   ],
+   "specs": [],
+   "match": null,
+   "reviews": null,
+   "series": null,
+   "similar": []
+  },
   "dc32bc85a8bc5": {
    "gallery": [],
    "specs": [],
@@ -1207,9 +1223,31 @@
    ]
   },
   "dc2624004a1da": {
-   "gallery": [],
-   "specs": [],
-   "match": null,
+   "gallery": [
+    {
+     "src": "https://img.danuri.io/catalog-image/804/090/029/444566b3c49143af887b9fe3c36fb591.jpg",
+     "small": null,
+     "kind": "catalog",
+     "caption": "에누리 카탈로그 사진 — 같은 상품으로 검색된 상품",
+     "alt": "달콤한 크리스마스 케이크"
+    }
+   ],
+   "specs": [
+    [
+     "품목",
+     "케이크"
+    ],
+    [
+     "분류",
+     "빵/베이커리 · 케이크"
+    ]
+   ],
+   "match": {
+    "id": "enuri-33368851",
+    "how": "sku",
+    "score": 1.0,
+    "name": "달콤한 크리스마스 케이크"
+   },
    "reviews": null,
    "series": null,
    "similar": []
@@ -2824,13 +2862,13 @@
   }
  },
  "stats": {
-  "deals": 109,
-  "matched": 5,
+  "deals": 110,
+  "matched": 6,
   "reviews": 3,
   "series": 0,
-  "photos": 49,
-  "specs": 17,
-  "enuriScraped": 5,
+  "photos": 51,
+  "specs": 18,
+  "enuriScraped": 6,
   "reviewItems": 11
  }
 }
