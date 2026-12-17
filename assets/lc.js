@@ -141,12 +141,22 @@
         api.value = v;
         if (!silent && onChange) onChange(v);
       },
-      close: function () { menu.classList.remove("open"); btn.setAttribute("aria-expanded", "false"); }
+      close: function () { menu.classList.remove("open"); btn.setAttribute("aria-expanded", "false"); menu.style.transform = ""; }
     };
     btn.addEventListener("click", function (e) {
       e.stopPropagation();
       var open = menu.classList.toggle("open");
       btn.setAttribute("aria-expanded", open ? "true" : "false");
+      menu.style.transform = "";
+      if (open) {
+        // 화면 끝에서 메뉴가 밖으로 나가지 않게 한다(320px: 우측 정렬 메뉴가 왼쪽으로 47px 넘침).
+        var r = menu.getBoundingClientRect();
+        var pad = 8, vw = window.innerWidth;
+        var dx = 0;
+        if (r.left < pad) dx = pad - r.left;
+        else if (r.right > vw - pad) dx = (vw - pad) - r.right;
+        if (dx) menu.style.transform = "translateX(" + Math.round(dx) + "px)";
+      }
     });
     menu.addEventListener("click", function (e) {
       var it = e.target.closest(".dd-item");
@@ -383,4 +393,19 @@
       '<div class="skel" style="height:18px;width:44%;margin-top:12px"></div></div></div></div>';
     return out;
   };
+})();
+
+/* 서비스 워커 등록 — /cart/ 스코프. manifest 위치를 기준으로 sw.js 주소를 잡아
+   하위 페이지(me/, catalog/, hotdeal/, used/)에서도 같은 워커를 쓴다. */
+(function () {
+  if (!('serviceWorker' in navigator)) return;
+  var go = function () {
+    var link = document.querySelector('link[rel="manifest"]');
+    var url = 'sw.js';
+    if (link && link.href) {
+      try { url = new URL('./sw.js', link.href).href; } catch (e) { url = 'sw.js'; }
+    }
+    navigator.serviceWorker.register(url).catch(function () {});
+  };
+  if (document.readyState === 'complete') go(); else window.addEventListener('load', go);
 })();

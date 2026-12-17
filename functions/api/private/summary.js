@@ -1,6 +1,7 @@
 // GET /api/private/summary — 개인 지출·주문·재구매 요약 (Cloudflare Access 필수)
 import { requireUser } from '../../_lib/auth.js';
 import { json, fail } from '../../_lib/http.js';
+import { classifyRow } from '../../_lib/rebuy-filter.js';
 
 const MARKETS = {
   coupang: ['쿠팡', '#E52528'], kurly: ['컬리', '#6B21A8'], gmarket: ['지마켓', '#0B8A4B'],
@@ -94,7 +95,11 @@ export async function onRequestGet(context) {
     const due = [];
     const savings = []; const flagged = [];
     let overdue = 0;
+    /* 비생필품(보험·세금·구독·예약·내구재·의류)은 요약의 재구매 KPI·절감 목록에서도 뺐다 — rebuy.js 와 같은 판정기를 쓴다. */
+    let rebuyKept = 0;
     (alerts.results || []).forEach((a) => {
+      if (!classifyRow(a).keep) return;
+      rebuyKept++;
       const d = a.next_expected ? dayOf(a.next_expected.slice(0, 10)) : null;
       const row = Object.assign({}, a, {
         days_left: d,
@@ -103,8 +108,11 @@ export async function onRequestGet(context) {
       });
       if (d !== null && d >= -30 && d <= 21) due.push(row);
       else if (d !== null) overdue++;
-      /* 시세 대조 가드: 평균 구매가가 최저가(low_price_krw) 3배 초과 시 절감액에서 제외하고 flagged로 낸다. 기록 자체는 지우지 않는다. */ const danawaLow = a.low_price_krw; row.priceFlagged = !!(danawaLow && a.avg_price_krw && a.avg_price_krw > 3 * danawaLow); if (row.priceFlagged) { flagged.push(row); } else if (a.avg_price_krw && a.min_price_krw && a.avg_price_krw > a.min_price_krw) {
-        row.saving = a.avg_price_krw - a.min_price_krw;
+      /* 시세 대조 가드: 평균 구매가가 최저가(low_price_krw) 3배 초과 시 절감액에서 제외하고 flagged로 낸다. 기록 자체는 지우지 않는다. */
+      const danawaLow = a.low_price_krw; row.priceFlagged = !!(danawaLow && a.avg_price_krw && a.avg_price_krw > 3 * danawaLow);
+      /* 절감액 = 내 평균 구매가 − 다나와 현재 최저가(과거 내 최저 구매가 min_price_krw 가 아니다 — rebuy.js 와 같은 기준). */
+      if (row.priceFlagged) { flagged.push(row); } else if (danawaLow && a.avg_price_krw && a.avg_price_krw > danawaLow) {
+        row.saving = a.avg_price_krw - danawaLow;
         row.saving_pct = Math.round((1000 * row.saving) / a.avg_price_krw) / 10;
         savings.push(row);
       }
@@ -122,10 +130,10 @@ export async function onRequestGet(context) {
         orders: lo.reduce((s, r) => s + (r.orders || 0), 0),
         items: it, orderTotal,
         matched, matchPct: ledgerRows ? Math.round((1000 * matched) / ledgerRows) / 10 : 0,
-        rebuy: (alerts.results || []).length,
+        rebuy: rebuyKept,
         dueSoon: due.filter((x) => x.days_left !== null && x.days_left <= 14).length,
         dueAll: due.length,
-        unknownCycle: (alerts.results || []).length - due.length - overdue,
+        unknownCycle: rebuyKept - due.length - overdue,
         overdue,
         savingPotential: savings.reduce((s, x) => s + x.saving, 0),
         firstLedger: (ledger.results || []).map((r) => r.first).filter(Boolean).sort()[0] || null,

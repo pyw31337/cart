@@ -485,7 +485,7 @@
     box.innerHTML = rows.length
       ? '<div class="rows">' + rows.map(function (r) {
         return '<button type="button" class="row" data-task="rebuy" data-id="' + LC.esc(r.id) + '"><span><span class="row-t">' + LC.text(r.label) + "</span>" +
-          '<span class="row-s">' + LC.won(r.avg) + " → " + LC.won(r.min) + "</span></span>" +
+          '<span class="row-s">' + LC.won(r.avg) + " → " + LC.won(r.now || r.min) + "</span></span>" +
           '<span class="row-v down">−' + LC.num(r.saving) + "원</span></button>";
       }).join("") + "</div>"
       : notice("아낄 곳이 아직 없습니다");
@@ -816,7 +816,7 @@
       '<span class="rcard-s">' + (r.cycle ? "주기 " + Math.round(r.cycle) + "일" : "주기 미산출") + " · " + (r.buys || 0) + "회" +
       (dd ? ' <span class="dday ' + cls + '">' + dd + "</span>" : "") + "</span>" +
       '<span class="rcard-p"><b>' + LC.won(r.avg) + "</b><span>내 평균" +
-      (r.min && r.avg && r.min < r.avg ? " · 최저 " + LC.won(r.min) : "") +
+      (r.min && r.avg && r.min < r.avg ? " · 내 최저 " + LC.won(r.min) : "") +
       (r.now ? " · 지금 " + LC.won(r.now) : "") + "</span>" +
       (r.saving > 0 ? '<span class="down" style="font-weight:800">−' + LC.num(r.saving) + "원</span>" : "") + "</span>" +
       "</span></button>";
@@ -1510,7 +1510,7 @@
     loadToday();
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", function () {
-        navigator.serviceWorker.register("/sw.js", { scope: "/" }).then(function () {
+        navigator.serviceWorker.register("../sw.js").then(function () {
           // 첫 방문에는 컨트롤러가 아직 없다. 붙은 뒤 한 번만 다시 읽어 자산·API 까지 캐시한다.
           if (navigator.serviceWorker.controller) return;
           try { if (sessionStorage.getItem("lc-sw-reloaded") === "1") return; } catch (e) { /* ignore */ }

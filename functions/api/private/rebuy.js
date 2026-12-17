@@ -1,6 +1,15 @@
 // GET /api/private/rebuy — 재구매 알림 + 절감 분석 (54개 상품군)
+//
+// 2026-12-16 개편 두 가지
+//   ① 비생필품 제외 — 보험(애니카다이렉트)·세금(자동차세)·숙박 예약(너른뜰 캠핑장)·일회성 내구재(무선청소기)가
+//      '주기 도래'·'절감' 목록에 올라오던 문제. 판정은 _lib/rebuy-filter.js 가 맡고, 여기서는 걸러진 행을
+//      목록·집계에서 빼기만 한다(D1 rebuy_alerts 원본은 건드리지 않는다).
+//   ② 절감액 기준 — 예전에는 '내 평균 구매가 − 내 과거 최저 구매가'라서 화면의 '갈아타면 아끼는 곳'이
+//      보험 갈아타기처럼 읽혔다. 이제 '내 평균 구매가 − 다나와 현재 최저가(low_price_krw)'로 계산하고,
+//      현재 최저가가 없거나 평균 이상이면 절감 0(목록에 띄우지 않음)으로 둔다.
 import { requireUser } from '../../_lib/auth.js';
 import { json, fail } from '../../_lib/http.js';
+import { classifyRow } from '../../_lib/rebuy-filter.js';
 
 export async function onRequestGet(context) {
   const { request, env } = context;
@@ -25,11 +34,26 @@ export async function onRequestGet(context) {
     const today = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
     const dayOf = (iso) => Math.round((new Date(iso + 'T00:00:00Z') - new Date(today + 'T00:00:00Z')) / 86400000);
 
-    const rows = (res.results || []).map((a) => {
+    const excluded = [];
+    const rows = [];
+    (res.results || []).forEach((a) => {
+      /* 비생필품(보험·세금·구독·예약·내구재·의류)은 목록·집계에서 뺀다. 원본 레코드는 남긴다. */
+      const verdict = classifyRow(a);
+      if (!verdict.keep) {
+        excluded.push({ id: a.product_id, label: a.canonical_name || a.product_id, reason: verdict.reason });
+        return;
+      }
+
       const d = a.next_expected ? dayOf(a.next_expected.slice(0, 10)) : null;
-      /* 시세 대조 가드: 평균 구매가가 다나와 최저가(low_price_krw) 3배 초과 시 절감액은 0으로 하고 플래그를 단다. 기록 자체는 지우지 않는다. */ const priceFlagged = !!(a.low_price_krw && a.avg_price_krw && a.avg_price_krw > 3 * a.low_price_krw); const saving = priceFlagged ? 0 : (a.avg_price_krw && a.min_price_krw && a.avg_price_krw > a.min_price_krw)
-        ? a.avg_price_krw - a.min_price_krw : 0;
-      return {
+      /* 시세 대조 가드: 평균 구매가가 다나와 최저가(low_price_krw) 3배 초과 시 절감액은 0으로 하고 플래그를 단다. 기록 자체는 지우지 않는다. */
+      const priceFlagged = !!(a.low_price_krw && a.avg_price_krw && a.avg_price_krw > 3 * a.low_price_krw);
+      /* 절감액 = 내 평균 구매가 − 다나와 현재 최저가(low_price_krw).
+         과거 내 최저 구매가(min_price_krw)는 '내가 가장 싸게 산 값'이라 비교 기준이 아니다(2026-12-16 사용자 지적).
+         현재 최저가가 없거나 평균 이상이면 0 — 절감 목록에 올리지 않는다. */
+      const nowLow = a.low_price_krw;
+      const saving = (!priceFlagged && nowLow && a.avg_price_krw && a.avg_price_krw > nowLow)
+        ? a.avg_price_krw - nowLow : 0;
+      rows.push({
         id: a.product_id,
         label: a.canonical_name || a.product_id,
         danawaName: a.danawa_name,
@@ -41,7 +65,7 @@ export async function onRequestGet(context) {
         next: a.next_expected,
         daysLeft: d,
         avg: a.avg_price_krw, min: a.min_price_krw, max: a.max_price_krw, target: a.target_price_krw,
-        now: a.low_price_krw,
+        now: nowLow,
         rating: a.rating, reviews: a.review_count,
         spec: a.spec_summary,
         url: a.product_url,
@@ -52,16 +76,19 @@ export async function onRequestGet(context) {
           : d < -30 ? 'stale'
           : d <= 0 ? 'due'
           : d <= 14 ? 'soon' : 'watching',
-      };
+      });
     });
 
     const byDue = rows.filter((r) => r.daysLeft !== null && r.daysLeft >= -30 && r.daysLeft <= 21)
       .sort((a, b) => a.daysLeft - b.daysLeft);
     const bySaving = rows.slice().sort((a, b) => b.saving - a.saving);
+    const byReason = {};
+    excluded.forEach((e) => { byReason[e.reason] = (byReason[e.reason] || 0) + 1; });
 
     return json({
       ok: true,
       count: rows.length,
+      excluded: { count: excluded.length, byReason, rows: excluded.slice(0, 50) },
       due: rows.filter((r) => r.daysLeft !== null && r.daysLeft <= 0 && r.daysLeft >= -30).length,
       soon: rows.filter((r) => r.daysLeft !== null && r.daysLeft > 0 && r.daysLeft <= 14).length,
       stale: rows.filter((r) => r.state === 'stale').length,
