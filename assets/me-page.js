@@ -27,14 +27,16 @@
     if (/^https?:/.test(key)) return key;
     return MEDIA + String(key).replace(/^\/+/, "");
   }
-  /* 모든 상품 행은 썸네일 자리를 가진다: 붙어 있는 사진(key) → 없으면 상품명으로 썸네일 캐시 → 그래도 없으면 아이콘 */
-  function thumb(key, names) {
+  /* 썸네일은 상품에 직접 붙은 사진(key)만 쓴다. 상품명 앞 토큰으로 캐시를 맞추면 설화수 자음/본윤처럼
+     이름이 겹치는 다른 상품 사진이 붙는 오매칭이 생긴다. 사진이 없으면 틀린 사진 대신 아이콘. */
+  function thumb(key) {
     var inner = key ? '<img src="' + esc(img(key)) + '" alt="" loading="lazy" decoding="async">' : (LC.icon ? LC.icon("box", "icon-sm") : "");
-    var T = window.LCThumbs;
-    var a = (!key && T && names && names.length) ? T.attr(names) : "";
-    return '<span class="thumb"' + a + ">" + inner + "</span>";
+
+
+    return '<span class="thumb">' + inner + "</span>";
   }
-  function primeThumbs(el) { if (window.LCThumbs) window.LCThumbs.prime(el || document); }
+  function primeThumbs() { /* 이름 기반 썸네일 매칭 중단 */ }
+  function buy(name, url) { return C.buyLink ? C.buyLink(name, url, "buy-link") : ""; }
   function dday(n) {
     if (n === null || n === undefined) return "주기 모름";
     if (n < 0) return Math.abs(n) + "일 지남";
@@ -151,16 +153,16 @@
       return '<div class="item">' + thumb(r.media, [r.label]) + '<span class="body"><span class="t">' + esc(r.label) + "</span>" +
         '<span class="meta"><span class="badge-state ' + state + '">' + esc(label) + "</span>" +
         "<span>주기 " + (r.avg_cycle_days ? r.avg_cycle_days + "일" : "—") + "</span>" +
-        "<span>평균 " + C.won(r.avg_price_krw) + "</span></span></span>" +
-        '<span class="price"><b>' + C.won(r.low_price_krw || r.avg_price_krw) + "</b><span>" +
-        (r.target_price_krw ? "목표 " + C.won(r.target_price_krw) : "지금 최저") + "</span></span></div>";
+        "<span>내 평균가 " + C.won(r.avg_price_krw) + "</span></span>" + buy(r.label, r.url || r.buy_url) + "</span>" +
+        '<span class="price"><span>현재 최저가</span><b>' + C.won(r.low_price_krw || r.avg_price_krw) + "</b><span>" +
+        (r.target_price_krw ? "목표가 " + C.won(r.target_price_krw) : (r.avg_price_krw && r.low_price_krw && r.avg_price_krw > r.low_price_krw ? "절약액 " + C.won(r.avg_price_krw - r.low_price_krw) : "현재 최저가")) + "</span></span></div>";
     }).join("") : '<div class="empty2">2주 안에 살 것이 없습니다.</div>';
 
     var sav = d.savings || [];
     $("saveList").innerHTML = sav.length ? sav.map(function (r) {
       return '<div class="item">' + thumb(r.media, [r.label]) + '<span class="body"><span class="t">' + esc(r.label) + "</span>" +
-        '<span class="meta"><span>평균 ' + C.won(r.avg_price_krw) + "</span><span>지금 최저 " + C.won(r.low_price_krw) + "</span></span></span>" +
-        '<span class="price"><b class="saving">' + C.won(r.saving) + "</b><span>" + (r.saving_pct || 0) + "% 아낌</span></span></div>";
+        '<span class="meta"><span>내 평균가 ' + C.won(r.avg_price_krw) + "</span></span>" + buy(r.label, r.url || r.buy_url) + "</span>" +
+        '<span class="price"><span>현재 최저가</span><b>' + C.won(r.low_price_krw) + '</b><span class="saving">절약액 ' + C.won(r.saving) + " · " + (r.saving_pct || 0) + "% 아낌</span></span></div>";
     }).join("") : '<div class="empty2">지금 더 싸게 살 수 있는 상품이 없습니다.</div>';
 
     primeThumbs($("dueList")); primeThumbs($("saveList"));
@@ -190,18 +192,26 @@
       });
       $("watchList").innerHTML = rows.length ? rows.map(function (w) {
         var p = w.latest ? w.latest.price : null;
+        var st = C.priceStats ? C.priceStats(w.history || w.spark || []) : { daily: [] };
+        var daily = (st.daily || []).map(function (x) { return [x.d, x.p]; });
         var state = w.status === "paused" ? '<span class="badge-state mute">일시중지</span>'
           : w.belowTarget ? '<span class="badge-state hit">목표가 이하</span>'
           : w.target ? '<span class="badge-state mute">추적 중</span>' : '<span class="badge-state mute">가격만</span>';
-        return '<div class="item">' + thumb(w.img, [w.name]) +
+        return '<div class="item">' + thumb(w.img) +
           '<span class="body"><span class="t">' + esc(w.name) + "</span>" +
           '<span class="meta">' + state +
           (w.marketName ? "<span>" + esc(w.marketName) + "</span>" : "") +
-          (w.target ? "<span>목표 " + C.won(w.target) + "</span>" : "") +
-          (w.latest && w.latest.observedAt ? "<span>" + esc(w.latest.observedAt) + "</span>" : "") +
-          "</span></span>" +
-          '<span class="price"><b>' + (p == null ? "가격 없음" : C.won(p)) + "</b>" +
-          (w.deltaPct != null ? '<span class="' + (w.deltaPct > 0 ? "off-pct" : "") + '">' + (w.deltaPct > 0 ? "+" : "") + w.deltaPct + "%</span>" : "") +
+          (w.target ? "<span>목표가 " + C.won(w.target) + "</span>" : "") +
+          (w.latest && w.latest.observedAt ? "<span>현재가 기준일 " + esc(w.latest.observedAt) + "</span>" : "") +
+          "</span>" +
+          (daily.length > 1 ? '<span class="watch-graph">' + C.spark(daily, { height: 40 }) + "</span>" : "") +
+          '<span class="watch-stats">' +
+          (st.low != null ? "<span>역대 최저가 <b>" + C.won(st.low) + "</b> · " + esc(st.lowDate) + "</span>" : "") +
+          (st.average != null ? "<span>평균가 <b>" + C.won(st.average) + "</b></span>" : "") +
+          (p != null && st.average != null ? "<span>평균 대비 절약액 <b>" + (st.average - p > 0 ? C.won(st.average - p) + " 아낌" : st.average - p < 0 ? C.won(p - st.average) + " 비쌈" : "평균과 같음") + "</b></span>" : "") +
+          "</span>" + buy(w.name, w.url) + "</span>" +
+          '<span class="price"><span>현재가</span><b>' + (p == null ? "가격 없음" : C.won(p)) + "</b>" +
+          (w.deltaPct != null ? '<span class="' + (w.deltaPct > 0 ? "off-pct" : "") + '">' + (w.deltaPct > 0 ? "+" : "") + w.deltaPct + "% · 목표가 대비</span>" : "") +
           "</span></div>";
       }).join("") : '<div class="empty2">조건에 맞는 추적이 없습니다.</div>';
       primeThumbs($("watchList"));
@@ -223,17 +233,17 @@
   function paintRebuy(d) {
     function rows(list, kind) {
       return (list || []).map(function (r) {
-        var label = kind === "due" ? dday(r.daysLeft) : "-" + C.won(r.saving);
+        var label = kind === "due" ? dday(r.daysLeft) : "절약액 " + C.won(r.saving);
         var cls = kind === "due" ? (r.daysLeft !== null && r.daysLeft <= 14 ? "due" : "mute") : "hit";
         /* 가격 칸은 '지금 최저가'를 앞에, 내 평균을 뒤에 — 절감액이 두 값의 차이라는 것이 그대로 보이게 */
         var price = r.now
-          ? '<b>' + C.won(r.now) + "</b><span>평균 " + C.won(r.avg) + "</span>"
+          ? '<span>현재 최저가</span><b>' + C.won(r.now) + "</b><span>내 평균가 " + C.won(r.avg) + "</span>"
           : '<b>' + C.won(r.avg) + "</b><span>평균 구매가</span>";
         return '<div class="item">' + thumb(r.media, [r.label]) +
           '<span class="body"><span class="t">' + esc(r.label) + "</span>" +
           '<span class="meta"><span class="badge-state ' + cls + '">' + esc(label) + "</span>" +
           "<span>주기 " + (r.cycle ? r.cycle + "일" : "—") + "</span>" +
-          "<span>구매 " + (r.buys || 0) + "회</span></span></span>" +
+          "<span>구매 " + (r.buys || 0) + "회</span></span>" + buy(r.label, r.url || r.buy_url) + "</span>" +
           '<span class="price">' + price + "</span></div>";
       }).join("");
     }
