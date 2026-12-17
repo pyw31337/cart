@@ -211,7 +211,7 @@
       (st.low != null ? '<div class="kv"><span>역대 최저가</span><b>' + C.won(st.low) + " · " + C.esc(st.lowDate) + "</b></div>" : "") +
       (st.average != null ? '<div class="kv"><span>평균가</span><b>' + C.won(st.average) + "</b></div>" : "") +
       (current && st.average != null ? '<div class="kv"><span>평균 대비 절약액</span><b>' + (st.average - current > 0 ? C.won(st.average - current) + " 아낌" : st.average - current < 0 ? C.won(current - st.average) + " 비쌈" : "평균과 같음") + "</b></div>" : "") +
-        (daily.length ? '<div class="kv"><span>수집 기간</span><b>' + C.esc(daily[0][0]) + " → " + C.esc(daily[daily.length - 1][0]) + " · " + daily.length + "일</b></div>" : "") + '<div class="kv" style="border-top:0"><span>범위</span><b>" +
+        (daily.length ? '<div class="kv"><span>수집 기간</span><b>' + C.esc(daily[0][0]) + " → " + C.esc(daily[daily.length - 1][0]) + " · " + daily.length + "일</b></div>" : "") + '<div class="kv" style="border-top:0"><span>범위</span><b>' +
         (st.low != null ? C.won(st.low) + " ~ " + C.won(st.high) : "—") + "</b></div></div>" +
       '<div class="draw-sec"><h3>정보</h3>' +
       (it.brand ? '<div class="kv"><span>브랜드</span><b>' + C.esc(it.brand) + "</b></div>" : "") +
