@@ -1,8 +1,8 @@
 {
  "ok": true,
  "schema": "letscart.hotdeal.detail.v1",
- "generatedAt": "2026-12-18T06:36:24+09:00",
- "feedGeneratedAt": "2026-12-18T06:36:23+09:00",
+ "generatedAt": "2026-12-18T07:05:59+09:00",
+ "feedGeneratedAt": "2026-12-18T07:05:58+09:00",
  "products": {
   "enuri-147347544": {
    "n": "Lapiaf 헤링본 팬츠 3종 2264749",
@@ -600,6 +600,19 @@
   }
  },
  "items": {
+  "d91b78de30d2f": {
+   "gallery": [],
+   "specs": [],
+   "match": null,
+   "reviews": null,
+   "series": null,
+   "similar": [
+    "enuri-147347544",
+    "enuri-148576081",
+    "enuri-8196315",
+    "enuri-148403038"
+   ]
+  },
   "d09db26ced1f9": {
    "gallery": [],
    "specs": [],
@@ -2259,15 +2272,79 @@
      "kind": "source",
      "caption": null,
      "alt": "종근당건강 락토핏 골드 150포+30포"
+    },
+    {
+     "src": "https://img.danuri.io/catalog-image/801/870/124/140b182bdab8430196f5e0495b2999fa.webp",
+     "small": null,
+     "kind": "catalog",
+     "caption": "에누리 카탈로그 사진 — 같은 상품으로 검색된 상품",
+     "alt": "종근당건강 락토핏 생유산균 골드 2g 10포 [12개]"
     }
    ],
    "specs": [
     [
      "구성·수량",
      "4,500포"
+    ],
+    [
+     "브랜드",
+     "종근당건강"
+    ],
+    [
+     "품목",
+     "유산균"
+    ],
+    [
+     "유형",
+     "프로바이오틱스"
+    ],
+    [
+     "섭취대상",
+     "성인남녀"
+    ],
+    [
+     "형태",
+     "분말형 · 스틱형"
+    ],
+    [
+     "섭취방법",
+     "1일 1회, 1포"
+    ],
+    [
+     "총복용기간",
+     "10일분"
+    ],
+    [
+     "인증정보",
+     "건강기능식품 · GMP"
+    ],
+    [
+     "표시기준분량",
+     "2000mg(1포)"
+    ],
+    [
+     "열량",
+     "10kcal"
+    ],
+    [
+     "탄수화물",
+     "2g · 1%"
+    ],
+    [
+     "구성",
+     "12개"
+    ],
+    [
+     "분류",
+     "유산균 · 프로바이오틱스"
     ]
    ],
-   "match": null,
+   "match": {
+    "id": "enuri-149029141",
+    "how": "sku",
+    "score": 1.0,
+    "name": "종근당건강 락토핏 생유산균 골드 2g 10포 [12개]"
+   },
    "reviews": null,
    "series": null,
    "similar": [
@@ -2285,16 +2362,61 @@
      "kind": "source",
      "caption": null,
      "alt": "알카라인 건전지 AA/AAA 72개 16,520원 무료배송"
+    },
+    {
+     "src": "https://img.danuri.io/catalog-image/124/639/031/f573d4d9d61c4ebfbcb6c9d1b067d825.jpg",
+     "small": null,
+     "kind": "catalog",
+     "caption": "에누리 카탈로그 사진 — 같은 상품으로 검색된 상품",
+     "alt": "맥셀 알카라인 건전지 40알 AA/AAA 리모컨/완구"
     }
    ],
    "specs": [
     [
      "구성·수량",
      "72개"
+    ],
+    [
+     "브랜드",
+     "맥셀"
+    ],
+    [
+     "품목(AI)",
+     "수납/생활잡화 · 건전지"
+    ],
+    [
+     "분류",
+     "건전지"
     ]
    ],
-   "match": null,
-   "reviews": null,
+   "match": {
+    "id": "enuri-108156269",
+    "how": "sku",
+    "score": 1.0,
+    "name": "맥셀 알카라인 건전지 40알 AA/AAA 리모컨/완구"
+   },
+   "reviews": {
+    "source": "에누리",
+    "rating": 5.0,
+    "count": 4,
+    "url": "https://price.enuri.com/catalog/108156269",
+    "items": [
+     {
+      "rating": 5,
+      "date": "2026-09-07",
+      "author": "kk****",
+      "mall": "옥션",
+      "text": "잘 받았습니다. 가격도 좋고 배송이 빨라 마음에 듭니다."
+     },
+     {
+      "rating": 5,
+      "date": "2024-09-13",
+      "author": "3u***",
+      "mall": "옥션",
+      "text": "감사합니다..감사합니다.."
+     }
+    ]
+   },
    "series": null,
    "similar": [
     "enuri-126317989",
@@ -3289,13 +3411,13 @@
   }
  },
  "stats": {
-  "deals": 113,
-  "matched": 13,
-  "reviews": 6,
+  "deals": 114,
+  "matched": 15,
+  "reviews": 7,
   "series": 0,
   "photos": 57,
-  "specs": 24,
-  "enuriScraped": 13,
-  "reviewItems": 20
+  "specs": 26,
+  "enuriScraped": 15,
+  "reviewItems": 22
  }
 }
