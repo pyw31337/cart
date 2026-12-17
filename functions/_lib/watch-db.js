@@ -37,6 +37,33 @@ export async function imageMap(db, productIds) {
   return out;
 }
 
+/** 데일리 가격 추이: 같은 날 여러 관측은 그날 최저가 1점으로 접고, 역대 최저가 시점·평균가·현재가를 함께 낸다.
+ *  수집은 기존 데일리 파이프라인(price_observation)이 담당하고, 여기서는 일 단위로 집계만 한다. */
+export function dailyPriceStats(obs) {
+  const byDay = {};
+  (obs || []).forEach((o) => {
+    const d = String(o.observed_at || o.d || "").slice(0, 10);
+    const p = Number(o.price_krw != null ? o.price_krw : o.p);
+    if (!d || !isFinite(p) || p <= 0) return;
+    if (byDay[d] == null || p < byDay[d]) byDay[d] = p;
+  });
+  const history = Object.keys(byDay).sort().map((d) => ({ d, p: byDay[d] }));
+  if (!history.length) return { history, current: null, average: null, low: null, lowDate: null, high: null, savingVsAverage: null };
+  let sum = 0, low = history[0], high = history[0];
+  history.forEach((x) => { sum += x.p; if (x.p < low.p) low = x; if (x.p > high.p) high = x; });
+  const average = Math.round(sum / history.length);
+  const current = history[history.length - 1].p;
+  return { history, current, average, low: low.p, lowDate: low.d, high: high.p, savingVsAverage: average - current };
+}
+
+/** 구매 페이지 URL: offer 원본이 있으면 그곳, 쿠팡 상품번호만 있으면 쿠팡 상품 페이지, 그래도 없으면 쿠팡 검색. */
+export function buyUrlFor(w) {
+  if (w && w.offer_url) return w.offer_url;
+  if (w && w.market_code === "coupang" && w.market_item_id) return "https://www.coupang.com/vp/products/" + encodeURIComponent(w.market_item_id);
+  const name = (w && (w.canonical_name || w.option_name)) || "";
+  return name ? "https://www.coupang.com/np/search?q=" + encodeURIComponent(name) : null;
+}
+
 /** 추적 39건 화면에 필요한 최소 열 — offer 기준 최근 90일 관측 + 주기 + 대표 이미지. */
 export async function loadWatches(db, { days = 120, includeDeleted = false } = {}) {
   const statusWhere = includeDeleted ? '' : "WHERE w.status <> 'deleted'";
@@ -109,7 +136,7 @@ export async function loadWatches(db, { days = 120, includeDeleted = false } = {
       market: w.market_code || null,
       marketName: marketBy[w.market_code] || w.market_code || null,
       marketItemId: w.market_item_id || null,
-      url: w.offer_url || null,
+      url: buyUrlFor(w),
       img: images[w.product_id] || null,
       target: w.target_krw === null || w.target_krw === undefined ? null : Number(w.target_krw),
       targetDiscountPct: w.target_discount_pct === null || w.target_discount_pct === undefined ? null : Number(w.target_discount_pct),
@@ -131,6 +158,8 @@ export async function loadWatches(db, { days = 120, includeDeleted = false } = {
         observedAt: String(prev.observed_at).slice(0, 10),
       } : null,
       spark: obs.slice(-30).map((o) => ({ d: String(o.observed_at).slice(0, 10), p: Number(o.price_krw), s: o.source })),
+      history: dailyPriceStats(obs).history,
+      priceStats: dailyPriceStats(obs),
       purchases: buys.slice(-12).map((b) => ({ d: String(b.ordered_at).slice(0, 10), p: Number(b.paid_krw), q: Number(b.qty) || 1 })),
       cycle: cycleBy[w.product_id] ? {
         median: cycleBy[w.product_id].median_cycle_days,
