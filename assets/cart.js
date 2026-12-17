@@ -28,6 +28,33 @@
     return (LC.won ? LC.won(Number(n)) : Number(n).toLocaleString("ko-KR") + "원");
   };
   C.esc = function (s) { return LC.esc ? LC.esc(s == null ? "" : s) : String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]; }); };
+  /* 구매 링크: 원본/최저가 판매처 상품 페이지가 있으면 그곳으로, 없으면 쿠팡 상품 검색으로라도 반드시 연결 */
+  C.buyUrl = function (name, url) {
+    if (url && /^https?:\/\//i.test(String(url))) return String(url);
+    return "https://www.coupang.com/np/search?q=" + encodeURIComponent(String(name || "").trim());
+  };
+  C.buyLink = function (name, url, cls) {
+    var direct = !!(url && /^https?:\/\//i.test(String(url)));
+    return '<a class="' + (cls || "btn btn-dark") + '" href="' + C.esc(C.buyUrl(name, url)) + '" target="_blank" rel="noopener">' +
+      (direct ? "구매 페이지" : "쿠팡에서 구매 찾기") + "</a>";
+  };
+  /* 데일리 가격 추이: 같은 날 여러 관측은 그날 최저가 1점으로 접는다 */
+  C.priceStats = function (points) {
+    var byDay = {};
+    (points || []).forEach(function (x) {
+      var d = String(Array.isArray(x) ? x[0] : (x && x.d) || "").slice(0, 10);
+      var p = Number(Array.isArray(x) ? x[1] : x && x.p);
+      if (!d || !isFinite(p) || p <= 0) return;
+      if (byDay[d] == null || p < byDay[d]) byDay[d] = p;
+    });
+    var daily = Object.keys(byDay).sort().map(function (d) { return { d: d, p: byDay[d] }; });
+    if (!daily.length) return { daily: [], current: null, average: null, low: null, lowDate: null, high: null, savingVsAverage: null };
+    var sum = 0, low = daily[0], high = daily[0];
+    daily.forEach(function (x) { sum += x.p; if (x.p < low.p) low = x; if (x.p > high.p) high = x; });
+    var average = Math.round(sum / daily.length);
+    var current = daily[daily.length - 1].p;
+    return { daily: daily, current: current, average: average, low: low.p, lowDate: low.d, high: high.p, savingVsAverage: average - current };
+  };
   C.ago = function (iso) {
     if (!iso) return "";
     var t = new Date(iso).getTime();
@@ -162,7 +189,10 @@
   var drawer = null;
   /* 상품 상세 드로어 — 홈·카탈로그가 같은 부품을 쓴다 */
   C.itemDrawer = function (it, grp) {
-    var pts = it.points || [];
+    var pts = it.points || it.history || [];
+    var st = C.priceStats(pts);
+    var daily = st.daily.map(function (x) { return [x.d, x.p]; });
+    var current = it.price != null ? Number(it.price) : st.current;
     var low = null, high = null;
     pts.forEach(function (p) {
       var v = Number(p[1]);
@@ -175,19 +205,22 @@
       '<button type="button" class="draw-close" data-draw-close aria-label="닫기">' + icon("close") + "</button></div>" +
       (it.image ? '<div class="draw-pic"><img src="' + C.esc(C.media(it.image)) + '" alt=""></div>' : "") +
       '<p class="draw-name">' + C.esc(it.name) + "</p>" +
-      '<div class="draw-price"><b>' + C.won(it.price) + "</b>" +
+      '<div class="draw-price"><span>현재가</span><b>' + (current ? C.won(current) : "가격 없음") + "</b>" +
       (it.shop ? "<span>" + C.esc(it.shop) + "</span>" : "") + "</div>" +
-      (pts.length > 1 ? '<div class="draw-sec"><h3>가격 추이</h3>' + C.spark(pts, { height: 54 }) +
-        '<div class="kv" style="border-top:0"><span>' + C.esc(pts[0][0]) + " → " + C.esc(pts[pts.length - 1][0]) + "</span><b>" +
-        C.won(low) + " ~ " + C.won(high) + "</b></div></div>" : "") +
+      '<div class="draw-sec"><h3>데일리 가격 추이</h3>' + (daily.length > 1 ? C.spark(daily, { height: 54 }) : '<p class="tagline">아직 추이를 그릴 만큼 수집되지 않았습니다.</p>') +
+      (st.low != null ? '<div class="kv"><span>역대 최저가</span><b>' + C.won(st.low) + " · " + C.esc(st.lowDate) + "</b></div>" : "") +
+      (st.average != null ? '<div class="kv"><span>평균가</span><b>' + C.won(st.average) + "</b></div>" : "") +
+      (current && st.average != null ? '<div class="kv"><span>평균 대비 절약액</span><b>' + (st.average - current > 0 ? C.won(st.average - current) + " 아낌" : st.average - current < 0 ? C.won(current - st.average) + " 비쌈" : "평균과 같음") + "</b></div>" : "") +
+        (daily.length ? '<div class="kv"><span>수집 기간</span><b>' + C.esc(daily[0][0]) + " → " + C.esc(daily[daily.length - 1][0]) + " · " + daily.length + "일</b></div>" : "") + '<div class="kv" style="border-top:0"><span>범위</span><b>" +
+        (st.low != null ? C.won(st.low) + " ~ " + C.won(st.high) : "—") + "</b></div></div>" +
       '<div class="draw-sec"><h3>정보</h3>' +
       (it.brand ? '<div class="kv"><span>브랜드</span><b>' + C.esc(it.brand) + "</b></div>" : "") +
       (it.rating ? '<div class="kv"><span>평점</span><b>' + C.esc(it.rating) + " · 리뷰 " + C.num(it.reviews) + "</b></div>" : "") +
       (it.groupRank ? '<div class="kv"><span>품목군 순위</span><b>' + it.groupRank + "위</b></div>" : "") +
       "</div>" +
       '<div class="draw-actions">' +
-      (it.url ? '<a class="btn btn-dark" href="' + C.esc(it.url) + '" target="_blank" rel="noopener">판매처에서 보기</a>' : "") +
-      (it.catalogUrl ? '<a class="btn btn-ghost" href="' + C.esc(it.catalogUrl) + '" target="_blank" rel="noopener">에누리 카탈로그</a>' : "") +
+      C.buyLink(it.name, it.url, "btn btn-dark") +
+      (it.catalogUrl && it.catalogUrl !== it.url ? '<a class="btn btn-ghost" href="' + C.esc(it.catalogUrl) + '" target="_blank" rel="noopener">가격비교 카탈로그</a>' : "") +
       "</div>" +
       (grp ? '<div class="draw-sec"><a class="btn btn-ghost" style="width:100%" href="' + C.url("catalog/?group=" + encodeURIComponent(grp.slug)) + '">' + C.esc(grp.label) + " 전체 보기</a></div>" : "");
   };
@@ -225,6 +258,35 @@
   /* ---------------------------------------------------------------- 공통 머리 */
   C.initChrome = function () {
     var page = document.body.getAttribute("data-page") || "home";
+    /* 메뉴: 카탈로그·핫딜·중고 / 우측 끝: 검색·알림·마이페이지(내 것) */
+    var nav = document.querySelector(".app-nav");
+    if (nav && !nav.getAttribute("data-cart-menu")) {
+      nav.setAttribute("data-cart-menu", "1");
+      nav.innerHTML =
+        '<a href="' + C.url("catalog/") + '" data-nav="catalog">카탈로그</a>' +
+        '<a href="' + C.url("hotdeal/") + '" data-nav="hotdeal">핫딜</a>' +
+        '<a href="' + C.url("used/") + '" data-nav="used">중고</a>';
+    }
+    var bar = document.querySelector(".appbar-in");
+    if (bar && !bar.querySelector(".app-utils")) {
+      var utils = document.createElement("nav");
+      utils.className = "app-utils";
+      utils.setAttribute("aria-label", "내 메뉴");
+      utils.innerHTML =
+        '<a href="' + C.url("catalog/") + '" data-nav="search">검색</a>' +
+        '<a href="' + C.url("me/#watch") + '" data-nav="alerts">알림</a>' +
+        '<a href="' + C.url("me/") + '" data-nav="me">마이페이지</a>';
+      bar.appendChild(utils);
+    }
+    var tabbar = document.querySelector(".tabbar");
+    if (tabbar && !tabbar.getAttribute("data-cart-menu")) {
+      tabbar.setAttribute("data-cart-menu", "1");
+      tabbar.style.gridTemplateColumns = "repeat(3, 1fr)";
+      tabbar.innerHTML =
+        '<a href="' + C.url("catalog/") + '" data-nav="catalog">카탈로그</a>' +
+        '<a href="' + C.url("hotdeal/") + '" data-nav="hotdeal">핫딜</a>' +
+        '<a href="' + C.url("used/") + '" data-nav="used">중고</a>';
+    }
     document.querySelectorAll("[data-nav]").forEach(function (a) {
       if (a.getAttribute("data-nav") === page) a.setAttribute("aria-current", "page");
       else a.removeAttribute("aria-current");
