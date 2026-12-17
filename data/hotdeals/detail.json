@@ -1,8 +1,8 @@
 {
  "ok": true,
  "schema": "letscart.hotdeal.detail.v1",
- "generatedAt": "2026-12-18T06:06:32+09:00",
- "feedGeneratedAt": "2026-12-18T06:06:31+09:00",
+ "generatedAt": "2026-12-18T06:36:24+09:00",
+ "feedGeneratedAt": "2026-12-18T06:36:23+09:00",
  "products": {
   "enuri-147347544": {
    "n": "Lapiaf 헤링본 팬츠 3종 2264749",
@@ -600,6 +600,19 @@
   }
  },
  "items": {
+  "d09db26ced1f9": {
+   "gallery": [],
+   "specs": [],
+   "match": null,
+   "reviews": null,
+   "series": null,
+   "similar": [
+    "enuri-147347544",
+    "enuri-148576081",
+    "enuri-8196315",
+    "enuri-148403038"
+   ]
+  },
   "dee4f849b66a3": {
    "gallery": [],
    "specs": [
@@ -1951,6 +1964,13 @@
      "kind": "source",
      "caption": null,
      "alt": "제주 노지 조생감귤 중대과 4.5kg"
+    },
+    {
+     "src": "https://img.danuri.io/catalog-image/113/837/125/d5cc4e3623504fda92ecc004c9e025fe.jpg",
+     "small": null,
+     "kind": "catalog",
+     "caption": "에누리 카탈로그 사진 — 같은 상품으로 검색된 상품",
+     "alt": "맛군 제주 노지 조생 중대과 x 감귤 1.5kg"
     }
    ],
    "specs": [
@@ -1961,9 +1981,22 @@
     [
      "단위가격",
      "100g당 214원"
+    ],
+    [
+     "브랜드",
+     "맛군"
+    ],
+    [
+     "분류",
+     "과일 · 감귤/한라봉/만감류"
     ]
    ],
-   "match": null,
+   "match": {
+    "id": "enuri-149560305",
+    "how": "sku",
+    "score": 1.0,
+    "name": "맛군 제주 노지 조생 중대과 x 감귤 1.5kg"
+   },
    "reviews": null,
    "series": null,
    "similar": [
@@ -2075,11 +2108,99 @@
      "kind": "source",
      "caption": null,
      "alt": "플레이스테이션 4 실물 디스크 타이틀 할인정보(플레이스테이션 용산 아이파크몰점)"
+    },
+    {
+     "src": "https://img.danuri.io/catalog-image/451/674/004/e0776897e1744efe9d1ab0f1143173b4.jpg",
+     "small": null,
+     "kind": "catalog",
+     "caption": "에누리 카탈로그 사진 — 같은 상품으로 검색된 상품",
+     "alt": "SIE 플레이스테이션 4 프로 1TB [중고]"
     }
    ],
-   "specs": [],
-   "match": null,
-   "reviews": null,
+   "specs": [
+    [
+     "브랜드",
+     "SIE"
+    ],
+    [
+     "콘솔기종",
+     "PS4"
+    ],
+    [
+     "제품 구성",
+     "본체"
+    ],
+    [
+     "본체 종류",
+     "PS4 프로"
+    ],
+    [
+     "지원해상도",
+     "4K"
+    ],
+    [
+     "저장용량",
+     "1TB"
+    ],
+    [
+     "온라인지원여부",
+     "온라인 대응"
+    ],
+    [
+     "상품구분",
+     "중고상품"
+    ],
+    [
+     "구성",
+     "중고"
+    ],
+    [
+     "분류",
+     "플레이스테이션4 · PS4-HW"
+    ]
+   ],
+   "match": {
+    "id": "enuri-51451858",
+    "how": "sku",
+    "score": 1.0,
+    "name": "SIE 플레이스테이션 4 프로 1TB [중고]"
+   },
+   "reviews": {
+    "source": "에누리",
+    "rating": 4.4,
+    "count": 10,
+    "url": "https://price.enuri.com/catalog/51451858",
+    "items": [
+     {
+      "rating": 3,
+      "date": "2025-06-19",
+      "author": "rlae***",
+      "mall": "옥션",
+      "text": "HDMI케이블도 안오고, 잔화도 안 받으시고 문자 답장도 없고...."
+     },
+     {
+      "rating": 5,
+      "date": "2026-10-14",
+      "author": "ko****",
+      "mall": "G마켓",
+      "text": "상품 잘 받았습니다게임도 서비스로 주시고 정말 감사합니다조이스틱도 완전 새거라고 해도 믿을정도의 퀄러티입니다.또 이용하겠습니다"
+     },
+     {
+      "rating": 5,
+      "date": "2024-03-08",
+      "author": "lunablue***",
+      "mall": "옥션",
+      "text": "사장님 친절하시고 배송 빠르네요 물건상태 좋습니다"
+     },
+     {
+      "rating": 5,
+      "date": "2024-02-05",
+      "author": "tomboy6***",
+      "mall": "G마켓",
+      "text": "빠른 배송 감사합니다."
+     }
+    ]
+   },
    "series": null,
    "similar": []
   },
@@ -3168,13 +3289,13 @@
   }
  },
  "stats": {
-  "deals": 112,
-  "matched": 11,
-  "reviews": 5,
+  "deals": 113,
+  "matched": 13,
+  "reviews": 6,
   "series": 0,
   "photos": 57,
-  "specs": 23,
-  "enuriScraped": 11,
-  "reviewItems": 16
+  "specs": 24,
+  "enuriScraped": 13,
+  "reviewItems": 20
  }
 }
