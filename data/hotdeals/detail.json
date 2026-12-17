@@ -1,8 +1,8 @@
 {
  "ok": true,
  "schema": "letscart.hotdeal.detail.v1",
- "generatedAt": "2026-12-18T05:06:41+09:00",
- "feedGeneratedAt": "2026-12-18T05:06:40+09:00",
+ "generatedAt": "2026-12-18T05:40:22+09:00",
+ "feedGeneratedAt": "2026-12-18T05:40:19+09:00",
  "products": {
   "enuri-147347544": {
    "n": "Lapiaf 헤링본 팬츠 3종 2264749",
@@ -600,6 +600,19 @@
   }
  },
  "items": {
+  "dee4f849b66a3": {
+   "gallery": [],
+   "specs": [
+    [
+     "구성·수량",
+     "2세트"
+    ]
+   ],
+   "match": null,
+   "reviews": null,
+   "series": null,
+   "similar": []
+  },
   "da2338b351800": {
    "gallery": [
     {
@@ -1344,9 +1357,35 @@
    ]
   },
   "df026714f994f": {
-   "gallery": [],
-   "specs": [],
-   "match": null,
+   "gallery": [
+    {
+     "src": "https://img.danuri.io/catalog-image/379/860/125/36f9632944f44738bf8f738f087195d9.webp",
+     "small": null,
+     "kind": "catalog",
+     "caption": "에누리 카탈로그 사진 — 같은 상품으로 검색된 상품",
+     "alt": "룰루레몬 멘즈 패스트 앤 프리 싱글릿 레이스 렝스 7088636"
+    }
+   ],
+   "specs": [
+    [
+     "브랜드",
+     "룰루레몬"
+    ],
+    [
+     "품목(AI)",
+     "여성의류 · 티셔츠"
+    ],
+    [
+     "분류",
+     "티셔츠"
+    ]
+   ],
+   "match": {
+    "id": "enuri-149581829",
+    "how": "sku",
+    "score": 1.0,
+    "name": "룰루레몬 멘즈 패스트 앤 프리 싱글릿 레이스 렝스 7088636"
+   },
    "reviews": null,
    "series": null,
    "similar": [
@@ -1370,9 +1409,55 @@
    ]
   },
   "d1f2dc6c53108": {
-   "gallery": [],
-   "specs": [],
-   "match": null,
+   "gallery": [
+    {
+     "src": "https://img.danuri.io/catalog-image/556/836/124/21153a0b29fd408abeb50f648f675f44.jpg",
+     "small": null,
+     "kind": "catalog",
+     "caption": "에누리 카탈로그 사진 — 같은 상품으로 검색된 상품",
+     "alt": "컨버스 척 70 X 한강 와디 임페리얼 블루 A24947C"
+    }
+   ],
+   "specs": [
+    [
+     "브랜드",
+     "컨버스"
+    ],
+    [
+     "품목",
+     "스니커즈"
+    ],
+    [
+     "성별",
+     "남녀공용"
+    ],
+    [
+     "종류",
+     "로우탑"
+    ],
+    [
+     "색상",
+     "블루"
+    ],
+    [
+     "품목(AI)",
+     "신발"
+    ],
+    [
+     "색상(AI)",
+     "블루"
+    ],
+    [
+     "분류",
+     "남성스니커즈/운동화 · 스니커즈"
+    ]
+   ],
+   "match": {
+    "id": "enuri-149001360",
+    "how": "sku",
+    "score": 1.0,
+    "name": "컨버스 척 70 X 한강 와디 임페리얼 블루 A24947C"
+   },
    "reviews": null,
    "series": null,
    "similar": [
@@ -1573,6 +1658,22 @@
     "enuri-106014789",
     "enuri-52356856"
    ]
+  },
+  "d223d9b858686": {
+   "gallery": [
+    {
+     "src": "https://img2.quasarzone.com/editor/2026/12/18/qt_4a3aea837eb067d839bd6d3d615ec613.webp?",
+     "small": null,
+     "kind": "source",
+     "caption": null,
+     "alt": "스팀 맞춤 대기열 스티커 아이템 무료"
+    }
+   ],
+   "specs": [],
+   "match": null,
+   "reviews": null,
+   "series": null,
+   "similar": []
   },
   "dc30cdb6afa39": {
    "gallery": [
@@ -2862,13 +2963,13 @@
   }
  },
  "stats": {
-  "deals": 110,
-  "matched": 6,
+  "deals": 112,
+  "matched": 8,
   "reviews": 3,
   "series": 0,
-  "photos": 51,
-  "specs": 18,
-  "enuriScraped": 6,
+  "photos": 54,
+  "specs": 20,
+  "enuriScraped": 8,
   "reviewItems": 11
  }
 }
