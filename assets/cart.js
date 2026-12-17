@@ -278,7 +278,7 @@
         '<a href="' + C.url("me/") + '" data-nav="me">마이페이지</a>';
       bar.appendChild(utils);
     }
-    var tabbar = document.querySelector(".tabbar");
+    var tabbar = document.querySelector(".tabbar-in") || document.querySelector(".tabbar");
     if (tabbar && !tabbar.getAttribute("data-cart-menu")) {
       tabbar.setAttribute("data-cart-menu", "1");
       tabbar.style.gridTemplateColumns = "repeat(3, 1fr)";
