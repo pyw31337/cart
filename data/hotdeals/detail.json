@@ -1,8 +1,8 @@
 {
  "ok": true,
  "schema": "letscart.hotdeal.detail.v1",
- "generatedAt": "2026-12-18T07:36:00+09:00",
- "feedGeneratedAt": "2026-12-18T07:35:59+09:00",
+ "generatedAt": "2026-12-18T08:05:51+09:00",
+ "feedGeneratedAt": "2026-12-18T08:05:50+09:00",
  "products": {
   "enuri-147347544": {
    "n": "Lapiaf 헤링본 팬츠 3종 2264749",
@@ -3055,9 +3055,31 @@
    ]
   },
   "d55690c54035f": {
-   "gallery": [],
-   "specs": [],
-   "match": null,
+   "gallery": [
+    {
+     "src": "https://img.danuri.io/catalog-image/190/610/021/c47ee03ffe1342eea6a0316eced8701f.jpg",
+     "small": null,
+     "kind": "catalog",
+     "caption": "에누리 카탈로그 사진 — 같은 상품으로 검색된 상품",
+     "alt": "BATTAT 랜덤박스"
+    }
+   ],
+   "specs": [
+    [
+     "브랜드",
+     "BATTAT"
+    ],
+    [
+     "분류",
+     "로봇/자동차/팽이"
+    ]
+   ],
+   "match": {
+    "id": "enuri-101936082",
+    "how": "sku",
+    "score": 1.0,
+    "name": "BATTAT 랜덤박스"
+   },
    "reviews": null,
    "series": null,
    "similar": [
@@ -3559,12 +3581,12 @@
  },
  "stats": {
   "deals": 114,
-  "matched": 17,
+  "matched": 18,
   "reviews": 9,
   "series": 0,
-  "photos": 57,
-  "specs": 27,
-  "enuriScraped": 17,
+  "photos": 58,
+  "specs": 28,
+  "enuriScraped": 18,
   "reviewItems": 30
  }
 }
