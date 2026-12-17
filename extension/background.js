@@ -268,7 +268,7 @@ async function shopSearch(shop, q, state) {
   return list;
 }
 
-const isCoupangSource = s => /쿠팡|coupang/i.test(s.name || ''); async function collectPrices() {   // 쿠팡 중지가 가격추이 전체를 멈추지 않도록, 중지 중에는 쿠팡만 제외하고 대체 수집원을 쓴다.   const priceSources = COUPANG_COLLECTION_STOPPED ? SOURCES.filter(s => !isCoupangSource(s)) : SOURCES;   const priceShops = COUPANG_COLLECTION_STOPPED ? SHOPS.filter(s => !isCoupangSource(s)) : SHOPS;
+const isCoupangSource = s => /쿠팡|coupang/i.test(s.name || ''); async function collectPrices() {   /* 쿠팡 중지가 가격추이 전체를 멈추지 않도록, 중지 중에는 쿠팡만 제외하고 대체 수집원을 쓴다. */   const priceSources = COUPANG_COLLECTION_STOPPED ? SOURCES.filter(s => !isCoupangSource(s)) : SOURCES;   const priceShops = COUPANG_COLLECTION_STOPPED ? SHOPS.filter(s => !isCoupangSource(s)) : SHOPS;
   const { orders = [], prices = {}, aliases = {}, cats = {} } = await chrome.storage.local.get(['orders', 'prices', 'aliases', 'cats']);
   const today = todayStr(), items = LetsBuy.analyze(orders, today, aliases, { all: true }).filter(it => LetsBuy.profileWithCategory(it.name, cats[it.key]).priceTrack).sort((a, b) => b.count - a.count).slice(0, 60); let ok = 0; const fails = {}, st = {};
   priceShops.forEach(s => st[s.name] = { tab: false, tabs: 0, off: false });
