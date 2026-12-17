@@ -1,4 +1,6 @@
 importScripts('core.js');
+// 긴급 중지: 맥미니 쿠팡 수집 장치를 중지한다. 쿠팡 가격·주문 사진 수집은 하지 않는다.
+const COUPANG_COLLECTION_STOPPED = true;
 const diag = (step, ok, info) => chrome.storage.local.get('diag', d => { const a = (d.diag || []).slice(-199); a.push({ t: new Date().toISOString(), step, ok, info: String(info || '').slice(0, 200), where: 'background' }); chrome.storage.local.set({ diag: a }); });
 const todayStr = () => new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10); // 한국 날짜
 
@@ -20,7 +22,7 @@ async function resumeThumbJob() {
 chrome.alarms.onAlarm.addListener(async a => {
   if (a.name === 'daily') {
     const { pricedAt } = await chrome.storage.local.get('pricedAt');
-    if (pricedAt !== todayStr()) { await collectPrices(); await notify(); }
+    if (pricedAt !== todayStr()) { if (!COUPANG_COLLECTION_STOPPED) await collectPrices(); await notify(); }
     return;
   }
   // 긴 사진 채우기는 MV3 서비스 워커가 중간에 종료돼도 다음 묶음부터 이어 간다.
@@ -39,7 +41,7 @@ const ORDER_PHOTO_PAGES = [
   { mall: '네이버페이', url: 'https://order.pay.naver.com/home' },
   // mc.coupang.com의 SSR 주소는 로그인된 브라우저에서도 Access Denied가 날 수 있다.
   // 사용자가 일반 웹에서 로그인하는 마이쿠팡 주문목록 경로를 사용한다.
-  { mall: '쿠팡', url: 'https://www.coupang.com/np/mycoupang/orderlist' }
+
 ];
 const pendingOrderPhotoTabs = new Map();
 chrome.action.onClicked.addListener(async tab => {
@@ -245,7 +247,8 @@ async function fetchText(u) { const c = new AbortController(); const t = setTime
 
 // 쿠팡·네이버쇼핑: 내 브라우저에서 검색 결과를 읽음. 먼저 조용히 요청, 막히면 비활성 탭으로 열어 읽고 닫음
 const SHOPS = [
-  { name: '쿠팡', url: q => 'https://www.coupang.com/np/search?q=' + q + '&lb=1' },
+  // 쿠팡 수집 중지 — SHOPS 에 넣지 않는다.
+
   { name: '네이버', url: q => 'https://search.shopping.naver.com/search/all?query=' + q + '&lb=1' },
 ];
 const waiters = {};

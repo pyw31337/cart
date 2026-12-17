@@ -29,6 +29,16 @@
 .app-nav a:hover { background: var(--c-subtle); color: var(--c-text); text-decoration: none; }
 .app-nav a[aria-current="page"] { background: var(--c-ink-surface); color: #fff; font-weight: 800; }
 .lauth { margin-left: auto; display: flex; align-items: center; gap: var(--lds-sp-1, 4px); min-width: 0; }
+/* 우측 끝: 검색·알림·마이페이지 */
+.app-utils { display: flex; align-items: center; gap: 2px; margin-left: 8px; flex: none; }
+.app-utils a { display: inline-flex; align-items: center; height: 34px; padding: 0 var(--lds-sp-3, 12px); border-radius: var(--lds-r-md, 10px); font-size: var(--lds-fs-sm, 13px); font-weight: 700; color: var(--c-text-2); white-space: nowrap; text-decoration: none; }
+.app-utils a:hover { background: var(--c-subtle); color: var(--c-text); }
+.app-utils a[aria-current="page"] { background: var(--c-ink-surface); color: #fff; }
+@media (max-width: 899px) { .app-utils a { padding: 0 8px; font-size: 12px; } }
+.buy-link { display: inline-flex; margin-top: 6px; font-size: 12px; font-weight: 800; color: var(--c-accent, #0071e3); text-decoration: none; }
+.watch-stats { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 6px; font-size: 12px; color: var(--c-text-2); }
+.watch-stats b { color: var(--c-text); }
+.watch-graph { margin-top: 6px; max-width: 320px; }
 @media (max-width: 899px) {
   .app-nav { display: none; }
   .app-brand b { font-size: var(--lds-fs-body, 15px); }
