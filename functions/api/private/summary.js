@@ -30,7 +30,7 @@ export async function onRequestGet(context) {
     if (!db) return fail(new Error('D1 binding missing'));
 
     const monthStart = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 8) + '01';
-    const [ledger, orders, items, match, alerts, collection, monthOrders, monthLedger] = await db.batch([
+    const [ledger, orders, items, match, alerts, collection, monthOrders, monthLedger, media] = await db.batch([
       db.prepare(`SELECT market_code, COUNT(*) AS rows, SUM(amount_krw) AS total,
                          MIN(tx_date) AS first, MAX(tx_date) AS last
                   FROM ledger_shopping GROUP BY market_code`),
@@ -56,7 +56,11 @@ export async function onRequestGet(context) {
                   FROM orders WHERE order_date >= ?`).bind(monthStart),
       db.prepare(`SELECT COUNT(*) AS n, SUM(amount_krw) AS total, MAX(tx_date) AS last
                   FROM ledger_shopping WHERE tx_date >= ?`).bind(monthStart),
+      // 요약의 주기 도래·절감 목록에도 상품 사진을 붙인다(재구매 탭과 같은 product_media 대표 사진)
+      db.prepare(`SELECT pm.product_id, ma.r2_key FROM product_media pm
+                  JOIN media_assets ma ON ma.media_id = pm.media_id WHERE pm.role = 'primary'`),
     ]);
+    const mMap = Object.fromEntries((media.results || []).map((m) => [m.product_id, m.r2_key]));
 
     const lo = orders.results || [];
     const it = (items.results && items.results[0]) ? items.results[0].items : 0;
@@ -104,6 +108,7 @@ export async function onRequestGet(context) {
       const row = Object.assign({}, a, {
         days_left: d,
         label: a.canonical_name || a.product_id,
+        media: a.match_product_id ? (mMap[a.match_product_id] || null) : null,
         low_price_krw: a.low_price_krw,
       });
       if (d !== null && d >= -30 && d <= 21) due.push(row);
