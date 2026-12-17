@@ -27,9 +27,14 @@
     if (/^https?:/.test(key)) return key;
     return MEDIA + String(key).replace(/^\/+/, "");
   }
-  function thumb(key) {
-    return key ? '<img src="' + esc(img(key)) + '" alt="" loading="lazy" decoding="async">' : (LC.icon ? LC.icon("box", "icon-sm") : "");
+  /* 모든 상품 행은 썸네일 자리를 가진다: 붙어 있는 사진(key) → 없으면 상품명으로 썸네일 캐시 → 그래도 없으면 아이콘 */
+  function thumb(key, names) {
+    var inner = key ? '<img src="' + esc(img(key)) + '" alt="" loading="lazy" decoding="async">' : (LC.icon ? LC.icon("box", "icon-sm") : "");
+    var T = window.LCThumbs;
+    var a = (!key && T && names && names.length) ? T.attr(names) : "";
+    return '<span class="thumb"' + a + ">" + inner + "</span>";
   }
+  function primeThumbs(el) { if (window.LCThumbs) window.LCThumbs.prime(el || document); }
   function dday(n) {
     if (n === null || n === undefined) return "주기 모름";
     if (n < 0) return Math.abs(n) + "일 지남";
@@ -80,9 +85,9 @@
       }).catch(fail);
     }
     if (pane === "watch") {
-      if (S.watch) return;
+      if (S.watchPainted) return;
       $("watchList").innerHTML = skelRows(3);
-      C.me("/watch").then(function (d) { S.watch = d; paintWatch(d); }).catch(fail);
+      C.me("/watch").then(function (d) { S.watch = d; S.watchPainted = true; paintWatch(d); }).catch(fail);
     }
     if (pane === "rebuy") {
       if (S.rebuy) return;
@@ -143,7 +148,7 @@
       var n = r.days_left;
       var state = n === null ? "mute" : n <= 0 ? "due" : n <= 14 ? "due" : "mute";
       var label = n === null ? "주기 모름" : n <= 0 ? (n === 0 ? "오늘" : Math.abs(n) + "일 지남") : "D-" + n;
-      return '<div class="item"><span class="body"><span class="t">' + esc(r.label) + "</span>" +
+      return '<div class="item">' + thumb(r.media, [r.label]) + '<span class="body"><span class="t">' + esc(r.label) + "</span>" +
         '<span class="meta"><span class="badge-state ' + state + '">' + esc(label) + "</span>" +
         "<span>주기 " + (r.avg_cycle_days ? r.avg_cycle_days + "일" : "—") + "</span>" +
         "<span>평균 " + C.won(r.avg_price_krw) + "</span></span></span>" +
@@ -153,11 +158,12 @@
 
     var sav = d.savings || [];
     $("saveList").innerHTML = sav.length ? sav.map(function (r) {
-      return '<div class="item"><span class="body"><span class="t">' + esc(r.label) + "</span>" +
+      return '<div class="item">' + thumb(r.media, [r.label]) + '<span class="body"><span class="t">' + esc(r.label) + "</span>" +
         '<span class="meta"><span>평균 ' + C.won(r.avg_price_krw) + "</span><span>지금 최저 " + C.won(r.low_price_krw) + "</span></span></span>" +
         '<span class="price"><b class="saving">' + C.won(r.saving) + "</b><span>" + (r.saving_pct || 0) + "% 아낌</span></span></div>";
     }).join("") : '<div class="empty2">지금 더 싸게 살 수 있는 상품이 없습니다.</div>';
 
+    primeThumbs($("dueList")); primeThumbs($("saveList"));
     var col = d.collection || [];
     var okCount = col.filter(function (c) { return c.status === "ok" || c.last_ok; }).length;
     var infoEl = $("collectInfo");
@@ -187,7 +193,7 @@
         var state = w.status === "paused" ? '<span class="badge-state mute">일시중지</span>'
           : w.belowTarget ? '<span class="badge-state hit">목표가 이하</span>'
           : w.target ? '<span class="badge-state mute">추적 중</span>' : '<span class="badge-state mute">가격만</span>';
-        return '<div class="item"><span class="thumb">' + thumb(w.img) + "</span>" +
+        return '<div class="item">' + thumb(w.img, [w.name]) +
           '<span class="body"><span class="t">' + esc(w.name) + "</span>" +
           '<span class="meta">' + state +
           (w.marketName ? "<span>" + esc(w.marketName) + "</span>" : "") +
@@ -198,6 +204,7 @@
           (w.deltaPct != null ? '<span class="' + (w.deltaPct > 0 ? "off-pct" : "") + '">' + (w.deltaPct > 0 ? "+" : "") + w.deltaPct + "%</span>" : "") +
           "</span></div>";
       }).join("") : '<div class="empty2">조건에 맞는 추적이 없습니다.</div>';
+      primeThumbs($("watchList"));
       if (LC.paintIcons) LC.paintIcons(document);
     }
     render("all");
@@ -222,7 +229,7 @@
         var price = r.now
           ? '<b>' + C.won(r.now) + "</b><span>평균 " + C.won(r.avg) + "</span>"
           : '<b>' + C.won(r.avg) + "</b><span>평균 구매가</span>";
-        return '<div class="item"><span class="thumb">' + thumb(r.media) + "</span>" +
+        return '<div class="item">' + thumb(r.media, [r.label]) +
           '<span class="body"><span class="t">' + esc(r.label) + "</span>" +
           '<span class="meta"><span class="badge-state ' + cls + '">' + esc(label) + "</span>" +
           "<span>주기 " + (r.cycle ? r.cycle + "일" : "—") + "</span>" +
@@ -238,6 +245,7 @@
         (d.potential ? C.won(d.potential) + " · " : "") + "내 평균 − 현재 최저가</span></div>" +
       '<div class="list">' + (rows(d.bySaving, "save") || '<div class="empty2">해당 없음</div>') + "</div>";
     if (LC.paintIcons) LC.paintIcons(document);
+    primeThumbs($("rebuyBody"));
   }
 
   /* ---------------------------------------------------------------- 주문 */
@@ -247,7 +255,10 @@
     $("orderList").innerHTML = rows.length ? rows.map(function (o) {
       var st = String(o.status || "");
       var cls = /취소|반품|환불/.test(st) ? "mute" : /배송/.test(st) ? "due" : /paid|결제|주문/.test(st) ? "hit" : "mute";
-      return '<div class="item" data-order="' + esc(o.id) + '"><span class="body">' +
+      var it0 = (o.items && o.items[0]) || {};
+      var oNames = (o.items || []).map(function (i) { return i.name; });
+      return '<div class="item" data-order="' + esc(o.id) + '">' +
+        thumb(it0.product && it0.product.media, oNames) + '<span class="body">' +
         '<span class="t">' + esc((o.items && o.items[0] && o.items[0].name) || (o.no || "주문")) +
         (o.lineCount > 1 ? ' <span class="tagline">외 ' + (o.lineCount - 1) + "건</span>" : "") + "</span>" +
         '<span class="meta">' + marketBadge(o.market) + '<span class="badge-state ' + cls + '">' + esc(st || "—") + "</span>" +
@@ -255,6 +266,7 @@
         "</span></span>" +
         '<span class="price"><b>' + C.won(o.total) + "</b></span></div>";
     }).join("") : '<div class="empty2">주문이 없습니다.</div>';
+    primeThumbs($("orderList"));
     $("orderList").addEventListener("click", function (e) {
       var row = e.target.closest && e.target.closest("[data-order]");
       if (!row) return;
@@ -299,13 +311,14 @@
         return true;
       });
       $("ledgerList").innerHTML = list.length ? list.map(function (r) {
-        return '<div class="item"><span class="body"><span class="t">' + esc(r.item || "(항목 없음)") + "</span>" +
+        return '<div class="item">' + thumb(null, r.item ? [r.item] : []) + '<span class="body"><span class="t">' + esc(r.item || "(항목 없음)") + "</span>" +
           '<span class="meta">' + marketBadge(r.market) + "<span>" + esc(r.date || "") + "</span>" +
           (r.order ? '<span class="badge-state hit">대조됨</span>' : '<span class="badge-state mute">미대조</span>') +
           (r.payment ? "<span>" + esc(String(r.payment).slice(0, 14)) + "</span>" : "") +
           "</span></span>" +
           '<span class="price"><b>' + C.won(r.amount) + "</b></span></div>";
       }).join("") : '<div class="empty2">조건에 맞는 지출이 없습니다.</div>';
+      primeThumbs($("ledgerList"));
     }
     render("all");
     $("ledgerChips").addEventListener("click", function (e) {
