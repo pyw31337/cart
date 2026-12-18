@@ -436,7 +436,8 @@
       subtitle: p.brand || p.group,
       render: function (b) {
         var img = p.media
-          ? '<img src="' + LC.esc(LC.mediaUrl(state.mediaBase, p.media)) + '" alt="' + LC.esc(p.name) + '" loading="eager" />'
+          ? '<img src="' + LC.esc(LC.mediaUrl(state.mediaBase, p.media)) + '" alt="' + LC.esc(p.name) +
+            '" loading="eager" onerror="this.style.display=\'none\';this.parentNode.classList.add(\'noimg\')" />'
           : LC.placeholder("box");
         var meta = [];
         if (p.group) meta.push('<span class="badge">' + LC.esc(p.group) + "</span>");

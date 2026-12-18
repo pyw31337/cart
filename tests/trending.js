@@ -148,8 +148,13 @@ ok(!/00000원|가격 미정/.test(JSON.stringify(D)), '미정 가격 없음');
 /* 8. 화면 연결 */
 const homejs = fs.readFileSync(path.join(ROOT, 'assets/home.js'), 'utf8');
 const catjs = fs.readFileSync(path.join(ROOT, 'assets/catalog-page.js'), 'utf8');
+const catalogJs = fs.readFileSync(path.join(ROOT, 'assets/catalog.js'), 'utf8');
 ok(idx.includes('id="topGrid"') && homejs.includes('data/groups.json'), '홈이 잘 팔리는 품목(품목군)을 그린다');
 ok(catjs.includes('data/groups.json') && catjs.includes('groupRank'), '카탈로그가 품목군·순위를 그린다');
+const imageError = String.raw`onerror="this.style.display=\'none\';this.parentNode.classList.add(\'noimg\')"`;
+ok(catalogJs.split(imageError).length - 1 === 2, '깨진 카탈로그 사진은 숨기고 일반 썸네일로 바꾸지 않음');
+const missingMediaThumbs = '(p.media || !THUMBS ? "" : THUMBS.attr([p.danawaName, p.name]))';
+ok(catalogJs.split(missingMediaThumbs).length - 1 === 2, '일반 썸네일은 카드·상세 모두 media가 없을 때만 사용');
 ok(!/<select[\s>]/i.test(idx) && !/<select[\s>]/i.test(fs.readFileSync(path.join(ROOT, 'catalog/index.html'), 'utf8')), 'OS 기본 select 없음');
 ok(!/onclick=/i.test(idx), '인라인 onclick 없음');
 ok(!/\balert\(|\bconfirm\(|\bprompt\(/.test(js), 'alert/confirm/prompt 없음');
