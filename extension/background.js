@@ -278,10 +278,10 @@ const isCoupangSource = s => /쿠팡|coupang/i.test(s.name || ''); async functio
     for (const s of priceSources) {
       if (have.has(s.name) || have.has(s.name + ' 최저')) continue;
       try {
-        const html = await fetchText(s.url(q)), v = s.parse(html), im = s.img && s.img(html);
+        const html = await fetchText(s.url(q)), m = s.name === '다나와' ? LetsBuy.bestMatch(it.name, LetsBuy.parseSearch('다나와', html)) : null, v = s.name === '다나와' ? m && m.price : s.parse(html), im = m ? m.img : s.img && s.img(html);
         const price = v ? +String(v).replace(/,/g, '') : 0;
         if (!price || price < 100) throw new Error('가격을 못 찾음');
-        arr.push({ date: today, price, mall: s.name + ' 최저', src: s.name, url: s.url(q), img: im || undefined, matchLevel: 'query' }); ok++;
+        arr.push({ date: today, price, mall: s.name + ' 최저', src: s.name, url: (m && m.url) || s.url(q), img: im || undefined, title: m ? m.title.slice(0, 120) : undefined, matchScore: m ? m.matchScore : undefined, matchLevel: m ? m.matchLevel : 'query' }); ok++;
       } catch (e) { fails[s.name] = (fails[s.name] || 0) + 1; }
       await new Promise(r => setTimeout(r, 1200));
     }
@@ -296,7 +296,7 @@ const isCoupangSource = s => /쿠팡|coupang/i.test(s.name || ''); async functio
     }
     prices[it.key] = arr.slice(-1500);
   }
-  await chrome.storage.local.set({ prices, pricedAt: today, pricedTs: new Date().toISOString() });
+  await chrome.storage.local.set(ok > 0 || !items.length ? { prices, pricedAt: today, pricedTs: new Date().toISOString() } : { prices }); // 대체 수집원이 모두 실패한 날은 완료로 찍지 않아 다음 알람에서 재시도한다
   diag('prices', ok > 0 || !items.length, `ok=${ok}/${items.length} fails=${JSON.stringify(fails)} shops=${JSON.stringify(st)}`);
   return { ok, total: items.length, fails };
 }
@@ -346,9 +346,9 @@ chrome.runtime.onMessage.addListener((m, _s, reply) => {
 
 // ── 사진 채우기: 사용자가 눌렀을 때만 실행. 메일 사진 → 가격 기록 사진 → 쇼핑몰 검색 순
 const IMG_SEARCH = [
-  { name: '네이버', url: q => 'https://search.shopping.naver.com/search/all?query=' + q, pick: h => (LetsBuy.parseSearch('네이버', h).find(x => x.img) || {}).img || LetsBuy.findImg('네이버', h) },
-  { name: '다나와', url: q => 'https://search.danawa.com/dsearch.php?query=' + q, pick: h => LetsBuy.findImg('다나와', h) },
-  { name: '쿠팡', url: q => 'https://www.coupang.com/np/search?q=' + q, pick: h => (LetsBuy.parseSearch('쿠팡', h).find(x => x.img) || {}).img || LetsBuy.findImg('쿠팡', h) },
+  { name: '네이버', url: q => 'https://search.shopping.naver.com/search/all?query=' + q, pick: (h, name) => (LetsBuy.bestMatch(name, LetsBuy.parseSearch('네이버', h)) || {}).img || null },
+  { name: '다나와', url: q => 'https://search.danawa.com/dsearch.php?query=' + q, pick: (h, name) => (LetsBuy.bestMatch(name, LetsBuy.parseSearch('다나와', h)) || {}).img || null },
+  // 쿠팡 수집 중지 — 사진 검색원에도 넣지 않는다.
   { name: '11번가', url: q => 'https://search.11st.co.kr/Search.tmall?kwd=' + q, pick: h => LetsBuy.findImg('11번가', h) },
   { name: 'G마켓', url: q => 'https://browse.gmarket.co.kr/search?keyword=' + q, pick: h => LetsBuy.findImg('G마켓', h) },
   { name: '컬리', url: q => 'https://www.kurly.com/search?sword=' + q, pick: h => LetsBuy.findImg('컬리', h) },
@@ -382,7 +382,7 @@ function imageSourcesFor(item) {
     : /11번가/.test(mall) ? '11번가'
     : /G마켓|옥션/.test(mall) ? 'G마켓'
     : /컬리/.test(mall) ? '컬리' : '네이버';
-  return [IMG_SEARCH.find(s => s.name === primary), ...IMG_SEARCH.filter(s => s.name !== primary)].filter(Boolean).slice(0, 3);
+  const verified = IMG_SEARCH.filter(s => s.name === '네이버' || s.name === '다나와'); return [...verified, ...IMG_SEARCH.filter(s => !verified.includes(s))].slice(0, 3); // 제목이 검증되는 검색원을 먼저 쓴다
 }
 let filling = false;
 async function fillImages(force) {
@@ -419,7 +419,7 @@ async function fillImages(force) {
     const source = name => job.sources[name] || (job.sources[name] = { tried: 0, success: 0, blocked: 0, network: 0, noImage: 0, image: 0, skipped: 0 });
     const processOne = async key => {
       const it = byKey.get(key); if (!it || thumbs[key]) return;
-      const cands = (prices[key] || []).slice().reverse().map(p => p.img).filter(Boolean).map(u => ({ u, from: '가격 기록' }));
+      const cands = (prices[key] || []).slice().reverse().filter(p => p.img && p.matchLevel && p.matchLevel !== 'query').map(p => ({ u: p.img, from: '가격 기록' })); // 제목 검증 없는 옛 가격 사진은 설화수 자음/본윤처럼 섞일 수 있어 쓰지 않는다
       let blob = null, from = '', hash = '', sourceReason = 'not-found';
       if (st.settings?.shareThumbs) {
         try {
@@ -444,7 +444,7 @@ async function fillImages(force) {
           stat.tried++; batchSearched++; job.searched++; h = await thumbSearchText(s.url(q));
         } catch { stat.network++; sourceReason = 'network'; off[s.name] = (off[s.name] || 0) + 1; continue; }
         if (!h || blocked(h)) { stat.blocked++; sourceReason = 'blocked'; off[s.name] = (off[s.name] || 0) + 1; continue; }
-        try { u = s.pick(h); } catch { u = ''; }
+        try { u = s.pick(h, it.name); } catch { u = ''; }
         if (!u) { stat.noImage++; sourceReason = 'no-image'; continue; }
         try { blob = await toWebp(u); from = s.name; stat.success++; off[s.name] = 0; }
         catch { stat.image++; sourceReason = 'image-invalid'; }
