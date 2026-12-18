@@ -175,6 +175,47 @@ def page_image(url: str) -> dict:
     return row
 
 
+def _image_bytes(url: str, referer: str, timeout: int = 20) -> tuple[bytes | None, str]:
+    """이미지 원본 바이트. urllib 로 안 되면 curl 로 한 번 더(퀘이사존 img2 는 TLS 지문으로 Python 을 403)."""
+    st, body, headers, _ = _fetch(url, referer=referer, timeout=timeout, max_bytes=IMG_MAX,
+                                  accept="image/avif,image/webp,image/*,*/*;q=0.8")
+    ct = ""
+    for k, v in headers.items():
+        if k.lower() == "content-type":
+            ct = str(v).split(";")[0].strip().lower()
+    if st == 200 and len(body) >= 400 and ct.startswith("image/"):
+        return body, ct
+    import os
+    import subprocess
+    import tempfile
+
+    tmp = ""
+    try:
+        fd, tmp = tempfile.mkstemp(suffix=".img")
+        os.close(fd)
+        r = subprocess.run(
+            ["curl", "-sS", "-L", "--max-time", str(timeout), "-A", C.UA, "-e", referer,
+             "-H", "Accept: image/avif,image/webp,image/*,*/*;q=0.8",
+             "-o", tmp, "-w", "%{http_code} %{content_type}", url],
+            capture_output=True, text=True, timeout=timeout + 8)
+        parts = (r.stdout or "").strip().split(" ")
+        code = parts[0] if parts else ""
+        ctype = (parts[1] if len(parts) > 1 else "").split(";")[0].strip().lower()
+        if code == "200" and ctype.startswith("image/"):
+            data = Path(tmp).read_bytes()
+            if len(data) >= 400:
+                return data, ctype
+    except Exception:  # noqa: BLE001
+        pass
+    finally:
+        if tmp:
+            try:
+                os.unlink(tmp)
+            except Exception:  # noqa: BLE001
+                pass
+    return None, ""
+
+
 def mirror(url: str, media_dir: Path, media: dict, mirror_hosts: tuple[str, ...]) -> None:
     """클라우드가 못 받는 호스트의 이미지 원본을 media/<hash>.<ext> 로 내려받는다."""
     h = host_of(url)
@@ -184,16 +225,11 @@ def mirror(url: str, media_dir: Path, media: dict, mirror_hosts: tuple[str, ...]
         return
     if url in media and (media_dir / media[url]).exists():
         return
-    ref = "https://" + ("quasarzone.com" if "quasarzone" in h else h) + "/"
-    st, body, headers, _ = _fetch(url, referer=ref, timeout=20, max_bytes=IMG_MAX,
-                                  accept="image/avif,image/webp,image/*,*/*;q=0.8")
-    if st != 200 or len(body) < 400:
-        return
-    ct = ""
-    for k, v in headers.items():
-        if k.lower() == "content-type":
-            ct = str(v).split(";")[0].strip().lower()
-    if not ct.startswith("image/"):
+    ref_host = "quasarzone.com" if "quasarzone" in h else ("ruliweb.com" if "ruliweb" in h else h)
+    if "eomisae" in h:
+        ref_host = "eomisae.co.kr"
+    body, ct = _image_bytes(url, "https://" + ref_host + "/")
+    if not body:
         return
     ext = CT_EXT.get(ct, ".img")
     name = hashlib.sha1(url.encode()).hexdigest()[:16] + ext
