@@ -256,37 +256,12 @@
   C.drawerOpen = function () { return !!(drawer && !drawer.hidden); };
 
   /* ---------------------------------------------------------------- 공통 머리 */
+  /* 머리말·탭바의 마크업은 각 페이지 HTML 이 그대로 그린다(2026-12-18).
+     예전에는 여기서 메뉴를 3개로 줄이고 `.app-utils`(검색·알림·마이페이지)와
+     하단 탭바를 다시 그렸는데, 탭바가 아이콘·`.tb` 클래스를 잃고 쏠리는 원인이었다.
+     지금은 현재 페이지 표시(aria-current)와 아이콘 칠하기만 맡는다. */
   C.initChrome = function () {
     var page = document.body.getAttribute("data-page") || "home";
-    /* 메뉴: 카탈로그·핫딜·중고 / 우측 끝: 검색·알림·마이페이지(내 것) */
-    var nav = document.querySelector(".app-nav");
-    if (nav && !nav.getAttribute("data-cart-menu")) {
-      nav.setAttribute("data-cart-menu", "1");
-      nav.innerHTML =
-        '<a href="' + C.url("catalog/") + '" data-nav="catalog">카탈로그</a>' +
-        '<a href="' + C.url("hotdeal/") + '" data-nav="hotdeal">핫딜</a>' +
-        '<a href="' + C.url("used/") + '" data-nav="used">중고</a>';
-    }
-    var bar = document.querySelector(".appbar-in");
-    if (bar && !bar.querySelector(".app-utils")) {
-      var utils = document.createElement("nav");
-      utils.className = "app-utils";
-      utils.setAttribute("aria-label", "내 메뉴");
-      utils.innerHTML =
-        '<a href="' + C.url("catalog/") + '" data-nav="search">검색</a>' +
-        '<a href="' + C.url("me/#watch") + '" data-nav="alerts">알림</a>' +
-        '<a href="' + C.url("me/") + '" data-nav="me">마이페이지</a>';
-      bar.appendChild(utils);
-    }
-    var tabbar = document.querySelector(".tabbar-in") || document.querySelector(".tabbar");
-    if (tabbar && !tabbar.getAttribute("data-cart-menu")) {
-      tabbar.setAttribute("data-cart-menu", "1");
-      tabbar.style.gridTemplateColumns = "repeat(3, 1fr)";
-      tabbar.innerHTML =
-        '<a href="' + C.url("catalog/") + '" data-nav="catalog">카탈로그</a>' +
-        '<a href="' + C.url("hotdeal/") + '" data-nav="hotdeal">핫딜</a>' +
-        '<a href="' + C.url("used/") + '" data-nav="used">중고</a>';
-    }
     document.querySelectorAll("[data-nav]").forEach(function (a) {
       if (a.getAttribute("data-nav") === page) a.setAttribute("aria-current", "page");
       else a.removeAttribute("aria-current");

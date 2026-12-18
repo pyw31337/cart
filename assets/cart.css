@@ -28,13 +28,35 @@
 }
 .app-nav a:hover { background: var(--c-subtle); color: var(--c-text); text-decoration: none; }
 .app-nav a[aria-current="page"] { background: var(--c-ink-surface); color: #fff; font-weight: 800; }
-.lauth { margin-left: auto; display: flex; align-items: center; gap: var(--lds-sp-1, 4px); min-width: 0; }
-/* 우측 끝: 검색·알림·마이페이지 */
-.app-utils { display: flex; align-items: center; gap: 2px; margin-left: 8px; flex: none; }
-.app-utils a { display: inline-flex; align-items: center; height: 34px; padding: 0 var(--lds-sp-3, 12px); border-radius: var(--lds-r-md, 10px); font-size: var(--lds-fs-sm, 13px); font-weight: 700; color: var(--c-text-2); white-space: nowrap; text-decoration: none; }
-.app-utils a:hover { background: var(--c-subtle); color: var(--c-text); }
-.app-utils a[aria-current="page"] { background: var(--c-ink-surface); color: #fff; }
-@media (max-width: 899px) { .app-utils a { padding: 0 8px; font-size: 12px; } }
+.app-right { margin-left: auto; display: flex; align-items: center; gap: 2px; flex: none; }
+.lauth { display: flex; align-items: center; gap: var(--lds-sp-1, 4px); min-width: 0; }
+.app-right .lauth { margin-left: 0; }
+/* 우측 끝: [🔍 검색](공용 SDK) + [마이페이지] 나란히, 같은 줄 */
+.app-me {
+  display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 10px 0 8px;
+  border-radius: var(--lds-r-full, 999px); font-size: var(--lds-fs-sm, 13px); font-weight: 700;
+  color: var(--c-text); letter-spacing: -.01em; white-space: nowrap; text-decoration: none; flex: none;
+}
+.app-me:hover { background: var(--c-subtle); text-decoration: none; }
+.app-me > [data-icon] { display: inline-flex; }
+.app-me svg { width: 17px; height: 17px; stroke-width: 1.7; opacity: .92; }
+.app-me[aria-current="page"] { background: var(--c-subtle); }
+/* SDK 검색 버튼도 좁은 화면에서 라벨을 남긴다 — 검색·마이페이지 두 버튼이 같은 모양 */
+.appbar .lauth-slot { gap: 2px; }
+.appbar .lauth-slot .lauth-bn { display: inline; }
+.appbar .lauth-slot .lauth-btn { height: 34px; padding: 0 10px 0 8px; font-size: var(--lds-fs-sm, 13px); font-weight: 700; }
+@media (max-width: 560px) {
+  .appbar .lauth-slot .lauth-searchbtn {
+    width: auto; height: 34px; padding: 0 8px 0 6px; justify-content: flex-start;
+    border: 0; border-radius: var(--lds-r-full, 999px);
+  }
+  .appbar .lauth-slot .lauth-btn { padding: 0 8px 0 6px; }
+}
+@media (max-width: 420px) {
+  .appbar .lauth-slot .lauth-btn { padding: 0 7px 0 5px; }
+  .app-me { padding: 0 7px 0 5px; gap: 4px; }
+  .appbar-in { gap: 2px; }
+}
 .buy-link { display: inline-flex; margin-top: 6px; font-size: 12px; font-weight: 800; color: var(--c-accent, #0071e3); text-decoration: none; }
 .watch-stats { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 6px; font-size: 12px; color: var(--c-text-2); }
 .watch-stats b { color: var(--c-text); }
@@ -54,11 +76,17 @@
   padding-bottom: var(--safe-b);
 }
 .tabbar-in { display: grid; grid-template-columns: repeat(5, 1fr); height: 56px; }
+.tabbar-in { width: 100%; }
 .tb {
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+  min-width: 0; height: 100%; padding: 0 2px;
   font-size: var(--lds-fs-caption, 12px); font-weight: 700; color: var(--c-text-3); letter-spacing: -.01em;
+  text-decoration: none; white-space: nowrap; overflow: hidden;
 }
-.tb svg { width: 20px; height: 20px; }
+.tb:hover { text-decoration: none; color: var(--c-text-2); }
+.tb > [data-icon] { display: inline-flex; align-items: center; justify-content: center; }
+.tb svg { width: 20px; height: 20px; stroke-width: 1.8; }
+.tb i { max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
 .tb[aria-current="page"] { color: var(--c-text); }
 .tb[aria-current="page"] svg { stroke-width: 2.4; }
 .tb i { font-style: normal; }
