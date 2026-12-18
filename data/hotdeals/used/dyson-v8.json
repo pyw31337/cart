@@ -1443,40 +1443,51 @@
   },
   "2026-12-18": {
    "all": {
-    "n": 15,
-    "median": 99000,
+    "n": 14,
+    "median": 103000,
     "p25": 85000,
-    "p75": 159999,
+    "p75": 164249,
     "min": 45000,
     "max": 213000,
     "lowSample": false,
     "shown": true,
     "newRef": 399000,
-    "refRatio": 0.2481
+    "refRatio": 0.2581
    },
    "newRef": 399000,
    "headlineVariant": null,
    "sanity": null,
    "variants": {
     "기본": {
-     "n": 15,
-     "median": 99000,
+     "n": 14,
+     "median": 103000,
      "p25": 85000,
-     "p75": 159999,
+     "p75": 164249,
      "min": 45000,
      "max": 213000,
      "lowSample": false,
      "shown": true,
      "newRef": 399000,
-     "refRatio": 0.2481
+     "refRatio": 0.2581
     }
    },
    "platforms": {
-    "joongna": 85000,
+    "joongna": 96000,
     "hellomarket": 85000,
     "bunjang": 110000
    },
    "representative": [
+    {
+     "platform": "joongna",
+     "id": "234816720",
+     "title": "깨끗하게 세척한 다이슨 무선 청소기 V8(27분 연속동작)",
+     "price": 107000,
+     "variant": "기본",
+     "postedAt": "2026-12-14T15:03:43+09:00",
+     "region": "경상북도 포항시",
+     "url": "https://web.joongna.com/product/234816720",
+     "image": "https://img2.joongna.com/media/original/2026/12/13/1797128321633BPJ_l18hO.jpg?impolicy=thumb&size=150"
+    },
     {
      "platform": "bunjang",
      "id": "457637306",
@@ -1511,17 +1522,6 @@
      "image": "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
     },
     {
-     "platform": "joongna",
-     "id": "234816720",
-     "title": "깨끗하게 세척한 다이슨 무선 청소기 V8(27분 연속동작)",
-     "price": 107000,
-     "variant": "기본",
-     "postedAt": "2026-12-14T15:03:43+09:00",
-     "region": "경상북도 포항시",
-     "url": "https://web.joongna.com/product/234816720",
-     "image": "https://img2.joongna.com/media/original/2026/12/13/1797128321633BPJ_l18hO.jpg?impolicy=thumb&size=150"
-    },
-    {
      "platform": "bunjang",
      "id": "447508416",
      "title": "[다이슨 V8 무선청소기 풀세트 판매합니다]",
@@ -1545,14 +1545,6 @@
     }
    ],
    "auditSample": [
-    {
-     "platform": "joongna",
-     "id": "230345082",
-     "title": "다이슨v8 본체",
-     "price": 45000,
-     "variant": "기본",
-     "url": "https://web.joongna.com/product/230345082"
-    },
     {
      "platform": "bunjang",
      "id": "413817885",
@@ -1667,12 +1659,12 @@
     }
    ],
    "auditSampleMeta": {
-    "kept": 15,
-    "saved": 15,
+    "kept": 14,
+    "saved": 14,
     "method": "전체 60건 이하 전수"
    }
   }
  },
- "updatedAt": "2026-12-18T06:42:19+09:00",
+ "updatedAt": "2026-12-18T10:51:52+09:00",
  "label": "다이슨 V8"
 }
