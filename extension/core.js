@@ -267,12 +267,12 @@
       while ((m = re.exec(h)) && out.length < 20) { const seg = h.slice(Math.max(0, m.index - 3000), m.index + 3000), g = k => ((seg.match(new RegExp('"' + k + '"\\s*:\\s*"((?:[^"\\\\]|\\\\.)*)"')) || [])[1]); out.push({ title: unesc(m[1]), price: +m[2], img: g('imageUrl') ? unesc(g('imageUrl')).replace(/\\\//g, '/') : null, url: g('crUrl') || g('mallProductUrl') ? unesc(g('crUrl') || g('mallProductUrl')).replace(/\\\//g, '/') : null, cat: g('category1Name') ? unesc(g('category1Name')) + '>' + unesc(g('category2Name') || '') : null }); }
       if (!out.length) { const re2 = /class="[^"]*product_title[^"]*"[^>]*>([\s\S]*?)<\/[a-z]+>[\s\S]{0,3000}?class="[^"]*price_num[^"]*"[^>]*>[\s\S]*?([0-9]{1,3}(?:,[0-9]{3})+)/g; while ((m = re2.exec(h)) && out.length < 20) out.push({ title: unesc(m[1]), price: +m[2].replace(/,/g, '') }); }
     }
-    return out.filter(x => x.title && x.price >= 100).slice(0, 20);
+    if (src === '다나와') { for (const p of h.split(/class="prod_item/).slice(1)) { const t = (p.match(/class="prod_name"[^>]*>\s*<a[^>]*>([\s\S]*?)<\/a>/) || [])[1]; const v = (p.match(/class="price_sect"[\s\S]{0,500}?<strong>([0-9,]+)<\/strong>/) || p.match(/<em class="prc_c">([0-9,]+)<\/em>/) || [])[1]; const im = (p.match(/class="thumb_image"[\s\S]{0,400}?<img[^>]+(?:data-original|src)="([^"]+)"/) || [])[1]; const u = (p.match(/class="prod_name"[^>]*>\s*<a[^>]+href="([^"]+)"/) || [])[1]; if (t && v) out.push({ title: unesc(t), price: +v.replace(/,/g, ''), img: im && !/noImg|blank/i.test(im) ? (im.startsWith('//') ? 'https:' + im : im) : null, url: u ? u.replace(/&amp;/g, '&') : null }); } } return out.filter(x => x.title && x.price >= 100).slice(0, 20);
   }
   // 내 품목과 가장 비슷한 검색 결과 중 최저가 (토큰 절반 이상 겹침)
   function bestMatch(name, list) {
     const a = tokens(name); if (!a.length) return null;
-    const ok = list.map(x => ({ ...x, s: sim(a, tokens(x.title)) })).filter(x => x.s >= 0.5);
+    const ok = list.map(x => { const b = tokens(x.title), shared = b.filter(t => a.includes(t)).length; return { ...x, s: sim(a, b), shared }; }).filter(x => x.s >= 0.5 && x.shared >= Math.min(2, a.length) && variantCompatible(name, x.title));
     if (!ok.length) return null;
     const top = Math.max(...ok.map(x => x.s)), picked = ok.filter(x => x.s >= top - 0.25).sort((x, y) => x.price - y.price)[0];
     const score = +picked.s.toFixed(2);
