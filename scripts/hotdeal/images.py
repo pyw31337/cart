@@ -223,7 +223,7 @@ def _referer_for(url: str) -> str:
     return "https://" + host + "/"
 
 
-def download(url: str, dest: Path, box: int = 360, quality: int = 82) -> bool:
+def download(url: str, dest: Path, box: int = 360, quality: int = 82, timeout: int = 25, retries: int = 1) -> bool:
     """이미지 1장 → WebP(기본 360px 상자). 핫링크 차단은 브라우저 UA·referer 로 푼다.
 
     원본이 상자보다 작으면 늘리지 않는다(작은 사진을 억지로 키우면 더 흐려진다).
@@ -233,7 +233,7 @@ def download(url: str, dest: Path, box: int = 360, quality: int = 82) -> bool:
         "Accept": "image/avif,image/webp,image/*,*/*;q=0.8",
         "Referer": _referer_for(url),
     }
-    st, body, _ = C.http_get(url, headers=headers, timeout=25)
+    st, body, _ = C.http_get(url, headers=headers, timeout=timeout, retries=retries)
     if st != 200 or len(body) < 300:
         return False
     try:
@@ -295,7 +295,7 @@ def cache_media(deals: list[dict], limit: int = 300, large: bool = True) -> dict
                 if raw_path is not None and raw_path.exists():
                     ok = from_raw(raw_path, dest)
             if not ok:
-                ok = download(img, dest)
+                ok = download(img, dest, timeout=10, retries=0)
             if not ok:
                 failed += 1
                 continue
@@ -303,16 +303,24 @@ def cache_media(deals: list[dict], limit: int = 300, large: bool = True) -> dict
                           "alt": d.get("imageAlt") or d.get("title") or "", "origin": img}
             done += 1
         if large and store.get(did, {}).get("origin") and not store[did].get("urlLg"):
-            if cache_large_one(store[did], did):
+            if cache_large_one(store[did], did, kr_media):
                 large_done += 1
     C.write_json(MEDIA_CACHE, store)
     return {"cached": done, "failed": failed, "large": large_done, "total": len(store)}
 
 
-def cache_large_one(row: dict, did: str) -> bool:
+def cache_large_one(row: dict, did: str, kr_media: dict | None = None) -> bool:
     dest = LG_DIR / f"{did}.webp"
-    if not dest.exists() and not download(row.get("origin") or "", dest, box=800, quality=80):
-        return False
+    if not dest.exists():
+        ok = False
+        raw_name = (kr_media if kr_media is not None else _kr_media()).get(row.get("origin") or "") or ""
+        raw_path = KR_MEDIA_DIR / raw_name if raw_name else None
+        if raw_path is not None and raw_path.exists():
+            ok = from_raw(raw_path, dest, box=800, quality=80)
+        if not ok:
+            ok = download(row.get("origin") or "", dest, box=800, quality=80, timeout=10, retries=0)
+        if not ok:
+            return False
     row["urlLg"] = LG_URL + dest.name
     return True
 
@@ -320,10 +328,11 @@ def cache_large_one(row: dict, did: str) -> bool:
 def cache_large(deals: list[dict], limit: int = 200) -> dict:
     """이미 캐시된 사진의 큰 사본만 채운다(원본이 사라졌으면 실패로 남긴다)."""
     store = C.read_json(MEDIA_CACHE, {}) or {}
+    kr_media = _kr_media()
     todo = [d for d in deals if store.get(d.get("id") or "", {}).get("origin") and not store[d["id"]].get("urlLg")]
     ok = 0
     for d in todo[:limit]:
-        if cache_large_one(store[d["id"]], d["id"]):
+        if cache_large_one(store[d["id"]], d["id"], kr_media):
             ok += 1
     C.write_json(MEDIA_CACHE, store)
     return {"tried": len(todo[:limit]), "large": ok, "missing": len(todo) - ok}
@@ -412,7 +421,10 @@ def main(argv=None) -> int:
         print(json.dumps(report(deals), ensure_ascii=False))
     if args.write:
         latest["deals"] = deals
-        latest.setdefault("totals", {})["withImage"] = sum(1 for d in deals if d.get("image"))
+        totals = latest.setdefault("totals", {})
+        totals["withImage"] = sum(1 for d in deals if d.get("image"))
+        if args.apply or args.write:
+            totals["imageKinds"] = {k: v for k, v in stats.items()}
         C.write_json(DATA / "latest.json", latest)
     return 0
 
