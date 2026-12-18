@@ -2075,8 +2075,223 @@
     "saved": 12,
     "method": "전체 60건 이하 전수"
    }
+  },
+  "2026-12-19": {
+   "all": {
+    "n": 9,
+    "median": 330000,
+    "p25": 300000,
+    "p75": 343500,
+    "min": 280000,
+    "max": 350000,
+    "lowSample": false,
+    "shown": true,
+    "newRef": 1090000,
+    "refRatio": 0.3028
+   },
+   "newRef": 1090000,
+   "headlineVariant": null,
+   "sanity": null,
+   "variants": {
+    "128gb": {
+     "n": 7,
+     "median": 320000,
+     "p25": 290000,
+     "p75": 340000,
+     "min": 280000,
+     "max": 345000,
+     "lowSample": true,
+     "shown": false,
+     "newRef": 1090000,
+     "refRatio": 0.2936
+    },
+    "256gb": {
+     "n": 1,
+     "median": 342000,
+     "p25": 342000,
+     "p75": 342000,
+     "min": 342000,
+     "max": 342000,
+     "lowSample": true,
+     "shown": false,
+     "newRef": 1090000,
+     "refRatio": 0.3138
+    },
+    "기본": {
+     "n": 1,
+     "median": 350000,
+     "p25": 350000,
+     "p75": 350000,
+     "min": 350000,
+     "max": 350000,
+     "lowSample": true,
+     "shown": false,
+     "newRef": 1090000,
+     "refRatio": 0.3211
+    }
+   },
+   "platforms": {
+    "joongna": 336000,
+    "hellomarket": 330000,
+    "bunjang": 280000
+   },
+   "representative": [
+    {
+     "platform": "joongna",
+     "id": "234966279",
+     "title": "아이폰13 스타라이트 128GB",
+     "price": 330000,
+     "variant": "128gb",
+     "postedAt": "2026-12-18T21:14:12+09:00",
+     "region": null,
+     "url": "https://web.joongna.com/product/234966279",
+     "image": "https://img2.joongna.com/media/original/2026/12/18/1797596051456kB3_fXX6h.jpg?impolicy=thumb&size=150"
+    },
+    {
+     "platform": "hellomarket",
+     "id": "185475362",
+     "title": "아이폰13 128기가 화이트 / 1215",
+     "price": 320000,
+     "variant": "128gb",
+     "postedAt": "2026-12-18T17:05:00+09:00",
+     "region": null,
+     "url": "https://www.hellomarket.com/item/185475362",
+     "image": "https://ccimg.hellomarket.com/images/2026/item/12/16/16/4015386_5884056_1.jpg?size=s4"
+    },
+    {
+     "platform": "hellomarket",
+     "id": "185462391",
+     "title": "아이폰13 128기가 화이트 / 1214",
+     "price": 340000,
+     "variant": "128gb",
+     "postedAt": "2026-12-18T15:35:01+09:00",
+     "region": null,
+     "url": "https://www.hellomarket.com/item/185462391",
+     "image": "https://ccimg.hellomarket.com/images/2026/item/12/15/15/0742615_5884056_1.jpg?size=s4"
+    },
+    {
+     "platform": "joongna",
+     "id": "234460972",
+     "title": "아이폰13 256G 스타라이트 A급!이체시30만",
+     "price": 342000,
+     "variant": "256gb",
+     "postedAt": "2026-12-18T20:06:24+09:00",
+     "region": "인천광역시 서구",
+     "url": "https://web.joongna.com/product/234460972",
+     "image": "https://img2.joongna.com/media/original/2026/11/29/1795951040443fyb_2K9uw.jpg?impolicy=thumb&size=150"
+    },
+    {
+     "platform": "hellomarket",
+     "id": "185095702",
+     "title": "(부산중고폰) 아이폰13 블랙 128기가 공기계 판매해요",
+     "price": 345000,
+     "variant": "128gb",
+     "postedAt": "2026-12-15T11:18:24+09:00",
+     "region": null,
+     "url": "https://www.hellomarket.com/item/185095702",
+     "image": "https://ccimg.hellomarket.com/images/2026/item/10/28/15/5511848_1792200_1.jpg?size=s4"
+    },
+    {
+     "platform": "hellomarket",
+     "id": "185475357",
+     "title": "아이폰13 128기가 블랙 / 1214",
+     "price": 310000,
+     "variant": "128gb",
+     "postedAt": "2026-12-18T17:00:00+09:00",
+     "region": null,
+     "url": "https://www.hellomarket.com/item/185475357",
+     "image": "https://ccimg.hellomarket.com/images/2026/item/12/16/16/3951314_5884056_1.jpg?size=s4"
+    }
+   ],
+   "auditSample": [
+    {
+     "platform": "hellomarket",
+     "id": "185162462",
+     "title": "아이폰 13 블루 128GB",
+     "price": 150000,
+     "variant": "128gb",
+     "url": "https://www.hellomarket.com/item/185162462"
+    },
+    {
+     "platform": "bunjang",
+     "id": "458596899",
+     "title": "아이폰 13 128gb 미드나이트 판매",
+     "price": 280000,
+     "variant": "128gb",
+     "url": "https://m.bunjang.co.kr/products/458596899?imp_id=01M9EH1FD2ZC5RYAYAP8W01PBJ&ref_source=care&content_position=45"
+    },
+    {
+     "platform": "hellomarket",
+     "id": "185499100",
+     "title": "22.5.25) 애플 아이폰13 128GB 블랙 무선충전만 가능",
+     "price": 290000,
+     "variant": "128gb",
+     "url": "https://www.hellomarket.com/item/185499100"
+    },
+    {
+     "platform": "hellomarket",
+     "id": "185475357",
+     "title": "아이폰13 128기가 블랙 / 1214",
+     "price": 310000,
+     "variant": "128gb",
+     "url": "https://www.hellomarket.com/item/185475357"
+    },
+    {
+     "platform": "hellomarket",
+     "id": "185475362",
+     "title": "아이폰13 128기가 화이트 / 1215",
+     "price": 320000,
+     "variant": "128gb",
+     "url": "https://www.hellomarket.com/item/185475362"
+    },
+    {
+     "platform": "joongna",
+     "id": "234966279",
+     "title": "아이폰13 스타라이트 128GB",
+     "price": 330000,
+     "variant": "128gb",
+     "url": "https://web.joongna.com/product/234966279"
+    },
+    {
+     "platform": "hellomarket",
+     "id": "185462391",
+     "title": "아이폰13 128기가 화이트 / 1214",
+     "price": 340000,
+     "variant": "128gb",
+     "url": "https://www.hellomarket.com/item/185462391"
+    },
+    {
+     "platform": "hellomarket",
+     "id": "185095702",
+     "title": "(부산중고폰) 아이폰13 블랙 128기가 공기계 판매해요",
+     "price": 345000,
+     "variant": "128gb",
+     "url": "https://www.hellomarket.com/item/185095702"
+    },
+    {
+     "platform": "joongna",
+     "id": "234460972",
+     "title": "아이폰13 256G 스타라이트 A급!이체시30만",
+     "price": 342000,
+     "variant": "256gb",
+     "url": "https://web.joongna.com/product/234460972"
+    },
+    {
+     "platform": "hellomarket",
+     "id": "185231801",
+     "title": "애플 아이폰13",
+     "price": 350000,
+     "variant": "기본",
+     "url": "https://www.hellomarket.com/item/185231801"
+    }
+   ],
+   "auditSampleMeta": {
+    "kept": 10,
+    "saved": 10,
+    "method": "전체 60건 이하 전수"
+   }
   }
  },
- "updatedAt": "2026-12-18T10:51:42+09:00",
+ "updatedAt": "2026-12-19T06:42:31+09:00",
  "label": "아이폰 13"
 }
