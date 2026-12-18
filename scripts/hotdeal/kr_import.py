@@ -77,6 +77,31 @@ def main(argv=None) -> int:
             olds = sorted(HARVEST.glob(slug + "-*.json"))[:-2]
             for f in olds:
                 f.unlink(missing_ok=True)
+    # 썸네일 페이지 캐시·미러 이미지 — 아이맥이 한국 IP 로 읽은 원문 글 사진(img_pages.json + media/)
+    raw = _git(repo, "show", f"origin/{args.branch}:mac-worker/hotdeal/latest/img_pages.json")
+    if raw.strip():
+        try:
+            data = json.loads(raw)
+            C.write_json(OUT / "img_pages.json", data)
+            mdir = OUT / "media"
+            mdir.mkdir(parents=True, exist_ok=True)
+            got = 0
+            for _u, name in (data.get("media") or {}).items():
+                if not name or "/" in name or "\\" in name:
+                    continue
+                dest = mdir / name
+                if dest.exists():
+                    continue
+                blob = subprocess.run(["git", "-C", str(repo), "show",
+                                       f"origin/{args.branch}:mac-worker/hotdeal/latest/media/{name}"],
+                                      capture_output=True, timeout=60).stdout
+                if blob:
+                    dest.write_bytes(blob)
+                    got += 1
+            summary["img_pages"] = {"ok": True, "pages": len(data.get("pages") or {}),
+                                    "media": len(data.get("media") or {}), "new_media": got}
+        except Exception as e:  # noqa: BLE001
+            summary["img_pages"] = {"ok": False, "error": f"parse {e}"}
     print(json.dumps({"ok": True, "at": C.now_iso(), "sources": summary, "harvest": harvest},
                      ensure_ascii=False, indent=1))
     return 0

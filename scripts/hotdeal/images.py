@@ -39,6 +39,11 @@ PAGE_CACHE = DATA / "img_cache.json"
 MATCH_CACHE = DATA / "img_match.json"
 MEDIA_CACHE = DATA / "img_media.json"
 ENURI_CACHE = DATA / "enuri_cache.json"
+# 한국 IP(아이맥)가 읽은 원문 글 사진 캐시 — 어미새·루리웹 글은 클라우드에서 403/timeout 이라
+# iMac 의 kr_images.py 가 img_pages.json 과 미러 이미지(media/)를 hotdeal-data 로 올리고
+# kr_import.py 가 여기(data/hotdeals/kr/)로 가져온다.
+KR_PAGES = DATA / "kr" / "img_pages.json"
+KR_MEDIA_DIR = DATA / "kr" / "media"
 
 # og:image 를 읽을 때 쓰는 referer — 핫링크 차단을 피하려고 그 사이트 자신을 가리킨다.
 OG_RE = re.compile(
@@ -65,6 +70,25 @@ def _clean_img(url: str, base: str) -> str:
     return url if url.startswith("http") else ""
 
 
+def _kr_pages() -> dict:
+    d = C.read_json(KR_PAGES, {}) or {}
+    return d.get("pages") or {}
+
+
+def _kr_media() -> dict:
+    d = C.read_json(KR_PAGES, {}) or {}
+    return d.get("media") or {}
+
+
+def _pages_cache() -> dict:
+    """클라우드 캐시 + 한국 IP 수집 캐시를 합친 원문→사진 표."""
+    pages = dict(C.read_json(PAGE_CACHE, {}) or {})
+    for u, row in _kr_pages().items():
+        if row.get("image") and not (pages.get(u) or {}).get("image"):
+            pages[u] = row
+    return pages
+
+
 def page_image(url: str) -> dict:
     """원문 페이지에서 og:image → 본문 첫 상품 이미지 순으로."""
     if not url:
@@ -89,12 +113,13 @@ def page_image(url: str) -> dict:
 
 def fetch_pages(deals: list[dict], only_missing: bool = True, limit: int = 200, pause: float = 1.2) -> dict:
     cache = C.read_json(PAGE_CACHE, {}) or {}
+    kr = _kr_pages()
     todo, seen_host, stats = [], Counter(), Counter()
     for d in deals:
         if only_missing and d.get("image"):
             continue
         u = d.get("url") or ""
-        if not u or u in cache:
+        if not u or u in cache or (kr.get(u) or {}).get("image"):
             continue
         todo.append(u)
     for u in todo[:limit]:
@@ -180,10 +205,21 @@ def match_enuri(deals: list[dict], limit: int = 60) -> dict:
     return {"tried": len(todo), "matched": ok, "rate": round(ok / max(1, len(todo)), 3)}
 
 
+_REFERERS = (
+    ("danuri.io", "https://price.enuri.com/"),
+    ("dealbada.com", "https://dealbada.com/"),
+    ("clien.net", "https://www.clien.net/"),
+    ("eomisae.co.kr", "https://eomisae.co.kr/"),
+    ("quasarzone.com", "https://quasarzone.com/"),
+    ("ruliweb.com", "https://bbs.ruliweb.com/"),
+)
+
+
 def _referer_for(url: str) -> str:
-    if "danuri.io" in url:
-        return "https://price.enuri.com/"
-    host = re.sub(r"^https?://([^/]+).*", r"\1", url)
+    host = re.sub(r"^https?://([^/]+).*", r"\1", url).lower()
+    for suf, ref in _REFERERS:
+        if host == suf or host.endswith("." + suf):
+            return ref
     return "https://" + host + "/"
 
 
@@ -215,12 +251,32 @@ def download(url: str, dest: Path, box: int = 360, quality: int = 82) -> bool:
         return False
 
 
+def from_raw(raw_path: Path, dest: Path, box: int = 360, quality: int = 82) -> bool:
+    """아이맥이 미러한 이미지 원본 파일 → WebP(기본 360px 상자)."""
+    try:
+        from io import BytesIO
+
+        from PIL import Image
+
+        im = Image.open(raw_path)
+        im = im.convert("RGB")
+        im.thumbnail((box, box))
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        im.save(dest, "WEBP", quality=quality, method=5)
+        return True
+    except Exception:
+        return False
+
+
 def cache_media(deals: list[dict], limit: int = 300, large: bool = True) -> dict:
     """원격 썸네일을 저장소 안 WebP 로 복사 — CDN 만료·핫링크 차단과 무관하게 남긴다.
 
+    클라우드에서 받지 못하는 호스트(퀘이사존 img2 등)는 아이맥이 미러한 원본
+    (`data/hotdeals/kr/media/<파일>`)을 쓴다.
     상세 갤러리용 800px 사본(`assets/hotdeal-media/lg/<id>.webp`)도 함께 만든다.
     """
     store = C.read_json(MEDIA_CACHE, {}) or {}
+    kr_media = _kr_media()
     done = 0
     failed = 0
     large_done = 0
@@ -231,7 +287,15 @@ def cache_media(deals: list[dict], limit: int = 300, large: bool = True) -> dict
             continue
         if not store.get(did, {}).get("url"):
             dest = MEDIA_DIR / f"{did}.webp"
-            if not dest.exists() and not download(img, dest):
+            ok = dest.exists()
+            if not ok:
+                ok = download(img, dest)
+            if not ok:
+                raw_name = kr_media.get(img) or ""
+                raw_path = KR_MEDIA_DIR / raw_name if raw_name else None
+                if raw_path is not None and raw_path.exists():
+                    ok = from_raw(raw_path, dest)
+            if not ok:
                 failed += 1
                 continue
             store[did] = {"url": MEDIA_URL + dest.name, "kind": d.get("imageKind") or "source",
@@ -266,7 +330,7 @@ def cache_large(deals: list[dict], limit: int = 200) -> dict:
 
 def apply(deals: list[dict], verbose: bool = False) -> dict:
     """캐시만으로 썸네일을 정한다(네트워크 없음). run.export 가 매번 호출한다."""
-    pages = C.read_json(PAGE_CACHE, {}) or {}
+    pages = _pages_cache()
     matches = C.read_json(MATCH_CACHE, {}) or {}
     media = C.read_json(MEDIA_CACHE, {}) or {}
     stats = Counter()

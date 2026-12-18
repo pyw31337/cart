@@ -103,6 +103,25 @@ def main(argv=None) -> int:
         report["steps"]["kr_collect"] = {"rc": r.returncode, "sec": round(time.time() - t, 1),
                                          "summary": summary.get("summary") or summary.get("raw"), "err": r.stderr[-200:]}
 
+        # 2-2) 썸네일 찾기 — 어미새·루리웹 원문 글의 og:image/본문 이미지/판매 링크 OG,
+        #      클라우드가 못 받는 퀘이사존 이미지 미러(media/). HOTDEAL_IMG_BUDGET 로 첫 백필 시간을 늘린다.
+        t = time.time()
+        try:
+            budget = int(float(os.environ.get("HOTDEAL_IMG_BUDGET", "70")))
+            r = sh("nice -n 10 python3 scripts/hotdeal/kr_images.py --out '%s' --budget-s %d" % (OUT, budget),
+                   cwd=WORK, timeout=max(240, budget + 150))
+            line = r.stdout.strip().splitlines()[-1] if r.stdout.strip() else "{}"
+            try:
+                im = json.loads(line)
+            except Exception:  # noqa: BLE001
+                im = {"raw": line[-200:]}
+            report["steps"]["kr_images"] = {"rc": r.returncode, "sec": round(time.time() - t, 1),
+                                            **({k: v for k, v in im.items() if k != "at"}),
+                                            "err": r.stderr[-200:]}
+        except Exception as e:  # noqa: BLE001
+            report["steps"]["kr_images"] = {"rc": -1, "sec": round(time.time() - t, 1),
+                                            "error": "%s: %s" % (type(e).__name__, str(e)[:200])}
+
         # 3) 브라우저 소스 (퀘이사존 30분, 번개장터 3시간 — 필요할 때만)
         if not args.no_browser:
             need_q = args.force_browser or ago_min(state.get("lastQuasarzone")) >= QS_EVERY_MIN
