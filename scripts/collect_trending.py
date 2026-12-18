@@ -467,7 +467,8 @@ def fetch_catalog(model: str) -> dict | None:
     reviews = []
     for r in (product.get("review") or [])[:REVIEWS_PER_ITEM]:
         body = re.sub(r"\s+", " ", str(r.get("reviewBody") or "")).strip()
-        if not body:
+        # 한 글자짜리 후기("굿", "좋")는 목록에서 의미가 없어 버린다 — tests/trending.js 의 본문 2자 규칙과 맞춘다.
+        if len(body) < 2:
             continue
         if len(body) > REVIEW_MAX_CHARS:
             body = body[:REVIEW_MAX_CHARS].rstrip() + "…"
