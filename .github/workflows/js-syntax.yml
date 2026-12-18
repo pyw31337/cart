@@ -1,0 +1,29 @@
+name: JS syntax
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+    paths:
+      - "**/*.js"
+      - "**/*.mjs"
+      - "**/*.cjs"
+      - "**/*.html"
+      - "scripts/check_js_syntax.mjs"
+      - ".github/workflows/js-syntax.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  js-syntax:
+    name: JS syntax
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: 모든 JS 파일·HTML 인라인 스크립트 문법 검사
+        run: node scripts/check_js_syntax.mjs
