@@ -31,6 +31,8 @@
 .app-right { margin-left: auto; display: flex; align-items: center; gap: 2px; flex: none; }
 .lauth { display: flex; align-items: center; gap: var(--lds-sp-1, 4px); min-width: 0; }
 .app-right .lauth { margin-left: 0; }
+/* SDK 슬롯은 order:999 로 맨 끝을 차지한다 — 우리 버튼 순서를 [검색][마이페이지] 로 둔다 */
+.app-right .lauth-slot { order: 0; }
 /* 우측 끝: [🔍 검색](공용 SDK) + [마이페이지] 나란히, 같은 줄 */
 .app-me {
   display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 10px 0 8px;
