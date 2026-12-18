@@ -3,10 +3,10 @@
  "service_id": "cart",
  "service_name": "렛츠카트",
  "repo": "pyw31337/cart",
- "generated_at": "2026-12-17T22:03:22+00:00",
+ "generated_at": "2026-12-18T05:19:42+00:00",
  "build": {
-  "id": "3d76ac02cd91",
-  "built_at": "2026-12-17T22:03:22+00:00"
+  "id": "68d97ff36b5e",
+  "built_at": "2026-12-18T05:19:42+00:00"
  },
  "overall": {
   "level": "ok",
@@ -50,10 +50,10 @@
    "label": "공개 카탈로그(상품)",
    "paths": "data/catalog.json",
    "files": 1,
-   "bytes": 409338,
+   "bytes": 409378,
    "records": 302,
-   "last_at": "2026-12-17T09:12:23+09:00",
-   "age_hours": 21.8,
+   "last_at": "2026-12-18T09:11:57+09:00",
+   "age_hours": 5.1,
    "cadence_hours": 72,
    "stale": null,
    "error": null,
@@ -66,8 +66,8 @@
    "files": 1,
    "bytes": 236251,
    "records": 20,
-   "last_at": "2026-12-08T01:58:07Z",
-   "age_hours": 236.1,
+   "last_at": "2026-12-08T17:08:17+09:00",
+   "age_hours": 237.2,
    "cadence_hours": 168,
    "stale": null,
    "error": null,
@@ -78,10 +78,10 @@
    "label": "라임리 연동 피드",
    "paths": "data/limery.json",
    "files": 1,
-   "bytes": 277263,
+   "bytes": 277790,
    "records": 302,
-   "last_at": "2026-12-17T06:37:50Z",
-   "age_hours": 15.4,
+   "last_at": "2026-12-18T00:12:39Z",
+   "age_hours": 5.1,
    "cadence_hours": 36,
    "stale": null,
    "error": null,
@@ -92,10 +92,10 @@
    "label": "가격 트래커(data.json)",
    "paths": "data.json",
    "files": 1,
-   "bytes": 63798,
+   "bytes": 63826,
    "records": 39,
-   "last_at": "2026-12-17T09:12:23+09:00",
-   "age_hours": 21.8,
+   "last_at": "2026-12-18T09:11:57+09:00",
+   "age_hours": 5.1,
    "cadence_hours": 36,
    "stale": null,
    "error": null,
@@ -109,7 +109,7 @@
    "bytes": 830,
    "records": null,
    "last_at": "2026-12-17T09:24:19+09:00",
-   "age_hours": 21.7,
+   "age_hours": 28.9,
    "cadence_hours": 72,
    "stale": null,
    "error": null,
@@ -127,7 +127,7 @@
    "id": "catalog-fresh",
    "label": "공개 카탈로그(상품) — 갱신 주기 72시간",
    "ok": true,
-   "detail": "마지막 커밋 22시간 전"
+   "detail": "마지막 커밋 5시간 전"
   },
   {
    "id": "rivals",
@@ -139,7 +139,7 @@
    "id": "rivals-fresh",
    "label": "라이벌 가격 비교(다나와) — 갱신 주기 168시간",
    "ok": true,
-   "detail": "마지막 커밋 236시간 전"
+   "detail": "마지막 커밋 237시간 전"
   },
   {
    "id": "limery-feed",
@@ -151,7 +151,7 @@
    "id": "limery-feed-fresh",
    "label": "라임리 연동 피드 — 갱신 주기 36시간",
    "ok": true,
-   "detail": "마지막 커밋 15시간 전"
+   "detail": "마지막 커밋 5시간 전"
   },
   {
    "id": "tracker",
@@ -163,7 +163,7 @@
    "id": "tracker-fresh",
    "label": "가격 트래커(data.json) — 갱신 주기 36시간",
    "ok": true,
-   "detail": "마지막 커밋 22시간 전"
+   "detail": "마지막 커밋 5시간 전"
   },
   {
    "id": "d1-baseline",
@@ -175,13 +175,13 @@
    "id": "d1-baseline-fresh",
    "label": "D1 원격 행 수 기준선 — 갱신 주기 72시간",
    "ok": true,
-   "detail": "마지막 커밋 22시간 전"
+   "detail": "마지막 커밋 29시간 전"
   },
   {
    "id": "obs",
    "label": "관측 원장(허브가 읽는 파일) 형식",
    "ok": true,
-   "detail": "schema=lets_observability_v1 · run_id=cart-20261217T003443Z"
+   "detail": "schema=lets_observability_v1 · run_id=cart-20261217T222546Z"
   }
  ],
  "coverage": [],
@@ -206,28 +206,28 @@
     "artifact": true
    }
   },
-  "last_success_at": "2026-12-17T00:34:43.176670+00:00",
-  "age_hours": 21.5,
-  "observed_at": "2026-12-17T00:34:43.176670+00:00",
-  "run_id": "cart-20261217T003443Z",
+  "last_success_at": "2026-12-17T22:25:46.546125+00:00",
+  "age_hours": 6.9,
+  "observed_at": "2026-12-17T22:25:46.546125+00:00",
+  "run_id": "cart-20261217T222546Z",
   "counts": {
    "records": 39,
    "catalog_products": 302,
    "increment": 0,
-   "increment_date": "2026-12-17",
+   "increment_date": "2026-12-18",
    "reviews": 997520
   }
  },
  "workflow_filter": "observability|ledger|limery|Limery",
  "issues": [],
  "storage": {
-  "bytes": 41880304,
+  "bytes": 56626930,
   "limit_bytes": 1000000000,
   "breakdown": {
-   "카탈로그·피드(JSON)": 6095723,
-   "가격 시계열": 162777,
-   "화면·확장": 710769,
-   "기타": 34911035
+   "카탈로그·피드(JSON)": 8375739,
+   "가격 시계열": 163822,
+   "화면·확장": 712241,
+   "기타": 47375128
   }
  },
  "links": {
