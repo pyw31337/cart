@@ -1,0 +1,308 @@
+/* 렛츠카트 — 상품 상세 (assets/product-detail.js)
+   에누리·다나와의 상품 페이지처럼 한 상품을 네 탭으로 보여 준다.
+     가격 추이(그래프·최저/최고/평균) · 상품 스펙(표) · 판매처별 가격 · 리뷰
+   - 가격은 목록 데이터(it.points / it.history)에서 바로 그린다.
+   - 스펙·리뷰는 data/trending_details.json(에누리), 스펙·판매처는 data/catalog.json(다나와)에서
+     열 때 한 번만 받아 온다(브라우저가 캐시). 받는 동안에는 탭 안에 '불러오는 중'을 보여 준다.
+   - 홈·카탈로그는 C.showItem(item, group) 하나만 부르면 된다. */
+(function () {
+  "use strict";
+  var C = window.Cart, LC = window.LC || {};
+  if (!C) return;
+  var esc = C.esc;
+  var store = {};
+
+  function getJson(key, path) {
+    if (!store[key]) {
+      store[key] = fetch(C.url(path), { cache: "default" })
+        .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+        .catch(function () { store[key] = null; return null; });
+    }
+    return store[key];
+  }
+
+  /* ---------------------------------------------------------------- 가격 그래프 */
+  function toPts(raw) {
+    return (raw || []).map(function (x) {
+      return Array.isArray(x) ? { d: x[0], p: Number(x[1]) } : { d: x.d || x.date, p: Number(x.p || x.price) };
+    }).filter(function (x) { return x.d && isFinite(x.p) && x.p > 0; })
+      .sort(function (a, b) { return a.d < b.d ? -1 : a.d > b.d ? 1 : 0; });
+  }
+  function dayNum(d) { return Math.round(new Date(d + "T00:00:00Z").getTime() / 86400000); }
+  function shortDate(d) { return String(d).slice(2).replace(/-/g, "."); }
+
+  /* 하루 한 점(그날 최저)으로 줄인다 */
+  function daily(pts) {
+    var by = {};
+    pts.forEach(function (x) { if (by[x.d] == null || x.p < by[x.d]) by[x.d] = x.p; });
+    return Object.keys(by).sort().map(function (d) { return { d: d, p: by[d] }; });
+  }
+
+  function chartSvg(pts, color) {
+    var W = 320, H = 168, L = 8, R = 52, T = 14, B = 24;
+    var iw = W - L - R, ih = H - T - B;
+    var ps = pts.map(function (x) { return x.p; });
+    var lo = Math.min.apply(null, ps), hi = Math.max.apply(null, ps);
+    var mid = (lo + hi) / 2, minRange = Math.max(mid * 0.12, 1);
+    var yLo = lo, yHi = hi;
+    if (hi - lo < minRange) { yLo = mid - minRange / 2; yHi = mid + minRange / 2; }
+    var pad = (yHi - yLo) * 0.12; yLo = Math.max(0, yLo - pad); yHi += pad;
+    var d0 = dayNum(pts[0].d), d1 = dayNum(pts[pts.length - 1].d), span = Math.max(1, d1 - d0);
+    var X = function (d) { return L + (pts.length === 1 ? iw / 2 : ((dayNum(d) - d0) / span) * iw); };
+    var Y = function (p) { return T + ih - ((p - yLo) / (yHi - yLo)) * ih; };
+    var line = pts.map(function (x, i) { return (i ? "L" : "M") + X(x.d).toFixed(1) + " " + Y(x.p).toFixed(1); }).join(" ");
+    var area = line + " L" + X(pts[pts.length - 1].d).toFixed(1) + " " + (T + ih) + " L" + X(pts[0].d).toFixed(1) + " " + (T + ih) + " Z";
+    var id = "pg" + Math.random().toString(36).slice(2, 7);
+    var ticks = [yHi - pad, (yHi + yLo) / 2, yLo + pad].map(function (v, i) {
+      var y = Y(v);
+      return '<line x1="' + L + '" x2="' + (L + iw) + '" y1="' + y.toFixed(1) + '" y2="' + y.toFixed(1) + '" stroke="var(--c-border)" stroke-width="1"' + (i === 1 ? ' stroke-dasharray="3 3"' : "") + "/>" +
+        '<text x="' + (L + iw + 6) + '" y="' + (y + 3.5).toFixed(1) + '" class="pd-tick">' + esc(C.num(Math.round(v / 10) * 10)) + "</text>";
+    }).join("");
+    var lowIdx = 0;
+    pts.forEach(function (x, i) { if (x.p < pts[lowIdx].p) lowIdx = i; });
+    var last = pts[pts.length - 1];
+    var dots = pts.length <= 60 ? pts.map(function (x) {
+      return '<circle cx="' + X(x.d).toFixed(1) + '" cy="' + Y(x.p).toFixed(1) + '" r="2.2" fill="#fff" stroke="' + color + '" stroke-width="1.4"/>';
+    }).join("") : "";
+    return '<svg class="pd-svg" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="가격 추이 그래프">' +
+      '<defs><linearGradient id="' + id + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + color + '" stop-opacity=".2"/><stop offset="1" stop-color="' + color + '" stop-opacity="0"/></linearGradient></defs>' +
+      ticks +
+      (pts.length > 1 ? '<path d="' + area + '" fill="url(#' + id + ')"/>' : "") +
+      (pts.length > 1 ? '<path d="' + line + '" fill="none" stroke="' + color + '" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>' : "") +
+      dots +
+      '<circle cx="' + X(pts[lowIdx].d).toFixed(1) + '" cy="' + Y(pts[lowIdx].p).toFixed(1) + '" r="4" fill="#4f8f00"/>' +
+      '<circle cx="' + X(last.d).toFixed(1) + '" cy="' + Y(last.p).toFixed(1) + '" r="4" fill="' + color + '"/>' +
+      '<text x="' + L + '" y="' + (H - 6) + '" class="pd-tick">' + esc(shortDate(pts[0].d)) + "</text>" +
+      (pts.length > 1 ? '<text x="' + (L + iw) + '" y="' + (H - 6) + '" text-anchor="end" class="pd-tick">' + esc(shortDate(last.d)) + "</text>" : "") +
+      '<line class="pd-guide" x1="0" x2="0" y1="' + T + '" y2="' + (T + ih) + '" stroke="var(--c-text-3)" stroke-dasharray="3 3" visibility="hidden"/>' +
+      "</svg>";
+  }
+
+  function periodPts(all, key) {
+    if (key === "all" || !all.length) return all;
+    var days = key === "1m" ? 31 : key === "3m" ? 92 : 366;
+    var end = dayNum(all[all.length - 1].d);
+    var cut = all.filter(function (x) { return end - dayNum(x.d) <= days; });
+    return cut.length ? cut : all;
+  }
+
+  function statGrid(pts, current) {
+    var ps = pts.map(function (x) { return x.p; });
+    var lo = Math.min.apply(null, ps), hi = Math.max.apply(null, ps);
+    var avg = Math.round(ps.reduce(function (s, v) { return s + v; }, 0) / ps.length);
+    var lowAt = pts.filter(function (x) { return x.p === lo; })[0];
+    var diff = current && avg ? current - avg : null;
+    var cell = function (k, v, sub, cls) {
+      return '<div class="pd-stat"><span>' + k + "</span><b" + (cls ? ' class="' + cls + '"' : "") + ">" + v + "</b>" + (sub ? "<em>" + sub + "</em>" : "") + "</div>";
+    };
+    return '<div class="pd-stats">' +
+      cell("현재가", current ? C.won(current) : "—", "") +
+      cell("최저가", C.won(lo), lowAt ? shortDate(lowAt.d) : "", "down") +
+      cell("최고가", C.won(hi), "") +
+      cell("평균가", C.won(avg), diff == null ? "" : diff === 0 ? "평균과 같음" : (diff < 0 ? C.won(-diff) + " 저렴" : C.won(diff) + " 비쌈"), diff != null && diff < 0 ? "down" : "") +
+      "</div>";
+  }
+
+  function pricePane(it, pts) {
+    var cur = it.price != null ? Number(it.price) : (pts.length ? pts[pts.length - 1].p : null);
+    if (!pts.length) {
+      return '<div class="pd-empty">아직 수집된 가격이 없습니다.</div>';
+    }
+    var span = dayNum(pts[pts.length - 1].d) - dayNum(pts[0].d) + 1;
+    var chips = span > 31
+      ? '<div class="pd-chips" role="group" aria-label="기간">' +
+        [["1m", "1개월"], ["3m", "3개월"], ["1y", "1년"], ["all", "전체"]].map(function (c, i) {
+          return '<button type="button" class="pd-chip" data-period="' + c[0] + '" aria-pressed="' + (c[0] === "all") + '">' + c[1] + "</button>";
+        }).join("") + "</div>"
+      : "";
+    var note = pts.length < 2
+      ? '<p class="pd-note">가격 수집을 시작한 지 얼마 되지 않아 변동 내역이 아직 한 번뿐입니다. 매일 갱신되면 그래프가 채워집니다.</p>'
+      : '<p class="pd-note">' + esc(shortDate(pts[0].d)) + " ~ " + esc(shortDate(pts[pts.length - 1].d)) + " · 수집 " + pts.length + "일 · 그래프에 손가락이나 마우스를 올리면 그날 가격이 보입니다.</p>";
+    return chips + '<div class="pd-chart" data-chart>' + chartSvg(pts, "#d7263d") + '<div class="pd-tip" hidden></div></div>' +
+      statGrid(pts, cur) + note;
+  }
+
+  /* ---------------------------------------------------------------- 스펙 */
+  function specPane(specs, source) {
+    if (!specs || !specs.length) return '<div class="pd-empty">등록된 스펙이 없습니다.</div>';
+    var tags = [], rows = [], nutri = [], inNutri = false;
+    specs.forEach(function (s) {
+      var k = String(s.k == null ? "" : s.k).trim(), v = String(s.v == null ? "" : s.v).trim();
+      if (!v && !k) return;
+      if (!k && /^\[.*\]$/.test(v)) { inNutri = /영양/.test(v); return; }
+      if (!k) { tags.push(v); return; }
+      (inNutri ? nutri : rows).push([k, v]);
+    });
+    var table = function (list) {
+      return '<table class="pd-spec"><tbody>' + list.map(function (r) {
+        return "<tr><th>" + esc(r[0]) + "</th><td>" + esc(r[1]) + "</td></tr>";
+      }).join("") + "</tbody></table>";
+    };
+    return (tags.length ? '<div class="pd-tags">' + tags.map(function (t) { return "<span>" + esc(t) + "</span>"; }).join("") + "</div>" : "") +
+      (rows.length ? table(rows) : "") +
+      (nutri.length ? '<h4 class="pd-h4">영양정보</h4>' + table(nutri) : "") +
+      (source ? '<p class="pd-note">출처: ' + esc(source) + "</p>" : "");
+  }
+
+  /* ---------------------------------------------------------------- 판매처 */
+  function sellerPane(it, offers) {
+    var rows = [];
+    (offers || []).forEach(function (m) { if (m && Number(m.price) > 0) rows.push({ name: m.label || m.name, price: Number(m.price), url: m.url, note: m.status || "", date: m.date || "" }); });
+    if (!rows.length && it.price) rows.push({ name: it.shop || "판매처", price: Number(it.price), url: it.url, note: "", date: "" });
+    if (!rows.length) return '<div class="pd-empty">판매처 정보가 없습니다.</div>';
+    rows.sort(function (a, b) { return a.price - b.price; });
+    var lowest = rows[0].price;
+    return '<ul class="pd-sellers">' + rows.map(function (r, i) {
+      return "<li><span class=\"pd-shop\">" + esc(r.name) + (i === 0 && rows.length > 1 ? ' <i class="pd-best">최저가</i>' : "") +
+        (r.note || r.date ? "<em>" + esc([r.note, r.date && shortDate(r.date)].filter(Boolean).join(" · ")) + "</em>" : "") + "</span>" +
+        '<b class="' + (r.price === lowest ? "down" : "") + '">' + C.won(r.price) + "</b>" +
+        (r.url ? '<a class="btn btn-ghost pd-go" href="' + esc(r.url) + '" target="_blank" rel="noopener sponsored">보러 가기</a>' : "") + "</li>";
+    }).join("") + "</ul>" +
+      (it.catalogUrl ? '<p class="pd-note"><a href="' + esc(it.catalogUrl) + '" target="_blank" rel="noopener">에누리·다나와에서 판매처 전체 보기</a></p>' : "");
+  }
+
+  /* ---------------------------------------------------------------- 리뷰 */
+  function reviewPane(it, list) {
+    var head = it.rating
+      ? '<div class="pd-rate"><b>' + esc(Number(it.rating).toFixed(1)) + "</b><span>" + stars(Number(it.rating)) + "</span><em>리뷰 " + C.num(it.reviews || 0) + "개</em></div>"
+      : "";
+    if (!list || !list.length) return head + '<div class="pd-empty">미리 볼 수 있는 리뷰가 없습니다.</div>';
+    return head + '<ul class="pd-reviews">' + list.slice(0, 6).map(function (r) {
+      var t = String(r.text || "").replace(/\s+/g, " ").trim();
+      return "<li><div><span>" + stars(Number(r.rating)) + "</span><em>" + esc([r.author, r.date, r.mall].filter(Boolean).join(" · ")) + "</em></div>" +
+        "<p>" + esc(t.length > 180 ? t.slice(0, 180) + "…" : t) + "</p></li>";
+    }).join("") + "</ul>";
+  }
+  function stars(n) {
+    if (!isFinite(n)) return "";
+    var f = Math.round(n);
+    return '<i class="pd-stars" aria-label="별점 ' + n.toFixed(1) + '">' + "★★★★★".slice(0, f) + '<u>' + "★★★★★".slice(f) + "</u></i>";
+  }
+
+  /* ---------------------------------------------------------------- 조립 */
+  function crumb(it, grp) {
+    var T = C.TAXO;
+    if (T && it._p) {
+      var s = T.split(it._p);
+      return T.label1(s.l1) + " › " + T.label2(it._p);
+    }
+    return grp ? grp.label : "상품";
+  }
+
+  function build(it, grp) {
+    var pts = daily(toPts((it.history && it.history.length ? it.history.map(function (h) { return [h[0], h[1]]; }) : []).concat(it.points || [])));
+    if (!pts.length && it.price) pts = [{ d: new Date().toISOString().slice(0, 10), p: Number(it.price) }];
+    it.__pts = pts;
+    if (!it._p && C.TAXO) it._p = C.TAXO.classify(it);
+    var icon = function (n) { return LC.icon ? LC.icon(n, "icon-sm") : "×"; };
+    var cur = it.price != null ? Number(it.price) : null;
+    var low = pts.length ? Math.min.apply(null, pts.map(function (x) { return x.p; })) : null;
+    return '<div class="draw-head"><h2>' + esc(crumb(it, grp)) + "</h2>" +
+      '<button type="button" class="draw-close" data-draw-close aria-label="닫기">' + icon("close") + "</button></div>" +
+      '<div class="pd-top">' +
+      '<div class="pd-pic">' + (it.image ? '<img src="' + esc(C.media(it.image)) + '" alt="">' : "") + "</div>" +
+      '<div class="pd-meta">' +
+      (it.brand ? '<span class="pd-brand">' + esc(it.brand) + "</span>" : "") +
+      '<p class="pd-name">' + esc(it.name) + "</p>" +
+      (it.rating ? '<div class="pd-rate sm"><b>' + esc(Number(it.rating).toFixed(1)) + "</b>" + stars(Number(it.rating)) + "<em>리뷰 " + C.num(it.reviews || 0) + "</em></div>" : "") +
+      '<div class="pd-price"><span>최저가</span><b>' + (cur ? C.won(cur) : "가격 없음") + "</b>" +
+      (it.shop ? "<em>" + esc(it.shop) + "</em>" : "") + "</div>" +
+      (low && cur && low < cur ? '<div class="pd-sub">수집 기간 최저 ' + C.won(low) + "</div>" : "") +
+      "</div></div>" +
+      '<div class="draw-actions">' + C.buyLink(it.name, it.url, "btn btn-dark") +
+      (it.catalogUrl && it.catalogUrl !== it.url ? '<a class="btn btn-ghost" href="' + esc(it.catalogUrl) + '" target="_blank" rel="noopener">에누리·다나와</a>' : "") + "</div>" +
+      '<div class="pd-tabs" role="tablist">' +
+      [["price", "가격 추이"], ["spec", "상품 스펙"], ["seller", "판매처별 가격"], ["review", "리뷰"]].map(function (t, i) {
+        return '<button type="button" role="tab" class="pd-tab" data-tab="' + t[0] + '" aria-selected="' + (i === 0) + '">' + t[1] + "</button>";
+      }).join("") + "</div>" +
+      '<div class="pd-pane" data-pane="price">' + pricePane(it, pts) + "</div>" +
+      '<div class="pd-pane" data-pane="spec" hidden><div class="pd-empty">불러오는 중…</div></div>' +
+      '<div class="pd-pane" data-pane="seller" hidden>' + sellerPane(it, it.markets) + "</div>" +
+      '<div class="pd-pane" data-pane="review" hidden><div class="pd-empty">불러오는 중…</div></div>' +
+      (grp ? '<div class="draw-sec"><a class="btn btn-ghost" style="width:100%" href="' + C.url("catalog/?group=" + encodeURIComponent(grp.slug)) + '">' + esc(grp.label) + " 전체 보기</a></div>" : "");
+  }
+
+  function hydrate(root, it) {
+    var tabs = root.querySelectorAll(".pd-tab");
+    var panes = root.querySelectorAll(".pd-pane");
+    Array.prototype.forEach.call(tabs, function (b) {
+      b.addEventListener("click", function () {
+        var k = b.getAttribute("data-tab");
+        Array.prototype.forEach.call(tabs, function (x) { x.setAttribute("aria-selected", x === b ? "true" : "false"); });
+        Array.prototype.forEach.call(panes, function (p) { p.hidden = p.getAttribute("data-pane") !== k; });
+      });
+    });
+    bindChart(root, it);
+
+    var pane = function (k) { return root.querySelector('[data-pane="' + k + '"]'); };
+    var isCatalog = it.src === "catalog";
+    if (isCatalog) {
+      getJson("catalog", "data/catalog.json").then(function (d) {
+        var p = d && (d.products || []).filter(function (x) { return x.id === it.id; })[0];
+        var st = (p && (p.specTable || [])) || [];
+        pane("spec").innerHTML = specPane(st.map(function (s) { return { k: s.k, v: s.v }; }), "다나와");
+        if (p && p.markets && p.markets.length) pane("seller").innerHTML = sellerPane(it, p.markets);
+        pane("review").innerHTML = reviewPane(it, []);
+      });
+    } else {
+      getJson("details", "data/trending_details.json").then(function (d) {
+        var x = d && d.items && d.items[it.id];
+        pane("spec").innerHTML = specPane(x && x.specs, "에누리");
+        pane("review").innerHTML = reviewPane(it, x && x.reviews);
+      });
+    }
+  }
+
+  function bindChart(root, it) {
+    var wrap = root.querySelector("[data-chart]");
+    if (!wrap) return;
+    var all = it.__pts || [];
+    var current = "all";
+    var tip = wrap.querySelector(".pd-tip");
+
+    function paint(key) {
+      current = key;
+      var pts = periodPts(all, key);
+      wrap.querySelector("svg").outerHTML = chartSvg(pts, "#d7263d");
+      wire(pts);
+    }
+    function wire(pts) {
+      var svg = wrap.querySelector("svg");
+      var guide = svg.querySelector(".pd-guide");
+      if (!pts.length) return;
+      var vb = svg.viewBox.baseVal;
+      var L = 8, R = 52, iw = vb.width - L - R;
+      var d0 = dayNum(pts[0].d), span = Math.max(1, dayNum(pts[pts.length - 1].d) - d0);
+      var xs = pts.map(function (x) { return pts.length === 1 ? L + iw / 2 : L + ((dayNum(x.d) - d0) / span) * iw; });
+      function move(e) {
+        var r = svg.getBoundingClientRect();
+        var px = ((e.clientX - r.left) / r.width) * vb.width;
+        var best = 0;
+        xs.forEach(function (x, i) { if (Math.abs(x - px) < Math.abs(xs[best] - px)) best = i; });
+        guide.setAttribute("x1", xs[best]); guide.setAttribute("x2", xs[best]); guide.setAttribute("visibility", "visible");
+        tip.hidden = false;
+        tip.textContent = shortDate(pts[best].d) + " · " + C.won(pts[best].p);
+        var left = (xs[best] / vb.width) * r.width;
+        tip.style.left = Math.min(Math.max(left, 50), r.width - 50) + "px";
+      }
+      function leave() { guide.setAttribute("visibility", "hidden"); tip.hidden = true; }
+      svg.addEventListener("pointermove", move);
+      svg.addEventListener("pointerdown", move);
+      svg.addEventListener("pointerleave", leave);
+    }
+    wire(all);
+    var chips = root.querySelectorAll(".pd-chip");
+    Array.prototype.forEach.call(chips, function (c) {
+      c.addEventListener("click", function () {
+        Array.prototype.forEach.call(chips, function (x) { x.setAttribute("aria-pressed", x === c ? "true" : "false"); });
+        paint(c.getAttribute("data-period"));
+      });
+    });
+  }
+
+  /* 홈·카탈로그가 부르는 진입점 */
+  C.showItem = function (it, grp) {
+    var d = C.openDrawer(build(it, grp));
+    hydrate(d.querySelector("#drawBody"), it);
+  };
+})();
