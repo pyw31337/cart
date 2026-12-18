@@ -178,7 +178,9 @@ def page_image(url: str) -> dict:
 def mirror(url: str, media_dir: Path, media: dict, mirror_hosts: tuple[str, ...]) -> None:
     """클라우드가 못 받는 호스트의 이미지 원본을 media/<hash>.<ext> 로 내려받는다."""
     h = host_of(url)
-    if not h or not any(h == mh or h.endswith("." + mh) for mh in mirror_hosts):
+    if not h:
+        return
+    if "*" not in mirror_hosts and not any(h == mh or h.endswith("." + mh) for mh in mirror_hosts):
         return
     if url in media and (media_dir / media[url]).exists():
         return
@@ -216,7 +218,8 @@ def main(argv=None) -> int:
     ap.add_argument("--budget-s", type=float, default=80.0)
     ap.add_argument("--limit", type=int, default=250)
     ap.add_argument("--eomisae-delay", type=float, default=5.0)
-    ap.add_argument("--mirror-hosts", default="img2.quasarzone.com")
+    ap.add_argument("--mirror-hosts", default="*",
+                    help="미러할 이미지 호스트(쉼표 목록, * = 클라우드가 못 받는 호스트까지 전부 미러)")
     ap.add_argument("--miss-ttl-h", type=float, default=6.0)
     args = ap.parse_args(argv)
 
@@ -233,15 +236,22 @@ def main(argv=None) -> int:
     latest = load_json(Path(args.latest), {}) or {}
     deals = latest.get("deals") or []
 
-    # 1) 딜이 이미 가진 이미지 중 미러 호스트 것(퀘이사존)은 바로 내려받는다.
-    mirrored = 0
+    # 1) 지금 딜에 쓰이는 이미지(딜이 이미 가진 것 + 원문 글에서 찾은 것)는 바로 미러한다.
+    #    클라우드(미국 IP)는 퀘이사존·루리웹 이미지 호스트에 막히므로 아이맥이 원본을 내려받는다.
+    keep: set[str] = set()
     for d in deals:
         img = d.get("image") or ""
-        if img.startswith("http") and host_of(img) in mirror_hosts:
-            before = img in media
-            mirror(img, media_dir, media, mirror_hosts)
-            if not before and img in media:
-                mirrored += 1
+        if img.startswith("http"):
+            keep.add(img)
+        row = pages.get(d.get("url") or "")
+        if row and row.get("image"):
+            keep.add(row["image"])
+    mirrored = 0
+    for img in list(keep):
+        before = img in media
+        mirror(img, media_dir, media, mirror_hosts)
+        if not before and img in media:
+            mirrored += 1
 
     # 2) 글 페이지에서 사진을 찾을 URL 큐 — 사진 없는 딜 우선, 루리웹 먼저(빠름) → 어미새(5초 간격).
     want: dict[str, str] = {}
@@ -295,21 +305,24 @@ def main(argv=None) -> int:
         tried += 1
         if row.get("image"):
             ok += 1
+            keep.add(row["image"])
             mirror(row["image"], media_dir, media, mirror_hosts)
 
     # 오래된 항목 정리(최근 1500개만) + 참조하지 않는 미러 파일 삭제
     if len(pages) > 1500:
         for u in sorted(pages, key=lambda x: pages[x].get("at") or "")[: len(pages) - 1500]:
             pages.pop(u, None)
-    alive = set()
+    # 최근 3시간 안에 찾은 페이지 사진도 남긴다(딜로 올라오기 전).
+    import datetime
+
+    recent_cut = (C.now_kst() - datetime.timedelta(hours=3)).isoformat()
     for row in pages.values():
-        for im in [row.get("image")] + list(row.get("images") or []):
-            if im in media:
-                alive.add(media[im])
-    for d in deals:
-        im = d.get("image") or ""
-        if im in media:
-            alive.add(media[im])
+        if (row.get("at") or "") >= recent_cut and row.get("image"):
+            keep.add(row["image"])
+    alive = {media[u] for u in keep if u in media}
+    if len(alive) > 450 and media_dir.exists():
+        recent = sorted(alive, key=lambda n: (media_dir / n).stat().st_mtime if (media_dir / n).exists() else 0, reverse=True)
+        alive = set(recent[:450])
     if media_dir.exists():
         for f in media_dir.iterdir():
             if f.is_file() and f.name not in alive:

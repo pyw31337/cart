@@ -289,12 +289,13 @@ def cache_media(deals: list[dict], limit: int = 300, large: bool = True) -> dict
             dest = MEDIA_DIR / f"{did}.webp"
             ok = dest.exists()
             if not ok:
-                ok = download(img, dest)
-            if not ok:
+                # 아이맥이 미러한 원본이 있으면 그것을 먼저 쓴다 — 클라우드에서 막힌 호스트도 있고, 빠르다.
                 raw_name = kr_media.get(img) or ""
                 raw_path = KR_MEDIA_DIR / raw_name if raw_name else None
                 if raw_path is not None and raw_path.exists():
                     ok = from_raw(raw_path, dest)
+            if not ok:
+                ok = download(img, dest)
             if not ok:
                 failed += 1
                 continue
