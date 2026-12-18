@@ -398,3 +398,64 @@ html[data-lets-theme="dark"] .lds-info-pop { background: #2c2c2e; color: #f4f4f5
   mask-image: linear-gradient(to right, #000 calc(100% - 22px), transparent); }
 .hd-chiprow::-webkit-scrollbar { display: none; }
 .hd-chiprow .hd-chip { flex: 0 0 auto; }
+
+/* ------------------------------------------------------------------ 상품 상세 (product-detail.js) — 에누리·다나와식 4탭 */
+.pd-top { display: grid; grid-template-columns: 112px 1fr; gap: var(--lds-sp-4, 16px); margin-top: var(--lds-sp-4, 16px); align-items: start; }
+.pd-pic { aspect-ratio: 1; border-radius: var(--lds-r-lg, 16px); overflow: hidden; background: var(--c-surface); border: 1px solid var(--c-border); display: grid; place-items: center; }
+.pd-pic img { width: 100%; height: 100%; object-fit: contain; }
+.pd-meta { min-width: 0; }
+.pd-brand { font-size: var(--lds-fs-caption, 12px); font-weight: 700; color: var(--c-text-3); }
+.pd-name { margin: 2px 0 0; font-size: var(--lds-fs-body, 15px); font-weight: 800; letter-spacing: -.03em; line-height: 1.35; word-break: keep-all; }
+.pd-rate { display: flex; align-items: center; gap: 6px; margin-top: 6px; font-size: var(--lds-fs-caption, 12px); color: var(--c-text-3); font-weight: 600; }
+.pd-rate b { font-size: var(--lds-fs-lg, 17px); font-weight: 800; color: var(--c-text); letter-spacing: -.03em; }
+.pd-rate.sm b { font-size: var(--lds-fs-caption, 12px); }
+.pd-rate em { font-style: normal; }
+.pd-stars { font-style: normal; color: #f5a524; letter-spacing: 1px; font-size: 12px; }
+.pd-stars u { text-decoration: none; color: var(--c-border); }
+.pd-price { display: flex; align-items: baseline; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
+.pd-price span, .pd-price em { font-size: var(--lds-fs-caption, 12px); font-weight: 700; color: var(--c-text-3); font-style: normal; }
+.pd-price b { font-size: var(--lds-fs-h2, 24px); font-weight: 800; letter-spacing: -.05em; }
+.pd-sub { margin-top: 2px; font-size: var(--lds-fs-caption, 12px); color: #4f8f00; font-weight: 700; }
+.pd-tabs { position: sticky; top: 56px; z-index: 1; display: flex; margin-top: var(--lds-sp-5, 20px); background: var(--c-canvas); border-bottom: 1px solid var(--c-border); }
+.pd-tab { flex: 1 1 0; padding: 12px 4px; font-size: var(--lds-fs-caption, 13px); font-weight: 700; color: var(--c-text-3); border-bottom: 2px solid transparent; margin-bottom: -1px; white-space: nowrap; }
+.pd-tab[aria-selected="true"] { color: var(--c-text); border-bottom-color: var(--c-text); }
+.pd-pane { padding-top: var(--lds-sp-4, 16px); }
+.pd-pane[hidden] { display: none; }
+.pd-empty { padding: 28px 0; text-align: center; color: var(--c-text-3); font-size: var(--lds-fs-caption, 13px); }
+.pd-note { margin: 10px 0 0; font-size: var(--lds-fs-caption, 12px); color: var(--c-text-3); line-height: 1.5; }
+.pd-note a { text-decoration: underline; }
+.pd-chips { display: flex; gap: 6px; margin-bottom: 10px; }
+.pd-chip { padding: 6px 12px; border-radius: 999px; background: var(--c-subtle); font-size: 12px; font-weight: 700; color: var(--c-text-2); }
+.pd-chip[aria-pressed="true"] { background: var(--c-text); color: var(--c-canvas); }
+.pd-chart { position: relative; touch-action: pan-y; }
+.pd-svg { display: block; width: 100%; height: auto; overflow: visible; }
+.pd-tick { font-size: 9px; fill: var(--c-text-3); font-weight: 600; }
+.pd-tip { position: absolute; top: -4px; transform: translateX(-50%); padding: 4px 8px; border-radius: 8px; background: var(--c-text); color: var(--c-canvas); font-size: 11px; font-weight: 700; white-space: nowrap; pointer-events: none; }
+.pd-tip[hidden] { display: none; }
+.pd-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; margin-top: 12px; background: var(--c-border); border: 1px solid var(--c-border); border-radius: var(--lds-r-lg, 16px); overflow: hidden; }
+.pd-stat { background: var(--c-canvas); padding: 12px 14px; display: grid; gap: 2px; }
+.pd-stat span { font-size: 12px; color: var(--c-text-3); font-weight: 600; }
+.pd-stat b { font-size: var(--lds-fs-body, 16px); font-weight: 800; letter-spacing: -.03em; }
+.pd-stat em { font-style: normal; font-size: 11px; color: var(--c-text-3); font-weight: 600; }
+.pd-stat .down, .pd-sellers .down { color: #4f8f00; }
+.pd-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.pd-tags span { padding: 4px 10px; border-radius: 999px; background: var(--c-subtle); font-size: 12px; font-weight: 700; color: var(--c-text-2); }
+.pd-spec { width: 100%; border-collapse: collapse; font-size: 13px; }
+.pd-spec th, .pd-spec td { padding: 10px 0; border-top: 1px solid var(--c-border); text-align: left; vertical-align: top; }
+.pd-spec th { width: 34%; padding-right: 12px; color: var(--c-text-3); font-weight: 600; }
+.pd-spec td { font-weight: 700; word-break: keep-all; }
+.pd-spec tr:first-child th, .pd-spec tr:first-child td { border-top: 0; }
+.pd-h4 { margin: 18px 0 6px; font-size: 13px; font-weight: 800; }
+.pd-sellers { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--c-border); }
+.pd-sellers li { display: grid; grid-template-columns: 1fr auto auto; gap: 10px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--c-border); }
+.pd-shop { display: grid; gap: 2px; font-weight: 800; font-size: 14px; }
+.pd-shop em { font-style: normal; font-size: 11px; color: var(--c-text-3); font-weight: 600; }
+.pd-best { font-style: normal; margin-left: 4px; padding: 1px 6px; border-radius: 999px; background: #e9f6d6; color: #3f7400; font-size: 10px; font-weight: 800; }
+.pd-sellers b { font-size: 15px; font-weight: 800; letter-spacing: -.03em; }
+.pd-go { padding: 8px 12px; min-height: 0; font-size: 12px; }
+.pd-reviews { list-style: none; margin: 12px 0 0; padding: 0; }
+.pd-reviews li { padding: 12px 0; border-top: 1px solid var(--c-border); }
+.pd-reviews li div { display: flex; align-items: center; gap: 8px; }
+.pd-reviews em { font-style: normal; font-size: 11px; color: var(--c-text-3); font-weight: 600; }
+.pd-reviews p { margin: 6px 0 0; font-size: 13px; line-height: 1.55; color: var(--c-text-2); }
+.chip2 .cnt { margin-left: 2px; font-size: 11px; font-weight: 700; opacity: .55; }

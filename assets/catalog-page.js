@@ -53,16 +53,30 @@
   fetch(C.url("data/groups.json"), { cache: "no-cache" })
     .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
     .then(function (d) {
-      S.groups = (d.groups || []).slice();
-      S.groups.forEach(function (g) {
-        g.l1 = C.l1Of(g.category);
-        S.byGroup[g.slug] = g;
+      /* 수집기의 품목군(56개)은 그대로 두고, 화면의 분류는 쇼핑몰 표준(대분류 16 · 소분류)으로 상품마다 다시 매긴다. */
+      var T = C.TAXO, virtual = {};
+      (d.groups || []).forEach(function (g) {
         (g.items || []).forEach(function (it) {
-          it._g = g;
+          var path = T.classify(it), sp = T.split(path);
+          it._p = path;
+          var vg = virtual[path];
+          if (!vg) vg = virtual[path] = { slug: path, label: T.label2(path), l1: sp.l1, items: [] };
+          vg.items.push(it);
+          it._g = vg;
           S.items.push(it);
         });
       });
+      /* 표준 순서(대분류 → 소분류)로 늘어놓는다 */
+      T.CATS.forEach(function (c) {
+        c.subs.forEach(function (sub) {
+          var vg = virtual[c.code + "." + sub[0]];
+          if (vg) { S.groups.push(vg); S.byGroup[vg.slug] = vg; }
+        });
+      });
+      /* 예전 주소(?group=fruit 같은 품목군 코드)도 열리게 */
+      if (S.group && !S.byGroup[S.group] && T.BY_GROUP[S.group]) S.group = T.BY_GROUP[S.group];
       if (S.group && S.byGroup[S.group]) S.l1 = S.byGroup[S.group].l1;
+      else S.group = "";
       paintHead(d);
       paintL1();
       paintL2();
@@ -77,7 +91,7 @@
 
   function paintHead(d) {
     var t = d.totals || {};
-    $("catSub").innerHTML = C.num(t.items || S.items.length) + "개 상품 · " + (t.groups || S.groups.length) + "개 품목군";
+    $("catSub").innerHTML = C.num(S.items.length) + "개 상품 · " + S.groups.length + "개 소분류";
     var info = $("catInfo");
     if (info) {
       info.setAttribute("data-info",
@@ -95,7 +109,7 @@
   function paintL1() {
     var box = $("l1");
     var html = '<button type="button" class="chip2" data-l1="" aria-pressed="' + (!S.l1) + '">전체</button>';
-    html += C.L1.map(function (l) {
+    html += C.L1.filter(function (l) { return countOfL1(l.code) > 0; }).map(function (l) {
       return '<button type="button" class="chip2" data-l1="' + l.code + '" aria-pressed="' + (S.l1 === l.code) + '">' +
         esc(l.label) + "</button>";
     }).join("");
@@ -114,10 +128,8 @@
 
   /* ---------------------------------------------------------------- 2차 소분류 */
   function l2Groups() {
-    var list = S.groups.filter(function (g) { return !S.l1 || g.l1 === S.l1; });
-    return list.slice().sort(function (a, b) {
-      return (b.items || []).length - (a.items || []).length;
-    });
+    /* 표준 분류 순서를 그대로 쓴다(개수순으로 흔들리지 않게) */
+    return S.groups.filter(function (g) { return !S.l1 || g.l1 === S.l1; });
   }
   function paintL2() {
     var row = $("l2row"), box = $("l2");
@@ -127,7 +139,7 @@
     /* 소분류는 한 줄 가로 스크롤 — 390px에서 여러 줄로 접히지 않게(§23) */
     var html = '<button type="button" class="chip2" data-group="" aria-pressed="' + (!S.group) + '">' + esc(C.l1Label(S.l1)) + " 전체</button>";
     html += list.map(function (g) {
-      return '<button type="button" class="chip2" data-group="' + esc(g.slug) + '" aria-pressed="' + (S.group === g.slug) + '">' + esc(g.label) + "</button>";
+      return '<button type="button" class="chip2" data-group="' + esc(g.slug) + '" aria-pressed="' + (S.group === g.slug) + '">' + esc(g.label) + ' <span class="cnt">' + (g.items || []).length + "</span></button>";
     }).join("");
     box.innerHTML = html;
     chipGroup2(box, function () {
@@ -249,7 +261,7 @@
       if (!t) return;
       var g = S.byGroup[t.getAttribute("data-group")];
       var it = g && (g.items || []).filter(function (x) { return x.id === t.getAttribute("data-item"); })[0];
-      if (it) C.openDrawer(C.itemDrawer(it, g));
+      if (it) (C.showItem || function (a, b) { C.openDrawer(C.itemDrawer(a, b)); })(it, g);
     });
 
     if (LC.paintIcons) LC.paintIcons(document);

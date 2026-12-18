@@ -176,7 +176,7 @@
       var groups = (g.groups || []).slice();
       var picked = [], used = {};
       C.L1.forEach(function (l1) {
-        var cand = groups.filter(function (x) { return C.l1Of(x.category) === l1.code && !used[x.slug]; })
+        var cand = groups.filter(function (x) { return (C.TAXO ? C.TAXO.l1OfGroup(x.slug) : C.l1Of(x.category)) === l1.code && !used[x.slug]; })
           .sort(function (a, b) { return (b.heatMax || 0) - (a.heatMax || 0) || b.count - a.count; });
         if (cand.length) { picked.push(cand[0]); used[cand[0].slug] = 1; }
       });
@@ -212,7 +212,7 @@
         var grp = groups.filter(function (x) { return x.slug === slug; })[0];
         var it = grp && (grp.items || []).filter(function (x) { return x.id === t.getAttribute("data-item"); })[0];
         if (!it) return;
-        C.openDrawer(C.itemDrawer(it, grp));
+        (C.showItem || function (a, b) { C.openDrawer(C.itemDrawer(a, b)); })(it, grp);
       });
     })
     .catch(function () {
