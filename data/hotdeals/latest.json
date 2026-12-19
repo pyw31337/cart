@@ -1,101 +1,101 @@
 {
  "ok": true,
  "schema": "letscart.hotdeals.v1",
- "generatedAt": "2026-12-19T09:34:48+09:00",
+ "generatedAt": "2026-12-19T10:06:18+09:00",
  "date": "2026-12-19",
  "sources": {
   "ppomppu": {
    "source": "ppomppu",
    "label": "뽐뿌",
-   "lastRun": "2026-12-19T09:34:36+09:00",
+   "lastRun": "2026-12-19T10:05:50+09:00",
    "status": 200,
    "count": 0,
    "error": "XML no element found: line 1, column 0",
    "lastSuccess": "2026-12-11T08:05:00+09:00",
-   "fails": 121
+   "fails": 122
   },
   "ppomppu2": {
    "source": "ppomppu2",
    "label": "뽐뿌(휴대폰)",
-   "lastRun": "2026-12-19T09:34:37+09:00",
+   "lastRun": "2026-12-19T10:05:50+09:00",
    "status": 200,
    "count": 0,
    "error": "XML no element found: line 1, column 0",
    "lastSuccess": "2026-12-11T08:05:00+09:00",
-   "fails": 121
+   "fails": 122
   },
   "clien": {
    "source": "clien",
    "label": "클리앙",
-   "lastRun": "2026-12-19T09:34:38+09:00",
+   "lastRun": "2026-12-19T10:05:51+09:00",
    "status": 200,
    "count": 0,
    "error": null,
    "lastSuccess": "2026-12-19T08:05:11+09:00",
-   "fails": 3
+   "fails": 4
   },
   "dealbada": {
    "source": "dealbada",
    "label": "딜바다",
-   "lastRun": "2026-12-19T09:34:41+09:00",
+   "lastRun": "2026-12-19T10:05:56+09:00",
    "status": 200,
    "count": 14,
    "error": null,
-   "lastSuccess": "2026-12-19T09:34:41+09:00",
+   "lastSuccess": "2026-12-19T10:05:56+09:00",
    "fails": 0
   },
   "quasarzone": {
    "source": "quasarzone",
    "label": "퀘이사존",
-   "lastRun": "2026-12-19T09:34:44+09:00",
+   "lastRun": "2026-12-19T10:05:59+09:00",
    "status": 200,
    "count": 19,
    "error": null,
-   "lastSuccess": "2026-12-19T09:34:44+09:00",
+   "lastSuccess": "2026-12-19T10:05:59+09:00",
    "fails": 0
   },
   "ruliweb": {
    "source": "ruliweb",
    "label": "루리웹",
-   "lastRun": "2026-12-19T09:34:42+09:00",
+   "lastRun": "2026-12-19T10:05:57+09:00",
    "status": 200,
    "count": 32,
    "error": null,
    "fails": 0,
-   "lastSuccess": "2026-12-19T09:34:42+09:00"
+   "lastSuccess": "2026-12-19T10:05:57+09:00"
   },
   "algumon": {
    "source": "algumon",
    "label": "알구몬",
-   "lastRun": "2026-12-19T09:34:43+09:00",
+   "lastRun": "2026-12-19T10:05:58+09:00",
    "status": 200,
    "count": 0,
    "error": null,
-   "fails": 76,
+   "fails": 77,
    "lastSuccess": "2026-12-13T18:34:46+09:00"
   },
   "eomisae": {
    "source": "eomisae",
    "label": "어미새",
-   "lastRun": "2026-12-19T09:34:43+09:00",
+   "lastRun": "2026-12-19T10:05:58+09:00",
    "status": 200,
    "count": 35,
    "error": null,
    "fails": 0,
-   "lastSuccess": "2026-12-19T09:34:43+09:00"
+   "lastSuccess": "2026-12-19T10:05:58+09:00"
   }
  },
  "stats": {
-  "classified": 96,
-  "coverage": 0.7869,
+  "classified": 99,
+  "coverage": 0.792,
   "groups": {
-   "fashion": 27,
+   "fashion": 29,
    "etc": 26,
    "game-sw": 15,
    "digital": 11,
    "gift-card": 6,
+   "frozen-meal": 5,
    "meat": 4,
-   "frozen-meal": 4,
    "snack": 3,
    "noodle": 2,
    "ticket": 2,
@@ -227,6 +227,243 @@
  },
  "deals": [
   {
+   "id": "db71699bbc8d1",
+   "signature": "b71699bbc8d1a0068f86",
+   "sigs": [
+    "b71699bbc8d1a0068f86"
+   ],
+   "market": "etc",
+   "marketLabel": "기타",
+   "marketFrom": null,
+   "title": "비헤비어 DYED M-S FIELD JACKET oli...",
+   "titleRaw": "[29CM] 비헤비어 DYED M-S FIELD JACKET oli...",
+   "price": null,
+   "listPrice": null,
+   "shipping": null,
+   "url": "https://eomisae.co.kr/216688460",
+   "source": "eomisae",
+   "sourceLabel": "어미새",
+   "sources": [
+    {
+     "source": "eomisae",
+     "label": "어미새",
+     "url": "https://eomisae.co.kr/216688460",
+     "postedAt": null,
+     "price": null
+    }
+   ],
+   "postedAt": null,
+   "firstSeen": "2026-12-19T10:05:58+09:00",
+   "author": null,
+   "board": "핫딜",
+   "categoryHint": "패션",
+   "body": "",
+   "image": null,
+   "tokens": [
+    "dyed",
+    "field",
+    "jacket",
+    "oli",
+    "비헤비어"
+   ],
+   "qty": [],
+   "variant": [],
+   "pkey": "txt:41832acc956532bf",
+   "primary": true,
+   "lastSeen": "2026-12-19T10:05:58+09:00",
+   "obs": [
+    {
+     "t": "2026-12-19T10:05:58+09:00",
+     "p": null
+    }
+   ],
+   "group": {
+    "slug": "fashion",
+    "label": "패션·의류",
+    "emoji": "👕",
+    "score": 0.8
+   },
+   "imageKind": null,
+   "enuri": {
+    "miss": true,
+    "keyword": "비헤비어 DYED"
+   },
+   "baseline": {
+    "label": null,
+    "days": 0
+   }
+  },
+  {
+   "id": "dad0acb3b2817",
+   "signature": "ad0acb3b281714b44813",
+   "sigs": [
+    "ad0acb3b281714b44813"
+   ],
+   "market": "etc",
+   "marketLabel": "기타",
+   "marketFrom": null,
+   "title": "오프라이스 한촌 사골 양지고기 설렁탕, 500...",
+   "titleRaw": "오프라이스 한촌 사골 양지고기 설렁탕, 500...",
+   "price": null,
+   "listPrice": null,
+   "shipping": null,
+   "url": "https://eomisae.co.kr/216687774",
+   "source": "eomisae",
+   "sourceLabel": "어미새",
+   "sources": [
+    {
+     "source": "eomisae",
+     "label": "어미새",
+     "url": "https://eomisae.co.kr/216687774",
+     "postedAt": null,
+     "price": null
+    }
+   ],
+   "postedAt": null,
+   "firstSeen": "2026-12-19T10:05:58+09:00",
+   "author": null,
+   "board": "핫딜",
+   "categoryHint": "패션",
+   "body": "",
+   "image": "https://pyw31337.github.io/cart/assets/hotdeal-media/dad0acb3b2817.webp",
+   "tokens": [
+    "500",
+    "사골",
+    "설렁탕",
+    "양지고기",
+    "오프라이스",
+    "한촌"
+   ],
+   "qty": [],
+   "variant": [],
+   "pkey": "txt:0f3b21db7616c11d",
+   "primary": true,
+   "lastSeen": "2026-12-19T10:05:58+09:00",
+   "obs": [
+    {
+     "t": "2026-12-19T10:05:58+09:00",
+     "p": null
+    }
+   ],
+   "group": {
+    "slug": "fashion",
+    "label": "패션·의류",
+    "emoji": "👕",
+    "score": 0.8
+   },
+   "imageKind": "deal",
+   "imageAlt": "오프라이스 한촌 사골 양지고기 설렁탕 500g x 5개",
+   "imageVia": "df4dfd6709236",
+   "enuri": {
+    "miss": true,
+    "keyword": "오프라이스 한촌"
+   },
+   "baseline": {
+    "label": null,
+    "days": 0
+   }
+  },
+  {
+   "id": "df422b0bea1a6",
+   "signature": "f422b0bea1a62c43b36c",
+   "sigs": [
+    "f422b0bea1a62c43b36c"
+   ],
+   "market": "naver",
+   "marketLabel": "네이버",
+   "marketFrom": "prefix",
+   "title": "동원 개성 왕만두 1.2kg 2봉 6종 택2",
+   "titleRaw": "[네이버] 동원 개성 왕만두 1.2kg 2봉 6종 택2 (14,150원/무료)",
+   "price": 14150,
+   "listPrice": null,
+   "shipping": 0,
+   "url": "https://www.dealbada.com/bbs/board.php?bo_table=deal_domestic&wr_id=573442&page=1",
+   "source": "dealbada",
+   "sourceLabel": "딜바다",
+   "sources": [
+    {
+     "source": "dealbada",
+     "label": "딜바다",
+     "url": "https://www.dealbada.com/bbs/board.php?bo_table=deal_domestic&wr_id=573442&page=1",
+     "postedAt": "2026-12-19T09:40:00+09:00",
+     "price": 14150
+    }
+   ],
+   "postedAt": "2026-12-19T09:40:00+09:00",
+   "firstSeen": "2026-12-19T10:05:56+09:00",
+   "author": "hre",
+   "board": "국내핫딜",
+   "categoryHint": "식품/건강",
+   "body": "",
+   "image": "https://pyw31337.github.io/cart/assets/hotdeal-media/df422b0bea1a6.webp",
+   "tokens": [
+    "1",
+    "2kg",
+    "2봉",
+    "6종",
+    "개성",
+    "동원",
+    "왕만두",
+    "택2"
+   ],
+   "qty": [
+    "2kg",
+    "2봉"
+   ],
+   "variant": [],
+   "pkey": "txt:237bb37040183981",
+   "primary": true,
+   "lastSeen": "2026-12-19T10:05:56+09:00",
+   "obs": [
+    {
+     "t": "2026-12-19T10:05:56+09:00",
+     "p": 14150
+    }
+   ],
+   "group": {
+    "slug": "frozen-meal",
+    "label": "냉동·간편조리",
+    "emoji": "🥟",
+    "score": 4.0
+   },
+   "imageKind": "source",
+   "imageAlt": "동원 개성 왕만두 1.2kg 2봉 6종 택2",
+   "enuri": {
+    "sku": "18172170",
+    "name": "동원F&B  개성 왕만두 1.2kg",
+    "lowPrice": 17900,
+    "highPrice": 94700,
+    "image": "https://photo3.enuri.info/data/images/service/dnw/master/18172000/18172170.jpg",
+    "url": "https://price.enuri.com/catalog/18172170",
+    "rating": 4.6,
+    "reviews": 70,
+    "brand": "동원F&B"
+   },
+   "baseline": {
+    "label": null,
+    "days": 0,
+    "low": 14150,
+    "current": 14150,
+    "hist": [
+     {
+      "t": "2026-12-19T10:05:56+09:00",
+      "p": 14150
+     }
+    ]
+   },
+   "spec": {
+    "total": 2400.0,
+    "dim": "g",
+    "totalText": "2.4kg",
+    "unitPrice": 590,
+    "per": 100,
+    "unitLabel": "g",
+    "unitText": "100g당 590원"
+   },
+   "unitPrice": 590,
+   "unitText": "100g당 590원"
+  },
+  {
    "id": "db7a11c4aae86",
    "signature": "b7a11c4aae86285d5b4d",
    "sigs": [
@@ -258,7 +495,7 @@
    "board": "핫딜",
    "categoryHint": "패션",
    "body": "",
-   "image": null,
+   "image": "https://pyw31337.github.io/cart/assets/hotdeal-media/db7a11c4aae86.webp",
    "tokens": [
     "210g",
     "냉동",
@@ -271,7 +508,7 @@
    "variant": [],
    "pkey": "txt:80b535d2fddb988b",
    "primary": true,
-   "lastSeen": "2026-12-19T09:34:43+09:00",
+   "lastSeen": "2026-12-19T10:05:58+09:00",
    "obs": [
     {
      "t": "2026-12-19T09:34:43+09:00",
@@ -284,7 +521,7 @@
     "emoji": "🥐",
     "score": 5.0
    },
-   "imageKind": null,
+   "imageKind": "page",
    "enuri": {
     "miss": true,
     "keyword": "오레오 치즈케이크"
@@ -311,7 +548,9 @@
     "unitText": "100g당 4,105원"
    },
    "unitPrice": 4105,
-   "unitText": "100g당 4,105원"
+   "unitText": "100g당 4,105원",
+   "imageAlt": "오레오 치즈케이크 (냉동) 210g",
+   "lastPrice": 8620
   },
   {
    "id": "d240908059072",
@@ -356,7 +595,7 @@
    "variant": [],
    "pkey": "txt:6f3c83274166f5c7",
    "primary": true,
-   "lastSeen": "2026-12-19T09:34:43+09:00",
+   "lastSeen": "2026-12-19T10:05:58+09:00",
    "obs": [
     {
      "t": "2026-12-19T09:04:25+09:00",
@@ -529,7 +768,7 @@
    "variant": [],
    "pkey": "txt:473c0f11a5d90f2a",
    "primary": true,
-   "lastSeen": "2026-12-19T09:34:43+09:00",
+   "lastSeen": "2026-12-19T10:05:58+09:00",
    "obs": [
     {
      "t": "2026-12-19T08:05:24+09:00",
@@ -598,7 +837,7 @@
    "variant": [],
    "pkey": "txt:f35de399a1d9bbf6",
    "primary": true,
-   "lastSeen": "2026-12-19T09:34:43+09:00",
+   "lastSeen": "2026-12-19T10:05:58+09:00",
    "obs": [
     {
      "t": "2026-12-19T07:35:10+09:00",
@@ -669,7 +908,7 @@
    "variant": [],
    "pkey": "txt:1b94374810b92c34",
    "primary": true,
-   "lastSeen": "2026-12-19T09:34:43+09:00",
+   "lastSeen": "2026-12-19T10:05:58+09:00",
    "obs": [
     {
      "t": "2026-12-19T06:35:12+09:00",
@@ -738,7 +977,7 @@
    "variant": [],
    "pkey": "txt:516e4e7849d69447",
    "primary": true,
-   "lastSeen": "2026-12-19T09:34:43+09:00",
+   "lastSeen": "2026-12-19T10:05:58+09:00",
    "obs": [
     {
      "t": "2026-12-19T05:55:15+09:00",
@@ -807,7 +1046,7 @@
    "variant": [],
    "pkey": "txt:7cb1034eefcaac3c",
    "primary": true,
-   "lastSeen": "2026-12-19T09:34:43+09:00",
+   "lastSeen": "2026-12-19T10:05:58+09:00",
    "obs": [
     {
      "t": "2026-12-19T05:55:15+09:00",
@@ -880,7 +1119,7 @@
    "variant": [],
    "pkey": "txt:982cb664a93d3196",
    "primary": true,
-   "lastSeen": "2026-12-19T09:34:43+09:00",
+   "lastSeen": "2026-12-19T10:05:58+09:00",
    "obs": [
     {
      "t": "2026-12-19T04:08:20+09:00",
@@ -960,7 +1199,7 @@
    "variant": [],
    "pkey": "txt:988c04c2fc6bb5c2",
    "primary": true,
-   "lastSeen": "2026-12-19T09:34:43+09:00",
+   "lastSeen": "2026-12-19T10:05:58+09:00",
    "obs": [
     {
      "t": "2026-12-19T04:08:20+09:00",
@@ -1036,7 +1275,7 @@
    "variant": [],
    "pkey": "txt:00b90f47a4f1c246",
    "primary": true,
-   "lastSeen": "2026-12-19T09:34:43+09:00",
+   "lastSeen": "2026-12-19T10:05:58+09:00",
    "obs": [
     {
      "t": "2026-12-19T04:08:20+09:00",
@@ -1115,7 +1354,7 @@
    "variant": [],
    "pkey": "txt:1221a41a418212e6",
    "primary": true,
-   "lastSeen": "2026-12-19T09:34:43+09:00",
+   "lastSeen": "2026-12-19T10:05:58+09:00",
    "obs": [
     {
      "t": "2026-12-19T04:08:20+09:00",
@@ -1194,7 +1433,7 @@
    "variant": [],
    "pkey": "txt:766e2667b6768a34",
    "primary": true,
-   "lastSeen": "2026-12-19T09:34:43+09:00",
+   "lastSeen": "2026-12-19T10:05:58+09:00",
    "obs": [
     {
      "t": "2026-12-19T04:08:20+09:00",
@@ -1285,7 +1524,7 @@
    "variant": [],
    "pkey": "txt:42c3ad9e447bfb19",
    "primary": true,
-   "lastSeen": "2026-12-19T09:34:43+09:00",
+   "lastSeen": "2026-12-19T10:05:58+09:00",
    "obs": [
     {
      "t": "2026-12-19T04:08:20+09:00",
@@ -1382,7 +1621,7 @@
    "variant": [],
    "pkey": "txt:da55f3f15771789a",
    "primary": true,
-   "lastSeen": "2026-12-19T09:34:43+09:00",
+   "lastSeen": "2026-12-19T10:05:58+09:00",
    "obs": [
     {
      "t": "2026-12-19T04:08:20+09:00",
@@ -1458,7 +1697,7 @@
    "variant": [],
    "pkey": "txt:9fb0c9934c21adba",
    "primary": true,
-   "lastSeen": "2026-12-19T09:34:43+09:00",
+   "lastSeen": "2026-12-19T10:05:58+09:00",
    "obs": [
     {
      "t": "2026-12-19T04:08:20+09:00",
@@ -1546,7 +1785,7 @@
    "variant": [],
    "pkey": "txt:ba0f8ecbf33d6f08",
    "primary": true,
-   "lastSeen": "2026-12-19T09:34:43+09:00",
+   "lastSeen": "2026-12-19T10:05:58+09:00",
    "obs": [
     {
      "t": "2026-12-19T04:08:20+09:00",
@@ -1637,7 +1876,7 @@
    "variant": [],
    "pkey": "txt:383182682ffcde32",
    "primary": true,
-   "lastSeen": "2026-12-19T09:34:43+09:00",
+   "lastSeen": "2026-12-19T10:05:58+09:00",
    "obs": [
     {
      "t": "2026-12-19T04:08:20+09:00",
@@ -1727,7 +1966,7 @@
    "variant": [],
    "pkey": "txt:4ff6305d66368e89",
    "primary": true,
-   "lastSeen": "2026-12-19T09:34:43+09:00",
+   "lastSeen": "2026-12-19T10:05:58+09:00",
    "obs": [
     {
      "t": "2026-12-19T04:08:20+09:00",
@@ -1979,7 +2218,7 @@
    "variant": [],
    "pkey": "txt:fdc52e9494c7c59d",
    "primary": true,
-   "lastSeen": "2026-12-19T09:34:43+09:00",
+   "lastSeen": "2026-12-19T10:05:58+09:00",
    "obs": [
     {
      "t": "2026-12-19T04:08:20+09:00",
@@ -2057,7 +2296,7 @@
    "variant": [],
    "pkey": "txt:a8871c85c77a2da1",
    "primary": true,
-   "lastSeen": "2026-12-19T09:34:43+09:00",
+   "lastSeen": "2026-12-19T10:05:58+09:00",
    "obs": [
     {
      "t": "2026-12-19T04:08:20+09:00",
@@ -2138,7 +2377,7 @@
    "variant": [],
    "pkey": "txt:3274fb7573e21764",
    "primary": true,
-   "lastSeen": "2026-12-19T09:34:43+09:00",
+   "lastSeen": "2026-12-19T10:05:58+09:00",
    "obs": [
     {
      "t": "2026-12-19T04:08:20+09:00",
@@ -2212,7 +2451,7 @@
    "variant": [],
    "pkey": "txt:48e368f256b468da",
    "primary": true,
-   "lastSeen": "2026-12-19T09:34:43+09:00",
+   "lastSeen": "2026-12-19T10:05:58+09:00",
    "obs": [
     {
      "t": "2026-12-19T04:08:20+09:00",
@@ -2281,7 +2520,7 @@
    "variant": [],
    "pkey": "txt:3e75d57d08a88fae",
    "primary": true,
-   "lastSeen": "2026-12-19T09:34:43+09:00",
+   "lastSeen": "2026-12-19T10:05:58+09:00",
    "obs": [
     {
      "t": "2026-12-19T04:08:20+09:00",
@@ -2346,7 +2585,7 @@
    "variant": [],
    "pkey": "txt:7c2b3b25db206529",
    "primary": true,
-   "lastSeen": "2026-12-19T09:34:43+09:00",
+   "lastSeen": "2026-12-19T10:05:58+09:00",
    "obs": [
     {
      "t": "2026-12-19T04:08:20+09:00",
@@ -2414,7 +2653,7 @@
    "variant": [],
    "pkey": "txt:2d1d34569cf3188b",
    "primary": true,
-   "lastSeen": "2026-12-19T09:34:43+09:00",
+   "lastSeen": "2026-12-19T10:05:58+09:00",
    "obs": [
     {
      "t": "2026-12-19T04:08:20+09:00",
@@ -2486,7 +2725,7 @@
    "variant": [],
    "pkey": "txt:87a6e085369f6bd1",
    "primary": true,
-   "lastSeen": "2026-12-19T09:34:43+09:00",
+   "lastSeen": "2026-12-19T10:05:58+09:00",
    "obs": [
     {
      "t": "2026-12-19T04:08:20+09:00",
@@ -2555,7 +2794,7 @@
    "variant": [],
    "pkey": "txt:848a55eaeac1a546",
    "primary": true,
-   "lastSeen": "2026-12-19T09:34:43+09:00",
+   "lastSeen": "2026-12-19T10:05:58+09:00",
    "obs": [
     {
      "t": "2026-12-19T04:08:20+09:00",
@@ -2623,7 +2862,7 @@
    "variant": [],
    "pkey": "txt:3e17fc1ec2b8a179",
    "primary": true,
-   "lastSeen": "2026-12-19T09:34:43+09:00",
+   "lastSeen": "2026-12-19T10:05:58+09:00",
    "obs": [
     {
      "t": "2026-12-19T04:08:20+09:00",
@@ -2695,7 +2934,7 @@
    "variant": [],
    "pkey": "txt:63ff1413b0d293eb",
    "primary": true,
-   "lastSeen": "2026-12-19T09:34:43+09:00",
+   "lastSeen": "2026-12-19T10:05:58+09:00",
    "obs": [
     {
      "t": "2026-12-19T04:08:20+09:00",
@@ -2764,7 +3003,7 @@
    "variant": [],
    "pkey": "txt:fda24c027b0ddebe",
    "primary": true,
-   "lastSeen": "2026-12-19T09:34:43+09:00",
+   "lastSeen": "2026-12-19T10:05:58+09:00",
    "obs": [
     {
      "t": "2026-12-19T04:08:20+09:00",
@@ -2834,7 +3073,7 @@
    "variant": [],
    "pkey": "txt:645a1f2fc73889dc",
    "primary": true,
-   "lastSeen": "2026-12-19T09:34:43+09:00",
+   "lastSeen": "2026-12-19T10:05:58+09:00",
    "obs": [
     {
      "t": "2026-12-19T04:08:20+09:00",
@@ -2902,7 +3141,7 @@
    "variant": [],
    "pkey": "txt:55e527f4a21a9169",
    "primary": true,
-   "lastSeen": "2026-12-19T09:34:43+09:00",
+   "lastSeen": "2026-12-19T10:05:58+09:00",
    "obs": [
     {
      "t": "2026-12-19T04:08:20+09:00",
@@ -2970,7 +3209,7 @@
    "variant": [],
    "pkey": "txt:422cddb012c52bf7",
    "primary": true,
-   "lastSeen": "2026-12-19T09:34:43+09:00",
+   "lastSeen": "2026-12-19T10:05:58+09:00",
    "obs": [
     {
      "t": "2026-12-19T04:08:20+09:00",
@@ -3039,7 +3278,7 @@
    "variant": [],
    "pkey": "txt:ae7936695a427fd9",
    "primary": true,
-   "lastSeen": "2026-12-19T09:34:43+09:00",
+   "lastSeen": "2026-12-19T10:05:58+09:00",
    "obs": [
     {
      "t": "2026-12-19T04:08:20+09:00",
@@ -3107,7 +3346,7 @@
    "variant": [],
    "pkey": "txt:a272861965af15da",
    "primary": true,
-   "lastSeen": "2026-12-19T09:34:43+09:00",
+   "lastSeen": "2026-12-19T10:05:58+09:00",
    "obs": [
     {
      "t": "2026-12-19T04:08:20+09:00",
@@ -3185,7 +3424,7 @@
    "variant": [],
    "pkey": "txt:eaad47c63955f5f4",
    "primary": true,
-   "lastSeen": "2026-12-19T09:34:43+09:00",
+   "lastSeen": "2026-12-19T10:05:58+09:00",
    "obs": [
     {
      "t": "2026-12-19T04:08:20+09:00",
@@ -3254,7 +3493,7 @@
    "variant": [],
    "pkey": "txt:37d2d6e4b13644b1",
    "primary": true,
-   "lastSeen": "2026-12-19T09:34:43+09:00",
+   "lastSeen": "2026-12-19T10:05:58+09:00",
    "obs": [
     {
      "t": "2026-12-19T04:08:20+09:00",
@@ -3324,7 +3563,7 @@
    "variant": [],
    "pkey": "txt:71f10f3b2fd3271e",
    "primary": true,
-   "lastSeen": "2026-12-19T09:34:43+09:00",
+   "lastSeen": "2026-12-19T10:05:58+09:00",
    "obs": [
     {
      "t": "2026-12-19T04:08:20+09:00",
@@ -3394,7 +3633,7 @@
    "variant": [],
    "pkey": "txt:9cb044f11e43f58c",
    "primary": true,
-   "lastSeen": "2026-12-19T09:34:43+09:00",
+   "lastSeen": "2026-12-19T10:05:58+09:00",
    "obs": [
     {
      "t": "2026-12-19T04:08:20+09:00",
@@ -3460,7 +3699,7 @@
    "variant": [],
    "pkey": "txt:05e49baf71a983dc",
    "primary": true,
-   "lastSeen": "2026-12-19T09:34:43+09:00",
+   "lastSeen": "2026-12-19T10:05:58+09:00",
    "obs": [
     {
      "t": "2026-12-19T04:08:20+09:00",
@@ -3736,7 +3975,7 @@
    "variant": [],
    "pkey": "txt:ffd7b4c43828f092",
    "primary": true,
-   "lastSeen": "2026-12-19T09:34:43+09:00",
+   "lastSeen": "2026-12-19T10:05:58+09:00",
    "obs": [
     {
      "t": "2026-12-19T04:08:20+09:00",
@@ -3807,7 +4046,7 @@
    "variant": [],
    "pkey": "txt:d346996284b4e5b0",
    "primary": true,
-   "lastSeen": "2026-12-19T09:34:43+09:00",
+   "lastSeen": "2026-12-19T10:05:58+09:00",
    "obs": [
     {
      "t": "2026-12-19T04:08:20+09:00",
@@ -3877,7 +4116,7 @@
    "variant": [],
    "pkey": "txt:f8f36c4d57d0b67d",
    "primary": true,
-   "lastSeen": "2026-12-19T09:34:43+09:00",
+   "lastSeen": "2026-12-19T10:05:58+09:00",
    "obs": [
     {
      "t": "2026-12-19T04:08:20+09:00",
@@ -4026,7 +4265,7 @@
    "variant": [],
    "pkey": "txt:10a9f1ab392e2da0",
    "primary": true,
-   "lastSeen": "2026-12-19T09:34:41+09:00",
+   "lastSeen": "2026-12-19T10:05:56+09:00",
    "obs": [
     {
      "t": "2026-12-19T04:08:15+09:00",
@@ -4086,7 +4325,7 @@
      "source": "quasarzone",
      "label": "퀘이사존",
      "url": "https://quasarzone.com/bbs/qb_saleinfo/views/2009859",
-     "postedAt": "2026-12-18T23:21:19+00:00",
+     "postedAt": "2026-12-18T23:38:20+00:00",
      "price": 21500
     }
    ],
@@ -4111,7 +4350,7 @@
    "variant": [],
    "pkey": "txt:139c5942f4593939",
    "primary": true,
-   "lastSeen": "2026-12-19T09:34:44+09:00",
+   "lastSeen": "2026-12-19T10:05:59+09:00",
    "obs": [
     {
      "t": "2026-12-19T09:04:26+09:00",
@@ -4166,7 +4405,7 @@
      "source": "quasarzone",
      "label": "퀘이사존",
      "url": "https://quasarzone.com/bbs/qb_saleinfo/views/2009845",
-     "postedAt": "2026-12-18T17:38:19+00:00",
+     "postedAt": "2026-12-18T17:38:20+00:00",
      "price": null
     }
    ],
@@ -4185,7 +4424,7 @@
    "variant": [],
    "pkey": "txt:48e368f256b468da",
    "primary": true,
-   "lastSeen": "2026-12-19T09:34:44+09:00",
+   "lastSeen": "2026-12-19T10:05:59+09:00",
    "obs": [
     {
      "t": "2026-12-19T04:08:21+09:00",
@@ -4232,7 +4471,7 @@
      "source": "quasarzone",
      "label": "퀘이사존",
      "url": "https://quasarzone.com/bbs/qb_saleinfo/views/2009841",
-     "postedAt": "2026-12-18T17:38:19+00:00",
+     "postedAt": "2026-12-18T17:38:20+00:00",
      "price": 4900
     }
    ],
@@ -4258,7 +4497,7 @@
    "variant": [],
    "pkey": "txt:8f5d9513525c560a",
    "primary": true,
-   "lastSeen": "2026-12-19T09:34:44+09:00",
+   "lastSeen": "2026-12-19T10:05:59+09:00",
    "obs": [
     {
      "t": "2026-12-19T04:08:21+09:00",
@@ -4318,7 +4557,7 @@
      "source": "quasarzone",
      "label": "퀘이사존",
      "url": "https://quasarzone.com/bbs/qb_saleinfo/views/2009837",
-     "postedAt": "2026-12-18T16:38:19+00:00",
+     "postedAt": "2026-12-18T16:38:20+00:00",
      "price": null
     }
    ],
@@ -4337,7 +4576,7 @@
    "variant": [],
    "pkey": "txt:6031dda6ba5b7dc3",
    "primary": true,
-   "lastSeen": "2026-12-19T09:34:44+09:00",
+   "lastSeen": "2026-12-19T10:05:59+09:00",
    "obs": [
     {
      "t": "2026-12-19T04:08:21+09:00",
@@ -4384,7 +4623,7 @@
      "source": "quasarzone",
      "label": "퀘이사존",
      "url": "https://quasarzone.com/bbs/qb_saleinfo/views/2009822",
-     "postedAt": "2026-12-18T15:38:19+00:00",
+     "postedAt": "2026-12-18T15:38:20+00:00",
      "price": 12
     }
    ],
@@ -4407,7 +4646,7 @@
    "variant": [],
    "pkey": "txt:7d7a244e1f399d49",
    "primary": true,
-   "lastSeen": "2026-12-19T09:34:44+09:00",
+   "lastSeen": "2026-12-19T10:05:59+09:00",
    "obs": [
     {
      "t": "2026-12-19T04:08:21+09:00",
@@ -4462,7 +4701,7 @@
      "source": "quasarzone",
      "label": "퀘이사존",
      "url": "https://quasarzone.com/bbs/qb_saleinfo/views/2009823",
-     "postedAt": "2026-12-18T15:38:19+00:00",
+     "postedAt": "2026-12-18T15:38:20+00:00",
      "price": null
     }
    ],
@@ -4482,7 +4721,7 @@
    "variant": [],
    "pkey": "txt:c2e89ffc1930cc24",
    "primary": true,
-   "lastSeen": "2026-12-19T09:34:44+09:00",
+   "lastSeen": "2026-12-19T10:05:59+09:00",
    "obs": [
     {
      "t": "2026-12-19T04:08:21+09:00",
@@ -4529,7 +4768,7 @@
      "source": "quasarzone",
      "label": "퀘이사존",
      "url": "https://quasarzone.com/bbs/qb_saleinfo/views/2009803",
-     "postedAt": "2026-12-18T13:38:19+00:00",
+     "postedAt": "2026-12-18T13:38:20+00:00",
      "price": 28000
     }
    ],
@@ -4552,7 +4791,7 @@
    "variant": [],
    "pkey": "txt:1704ccd67d850d02",
    "primary": true,
-   "lastSeen": "2026-12-19T09:34:44+09:00",
+   "lastSeen": "2026-12-19T10:05:59+09:00",
    "obs": [
     {
      "t": "2026-12-19T04:08:21+09:00",
@@ -4607,7 +4846,7 @@
      "source": "quasarzone",
      "label": "퀘이사존",
      "url": "https://quasarzone.com/bbs/qb_saleinfo/views/2009799",
-     "postedAt": "2026-12-18T13:38:19+00:00",
+     "postedAt": "2026-12-18T13:38:20+00:00",
      "price": 56000
     }
    ],
@@ -4628,7 +4867,7 @@
    "variant": [],
    "pkey": "txt:81fab656cf2ab0e8",
    "primary": true,
-   "lastSeen": "2026-12-19T09:34:44+09:00",
+   "lastSeen": "2026-12-19T10:05:59+09:00",
    "obs": [
     {
      "t": "2026-12-19T04:08:21+09:00",
@@ -4683,7 +4922,7 @@
      "source": "quasarzone",
      "label": "퀘이사존",
      "url": "https://quasarzone.com/bbs/qb_saleinfo/views/2009790",
-     "postedAt": "2026-12-18T12:38:19+00:00",
+     "postedAt": "2026-12-18T12:38:20+00:00",
      "price": 15696
     }
    ],
@@ -4709,7 +4948,7 @@
    "variant": [],
    "pkey": "txt:867714e269829203",
    "primary": true,
-   "lastSeen": "2026-12-19T09:34:44+09:00",
+   "lastSeen": "2026-12-19T10:05:59+09:00",
    "obs": [
     {
      "t": "2026-12-19T04:08:21+09:00",
@@ -4782,7 +5021,7 @@
      "source": "quasarzone",
      "label": "퀘이사존",
      "url": "https://quasarzone.com/bbs/qb_saleinfo/views/2009789",
-     "postedAt": "2026-12-18T12:38:19+00:00",
+     "postedAt": "2026-12-18T12:38:20+00:00",
      "price": 13900
     }
    ],
@@ -4809,7 +5048,7 @@
    "variant": [],
    "pkey": "txt:3b3884fb2211b2a4",
    "primary": true,
-   "lastSeen": "2026-12-19T09:34:44+09:00",
+   "lastSeen": "2026-12-19T10:05:59+09:00",
    "obs": [
     {
      "t": "2026-12-19T04:08:21+09:00",
@@ -4875,7 +5114,7 @@
      "source": "quasarzone",
      "label": "퀘이사존",
      "url": "https://quasarzone.com/bbs/qb_saleinfo/views/2009794",
-     "postedAt": "2026-12-18T13:38:19+00:00",
+     "postedAt": "2026-12-18T13:38:20+00:00",
      "price": 5900
     }
    ],
@@ -4900,7 +5139,7 @@
    "variant": [],
    "pkey": "txt:415c363d06b851ca",
    "primary": true,
-   "lastSeen": "2026-12-19T09:34:44+09:00",
+   "lastSeen": "2026-12-19T10:05:59+09:00",
    "obs": [
     {
      "t": "2026-12-19T04:08:21+09:00",
@@ -4955,7 +5194,7 @@
      "source": "quasarzone",
      "label": "퀘이사존",
      "url": "https://quasarzone.com/bbs/qb_saleinfo/views/2009767",
-     "postedAt": "2026-12-18T11:38:19+00:00",
+     "postedAt": "2026-12-18T11:38:20+00:00",
      "price": 308000
     }
    ],
@@ -4976,7 +5215,7 @@
    "variant": [],
    "pkey": "txt:9262672163a84cc4",
    "primary": true,
-   "lastSeen": "2026-12-19T09:34:44+09:00",
+   "lastSeen": "2026-12-19T10:05:59+09:00",
    "obs": [
     {
      "t": "2026-12-19T04:08:21+09:00",
@@ -5038,7 +5277,7 @@
      "source": "quasarzone",
      "label": "퀘이사존",
      "url": "https://quasarzone.com/bbs/qb_saleinfo/views/2009775",
-     "postedAt": "2026-12-18T11:38:19+00:00",
+     "postedAt": "2026-12-18T11:38:20+00:00",
      "price": 34900
     }
    ],
@@ -5064,7 +5303,7 @@
    "variant": [],
    "pkey": "txt:d798cf46f4d36925",
    "primary": true,
-   "lastSeen": "2026-12-19T09:34:44+09:00",
+   "lastSeen": "2026-12-19T10:05:59+09:00",
    "obs": [
     {
      "t": "2026-12-19T04:08:21+09:00",
@@ -5130,7 +5369,7 @@
      "source": "quasarzone",
      "label": "퀘이사존",
      "url": "https://quasarzone.com/bbs/qb_saleinfo/views/2009769",
-     "postedAt": "2026-12-18T11:38:19+00:00",
+     "postedAt": "2026-12-18T11:38:20+00:00",
      "price": 13900
     }
    ],
@@ -5156,7 +5395,7 @@
    "variant": [],
    "pkey": "txt:76ffb433fe41d7a7",
    "primary": true,
-   "lastSeen": "2026-12-19T09:34:44+09:00",
+   "lastSeen": "2026-12-19T10:05:59+09:00",
    "obs": [
     {
      "t": "2026-12-19T04:08:21+09:00",
@@ -5229,7 +5468,7 @@
      "source": "quasarzone",
      "label": "퀘이사존",
      "url": "https://quasarzone.com/bbs/qb_saleinfo/views/2009756",
-     "postedAt": "2026-12-18T09:38:19+00:00",
+     "postedAt": "2026-12-18T09:38:20+00:00",
      "price": 85770
     }
    ],
@@ -5253,7 +5492,7 @@
    "variant": [],
    "pkey": "txt:6db69c14974f2414",
    "primary": true,
-   "lastSeen": "2026-12-19T09:34:44+09:00",
+   "lastSeen": "2026-12-19T10:05:59+09:00",
    "obs": [
     {
      "t": "2026-12-19T04:08:21+09:00",
@@ -5308,7 +5547,7 @@
      "source": "quasarzone",
      "label": "퀘이사존",
      "url": "https://quasarzone.com/bbs/qb_saleinfo/views/2009758",
-     "postedAt": "2026-12-18T10:38:19+00:00",
+     "postedAt": "2026-12-18T10:38:20+00:00",
      "price": 1800
     }
    ],
@@ -5330,7 +5569,7 @@
    "variant": [],
    "pkey": "txt:4c53d94cd85044dd",
    "primary": true,
-   "lastSeen": "2026-12-19T09:34:44+09:00",
+   "lastSeen": "2026-12-19T10:05:59+09:00",
    "obs": [
     {
      "t": "2026-12-19T04:08:21+09:00",
@@ -5416,7 +5655,7 @@
    "variant": [],
    "pkey": "txt:fc43bb4b63d8df69",
    "primary": true,
-   "lastSeen": "2026-12-19T09:34:43+09:00",
+   "lastSeen": "2026-12-19T10:05:58+09:00",
    "obs": [
     {
      "t": "2026-12-18T10:04:37+09:00",
@@ -5468,7 +5707,7 @@
      "source": "quasarzone",
      "label": "퀘이사존",
      "url": "https://quasarzone.com/bbs/qb_saleinfo/views/2009745",
-     "postedAt": "2026-12-18T08:38:19+00:00",
+     "postedAt": "2026-12-18T08:38:20+00:00",
      "price": 36000
     }
    ],
@@ -5491,7 +5730,7 @@
    "variant": [],
    "pkey": "txt:bc1446664a649128",
    "primary": true,
-   "lastSeen": "2026-12-19T09:34:44+09:00",
+   "lastSeen": "2026-12-19T10:05:59+09:00",
    "obs": [
     {
      "t": "2026-12-19T04:08:21+09:00",
@@ -5546,7 +5785,7 @@
      "source": "quasarzone",
      "label": "퀘이사존",
      "url": "https://quasarzone.com/bbs/qb_saleinfo/views/2009744",
-     "postedAt": "2026-12-18T08:38:19+00:00",
+     "postedAt": "2026-12-18T08:38:20+00:00",
      "price": null
     }
    ],
@@ -5570,7 +5809,7 @@
    "variant": [],
    "pkey": "txt:3334be630e55ddcf",
    "primary": true,
-   "lastSeen": "2026-12-19T09:34:44+09:00",
+   "lastSeen": "2026-12-19T10:05:59+09:00",
    "obs": [
     {
      "t": "2026-12-19T04:08:21+09:00",
@@ -5617,7 +5856,7 @@
      "source": "quasarzone",
      "label": "퀘이사존",
      "url": "https://quasarzone.com/bbs/qb_saleinfo/views/2009737",
-     "postedAt": "2026-12-18T08:38:19+00:00",
+     "postedAt": "2026-12-18T08:38:20+00:00",
      "price": 1665170
     }
    ],
@@ -5642,7 +5881,7 @@
    "variant": [],
    "pkey": "txt:47ee5ce2d7a11f63",
    "primary": true,
-   "lastSeen": "2026-12-19T09:34:44+09:00",
+   "lastSeen": "2026-12-19T10:05:59+09:00",
    "obs": [
     {
      "t": "2026-12-19T04:08:21+09:00",
@@ -5801,7 +6040,7 @@
    "variant": [],
    "pkey": "txt:527861ffa31bf3b9",
    "primary": true,
-   "lastSeen": "2026-12-19T09:34:43+09:00",
+   "lastSeen": "2026-12-19T10:05:58+09:00",
    "obs": [
     {
      "t": "2026-12-18T04:07:04+09:00",
@@ -5950,7 +6189,7 @@
    "variant": [],
    "pkey": "txt:06073617e24ace8a",
    "primary": true,
-   "lastSeen": "2026-12-19T09:34:41+09:00",
+   "lastSeen": "2026-12-19T10:05:56+09:00",
    "obs": [
     {
      "t": "2026-12-19T04:08:15+09:00",
@@ -6034,7 +6273,7 @@
    "variant": [],
    "pkey": "txt:86ac995b5ef80999",
    "primary": true,
-   "lastSeen": "2026-12-19T09:34:41+09:00",
+   "lastSeen": "2026-12-19T10:05:56+09:00",
    "obs": [
     {
      "t": "2026-12-19T04:08:15+09:00",
@@ -6122,7 +6361,7 @@
    "variant": [],
    "pkey": "txt:f4304a0afe0857d7",
    "primary": true,
-   "lastSeen": "2026-12-19T09:34:41+09:00",
+   "lastSeen": "2026-12-19T10:05:56+09:00",
    "obs": [
     {
      "t": "2026-12-19T04:08:15+09:00",
@@ -6201,7 +6440,7 @@
    "variant": [],
    "pkey": "txt:ef6d90779ffc4cad",
    "primary": true,
-   "lastSeen": "2026-12-19T09:34:41+09:00",
+   "lastSeen": "2026-12-19T10:05:56+09:00",
    "obs": [
     {
      "t": "2026-12-19T04:08:15+09:00",
@@ -6276,7 +6515,7 @@
    "variant": [],
    "pkey": "txt:4e31b5473da5d96a",
    "primary": true,
-   "lastSeen": "2026-12-19T09:34:41+09:00",
+   "lastSeen": "2026-12-19T10:05:56+09:00",
    "obs": [
     {
      "t": "2026-12-19T04:08:15+09:00",
@@ -6354,7 +6593,7 @@
    "variant": [],
    "pkey": "txt:e040fb7ba6f413fa",
    "primary": true,
-   "lastSeen": "2026-12-19T09:34:41+09:00",
+   "lastSeen": "2026-12-19T10:05:56+09:00",
    "obs": [
     {
      "t": "2026-12-19T04:08:15+09:00",
@@ -6432,7 +6671,7 @@
    "variant": [],
    "pkey": "txt:f93881c8cc6e8d16",
    "primary": true,
-   "lastSeen": "2026-12-19T09:34:41+09:00",
+   "lastSeen": "2026-12-19T10:05:56+09:00",
    "obs": [
     {
      "t": "2026-12-19T04:08:15+09:00",
@@ -6524,7 +6763,7 @@
    "variant": [],
    "pkey": "txt:42d17f533b1ff8d1",
    "primary": true,
-   "lastSeen": "2026-12-19T09:34:41+09:00",
+   "lastSeen": "2026-12-19T10:05:56+09:00",
    "obs": [
     {
      "t": "2026-12-19T04:08:15+09:00",
@@ -6614,7 +6853,7 @@
    "variant": [],
    "pkey": "txt:82f3202665fef029",
    "primary": true,
-   "lastSeen": "2026-12-19T09:34:41+09:00",
+   "lastSeen": "2026-12-19T10:05:56+09:00",
    "obs": [
     {
      "t": "2026-12-19T04:08:15+09:00",
@@ -6697,7 +6936,7 @@
    "variant": [],
    "pkey": "txt:02b8191beb71156c",
    "primary": true,
-   "lastSeen": "2026-12-19T09:34:41+09:00",
+   "lastSeen": "2026-12-19T10:05:56+09:00",
    "obs": [
     {
      "t": "2026-12-19T04:08:15+09:00",
@@ -6788,7 +7027,7 @@
    "variant": [],
    "pkey": "txt:d88271ffc2e8c38a",
    "primary": true,
-   "lastSeen": "2026-12-19T09:34:41+09:00",
+   "lastSeen": "2026-12-19T10:05:56+09:00",
    "obs": [
     {
      "t": "2026-12-19T04:08:15+09:00",
@@ -6965,7 +7204,7 @@
    "variant": [],
    "pkey": "txt:c0ddffee7672f774",
    "primary": true,
-   "lastSeen": "2026-12-19T09:34:41+09:00",
+   "lastSeen": "2026-12-19T10:05:56+09:00",
    "obs": [
     {
      "t": "2026-12-19T04:08:15+09:00",
@@ -7119,7 +7358,7 @@
    ],
    "pkey": "txt:c7d719565435bc44",
    "primary": true,
-   "lastSeen": "2026-12-19T09:34:43+09:00",
+   "lastSeen": "2026-12-19T10:05:58+09:00",
    "obs": [
     {
      "t": "2026-12-19T04:08:20+09:00",
@@ -7201,7 +7440,7 @@
    "variant": [],
    "pkey": "txt:7707bf507b8ecdb1",
    "primary": true,
-   "lastSeen": "2026-12-19T09:34:43+09:00",
+   "lastSeen": "2026-12-19T10:05:58+09:00",
    "obs": [
     {
      "t": "2026-12-19T04:08:20+09:00",
@@ -7354,7 +7593,7 @@
    "variant": [],
    "pkey": "txt:6e5dd7e03c921949",
    "primary": true,
-   "lastSeen": "2026-12-19T09:34:43+09:00",
+   "lastSeen": "2026-12-19T10:05:58+09:00",
    "obs": [
     {
      "t": "2026-12-19T04:08:20+09:00",
@@ -7507,7 +7746,7 @@
    "variant": [],
    "pkey": "txt:3435e75658a570bb",
    "primary": true,
-   "lastSeen": "2026-12-19T09:34:43+09:00",
+   "lastSeen": "2026-12-19T10:05:58+09:00",
    "obs": [
     {
      "t": "2026-12-19T04:08:20+09:00",
@@ -7603,7 +7842,7 @@
    "variant": [],
    "pkey": "txt:86e1dc178d0964aa",
    "primary": true,
-   "lastSeen": "2026-12-19T09:34:43+09:00",
+   "lastSeen": "2026-12-19T10:05:58+09:00",
    "obs": [
     {
      "t": "2026-12-19T04:08:20+09:00",
@@ -7687,7 +7926,7 @@
    "variant": [],
    "pkey": "txt:6643d1169ce2d364",
    "primary": true,
-   "lastSeen": "2026-12-19T09:34:43+09:00",
+   "lastSeen": "2026-12-19T10:05:58+09:00",
    "obs": [
     {
      "t": "2026-12-19T04:08:20+09:00",
@@ -7765,7 +8004,7 @@
    "variant": [],
    "pkey": "txt:418f09677cb20d56",
    "primary": true,
-   "lastSeen": "2026-12-19T09:34:43+09:00",
+   "lastSeen": "2026-12-19T10:05:58+09:00",
    "obs": [
     {
      "t": "2026-12-19T04:08:20+09:00",
@@ -7843,7 +8082,7 @@
    "variant": [],
    "pkey": "txt:571d529a95230459",
    "primary": true,
-   "lastSeen": "2026-12-19T09:34:43+09:00",
+   "lastSeen": "2026-12-19T10:05:58+09:00",
    "obs": [
     {
      "t": "2026-12-19T04:08:20+09:00",
@@ -7923,7 +8162,7 @@
    "variant": [],
    "pkey": "txt:c793bb8725c7db7d",
    "primary": true,
-   "lastSeen": "2026-12-19T09:34:43+09:00",
+   "lastSeen": "2026-12-19T10:05:58+09:00",
    "obs": [
     {
      "t": "2026-12-19T04:08:20+09:00",
@@ -8001,7 +8240,7 @@
    "variant": [],
    "pkey": "txt:63ce8d97ee5533ee",
    "primary": true,
-   "lastSeen": "2026-12-19T09:34:43+09:00",
+   "lastSeen": "2026-12-19T10:05:58+09:00",
    "obs": [
     {
      "t": "2026-12-19T04:08:20+09:00",
@@ -8072,7 +8311,7 @@
    "variant": [],
    "pkey": "txt:15e17500a7ddaeb4",
    "primary": true,
-   "lastSeen": "2026-12-19T09:34:43+09:00",
+   "lastSeen": "2026-12-19T10:05:58+09:00",
    "obs": [
     {
      "t": "2026-12-19T04:08:20+09:00",
@@ -8146,7 +8385,7 @@
    "variant": [],
    "pkey": "txt:61f245cc2aa8f1e8",
    "primary": true,
-   "lastSeen": "2026-12-19T09:34:43+09:00",
+   "lastSeen": "2026-12-19T10:05:58+09:00",
    "obs": [
     {
      "t": "2026-12-19T04:08:20+09:00",
@@ -8218,7 +8457,7 @@
    "variant": [],
    "pkey": "txt:3d0076419c7a616e",
    "primary": true,
-   "lastSeen": "2026-12-19T09:34:43+09:00",
+   "lastSeen": "2026-12-19T10:05:58+09:00",
    "obs": [
     {
      "t": "2026-12-19T04:08:20+09:00",
@@ -8287,7 +8526,7 @@
    "variant": [],
    "pkey": "txt:634232195ff6a6a2",
    "primary": true,
-   "lastSeen": "2026-12-19T09:34:43+09:00",
+   "lastSeen": "2026-12-19T10:05:58+09:00",
    "obs": [
     {
      "t": "2026-12-19T04:08:20+09:00",
@@ -8648,7 +8887,7 @@
    "variant": [],
    "pkey": "txt:fafeedc9f3663f9f",
    "primary": true,
-   "lastSeen": "2026-12-19T09:34:43+09:00",
+   "lastSeen": "2026-12-19T10:05:58+09:00",
    "obs": [
     {
      "t": "2026-12-14T04:04:59+09:00",
@@ -9363,7 +9602,7 @@
    "qty": [],
    "variant": [],
    "pkey": "txt:5bf718ae4a421021",
-   "lastSeen": "2026-12-19T09:34:43+09:00",
+   "lastSeen": "2026-12-19T10:05:58+09:00",
    "obs": [
     {
      "t": "2026-12-08T06:34:28+09:00",
@@ -9599,13 +9838,13 @@
   }
  ],
  "totals": {
-  "deals": 122,
+  "deals": 125,
   "multiSource": 0,
-  "withImage": 119,
-  "withUnitPrice": 19,
+  "withImage": 122,
+  "withUnitPrice": 20,
   "imageKinds": {
    "none": 3,
-   "cached": 119
+   "cached": 122
   }
  }
 }
