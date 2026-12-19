@@ -1,10 +1,10 @@
 {
- "generatedAt": "2026-12-19T10:42:04+09:00",
+ "generatedAt": "2026-12-20T06:42:28+09:00",
  "models": [
   {
    "model": "iphone13",
    "label": "아이폰 13",
-   "sample": 9,
+   "sample": 10,
    "median": 315000,
    "lowSample": false,
    "newRef": 1090000,
@@ -14,8 +14,8 @@
     "joongna": {
      "label": "중고나라",
      "fetched": 50,
-     "kept": 1,
-     "droppedBelowFloor": 0,
+     "kept": 2,
+     "droppedBelowFloor": 1,
      "status": 200,
      "error": null
     },
@@ -36,13 +36,13 @@
      "error": null
     }
    },
-   "observedAt": "2026-12-19T10:42:06+09:00"
+   "observedAt": "2026-12-20T06:42:30+09:00"
   },
   {
    "model": "iphone13-mini",
    "label": "아이폰 13 미니",
-   "sample": 87,
-   "median": 276500,
+   "sample": 79,
+   "median": 268500,
    "lowSample": false,
    "newRef": 950000,
    "sanity": null,
@@ -51,7 +51,7 @@
     "joongna": {
      "label": "중고나라",
      "fetched": 50,
-     "kept": 35,
+     "kept": 28,
      "droppedBelowFloor": 0,
      "status": 200,
      "error": null
@@ -59,8 +59,8 @@
     "hellomarket": {
      "label": "헬로마켓",
      "fetched": 30,
-     "kept": 28,
-     "droppedBelowFloor": 1,
+     "kept": 27,
+     "droppedBelowFloor": 2,
      "status": 200,
      "error": null
     },
@@ -73,13 +73,13 @@
      "error": null
     }
    },
-   "observedAt": "2026-12-19T10:42:08+09:00"
+   "observedAt": "2026-12-20T06:42:33+09:00"
   },
   {
    "model": "iphone15",
    "label": "아이폰 15",
-   "sample": 28,
-   "median": 525000,
+   "sample": 25,
+   "median": 530000,
    "lowSample": false,
    "newRef": 1250000,
    "sanity": null,
@@ -88,7 +88,7 @@
     "joongna": {
      "label": "중고나라",
      "fetched": 50,
-     "kept": 9,
+     "kept": 8,
      "droppedBelowFloor": 1,
      "status": 200,
      "error": null
@@ -96,7 +96,7 @@
     "hellomarket": {
      "label": "헬로마켓",
      "fetched": 30,
-     "kept": 11,
+     "kept": 9,
      "droppedBelowFloor": 0,
      "status": 200,
      "error": null
@@ -110,13 +110,13 @@
      "error": null
     }
    },
-   "observedAt": "2026-12-19T10:42:10+09:00"
+   "observedAt": "2026-12-20T06:42:36+09:00"
   },
   {
    "model": "galaxy-s23",
    "label": "갤럭시 S23",
-   "sample": 68,
-   "median": 340500,
+   "sample": 60,
+   "median": 343000,
    "lowSample": false,
    "newRef": 1155000,
    "sanity": null,
@@ -125,7 +125,7 @@
     "joongna": {
      "label": "중고나라",
      "fetched": 50,
-     "kept": 31,
+     "kept": 23,
      "droppedBelowFloor": 0,
      "status": 200,
      "error": null
@@ -147,12 +147,12 @@
      "error": null
     }
    },
-   "observedAt": "2026-12-19T10:42:12+09:00"
+   "observedAt": "2026-12-20T06:42:38+09:00"
   },
   {
    "model": "switch",
    "label": "닌텐도 스위치",
-   "sample": 47,
+   "sample": 39,
    "median": 250000,
    "lowSample": false,
    "newRef": 410000,
@@ -162,8 +162,8 @@
     "joongna": {
      "label": "중고나라",
      "fetched": 50,
-     "kept": 16,
-     "droppedBelowFloor": 23,
+     "kept": 8,
+     "droppedBelowFloor": 21,
      "status": 200,
      "error": null
     },
@@ -184,12 +184,12 @@
      "error": null
     }
    },
-   "observedAt": "2026-12-19T10:42:14+09:00"
+   "observedAt": "2026-12-20T06:42:41+09:00"
   },
   {
    "model": "airfryer",
    "label": "에어프라이어",
-   "sample": 122,
+   "sample": 119,
    "median": 42000,
    "lowSample": false,
    "newRef": null,
@@ -199,7 +199,7 @@
     "joongna": {
      "label": "중고나라",
      "fetched": 50,
-     "kept": 49,
+     "kept": 48,
      "droppedBelowFloor": 0,
      "status": 200,
      "error": null
@@ -215,13 +215,13 @@
     "bunjang": {
      "label": "번개장터",
      "fetched": 53,
-     "kept": 46,
+     "kept": 44,
      "droppedBelowFloor": 0,
      "status": 200,
      "error": null
     }
    },
-   "observedAt": "2026-12-19T10:42:16+09:00"
+   "observedAt": "2026-12-20T06:42:43+09:00"
   },
   {
    "model": "dyson-v8",
@@ -258,12 +258,12 @@
      "error": null
     }
    },
-   "observedAt": "2026-12-19T10:42:18+09:00"
+   "observedAt": "2026-12-20T06:42:45+09:00"
   },
   {
    "model": "macbook-air-m1",
    "label": "맥북 에어 M1",
-   "sample": 78,
+   "sample": 79,
    "median": 550000,
    "lowSample": false,
    "newRef": 1290000,
@@ -273,14 +273,14 @@
     "joongna": {
      "label": "중고나라",
      "fetched": 50,
-     "kept": 37,
+     "kept": 38,
      "droppedBelowFloor": 1,
      "status": 200,
      "error": null
     },
     "hellomarket": {
      "label": "헬로마켓",
-     "fetched": 11,
+     "fetched": 10,
      "kept": 10,
      "droppedBelowFloor": 0,
      "status": 200,
@@ -295,7 +295,7 @@
      "error": null
     }
    },
-   "observedAt": "2026-12-19T10:42:20+09:00"
+   "observedAt": "2026-12-20T06:42:46+09:00"
   }
  ],
  "platforms": [
