@@ -194,7 +194,7 @@
       svg += '<circle class="chart-dot" data-id="' + esc(p.id) + '" data-date="' + esc(c.date) + '" data-price="' + esc(c.price) + '" data-note="' + esc(c.note) + '" cx="' + c.x.toFixed(1) + '" cy="' + c.y.toFixed(1) + '" r="' + r + '" fill="' + fill + '" stroke="#ffffff" stroke-width="1.3" style="cursor:pointer" />';
     });
     coords.forEach(function (c, idx) {
-      svg += '<circle class="chart-hit-point" tabindex="0" data-id="' + esc(p.id) + '" data-idx="' + idx + '" cx="' + c.x.toFixed(1) + '" cy="' + c.y.toFixed(1) + '" r="8" fill="transparent"><title>' + esc(c.date) + ' · ' + esc(fmt(c.price)) + (c.note ? ' · ' + esc(c.note) : '') + '</title></circle>';
+      svg += '<circle class="chart-hit-point" tabindex="0" data-id="' + esc(p.id) + '" data-idx="' + idx + '" cx="' + c.x.toFixed(1) + '" cy="' + c.y.toFixed(1) + '" r="8" fill="transparent"><title>' + esc(fmtDate(c.date)) + ' · ' + esc(fmt(c.price)) + (c.note ? ' · ' + esc(c.note) : '') + '</title></circle>';
     });
     svg += '<circle class="chart-hover-dot" r="5.5" cx="0" cy="0" />';
     svg += '</svg>';
