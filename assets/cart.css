@@ -151,8 +151,8 @@ body { padding-bottom: calc(56px + var(--safe-b)); }
   margin-top: var(--s5); padding: var(--lds-sp-4, 16px) var(--lds-sp-4, 16px); border-radius: var(--r-md);
   background: var(--c-ink-surface); color: #fff;
 }
-.mystrip .m { display: flex; align-items: baseline; gap: var(--lds-sp-2, 8px); }
-.mystrip .m b { font-size: var(--lds-fs-lg, 17px); font-weight: 800; letter-spacing: -.03em; color: var(--c-lime-strong); }
+.mystrip .m { display: flex; align-items: baseline; gap: var(--lds-sp-2, 8px); min-width: 0; flex: 1 1 160px; }
+.mystrip .m b { font-size: var(--lds-fs-lg, 17px); font-weight: 800; letter-spacing: -.03em; color: var(--c-lime-strong); white-space: nowrap; flex: 0 0 auto; }
 .mystrip .m span { font-size: var(--lds-fs-caption, 12px); font-weight: 600; color: #cfd4cf; }
 .mystrip .go {
   margin-left: auto; display: inline-flex; align-items: center; gap: var(--lds-sp-2, 8px);

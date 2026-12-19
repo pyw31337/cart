@@ -377,13 +377,13 @@
         : (d <= 0
           ? '<span class="badge badge-high">구매 주기 도래</span>'
           : (d <= 14
-            ? '<span class="badge badge-wait tnum">D-' + d + ' (' + esc(fmtDate(p.nextDate)) + ')</span>'
+            ? '<span class="badge badge-wait tnum">D-' + d + ' · ' + esc(fmtDate(p.nextDate)) + '</span>'
             : '<span class="badge tnum">다음 ' + esc(fmtDate(p.nextDate)) + '</span>'));
 
       const shown = p.livePrice !== null && p.livePrice !== undefined ? p.livePrice : p.lastPrice;
       const shownLabel = p.livePrice
-        ? '실시간 확인가 (' + esc(fmtDate(p.liveDate)) + ')' + (p.liveStatus ? ' · ' + esc(p.liveStatus) : '')
-        : (p.lastDate ? '직전 구매가 (' + esc(fmtDate(p.lastDate)) + ')' : '수집 대기');
+        ? '실시간 확인가 ' + esc(fmtDate(p.liveDate)) + (p.liveStatus ? ' · ' + esc(p.liveStatus) : '')
+        : (p.lastDate ? '직전 구매가 ' + esc(fmtDate(p.lastDate)) : '수집 대기');
 
       const pk = platformKey(p);
       const isCross = !!(p.crossPlatforms && p.crossPlatforms.length > 1);
