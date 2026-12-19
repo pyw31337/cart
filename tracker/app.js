@@ -45,6 +45,11 @@
     const d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3]));
     return m[1] + '.' + m[2] + '.' + m[3] + ' (' + DOW[d.getUTCDay()] + ')';
   }
+  /* 데이터 문구 속 날짜(YYYY-MM-DD)도 §27 표기로 바꾼다 */
+  function fmtNote(s) {
+    if (!s) return '';
+    return String(s).replace(/(\d{4}-\d{2}-\d{2})/g, function (m) { return fmtDate(m); });
+  }
   function kstToday() {
     const d = new Date(Date.now() + 9 * 3600 * 1000);
     const p = function (n) { return (n < 10 ? '0' : '') + n; };
@@ -194,7 +199,7 @@
       svg += '<circle class="chart-dot" data-id="' + esc(p.id) + '" data-date="' + esc(c.date) + '" data-price="' + esc(c.price) + '" data-note="' + esc(c.note) + '" cx="' + c.x.toFixed(1) + '" cy="' + c.y.toFixed(1) + '" r="' + r + '" fill="' + fill + '" stroke="#ffffff" stroke-width="1.3" style="cursor:pointer" />';
     });
     coords.forEach(function (c, idx) {
-      svg += '<circle class="chart-hit-point" tabindex="0" data-id="' + esc(p.id) + '" data-idx="' + idx + '" cx="' + c.x.toFixed(1) + '" cy="' + c.y.toFixed(1) + '" r="8" fill="transparent"><title>' + esc(fmtDate(c.date)) + ' · ' + esc(fmt(c.price)) + (c.note ? ' · ' + esc(c.note) : '') + '</title></circle>';
+      svg += '<circle class="chart-hit-point" tabindex="0" data-id="' + esc(p.id) + '" data-idx="' + idx + '" cx="' + c.x.toFixed(1) + '" cy="' + c.y.toFixed(1) + '" r="8" fill="transparent"><title>' + esc(fmtDate(c.date)) + ' · ' + esc(fmt(c.price)) + (c.note ? ' · ' + esc(fmtNote(c.note)) : '') + '</title></circle>';
     });
     svg += '<circle class="chart-hover-dot" r="5.5" cx="0" cy="0" />';
     svg += '</svg>';
@@ -211,7 +216,7 @@
       '    <div class="chart-float-tip tnum" role="status"></div>' +
       '  </div>' +
       '  <div class="chart-tooltip tnum" id="tip-' + esc(p.id) + '">' +
-      '    <span>최근 ' + esc(fmtDate(last.date)) + (last.note ? ' · ' + esc(last.note) : '') + '</span>' +
+      '    <span>최근 ' + esc(fmtDate(last.date)) + (last.note ? ' · ' + esc(fmtNote(last.note)) : '') + '</span>' +
       '    <strong>' + esc(fmt(last.price)) + '</strong>' +
       '  </div>' +
       '</div>'
@@ -219,7 +224,7 @@
   }
 
   function chartTipHtml(c) {
-    return '<span>' + esc(fmtDate(c.date)) + (c.note ? ' · ' + esc(c.note) : '') + '</span><strong>' + esc(fmt(c.price)) + '</strong>';
+    return '<span>' + esc(fmtDate(c.date)) + (c.note ? ' · ' + esc(fmtNote(c.note)) : '') + '</span><strong>' + esc(fmt(c.price)) + '</strong>';
   }
 
   function showChartPoint(wrap, idx) {
@@ -240,7 +245,7 @@
     }
     const tip = wrap.querySelector('.chart-float-tip');
     if (tip) {
-      tip.innerHTML = '<strong>' + esc(fmt(c.price)) + '</strong><span>' + esc(fmtDate(c.date)) + (c.note ? ' · ' + esc(c.note) : '') + '</span>';
+      tip.innerHTML = '<strong>' + esc(fmt(c.price)) + '</strong><span>' + esc(fmtDate(c.date)) + (c.note ? ' · ' + esc(fmtNote(c.note)) : '') + '</span>';
       tip.style.left = (c.x / reg.W * 100).toFixed(2) + '%';
       tip.style.top = (c.y / reg.H * 100).toFixed(2) + '%';
       tip.classList.remove('is-left', 'is-right', 'is-below');
@@ -264,7 +269,7 @@
     if (tip) tip.classList.remove('is-visible');
     if (reg) {
       const read = document.getElementById('tip-' + wrap.getAttribute('data-chart-id'));
-      if (read) read.innerHTML = '<span>최근 ' + esc(fmtDate(reg.last.date)) + (reg.last.note ? ' · ' + esc(reg.last.note) : '') + '</span><strong>' + esc(fmt(reg.last.price)) + '</strong>';
+      if (read) read.innerHTML = '<span>최근 ' + esc(fmtDate(reg.last.date)) + (reg.last.note ? ' · ' + esc(fmtNote(reg.last.note)) : '') + '</span><strong>' + esc(fmt(reg.last.price)) + '</strong>';
     }
     wrap.removeAttribute('data-active-idx');
   }
@@ -399,7 +404,7 @@
         '  </div>' +
         '  <h2 class="product-title">' + esc(p.title) + '</h2>' +
         '  <div class="product-meta">' + esc(p.unitLabel) + (p.cycleDays ? ' · 평균 ' + p.cycleDays + '일 주기 (' + p.count + '회 구매)' : (p.count ? ' · ' + p.count + '회 구매' : '')) + '</div>' +
-        (p.crossNote ? '  <p class="cross-note"><span class="cross-note-label">' + (isCross ? '타 플랫폼' : '참고') + '</span>' + esc(p.crossNote) + '</p>' : '') +
+        (p.crossNote ? '  <p class="cross-note"><span class="cross-note-label">' + (isCross ? '타 플랫폼' : '참고') + '</span>' + esc(fmtNote(p.crossNote)) + '</p>' : '') +
         '  <div class="price-block">' +
         '    <span class="price-current tnum">' + (shown ? esc(fmt(shown)) : '확인 전') + '</span>' +
         '    <span class="price-source">' + shownLabel + '</span>' +
@@ -614,7 +619,7 @@
         const tip = document.getElementById('tip-' + dot.getAttribute('data-id'));
         if (tip) {
           const note = dot.getAttribute('data-note');
-          tip.innerHTML = '<span>' + esc(fmtDate(dot.getAttribute('data-date'))) + (note ? ' · ' + esc(note) : '') + '</span><strong>' + esc(fmt(dot.getAttribute('data-price'))) + '</strong>';
+          tip.innerHTML = '<span>' + esc(fmtDate(dot.getAttribute('data-date'))) + (note ? ' · ' + esc(fmtNote(note)) : '') + '</span><strong>' + esc(fmt(dot.getAttribute('data-price'))) + '</strong>';
         }
       }
     });
@@ -625,7 +630,7 @@
       const tip = document.getElementById('tip-' + dot.getAttribute('data-id'));
       if (tip) {
         const note = dot.getAttribute('data-note');
-        tip.innerHTML = '<span>' + esc(fmtDate(dot.getAttribute('data-date'))) + (note ? ' · ' + esc(note) : '') + '</span><strong>' + esc(fmt(dot.getAttribute('data-price'))) + '</strong>';
+        tip.innerHTML = '<span>' + esc(fmtDate(dot.getAttribute('data-date'))) + (note ? ' · ' + esc(fmtNote(note)) : '') + '</span><strong>' + esc(fmt(dot.getAttribute('data-price'))) + '</strong>';
       }
     });
 
