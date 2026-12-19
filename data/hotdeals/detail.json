@@ -1,9 +1,45 @@
 {
  "ok": true,
  "schema": "letscart.hotdeal.detail.v1",
- "generatedAt": "2026-12-19T09:04:50+09:00",
- "feedGeneratedAt": "2026-12-19T09:04:49+09:00",
+ "generatedAt": "2026-12-19T09:34:49+09:00",
+ "feedGeneratedAt": "2026-12-19T09:34:48+09:00",
  "products": {
+  "enuri-102407696": {
+   "n": "오리온 톡핑 헤이즐넛 그래놀라 43g [10개]",
+   "p": 9900,
+   "i": "https://pyw31337.github.io/cart/assets/trending-media/enuri-102407696.webp",
+   "u": "https://mobile.enuri.com/catalog/102407696",
+   "s": "11번가",
+   "r": 4.9,
+   "v": 3897
+  },
+  "enuri-148540718": {
+   "n": "오리온 마켓오 오 그래놀라 저당 통보리 360g [8개]",
+   "p": 48680,
+   "i": "https://pyw31337.github.io/cart/assets/trending-media/enuri-148540718.webp",
+   "u": "https://mobile.enuri.com/catalog/148540718",
+   "s": "옥션",
+   "r": 4.9,
+   "v": 3510
+  },
+  "삼립-56시간-저온숙성-탕종-찰-숙식빵": {
+   "n": "삼립 56시간 저온숙성 탕종 찰 숙식빵, 420g, 1개",
+   "p": 26310,
+   "i": "https://letscart.pages.dev/media/products/e8/e8852a29b1b05995.webp",
+   "u": "https://prod.danawa.com/info/?pcode=122687976",
+   "s": "내 구매",
+   "r": 4.9,
+   "v": 138644
+  },
+  "첵스초코-오곡으로-만든-시리얼-마시멜로": {
+   "n": "첵스초코 오곡으로 만든 시리얼 마시멜로, 400g, 2개",
+   "p": 13920,
+   "i": "https://letscart.pages.dev/media/products/74/741006fe76cce781.webp",
+   "u": "https://prod.danawa.com/info/?pcode=8924090",
+   "s": "내 구매",
+   "r": 4.9,
+   "v": 26212
+  },
   "enuri-147347544": {
    "n": "Lapiaf 헤링본 팬츠 3종 2264749",
    "p": 16650,
@@ -870,8 +906,37 @@
   }
  },
  "items": {
+  "db7a11c4aae86": {
+   "gallery": [],
+   "specs": [
+    [
+     "용량·중량",
+     "210g"
+    ],
+    [
+     "단위가격",
+     "100g당 4,105원"
+    ]
+   ],
+   "match": null,
+   "reviews": null,
+   "series": null,
+   "similar": [
+    "enuri-102407696",
+    "enuri-148540718",
+    "삼립-56시간-저온숙성-탕종-찰-숙식빵",
+    "첵스초코-오곡으로-만든-시리얼-마시멜로"
+   ]
+  },
   "d240908059072": {
    "gallery": [
+    {
+     "src": "https://pyw31337.github.io/cart/assets/hotdeal-media/lg/d240908059072.webp",
+     "small": "https://pyw31337.github.io/cart/assets/hotdeal-media/d240908059072.webp",
+     "kind": "page",
+     "caption": "원문 페이지에서 가져온 사진입니다",
+     "alt": "테슬라 플리스 후드 티셔츠"
+    },
     {
      "src": "https://img.danuri.io/catalog-image/986/180/078/c73d5c8d177640aca62d06fb40e81eef.jpg",
      "small": null,
@@ -2247,8 +2312,8 @@
   "d99117beba805": {
    "gallery": [
     {
-     "src": "https://img2.quasarzone.com/editor/2026/12/19/qt_2f6a9f5efd1c6f4a572f0e0b12b8cfd3.webp?",
-     "small": null,
+     "src": "https://pyw31337.github.io/cart/assets/hotdeal-media/lg/d99117beba805.webp",
+     "small": "https://pyw31337.github.io/cart/assets/hotdeal-media/d99117beba805.webp",
      "kind": "source",
      "caption": null,
      "alt": "다이렉트 게임즈 (데이브드 더 다이버 컬렉션) 56% 할인 -- 이치반의휴일 네이버 인..."
@@ -4772,12 +4837,12 @@
   }
  },
  "stats": {
-  "deals": 121,
+  "deals": 122,
   "matched": 17,
   "reviews": 13,
   "series": 1,
   "photos": 120,
-  "specs": 31,
+  "specs": 32,
   "enuriScraped": 17,
   "reviewItems": 46
  }
