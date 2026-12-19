@@ -103,6 +103,10 @@
       el.dataset.done = "1";
     });
   };
+  /* 아이콘 자동 페인트 — 페이지 스크립트가 따로 부르지 않아도 [data-icon]이 비지 않게 한다
+     (2026-12-19: taste.html에서 마이페이지 버튼이 빈 알약으로 남던 문제). */
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { LC.paintIcons(document); });
+  else LC.paintIcons(document);
 
   /* ------------------------------------------------------------------ toast */
   var wrap = null;
@@ -141,21 +145,29 @@
         api.value = v;
         if (!silent && onChange) onChange(v);
       },
-      close: function () { menu.classList.remove("open"); btn.setAttribute("aria-expanded", "false"); menu.style.transform = ""; }
+      close: function () { menu.classList.remove("open"); btn.setAttribute("aria-expanded", "false"); menu.style.transform = ""; menu.style.top = ""; menu.style.bottom = ""; }
     };
     btn.addEventListener("click", function (e) {
       e.stopPropagation();
       var open = menu.classList.toggle("open");
       btn.setAttribute("aria-expanded", open ? "true" : "false");
       menu.style.transform = "";
+      menu.style.top = "";
+      menu.style.bottom = "";
       if (open) {
         // 화면 끝에서 메뉴가 밖으로 나가지 않게 한다(320px: 우측 정렬 메뉴가 왼쪽으로 47px 넘침).
         var r = menu.getBoundingClientRect();
-        var pad = 8, vw = window.innerWidth;
+        var pad = 8, vw = window.innerWidth, vh = window.innerHeight;
         var dx = 0;
         if (r.left < pad) dx = pad - r.left;
         else if (r.right > vw - pad) dx = (vw - pad) - r.right;
         if (dx) menu.style.transform = "translateX(" + Math.round(dx) + "px)";
+        // 320px처럼 아래 공간이 모자라면(하단 탭바 뒤로 잘림) 메뉴를 버튼 위로 연다.
+        var bottomLimit = vh - pad - (document.querySelector(".tabbar") && getComputedStyle(document.querySelector(".tabbar")).display !== "none" ? 62 : 0);
+        if (r.bottom > bottomLimit) {
+          menu.style.top = "auto";
+          menu.style.bottom = "calc(100% + 6px)";
+        }
       }
     });
     menu.addEventListener("click", function (e) {

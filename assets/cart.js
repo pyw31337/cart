@@ -67,14 +67,27 @@
     var d = Math.round(h / 24);
     return d === 1 ? "어제" : d + "일 전";
   };
+  /* LDS §27 — 화면에는 KST `YYYY.MM.DD (요일) HH:MM:SS` 로만 쓴다(날짜만 있는 값은 시각 없이). */
   C.kstTime = function (iso) {
     if (!iso) return "";
     var d = new Date(iso);
     if (!d.getTime()) return "";
     var f = new Date(d.getTime() + 9 * 3600 * 1000);
     var p = function (n) { return (n < 10 ? "0" : "") + n; };
-    return (f.getUTCMonth() + 1) + "월 " + f.getUTCDate() + "일 " + p(f.getUTCHours()) + ":" + p(f.getUTCMinutes());
+    var DOW = ["일", "월", "화", "수", "목", "금", "토"];
+    var out = f.getUTCFullYear() + "." + p(f.getUTCMonth() + 1) + "." + p(f.getUTCDate()) + " (" + DOW[f.getUTCDay()] + ")";
+    if (typeof iso === "string" && /^\d{4}-\d{2}-\d{2}$/.test(iso)) return out;
+    return out + " " + p(f.getUTCHours()) + ":" + p(f.getUTCMinutes()) + ":" + p(f.getUTCSeconds());
   };
+  /* 날짜만(YYYY-MM-DD) → `YYYY.MM.DD (요일)` (LDS §27) */
+  C.kstDate = function (iso) {
+    if (!iso) return "";
+    var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso));
+    if (!m) return C.kstTime(iso);
+    var f = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3]));
+    var DOW = ["일", "월", "화", "수", "목", "금", "토"];
+    return m[1] + "." + m[2] + "." + m[3] + " (" + DOW[f.getUTCDay()] + ")";
+  }; 
 
   /* ---------------------------------------------------------------- 인증 */
   C.token = function () { var A = window.LetsAuth; return (A && A.token) || null; };

@@ -124,6 +124,9 @@
       render();
       setUrl();
     });
+    /* 고른 칩이 가로 레일 밖이면 보이게 (다시 그린 뒤 스크롤이 맨 앞으로 돌아가므로) */
+    var sel = box.querySelector('.chip2[aria-pressed="true"]');
+    if (sel && sel.scrollIntoView) sel.scrollIntoView({ block: "nearest", inline: "nearest" });
   }
 
   /* ---------------------------------------------------------------- 2차 소분류 */

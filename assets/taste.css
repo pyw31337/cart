@@ -61,6 +61,14 @@
 .tdeal .td-price .was { display: block; font-size: var(--lds-fs-caption, 12px); font-weight: 600; color: var(--c-text-3, #6a7066); text-decoration: line-through; }
 .tdeal .td-price .off { display: block; font-size: var(--lds-fs-caption, 12px); font-weight: 800; color: var(--c-pink, #f0335f); }
 
+/* 320px 상단 마이페이지 버튼 — 라벨을 숨겨도 아이콘이 남고(빈 알약 금지, §14.2) 터치 영역은 44px */
+.topbar-actions .btn { position: relative; }
+.topbar-actions .btn::after { content: ""; position: absolute; inset: -6px; }
+@media (max-width: 560px) {
+  .topbar-actions .btn-sm { min-width: 44px; padding: 0 10px; }
+  .topbar .brand-sub { max-width: 46vw; }
+}
+
 /* 좋아요 버튼 */
 .lc-like { position: absolute; top: 8px; right: 8px; z-index: 2; width: 34px; height: 34px; border: 0; border-radius: 50%;
   background: rgba(255, 255, 255, .88); backdrop-filter: blur(6px); display: grid; place-items: center; cursor: pointer;

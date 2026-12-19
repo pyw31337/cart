@@ -66,7 +66,14 @@
 @media (max-width: 899px) {
   .app-nav { display: none; }
   .app-brand b { font-size: var(--lds-fs-body, 15px); }
+  /* LDS §14.1 — 하단 탭바 '내 것'과 같은 목적지(내 것/마이페이지)를 머리말에도 두지 않는다. */
+  .appbar .app-me { display: none; }
 }
+/* 작은 헤더 버튼·링크 터치 히트 영역 44px (§29-11) */
+.app-me, .app-nav a, .search-clear { position: relative; }
+.app-me::after, .app-nav a::after, .search-clear::after { content: ""; position: absolute; inset: -5px 0; }
+.more, .tb, .chip2 { position: relative; }
+.more::after, .chip2::after { content: ""; position: absolute; inset: -5px 0; }
 
 /* ------------------------------------------------------------------ 탭바 */
 .tabbar {

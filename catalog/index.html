@@ -14,8 +14,8 @@
 <link rel="stylesheet" href="https://pyw31337.github.io/lets/css/lds-info.css" />
 <link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-tokens.css?v=1.0.0">
 <link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-base.css?v=1.0.0">
-<link rel="stylesheet" href="../assets/lc.css?v=20261217b" />
-<link rel="stylesheet" href="../assets/cart.css?v=20261218e" />
+<link rel="stylesheet" href="../assets/lc.css?v=20261219a" />
+<link rel="stylesheet" href="../assets/cart.css?v=20261219a" />
 <link rel="icon" href="../favicon.ico?v=20261208" sizes="any">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg?v=20261208">
 <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon-180.png?v=20261208">
@@ -57,7 +57,8 @@
   <div class="catbar">
     <div class="row">
       <span class="lbl">대분류</span>
-      <div class="chips-wrap" id="l1" role="group" aria-label="대분류"></div>
+      <!-- LDS §23 — 대분류 16개는 한 줄 끌기 레일로 둔다(여러 줄 필터 벽 금지) -->
+      <div class="chiprow-scroll" id="l1" role="group" aria-label="대분류"></div>
     </div>
     <div class="row" id="l2row" hidden>
       <span class="lbl">소분류</span>
@@ -104,11 +105,11 @@
   </div>
 </nav>
 
-<script src="../assets/lc.js?v=3.4.4"></script>
+<script src="../assets/lc.js?v=20261219a"></script>
 <script src="https://pyw31337.github.io/lets/js/lds-info.js?v=20261211d" defer></script>
-<script src="../assets/cart.js?v=20261218b"></script>
+<script src="../assets/cart.js?v=20261219a"></script>
 <script src="../assets/taxonomy.js?v=20261218e"></script>
 <script src="../assets/product-detail.js?v=20261218e"></script>
-<script src="../assets/catalog-page.js?v=20261218e"></script>
+<script src="../assets/catalog-page.js?v=20261219a"></script>
 </body>
 </html>
