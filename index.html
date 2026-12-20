@@ -6,6 +6,11 @@
 <title>렛츠카트 · 반복구매 가격 추적과 평균가 알림</title>
 <meta name="description" content="쇼핑 플랫폼 반복구매를 수집해 가격을 추적하고, 평균가 아래로 내려가면 알리고, 동종 타사와 후기·스펙으로 비교해 절약액을 계산합니다.">
 <link rel="icon" href="favicon.svg">
+<!-- LDS v5.9.0 — 토큰·베이스·§32 마이크로인터랙션 공용 SDK -->
+<link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-tokens.css?v=5.9.0">
+<link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-base.css?v=5.9.0">
+<link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-common.css?v=20261220a">
+<script defer src="https://pyw31337.github.io/lets/sdk/lds-motion.js?v=5.9.0"></script>
 <style>
 :root{--bg:#f6f7f2;--ink:#14201a;--mut:#5c6b62;--card:#fff;--line:#e2e7dd;--acc:#0a7a4b;--acc2:#ffb020;--bad:#c2410c}
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,'Malgun Gothic',sans-serif;background:var(--bg);color:var(--ink)}
@@ -18,7 +23,8 @@ header{position:sticky;top:0;background:rgba(246,247,242,.92);backdrop-filter:bl
 .stat{background:var(--ink);color:#fff;border-radius:18px;padding:20px}.stat b{font-size:30px;display:block}.stat span{color:#b9c8be;font-size:14px}
 section{padding:30px 0}h2{font-size:28px;margin:0 0 6px}.sub{color:var(--mut);margin:0 0 18px;line-height:1.6}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.card[data-pid]{cursor:pointer}
 .card img{width:100%;height:150px;object-fit:contain;background:#fafbF7;border-radius:12px}
 .badge{display:inline-block;background:#e7f5ec;color:var(--acc);font-weight:800;border-radius:999px;padding:3px 10px;font-size:13px;width:fit-content}
 .price{font-size:24px;font-weight:900}.avg{color:var(--mut);text-decoration:line-through}.save{color:var(--acc);font-weight:900}
@@ -30,46 +36,139 @@ table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(-
 footer{padding:40px 0 60px;color:var(--mut);line-height:1.7;border-top:1px solid var(--line);margin-top:30px}
 .btn{display:inline-block;background:var(--acc);color:#fff;font-weight:800;border-radius:999px;padding:12px 20px}.btn.alt{background:#fff;color:var(--ink);border:1px solid var(--line)}
 @media(max-width:640px){.row{grid-template-columns:100px 1fr 90px}}
+/* LDS §32 마이크로인터랙션 보조 */
+.copy-link{border:0;background:transparent;color:var(--mut);font:inherit;font-weight:600;cursor:pointer;padding:8px 12px;min-height:44px;border-radius:10px}
+.copy-link:hover{background:rgba(20,32,26,.06)}
+.card .like{position:absolute;top:10px;right:10px;z-index:2;width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.94);box-shadow:0 2px 8px rgba(20,32,26,.14);display:grid;place-items:center;cursor:pointer;color:#98a69c;font-size:20px;line-height:1}
+.card .like.on{color:#e0245e}
+.card .like:focus-visible,.copy-link:focus-visible{outline:2px solid var(--lds-focus,#0a7a4b);outline-offset:2px}
+.sheet-bd{position:fixed;inset:0;z-index:40;background:var(--lds-scrim,rgba(0,0,0,.5));-webkit-backdrop-filter:blur(var(--lds-scrim-blur,2px));backdrop-filter:blur(var(--lds-scrim-blur,2px));opacity:0;transition:opacity 180ms ease}
+.sheet-bd.is-in{opacity:1}
+.sheet{position:fixed;left:50%;bottom:0;transform:translateX(-50%);z-index:41;width:min(560px,100%);max-height:86dvh;overflow:auto;background:#fff;border-radius:18px 18px 0 0;padding:22px 20px calc(22px + env(safe-area-inset-bottom,0px));box-shadow:0 -10px 40px rgba(20,32,26,.2)}
+.sheet h3{margin:8px 32px 8px 0;font-size:20px;line-height:1.35}
+.sheet .close{position:absolute;top:12px;right:12px;width:44px;height:44px;border:0;border-radius:50%;background:#f1f4ef;font-size:22px;cursor:pointer}
+.sheet .sheet-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+@media(prefers-reduced-motion:reduce){.sheet-bd{transition:none}}
 </style>
 </head>
 <body>
-<header><div class="wrap nav"><a class="logo" href="./">렛츠카트</a><a href="#alerts">평균가 알림</a><a href="#compare">동종 비교</a><a href="#spend">지출 분석</a><a href="catalog/">카탈로그</a><span class="sp"></span><a href="tracker/">가격 추적</a><a href="me/">내 구매</a></div></header>
+<header><div class="wrap nav"><a class="logo" href="./">렛츠카트</a><a href="#alerts">평균가 알림</a><a href="#compare">동종 비교</a><a href="#spend">지출 분석</a><a href="catalog/">카탈로그</a><span class="sp"></span><button type="button" class="copy-link" id="copyLink">링크 복사</button><a href="tracker/">가격 추적</a><a href="me/">내 구매</a></div></header>
 <main class="wrap">
 <div class="hero"><span class="eyebrow">반복구매 수집 · 가격 추적 · 평균가 알림</span>
 <h1>자주 사는 것,<br><em>평균가 아래일 때</em> 사세요</h1>
 <p class="lead">쇼핑 플랫폼에서 반복 구매한 상품을 모아 구매 이력의 평균가를 기준선으로 삼습니다. 지금 가격이 평균 아래로 내려간 상품, 동종 타사와의 가격·후기·스펙 차이, 카테고리별 지출까지 한 화면에서 봅니다.</p>
 <p><a class="btn" href="#alerts">지금 싼 상품 보기</a> <a class="btn alt" href="catalog/">전체 카탈로그</a></p>
-<div class="stats" id="stats"><div class="stat"><span>불러오는 중…</span></div></div></div>
-<section id="alerts"><h2>평균가 알림</h2><p class="sub">내 구매 평균가보다 지금 가격이 낮은 반복구매 상품입니다. 절약액은 평균가에서 현재가를 뺀 값이며, 다음 구매 예정일과 주기를 함께 표시합니다.</p><div class="grid" id="alertGrid"></div></section>
-<section id="compare"><h2>동종 타사 비교</h2><p class="sub">같은 용도의 타사 상품을 가격순으로 놓고 평점·후기 수로 갈아탈 값을 따집니다. 가장 싼 상품과 가장 비싼 상품의 차이가 곧 절약 여지입니다.</p><div id="groups"></div></section>
-<section id="spend"><h2>지출 분석</h2><p class="sub">반복구매 상품의 평균가를 카테고리별로 합산한 지출 규모입니다. 어디에 돈이 몰리는지 보고, 그 카테고리의 평균가 알림부터 챙기세요.</p><div id="spendRows"></div></section>
-<section id="reviews"><h2>후기·스펙으로 고르기</h2><p class="sub">평점과 후기 수가 많은 상품의 핵심 스펙을 함께 보여 줍니다. 싸기만 한 상품이 아니라, 검증된 상품 중에서 고르세요.</p><div class="grid" id="reviewGrid"></div></section>
-<section id="track"><h2>가격 추적</h2><p class="sub">구매 이력과 수집 가격이 쌓인 상품의 흐름입니다. 최저가와 현재가의 간격이 좁을수록 살 때에 가깝습니다.</p><div class="grid" id="trackGrid"></div></section>
+<div class="stats" id="stats" aria-busy="true"><div class="stat" aria-hidden="true"><b class="lds-skeleton lds-skeleton--title" style="width:60%;height:26px"></b><span class="lds-skeleton lds-skeleton--text" style="width:80%;margin-top:8px"></span></div><div class="stat" aria-hidden="true"><b class="lds-skeleton lds-skeleton--title" style="width:50%;height:26px"></b><span class="lds-skeleton lds-skeleton--text" style="width:72%;margin-top:8px"></span></div><div class="stat" aria-hidden="true"><b class="lds-skeleton lds-skeleton--title" style="width:56%;height:26px"></b><span class="lds-skeleton lds-skeleton--text" style="width:76%;margin-top:8px"></span></div><div class="stat" aria-hidden="true"><b class="lds-skeleton lds-skeleton--title" style="width:48%;height:26px"></b><span class="lds-skeleton lds-skeleton--text" style="width:70%;margin-top:8px"></span></div></div></div>
+<section id="alerts"><h2>평균가 알림</h2><p class="sub">내 구매 평균가보다 지금 가격이 낮은 반복구매 상품입니다. 절약액은 평균가에서 현재가를 뺀 값이며, 다음 구매 예정일과 주기를 함께 표시합니다.</p><div class="grid" id="alertGrid" aria-busy="true"><div class="card" aria-hidden="true"><div class="lds-skeleton lds-skeleton--img"></div><span class="lds-skeleton lds-skeleton--title"></span><span class="lds-skeleton lds-skeleton--text"></span><span class="lds-skeleton lds-skeleton--text" style="width:64%"></span></div><div class="card" aria-hidden="true"><div class="lds-skeleton lds-skeleton--img"></div><span class="lds-skeleton lds-skeleton--title"></span><span class="lds-skeleton lds-skeleton--text"></span><span class="lds-skeleton lds-skeleton--text" style="width:58%"></span></div><div class="card" aria-hidden="true"><div class="lds-skeleton lds-skeleton--img"></div><span class="lds-skeleton lds-skeleton--title"></span><span class="lds-skeleton lds-skeleton--text"></span><span class="lds-skeleton lds-skeleton--text" style="width:70%"></span></div></div></section>
+<section id="compare"><h2>동종 타사 비교</h2><p class="sub">같은 용도의 타사 상품을 가격순으로 놓고 평점·후기 수로 갈아탈 값을 따집니다. 가장 싼 상품과 가장 비싼 상품의 차이가 곧 절약 여지입니다.</p><div id="groups" aria-busy="true"><div class="group" aria-hidden="true"><span class="lds-skeleton lds-skeleton--title"></span><span class="lds-skeleton lds-skeleton--text"></span><span class="lds-skeleton lds-skeleton--text" style="width:78%"></span></div></div></section>
+<section id="spend"><h2>지출 분석</h2><p class="sub">반복구매 상품의 평균가를 카테고리별로 합산한 지출 규모입니다. 어디에 돈이 몰리는지 보고, 그 카테고리의 평균가 알림부터 챙기세요.</p><div id="spendRows" aria-busy="true"><div class="row" aria-hidden="true"><span class="lds-skeleton lds-skeleton--text" style="width:70%"></span><span class="lds-skeleton lds-skeleton--text" style="height:12px"></span><span class="lds-skeleton lds-skeleton--text" style="width:70%"></span></div><div class="row" aria-hidden="true"><span class="lds-skeleton lds-skeleton--text" style="width:56%"></span><span class="lds-skeleton lds-skeleton--text" style="height:12px"></span><span class="lds-skeleton lds-skeleton--text" style="width:60%"></span></div></div></section>
+<section id="reviews"><h2>후기·스펙으로 고르기</h2><p class="sub">평점과 후기 수가 많은 상품의 핵심 스펙을 함께 보여 줍니다. 싸기만 한 상품이 아니라, 검증된 상품 중에서 고르세요.</p><div class="grid" id="reviewGrid" aria-busy="true"><div class="card" aria-hidden="true"><div class="lds-skeleton lds-skeleton--img"></div><span class="lds-skeleton lds-skeleton--title"></span><span class="lds-skeleton lds-skeleton--text"></span></div><div class="card" aria-hidden="true"><div class="lds-skeleton lds-skeleton--img"></div><span class="lds-skeleton lds-skeleton--title"></span><span class="lds-skeleton lds-skeleton--text"></span></div></div></section>
+<section id="track"><h2>가격 추적</h2><p class="sub">구매 이력과 수집 가격이 쌓인 상품의 흐름입니다. 최저가와 현재가의 간격이 좁을수록 살 때에 가깝습니다.</p><div class="grid" id="trackGrid" aria-busy="true"><div class="card" aria-hidden="true"><span class="lds-skeleton lds-skeleton--title"></span><span class="lds-skeleton lds-skeleton--block"></span><span class="lds-skeleton lds-skeleton--text"></span></div><div class="card" aria-hidden="true"><span class="lds-skeleton lds-skeleton--title"></span><span class="lds-skeleton lds-skeleton--block"></span><span class="lds-skeleton lds-skeleton--text"></span></div></div></section>
 </main>
 <footer><div class="wrap">렛츠카트 · 데이터는 수집 시점 기준이며 가격은 판매처에서 최종 확인하세요.<br>쿠팡 수집은 기존 중단 지시에 따라 하지 않습니다. 수집 플랫폼은 데이터에 표시된 판매처만 사용합니다.</div></footer>
+
+<!-- LDS §32-2/§32-3 — 카드에서 펼쳐지는 상세 시트 -->
+<div class="sheet-bd" id="sheetBd" hidden></div>
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+  <button type="button" class="close" id="sheetClose" aria-label="닫기">×</button>
+  <div id="sheetBody"></div>
+</div>
+
 <script>
 const won=n=>Math.round(n).toLocaleString('ko-KR')+'원';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const spark=h=>{if(!h||h.length<2)return'';const ps=h.map(x=>x.price),mn=Math.min(...ps),mx=Math.max(...ps),rg=(mx-mn)||1;const pts=ps.map((p,i)=>`${i/(ps.length-1)*100},${34-(p-mn)/rg*30}`).join(' ');return `<svg viewBox="0 0 100 38" width="100%" height="38" aria-hidden="true"><polyline points="${pts}" fill="none" stroke="#0a7a4b" stroke-width="2.5"/></svg>`};
-const img=(p,base)=>p.media?`<img loading="lazy" src="${esc(base+p.media)}" alt="">`:'';
+const img=(p,base)=>p.media?`<img loading="lazy" src="${esc(base+p.media)}" alt="" data-lds-blur>`:'';
+
+/* LDS §32 공용 SDK 로더 대기 — lds-motion.js 는 defer 로 늦게 도착할 수 있다 */
+const whenMotion=(fn,tries=100)=>{(function tick(left){if(window.LDSMotion){try{fn(window.LDSMotion)}catch(e){}return}if(left<=0)return;setTimeout(()=>tick(left-1),50)})(tries)};
+
+/* 좋아요(♥) — 이 브라우저에 저장하고, 카드 자리에서 하트가 터진다(§32-1) */
+const LIKE_KEY='lc.home.likes.v1';
+const getLikes=()=>{try{return new Set(JSON.parse(localStorage.getItem(LIKE_KEY)||'[]'))}catch(e){return new Set()}};
+const saveLikes=s=>{try{localStorage.setItem(LIKE_KEY,JSON.stringify([...s]))}catch(e){}};
+const PRODUCTS=new Map();
+const likeBtn=p=>{const on=getLikes().has(p.id);return `<button type="button" class="like${on?' on':''}" data-like-id="${esc(p.id)}" aria-pressed="${on}" aria-label="좋아요 — ${esc(p.name)}" title="좋아요" data-lds-heart="true">♥</button>`};
+
+/* 카드 펼치기(§32-2·§32-3) — 누른 카드 자리에서 상세 시트가 펼쳐지고 뒤가 어두워진다 */
+const sheet=document.getElementById('sheet'),sheetBd=document.getElementById('sheetBd'),sheetBody=document.getElementById('sheetBody');
+function closeSheet(){
+  sheetBd.classList.remove('is-in');
+  sheet.hidden=true;
+  setTimeout(()=>{sheetBd.hidden=true},190);
+}
+document.getElementById('sheetClose').addEventListener('click',closeSheet);
+sheetBd.addEventListener('click',closeSheet);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!sheet.hidden)closeSheet()});
+function openSheet(from,p){
+  if(!p)return;
+  sheetBody.innerHTML=`<span class="badge">${esc(p.group||p.category||'상품')}</span><h3 id="sheetTitle">${esc(p.name)}</h3>`
+    +`<div class="price">${p.price?won(p.price):'가격 확인 중'}</div>`
+    +(p.rebuy&&p.rebuy.avg?`<div class="meta">내 평균 ${won(p.rebuy.avg)} · ${p.rebuy.count||0}회 구매 · 주기 ${p.rebuy.cycle||'-'}일 · 다음 ${esc(p.rebuy.next||'-')}</div>`:'')
+    +(p.spec?`<p class="spec" style="-webkit-line-clamp:unset">${esc(p.spec)}</p>`:'')
+    +(p.rebuy&&p.price?`<p class="meta">평균가보다 <b class="save">${won(p.rebuy.avg-p.price)}</b> 저렴</p>`:'')
+    +`<div class="sheet-actions">${p.danawaUrl?`<a class="btn" href="${esc(p.danawaUrl)}" target="_blank" rel="noopener">판매처에서 확인 →</a>`:''}<a class="btn alt" href="catalog/">카탈로그에서 보기</a></div>`;
+  sheetBd.hidden=false;sheet.hidden=false;
+  requestAnimationFrame(()=>sheetBd.classList.add('is-in'));
+  whenMotion(m=>m.expandInPlace(from,()=>{/* 이미 표시됨 */},{target:sheet}));
+}
+
+/* 위임 클릭 — 좋아요(하트 버스트) / 카드(상세 시트) */
+document.addEventListener('click',e=>{
+  const like=e.target.closest&&e.target.closest('.like[data-like-id]');
+  if(like){
+    e.stopImmediatePropagation(); /* SDK 자동 훅과 중복되지 않게 여기서만 터뜨린다 */
+    const id=like.getAttribute('data-like-id');
+    const wasOn=like.getAttribute('aria-pressed')==='true';
+    const likes=getLikes();
+    if(wasOn){likes.delete(id);like.classList.remove('on');like.setAttribute('aria-pressed','false')}
+    else{likes.add(id);like.classList.add('on');like.setAttribute('aria-pressed','true');whenMotion(m=>m.heartBurst(like,{size:96}))}
+    saveLikes(likes);
+    return;
+  }
+  const card=e.target.closest&&e.target.closest('.card[data-pid]');
+  if(card){openSheet(card,PRODUCTS.get(card.getAttribute('data-pid')))}
+});
+
+/* 링크 복사 — 버튼 안 로딩(§32-8) → 체크로 끝내기(§32-9) */
+document.getElementById('copyLink').addEventListener('click',function(){
+  const btn=this;
+  whenMotion(m=>m.setButtonLoading(btn,true));
+  const done=()=>{whenMotion(m=>{m.setButtonLoading(btn,false);m.setButtonDone(btn,{resetAfter:1600})})};
+  const fail=()=>{whenMotion(m=>{m.setButtonLoading(btn,false);m.shake(btn)})};
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(location.href).then(done,fail);else fail();
+});
+
+/* 당기면 늘어나기(§32-7) — 맨 위에서 당기면 새로고침 */
+whenMotion(m=>{
+  const de=document.documentElement;
+  if(de.__ldsPullBound)return;
+  de.setAttribute('data-lds-pull','64');
+  m.bindPull(de,{content:document.querySelector('main'),threshold:64,onRefresh:()=>location.reload()});
+});
+
+const clearBusy=ids=>ids.forEach(id=>document.getElementById(id).removeAttribute('aria-busy'));
+
 Promise.all([fetch('data/catalog.json').then(r=>r.json()),fetch('data/rivals.json').then(r=>r.json()).catch(()=>({groups:[]}))]).then(([cat,grp])=>{
  const ps=cat.products||[],base=cat.mediaBase||'';
+ ps.forEach(p=>{if(p.id)PRODUCTS.set(p.id,p)});
  const rebuy=ps.filter(p=>p.rebuy&&p.price);
  const alerts=rebuy.filter(p=>p.price<p.rebuy.avg).sort((a,b)=>(b.rebuy.avg-b.price)-(a.rebuy.avg-a.price));
  const saving=alerts.reduce((s,p)=>s+(p.rebuy.avg-p.price),0);
  const reviews=ps.reduce((s,p)=>s+(p.reviews||0),0);
- document.getElementById('stats').innerHTML=[['지금 아낄 수 있는 합계',won(saving)],['평균가 아래 상품',alerts.length+'개'],['반복구매 추적 상품',rebuy.length+'개'],['모은 후기',reviews.toLocaleString('ko-KR')+'건']].map(([k,v])=>`<div class="stat"><b>${v}</b><span>${k}</span></div>`).join('');
- document.getElementById('alertGrid').innerHTML=alerts.slice(0,12).map(p=>`<article class="card">${img(p,base)}<span class="badge">평균가보다 ${won(p.rebuy.avg-p.price)} 저렴</span><b>${esc(p.name)}</b><div><span class="price">${won(p.price)}</span> <span class="avg">평균 ${won(p.rebuy.avg)}</span></div>${spark(p.history)}<div class="meta">${p.rebuy.count}회 구매 · 주기 ${p.rebuy.cycle||'-'}일 · 다음 예정 ${esc(p.rebuy.next||'-')}<br>최저 ${won(p.rebuy.min)} · 최고 ${won(p.rebuy.max)}${p.rating?` · ★ ${p.rating} (후기 ${(p.reviews||0).toLocaleString('ko-KR')})`:''}</div>${p.spec?`<div class="spec">${esc(p.spec)}</div>`:''}${p.danawaUrl?`<a href="${esc(p.danawaUrl)}" target="_blank" rel="noopener">판매처에서 확인 →</a>`:''}</article>`).join('')||'<p class="sub">지금은 평균가 아래 상품이 없습니다.</p>';
+ document.getElementById('stats').innerHTML=[['지금 아낄 수 있는 합계',won(saving)],['평균가 아래 상품',alerts.length+'개'],['반복구매 추적 상품',rebuy.length+'개'],['모은 후기',reviews.toLocaleString('ko-KR')+'건']].map(([k,v])=>`<div class="stat"><b data-lds-roll>${v}</b><span>${k}</span></div>`).join('');
+ document.getElementById('alertGrid').innerHTML=alerts.slice(0,12).map(p=>`<article class="card" data-pid="${esc(p.id)}">${likeBtn(p)}${img(p,base)}<span class="badge">평균가보다 ${won(p.rebuy.avg-p.price)} 저렴</span><b>${esc(p.name)}</b><div><span class="price">${won(p.price)}</span> <span class="avg">평균 ${won(p.rebuy.avg)}</span></div>${spark(p.history)}<div class="meta">${p.rebuy.count}회 구매 · 주기 ${p.rebuy.cycle||'-'}일 · 다음 예정 ${esc(p.rebuy.next||'-')}<br>최저 ${won(p.rebuy.min)} · 최고 ${won(p.rebuy.max)}${p.rating?` · ★ ${p.rating} (후기 ${(p.reviews||0).toLocaleString('ko-KR')})`:''}</div>${p.spec?`<div class="spec">${esc(p.spec)}</div>`:''}${p.danawaUrl?`<a href="${esc(p.danawaUrl)}" target="_blank" rel="noopener">판매처에서 확인 →</a>`:''}</article>`).join('')||'<p class="sub">지금은 평균가 아래 상품이 없습니다.</p>';
  const groups=(grp.groups||[]).map(g=>{const items=[...(g.products||[])].filter(i=>i.price).sort((a,b)=>(a.unit||a.price)-(b.unit||b.price));return{...g,items,gap:items.length>1?items[items.length-1].price-items[0].price:0}}).filter(g=>g.items.length>1).sort((a,b)=>b.gap-a.gap).slice(0,6);
  document.getElementById('groups').innerHTML=groups.map(g=>`<div class="group"><h3>${esc(g.label||'동종 상품')}</h3><p class="sub">가장 싼 상품 기준 최대 <b class="save">${won(g.gap)}</b> 차이</p><table><tr><th>상품</th><th>브랜드</th><th>가격</th><th>평점·후기</th></tr>${g.items.slice(0,5).map((i,x)=>`<tr><td>${x===0?'🏆 ':''}${esc(i.name)}</td><td>${esc(i.brand||'-')}</td><td><b>${won(i.price)}</b></td><td>${i.rating?'★ '+i.rating+' · 후기 '+(i.reviews||0).toLocaleString('ko-KR'):'-'}</td></tr>`).join('')}</table></div>`).join('');
  const byCat={};for(const p of rebuy){const c=p.group||p.category||'기타';byCat[c]=(byCat[c]||0)+p.rebuy.avg}
  const cats=Object.entries(byCat).sort((a,b)=>b[1]-a[1]).slice(0,10),max=cats[0]?.[1]||1;
  document.getElementById('spendRows').innerHTML=cats.map(([c,v])=>`<div class="row"><b>${esc(c)}</b><div class="bar"><i style="width:${Math.round(v/max*100)}%"></i></div><span>${won(v)}</span></div>`).join('');
  const rated=ps.filter(p=>p.rating>=4.7&&p.reviews).sort((a,b)=>b.reviews-a.reviews).slice(0,8);
- document.getElementById('reviewGrid').innerHTML=rated.map(p=>`<article class="card">${img(p,base)}<span class="badge">★ ${p.rating} · 후기 ${p.reviews.toLocaleString('ko-KR')}건</span><b>${esc(p.name)}</b><div class="price">${p.price?won(p.price):'가격 확인 중'}</div><div class="spec">${esc((p.specTable||[]).filter(s=>s.k).slice(0,5).map(s=>s.k+' '+s.v).join(' · ')||p.spec||'스펙 수집 중')}</div></article>`).join('');
+ document.getElementById('reviewGrid').innerHTML=rated.map(p=>`<article class="card" data-pid="${esc(p.id)}">${likeBtn(p)}${img(p,base)}<span class="badge">★ ${p.rating} · 후기 ${p.reviews.toLocaleString('ko-KR')}건</span><b>${esc(p.name)}</b><div class="price">${p.price?won(p.price):'가격 확인 중'}</div><div class="spec">${esc((p.specTable||[]).filter(s=>s.k).slice(0,5).map(s=>s.k+' '+s.v).join(' · ')||p.spec||'스펙 수집 중')}</div></article>`).join('');
  const tracked=ps.filter(p=>(p.history||[]).length>=3).sort((a,b)=>b.history.length-a.history.length).slice(0,8);
- document.getElementById('trackGrid').innerHTML=tracked.map(p=>{const mn=Math.min(...p.history.map(h=>h.price));return`<article class="card"><b>${esc(p.name)}</b>${spark(p.history)}<div class="meta">기록 ${p.history.length}건 · 최저 ${won(mn)} · 현재 ${p.price?won(p.price):'-'}${p.price&&p.price<=mn?' · <span class="save">최저가 구간</span>':''}</div></article>`}).join('');
-}).catch(e=>{document.getElementById('stats').innerHTML='<div class="stat"><span>데이터를 불러오지 못했습니다. 새로고침해 주세요.</span></div>'});
+ document.getElementById('trackGrid').innerHTML=tracked.map(p=>{const mn=Math.min(...p.history.map(h=>h.price));return`<article class="card" data-pid="${esc(p.id)}">${likeBtn(p)}<b>${esc(p.name)}</b>${spark(p.history)}<div class="meta">기록 ${p.history.length}건 · 최저 ${won(mn)} · 현재 ${p.price?won(p.price):'-'}${p.price&&p.price<=mn?' · <span class="save">최저가 구간</span>':''}</div></article>`}).join('');
+ clearBusy(['stats','alertGrid','groups','spendRows','reviewGrid','trackGrid']);
+}).catch(e=>{clearBusy(['stats','alertGrid','groups','spendRows','reviewGrid','trackGrid']);document.getElementById('stats').innerHTML='<div class="stat"><span>데이터를 불러오지 못했습니다. 새로고침해 주세요.</span></div>'});
 </script>
 </body>
 </html>
