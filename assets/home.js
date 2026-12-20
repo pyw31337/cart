@@ -338,6 +338,9 @@
     groups.filter(function (x) { return !used[x.slug]; })
       .sort(function (a, b) { return (b.heatMax || 0) - (a.heatMax || 0); })
       .forEach(function (x) { if (picked.length < 8) { picked.push(x); used[x.slug] = 1; } });
+    // 대분류 16개 중 인기(heatMax) 높은 8개만 — 홈 타일은 8개 고정
+    picked.sort(function (a, b) { return (b.heatMax || 0) - (a.heatMax || 0); });
+    picked = picked.slice(0, 8);
     var box = $("topGrid");
     if (!box) return;
     box.innerHTML = picked.map(function (grp) {
