@@ -1,125 +1,75 @@
 <!DOCTYPE html>
-<html lang="ko" data-lets-app="cart">
+<html lang="ko">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="color-scheme" content="light dark" />
-<meta name="theme-color" content="#f5f6f1" />
-<title>렛츠카트 · 갈아타면 얼마 아낄까</title>
-<meta name="description" content="자주 사는 생필품을 100g·1개 단가로 비교하고, 에누리 인기 품목·오늘의 핫딜·중고 시세를 한 곳에서 봅니다." />
-<script>window.LETS_SEARCH={more:'/cart/catalog/?q={q}'};window.CART_BASE='';</script>
-<script defer src="https://pyw31337.github.io/lets/sdk/lets-auth.js?v=20261213a"></script>
-<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
-<link rel="preconnect" href="https://letscart.pages.dev" crossorigin />
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
-<link rel="stylesheet" href="https://pyw31337.github.io/lets/css/lds-info.css" />
-<link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-tokens.css?v=1.0.0">
-<link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-base.css?v=1.0.0">
-<link rel="stylesheet" href="assets/lc.css?v=20261219a" />
-<link rel="stylesheet" href="assets/cart.css?v=20261219b" />
-<!-- brand:brand-2026-12-07 -->
-<link rel="icon" href="./favicon.ico?v=20261208" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png?v=20261208">
-<link rel="icon" type="image/svg+xml" href="./favicon.svg?v=20261208">
-<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon-180.png?v=20261208">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="렛츠카트">
-<meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="렛츠카트 · 갈아타면 얼마 아낄까">
-<meta property="og:description" content="자주 사는 생필품을 단가로 비교하고, 인기 품목·오늘의 핫딜·중고 시세까지 한 곳에서.">
-<meta property="og:url" content="https://pyw31337.github.io/cart/">
-<meta property="og:image" content="https://pyw31337.github.io/cart/og-1200x630.png?v=20261208">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="manifest" href="manifest.webmanifest?v=20261211">
-<!-- /brand:brand-2026-12-07 -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>렛츠카트 · 반복구매 가격 추적과 평균가 알림</title>
+<meta name="description" content="쇼핑 플랫폼 반복구매를 수집해 가격을 추적하고, 평균가 아래로 내려가면 알리고, 동종 타사와 후기·스펙으로 비교해 절약액을 계산합니다.">
+<link rel="icon" href="favicon.svg">
+<style>
+:root{--bg:#f6f7f2;--ink:#14201a;--mut:#5c6b62;--card:#fff;--line:#e2e7dd;--acc:#0a7a4b;--acc2:#ffb020;--bad:#c2410c}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,'Malgun Gothic',sans-serif;background:var(--bg);color:var(--ink)}
+a{color:inherit;text-decoration:none}.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;background:rgba(246,247,242,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:5}
+.nav{display:flex;gap:18px;align-items:center;height:60px}.logo{font-weight:900;font-size:22px}.nav a{color:var(--mut);font-weight:600}.nav .sp{flex:1}
+.hero{padding:56px 0 28px}.eyebrow{color:var(--acc);font-weight:800;letter-spacing:.08em}h1{font-size:clamp(34px,5vw,58px);line-height:1.08;margin:12px 0}h1 em{color:var(--acc);font-style:normal}
+.lead{color:var(--mut);font-size:18px;max-width:760px;line-height:1.6}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:28px 0}
+.stat{background:var(--ink);color:#fff;border-radius:18px;padding:20px}.stat b{font-size:30px;display:block}.stat span{color:#b9c8be;font-size:14px}
+section{padding:30px 0}h2{font-size:28px;margin:0 0 6px}.sub{color:var(--mut);margin:0 0 18px;line-height:1.6}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.card img{width:100%;height:150px;object-fit:contain;background:#fafbF7;border-radius:12px}
+.badge{display:inline-block;background:#e7f5ec;color:var(--acc);font-weight:800;border-radius:999px;padding:3px 10px;font-size:13px;width:fit-content}
+.price{font-size:24px;font-weight:900}.avg{color:var(--mut);text-decoration:line-through}.save{color:var(--acc);font-weight:900}
+.meta{color:var(--mut);font-size:14px;line-height:1.55}.spec{font-size:13px;color:var(--mut);line-height:1.55;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.bar{height:12px;background:#e8ece4;border-radius:999px;overflow:hidden}.bar i{display:block;height:100%;background:var(--acc)}
+.row{display:grid;grid-template-columns:150px 1fr 110px;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}td,th{padding:11px 14px;text-align:left;border-bottom:1px solid var(--line);font-size:15px}th{color:var(--mut);font-size:13px}
+.group{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:14px}.group h3{margin:0 0 4px}
+footer{padding:40px 0 60px;color:var(--mut);line-height:1.7;border-top:1px solid var(--line);margin-top:30px}
+.btn{display:inline-block;background:var(--acc);color:#fff;font-weight:800;border-radius:999px;padding:12px 20px}.btn.alt{background:#fff;color:var(--ink);border:1px solid var(--line)}
+@media(max-width:640px){.row{grid-template-columns:100px 1fr 90px}}
+</style>
 </head>
-<body data-page="home">
-<a class="sr-only" href="#main">본문으로</a>
-
-<header class="appbar">
-  <div class="shell appbar-in">
-    <a class="app-brand" href="./" aria-label="렛츠카트 홈">
-      <img src="favicon-64.png" alt="" width="22" height="22" decoding="async">
-      <b>렛츠카트</b>
-    </a>
-    <nav class="app-nav" aria-label="주요 메뉴">
-      <a href="catalog/" data-nav="catalog">카탈로그</a>
-      <a href="hotdeal/" data-nav="hotdeal">핫딜</a>
-      <a href="used/" data-nav="used">중고시세</a>
-    </nav>
-    <div class="app-right"><div class="lauth" data-lets-account></div><a class="app-me" href="me/" data-nav="me" aria-label="마이페이지" title="마이페이지"><span data-icon="user"></span><span>마이페이지</span></a></div>
-  </div>
-</header>
-
-<main class="shell page" id="main">
-  <section class="home-hero">
-    <span class="eyebrow">반복구매 · 단가 비교</span>
-    <h1>자주 사는 것,<br><em>갈아타면 얼마 아낄까</em></h1>
-    <p class="lead">같은 상품을 100g·1개 단가로 맞춰 놓고, 내가 산 값과 지금 제일 싼 값을 나란히 봅니다.</p>
-    <div class="home-cta">
-      <a class="btn btn-primary btn-lg" href="catalog/">카탈로그 보기</a>
-      <a class="btn btn-ghost btn-lg" href="tracker/">가격 비교 시작하기</a>
-    </div>
-    <div class="kpis" id="heroKpis">
-      <div class="kpi"><div class="k">상품</div><div class="v tnum" id="kpiProducts">—</div></div>
-      <div class="kpi"><div class="k">품목군</div><div class="v tnum" id="kpiGroups">—</div></div>
-      <div class="kpi"><div class="k">오늘 핫딜</div><div class="v tnum" id="kpiDeals">—</div>
-        <button type="button" class="lds-info" id="infoTotals" data-info="불러오는 중…"></button></div>
-    </div>
-    <div class="mystrip off" id="mystrip">
-      <div class="m"><b>내 것</b><span>로그인하면 목표가·구매 주기·지출을 함께 봅니다</span></div>
-      <button type="button" class="go" data-lauth="login">로그인</button>
-    </div>
-  </section>
-
-  <section aria-labelledby="dealHead">
-    <div class="sec-head">
-      <h2 id="dealHead">오늘의 핫딜</h2>
-      <button type="button" class="lds-info" id="infoDeals" data-info="뽐뿌·루리웹·클리앙·퀘이사존·딜바다·알구몬·어미새에서 모은 딜입니다."></button>
-      <a class="more" href="hotdeal/">전체 →</a>
-    </div>
-    <div class="list" id="dealList">
-      <div class="item"><span class="thumb skel" style="border:0"></span><span class="body"><span class="skel" style="display:block;height:13px;width:78%"></span><span class="skel" style="display:block;height:11px;width:38%;margin-top:8px"></span></span></div>
-      <div class="item"><span class="thumb skel" style="border:0"></span><span class="body"><span class="skel" style="display:block;height:13px;width:64%"></span><span class="skel" style="display:block;height:11px;width:30%;margin-top:8px"></span></span></div>
-    </div>
-  </section>
-
-  <section aria-labelledby="topHead">
-    <div class="sec-head">
-      <h2 id="topHead">잘 팔리는 품목</h2>
-      <button type="button" class="lds-info" id="infoTop" data-info="에누리 판매 인기 순위에서 모은 품목입니다."></button>
-      <a class="more" href="catalog/">카탈로그 →</a>
-    </div>
-    <div class="pgrid" id="topGrid">
-      <div class="ptile"><span class="pic skel" style="border:0"></span><span class="skel" style="display:block;height:12px;width:88%;margin-top:9px"></span></div>
-      <div class="ptile"><span class="pic skel" style="border:0"></span><span class="skel" style="display:block;height:12px;width:76%;margin-top:9px"></span></div>
-      <div class="ptile"><span class="pic skel" style="border:0"></span><span class="skel" style="display:block;height:12px;width:82%;margin-top:9px"></span></div>
-      <div class="ptile"><span class="pic skel" style="border:0"></span><span class="skel" style="display:block;height:12px;width:70%;margin-top:9px"></span></div>
-    </div>
-  </section>
-
-  <footer class="footer" style="margin-top:var(--s10);padding-top:var(--s5);border-top:1px solid var(--c-border);font-size:12px;color:var(--c-text-3);line-height:1.8">
-    <div><a href="catalog/">카탈로그</a> · <a href="hotdeal/">핫딜</a> · <a href="used/">중고시세</a> · <a href="me/">내 것</a> · <a href="tracker/">가격 트래커</a> · <a href="local/?demo=1">3초 체험</a> · <a href="https://github.com/pyw31337/cart/issues" target="_blank" rel="noopener">상품 추가 요청</a></div>
-  </footer>
+<body>
+<header><div class="wrap nav"><a class="logo" href="./">렛츠카트</a><a href="#alerts">평균가 알림</a><a href="#compare">동종 비교</a><a href="#spend">지출 분석</a><a href="catalog/">카탈로그</a><span class="sp"></span><a href="tracker/">가격 추적</a><a href="me/">내 구매</a></div></header>
+<main class="wrap">
+<div class="hero"><span class="eyebrow">반복구매 수집 · 가격 추적 · 평균가 알림</span>
+<h1>자주 사는 것,<br><em>평균가 아래일 때</em> 사세요</h1>
+<p class="lead">쇼핑 플랫폼에서 반복 구매한 상품을 모아 구매 이력의 평균가를 기준선으로 삼습니다. 지금 가격이 평균 아래로 내려간 상품, 동종 타사와의 가격·후기·스펙 차이, 카테고리별 지출까지 한 화면에서 봅니다.</p>
+<p><a class="btn" href="#alerts">지금 싼 상품 보기</a> <a class="btn alt" href="catalog/">전체 카탈로그</a></p>
+<div class="stats" id="stats"><div class="stat"><span>불러오는 중…</span></div></div></div>
+<section id="alerts"><h2>평균가 알림</h2><p class="sub">내 구매 평균가보다 지금 가격이 낮은 반복구매 상품입니다. 절약액은 평균가에서 현재가를 뺀 값이며, 다음 구매 예정일과 주기를 함께 표시합니다.</p><div class="grid" id="alertGrid"></div></section>
+<section id="compare"><h2>동종 타사 비교</h2><p class="sub">같은 용도의 타사 상품을 가격순으로 놓고 평점·후기 수로 갈아탈 값을 따집니다. 가장 싼 상품과 가장 비싼 상품의 차이가 곧 절약 여지입니다.</p><div id="groups"></div></section>
+<section id="spend"><h2>지출 분석</h2><p class="sub">반복구매 상품의 평균가를 카테고리별로 합산한 지출 규모입니다. 어디에 돈이 몰리는지 보고, 그 카테고리의 평균가 알림부터 챙기세요.</p><div id="spendRows"></div></section>
+<section id="reviews"><h2>후기·스펙으로 고르기</h2><p class="sub">평점과 후기 수가 많은 상품의 핵심 스펙을 함께 보여 줍니다. 싸기만 한 상품이 아니라, 검증된 상품 중에서 고르세요.</p><div class="grid" id="reviewGrid"></div></section>
+<section id="track"><h2>가격 추적</h2><p class="sub">구매 이력과 수집 가격이 쌓인 상품의 흐름입니다. 최저가와 현재가의 간격이 좁을수록 살 때에 가깝습니다.</p><div class="grid" id="trackGrid"></div></section>
 </main>
-
-<nav class="tabbar" aria-label="하단 메뉴">
-  <div class="tabbar-in">
-    <a class="tb" href="./" data-nav="home"><span data-icon="spark"></span><i>홈</i><span class="dot"></span></a>
-    <a class="tb" href="catalog/" data-nav="catalog"><span data-icon="box"></span><i>카탈로그</i><span class="dot"></span></a>
-    <a class="tb" href="hotdeal/" data-nav="hotdeal"><span data-icon="flame"></span><i>핫딜</i><span class="dot"></span></a>
-    <a class="tb" href="used/" data-nav="used"><span data-icon="tag"></span><i>중고시세</i><span class="dot"></span></a>
-    <a class="tb" href="me/" data-nav="me"><span data-icon="user"></span><i>내 것</i><span class="dot"></span></a>
-  </div>
-</nav>
-
-<script src="assets/lc.js?v=20261219a"></script>
-<script src="https://pyw31337.github.io/lets/js/lds-info.js?v=20261211d" defer></script>
-<script src="assets/cart.js?v=20261219a"></script>
-<script src="assets/taxonomy.js?v=20261218e"></script>
-<script src="assets/product-detail.js?v=20261218e"></script>
-<script src="assets/home.js?v=20261218e"></script>
+<footer><div class="wrap">렛츠카트 · 데이터는 수집 시점 기준이며 가격은 판매처에서 최종 확인하세요.<br>쿠팡 수집은 기존 중단 지시에 따라 하지 않습니다. 수집 플랫폼은 데이터에 표시된 판매처만 사용합니다.</div></footer>
+<script>
+const won=n=>Math.round(n).toLocaleString('ko-KR')+'원';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const spark=h=>{if(!h||h.length<2)return'';const ps=h.map(x=>x.price),mn=Math.min(...ps),mx=Math.max(...ps),rg=(mx-mn)||1;const pts=ps.map((p,i)=>`${i/(ps.length-1)*100},${34-(p-mn)/rg*30}`).join(' ');return `<svg viewBox="0 0 100 38" width="100%" height="38" aria-hidden="true"><polyline points="${pts}" fill="none" stroke="#0a7a4b" stroke-width="2.5"/></svg>`};
+const img=(p,base)=>p.media?`<img loading="lazy" src="${esc(base+p.media)}" alt="">`:'';
+Promise.all([fetch('data/catalog.json').then(r=>r.json()),fetch('data/groups.json').then(r=>r.json()).catch(()=>({groups:[]}))]).then(([cat,grp])=>{
+ const ps=cat.products||[],base=cat.mediaBase||'';
+ const rebuy=ps.filter(p=>p.rebuy&&p.price);
+ const alerts=rebuy.filter(p=>p.price<p.rebuy.avg).sort((a,b)=>(b.rebuy.avg-b.price)-(a.rebuy.avg-a.price));
+ const saving=alerts.reduce((s,p)=>s+(p.rebuy.avg-p.price),0);
+ const reviews=ps.reduce((s,p)=>s+(p.reviews||0),0);
+ document.getElementById('stats').innerHTML=[['지금 아낄 수 있는 합계',won(saving)],['평균가 아래 상품',alerts.length+'개'],['반복구매 추적 상품',rebuy.length+'개'],['모은 후기',reviews.toLocaleString('ko-KR')+'건']].map(([k,v])=>`<div class="stat"><b>${v}</b><span>${k}</span></div>`).join('');
+ document.getElementById('alertGrid').innerHTML=alerts.slice(0,12).map(p=>`<article class="card">${img(p,base)}<span class="badge">평균가보다 ${won(p.rebuy.avg-p.price)} 저렴</span><b>${esc(p.name)}</b><div><span class="price">${won(p.price)}</span> <span class="avg">평균 ${won(p.rebuy.avg)}</span></div>${spark(p.history)}<div class="meta">${p.rebuy.count}회 구매 · 주기 ${p.rebuy.cycle||'-'}일 · 다음 예정 ${esc(p.rebuy.next||'-')}<br>최저 ${won(p.rebuy.min)} · 최고 ${won(p.rebuy.max)}${p.rating?` · ★ ${p.rating} (후기 ${(p.reviews||0).toLocaleString('ko-KR')})`:''}</div>${p.spec?`<div class="spec">${esc(p.spec)}</div>`:''}${p.danawaUrl?`<a href="${esc(p.danawaUrl)}" target="_blank" rel="noopener">판매처에서 확인 →</a>`:''}</article>`).join('')||'<p class="sub">지금은 평균가 아래 상품이 없습니다.</p>';
+ const groups=(grp.groups||[]).map(g=>{const items=[...(g.items||[])].filter(i=>i.price).sort((a,b)=>a.price-b.price);return{...g,items,gap:items.length>1?items[items.length-1].price-items[0].price:0}}).filter(g=>g.items.length>1).sort((a,b)=>b.gap-a.gap).slice(0,6);
+ document.getElementById('groups').innerHTML=groups.map(g=>`<div class="group"><h3>${esc(g.title||g.name||'동종 상품')}</h3><p class="sub">가장 싼 상품 기준 최대 <b class="save">${won(g.gap)}</b> 차이</p><table><tr><th>상품</th><th>판매처</th><th>가격</th><th>평점·후기</th></tr>${g.items.slice(0,5).map((i,x)=>`<tr><td>${x===0?'🏆 ':''}${esc(i.name)}</td><td>${esc(i.shop||'-')}</td><td><b>${won(i.price)}</b></td><td>${i.points?esc(i.points):'-'}</td></tr>`).join('')}</table></div>`).join('');
+ const byCat={};for(const p of rebuy){const c=p.group||p.category||'기타';byCat[c]=(byCat[c]||0)+p.rebuy.avg}
+ const cats=Object.entries(byCat).sort((a,b)=>b[1]-a[1]).slice(0,10),max=cats[0]?.[1]||1;
+ document.getElementById('spendRows').innerHTML=cats.map(([c,v])=>`<div class="row"><b>${esc(c)}</b><div class="bar"><i style="width:${Math.round(v/max*100)}%"></i></div><span>${won(v)}</span></div>`).join('');
+ const rated=ps.filter(p=>p.rating>=4.7&&p.reviews).sort((a,b)=>b.reviews-a.reviews).slice(0,8);
+ document.getElementById('reviewGrid').innerHTML=rated.map(p=>`<article class="card">${img(p,base)}<span class="badge">★ ${p.rating} · 후기 ${p.reviews.toLocaleString('ko-KR')}건</span><b>${esc(p.name)}</b><div class="price">${p.price?won(p.price):'가격 확인 중'}</div><div class="spec">${esc((p.specTable||[]).filter(s=>s.k).slice(0,5).map(s=>s.k+' '+s.v).join(' · ')||p.spec||'스펙 수집 중')}</div></article>`).join('');
+ const tracked=ps.filter(p=>(p.history||[]).length>=3).sort((a,b)=>b.history.length-a.history.length).slice(0,8);
+ document.getElementById('trackGrid').innerHTML=tracked.map(p=>{const mn=Math.min(...p.history.map(h=>h.price));return`<article class="card"><b>${esc(p.name)}</b>${spark(p.history)}<div class="meta">기록 ${p.history.length}건 · 최저 ${won(mn)} · 현재 ${p.price?won(p.price):'-'}${p.price&&p.price<=mn?' · <span class="save">최저가 구간</span>':''}</div></article>`}).join('');
+}).catch(e=>{document.getElementById('stats').innerHTML='<div class="stat"><span>데이터를 불러오지 못했습니다. 새로고침해 주세요.</span></div>'});
+</script>
 </body>
 </html>
