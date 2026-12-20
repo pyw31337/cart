@@ -2969,10 +2969,10 @@
    "all": {
     "n": 22,
     "median": 530000,
-    "p25": 490000,
+    "p25": 497500,
     "p75": 557500,
     "min": 370000,
-    "max": 650000,
+    "max": 620000,
     "lowSample": false,
     "shown": true,
     "newRef": 1250000,
@@ -2982,53 +2982,53 @@
    "headlineVariant": null,
    "sanity": null,
    "variants": {
-    "256gb": {
-     "n": 6,
-     "median": 600000,
-     "p25": 550000,
-     "p75": 920000,
-     "min": 550000,
-     "max": 1280000,
+    "기본": {
+     "n": 3,
+     "median": 590000,
+     "p25": 530000,
+     "p75": 590000,
+     "min": 530000,
+     "max": 590000,
      "lowSample": true,
      "shown": false,
      "newRef": 1250000,
-     "refRatio": 0.48
+     "refRatio": 0.472
+    },
+    "512gb": {
+     "n": 2,
+     "median": 785000,
+     "p25": 620000,
+     "p75": 950000,
+     "min": 620000,
+     "max": 950000,
+     "lowSample": true,
+     "shown": false,
+     "newRef": 1250000,
+     "refRatio": 0.628
     },
     "128gb": {
-     "n": 10,
-     "median": 515000,
+     "n": 12,
+     "median": 510000,
      "p25": 490000,
-     "p75": 532500,
-     "min": 480000,
+     "p75": 530000,
+     "min": 460000,
      "max": 550000,
      "lowSample": false,
      "shown": true,
      "newRef": 1250000,
-     "refRatio": 0.412
+     "refRatio": 0.408
     },
-    "기본": {
+    "256gb": {
      "n": 6,
-     "median": 515000,
-     "p25": 400000,
-     "p75": 605000,
-     "min": 400000,
-     "max": 650000,
+     "median": 565000,
+     "p25": 545000,
+     "p75": 665000,
+     "min": 530000,
+     "max": 800000,
      "lowSample": true,
      "shown": false,
      "newRef": 1250000,
-     "refRatio": 0.412
-    },
-    "512gb": {
-     "n": 1,
-     "median": 620000,
-     "p25": 620000,
-     "p75": 620000,
-     "min": 620000,
-     "max": 620000,
-     "lowSample": true,
-     "shown": false,
-     "newRef": 1250000,
-     "refRatio": 0.496
+     "refRatio": 0.452
     }
    },
    "platforms": {
@@ -3037,6 +3037,17 @@
     "bunjang": 530000
    },
    "representative": [
+    {
+     "platform": "joongna",
+     "id": "234997977",
+     "title": "아이폰15 256G 핑크(A3090) 무잔상 판매합니다",
+     "price": 530000,
+     "variant": "256gb",
+     "postedAt": "2026-12-20T08:56:11+09:00",
+     "region": "서울특별시 성동구",
+     "url": "https://web.joongna.com/product/234997977",
+     "image": "https://img2.joongna.com/media/original/2026/12/20/1797724571471FYo_ZEiWr.jpg?impolicy=thumb&size=150"
+    },
     {
      "platform": "hellomarket",
      "id": "185434015",
@@ -3082,26 +3093,15 @@
      "image": "https://media.bunjang.co.kr/product/458870130_1_1796786947_w360.jpg?crop=0"
     },
     {
-     "platform": "hellomarket",
-     "id": "185442505",
-     "title": "(부산중고폰) 아이폰15 블랙 128기가 공기계 판매해요",
-     "price": 540000,
-     "variant": "128gb",
-     "postedAt": "2026-12-19T10:55:28+09:00",
-     "region": null,
-     "url": "https://www.hellomarket.com/item/185442505",
-     "image": "https://ccimg.hellomarket.com/images/2026/item/12/13/11/5243728_1792200_1.jpg?size=s4"
-    },
-    {
      "platform": "joongna",
-     "id": "234995655",
-     "title": "아이폰15 256GB 카메라무음 아이스블루",
-     "price": 550000,
-     "variant": "256gb",
-     "postedAt": "2026-12-20T01:30:37+09:00",
-     "region": "경기도 파주시",
-     "url": "https://web.joongna.com/product/234995655",
-     "image": "https://img2.joongna.com/media/original/2026/12/20/1797697836851mht_JeoH2.jpg?impolicy=thumb&size=150"
+     "id": "234817352",
+     "title": "(부산중고폰) 아이폰15 블랙 128기가 공기계 판매해요",
+     "price": 520000,
+     "variant": "128gb",
+     "postedAt": "2026-12-20T08:47:46+09:00",
+     "region": "부산광역시 금정구",
+     "url": "https://web.joongna.com/product/234817352",
+     "image": "https://img2.joongna.com/media/original/2026/12/13/1797130077427tiE_cizyg.jpg?impolicy=thumb&size=150"
     }
    ],
    "auditSample": [
@@ -3112,6 +3112,14 @@
      "price": 370000,
      "variant": "128gb",
      "url": "https://www.hellomarket.com/item/185498588"
+    },
+    {
+     "platform": "joongna",
+     "id": "234586423",
+     "title": "(부산중고폰) 아이폰15 핑크 128기가 공기계 판매해요",
+     "price": 460000,
+     "variant": "128gb",
+     "url": "https://web.joongna.com/product/234586423"
     },
     {
      "platform": "hellomarket",
@@ -3154,6 +3162,14 @@
      "url": "https://m.bunjang.co.kr/products/459890908?imp_id=01M9SSHA21BBC7ENHXEWV62RVT&ref_source=care&content_position=3"
     },
     {
+     "platform": "joongna",
+     "id": "234817352",
+     "title": "(부산중고폰) 아이폰15 블랙 128기가 공기계 판매해요",
+     "price": 520000,
+     "variant": "128gb",
+     "url": "https://web.joongna.com/product/234817352"
+    },
+    {
      "platform": "hellomarket",
      "id": "185434015",
      "title": "아이폰15 128기가 핑크 (S급) / 1211",
@@ -3192,6 +3208,14 @@
      "price": 550000,
      "variant": "128gb",
      "url": "https://web.joongna.com/product/234991982"
+    },
+    {
+     "platform": "joongna",
+     "id": "234997977",
+     "title": "아이폰15 256G 핑크(A3090) 무잔상 판매합니다",
+     "price": 530000,
+     "variant": "256gb",
+     "url": "https://web.joongna.com/product/234997977"
     },
     {
      "platform": "joongna",
@@ -3251,27 +3275,11 @@
     },
     {
      "platform": "joongna",
-     "id": "234968951",
-     "title": "(급처) 아이폰15 128 블랙 sss급 40만 네고X",
-     "price": 400000,
-     "variant": "기본",
-     "url": "https://web.joongna.com/product/234968951"
-    },
-    {
-     "platform": "joongna",
-     "id": "234989908",
-     "title": "아이폰15pro",
-     "price": 400000,
-     "variant": "기본",
-     "url": "https://web.joongna.com/product/234989908"
-    },
-    {
-     "platform": "joongna",
-     "id": "233255649",
-     "title": "아이폰15pro 128 블루 티타늄",
-     "price": 500000,
-     "variant": "기본",
-     "url": "https://web.joongna.com/product/233255649"
+     "id": "234923100",
+     "title": "아이폰 15 Pro Max 512GB 블랙 티타늄",
+     "price": 950000,
+     "variant": "512gb",
+     "url": "https://web.joongna.com/product/234923100"
     },
     {
      "platform": "bunjang",
@@ -3282,28 +3290,20 @@
      "url": "https://m.bunjang.co.kr/products/460682220?imp_id=01M9SSHA21BBC7ENHXEWV62RW8&ref_source=care&content_position=24"
     },
     {
+     "platform": "joongna",
+     "id": "234718507",
+     "title": "아이폰15 판매합니다",
+     "price": 590000,
+     "variant": "기본",
+     "url": "https://web.joongna.com/product/234718507"
+    },
+    {
      "platform": "hellomarket",
      "id": "185405014",
      "title": "아이폰15 판매합니다",
      "price": 590000,
      "variant": "기본",
      "url": "https://www.hellomarket.com/item/185405014"
-    },
-    {
-     "platform": "joongna",
-     "id": "234729137",
-     "title": "아이폰 15 pro max",
-     "price": 650000,
-     "variant": "기본",
-     "url": "https://web.joongna.com/product/234729137"
-    },
-    {
-     "platform": "joongna",
-     "id": "233921332",
-     "title": "다모아캠 아이폰 15 pro",
-     "price": 1650000,
-     "variant": "기본",
-     "url": "https://web.joongna.com/product/233921332"
     }
    ],
    "auditSampleMeta": {
@@ -3313,6 +3313,6 @@
    }
   }
  },
- "updatedAt": "2026-12-20T06:42:36+09:00",
+ "updatedAt": "2026-12-20T10:42:59+09:00",
  "label": "아이폰 15"
 }
