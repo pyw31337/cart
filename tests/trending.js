@@ -19,11 +19,14 @@ const CODES = new Set(['food', 'digital', 'beauty', 'living', 'interior', 'sport
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 const items = D.items || [];
 const details = (T && T.items) || {};
+const collectPy = fs.readFileSync(path.join(ROOT, 'scripts/collect_trending.py'), 'utf8');
+const limitM = collectPy.match(/DEFAULT_LIMIT\s*=\s*(\d+)/);
+const LIMIT = limitM ? Number(limitM[1]) : 2000;
 
 /* 1. 목록 계약 — 누적 카탈로그 */
 ok(D.ok === true && DATE.test(D.date), '오늘 날짜의 수집본');
 ok(items.length >= 500, '상품 500개 이상 (' + items.length + ')');
-ok(items.length <= 2000, '상품 수 상한 안 (' + items.length + ')');
+ok(items.length <= LIMIT, '상품 수 상한(수집기 DEFAULT_LIMIT ' + LIMIT + ') 안 (' + items.length + ')');
 ok(D.count === items.length, 'count == items 길이');
 ok(D.todayCount === items.filter((i) => i.lastSeen === D.date).length, 'todayCount == 오늘 관측 수 (' + D.todayCount + ')');
 ok(D.todayCount >= 200, '오늘 관측 200개 이상 (' + D.todayCount + ')');
@@ -150,6 +153,7 @@ const homejs = fs.readFileSync(path.join(ROOT, 'assets/home.js'), 'utf8');
 const catjs = fs.readFileSync(path.join(ROOT, 'assets/catalog-page.js'), 'utf8');
 const catalogJs = fs.readFileSync(path.join(ROOT, 'assets/catalog.js'), 'utf8');
 ok(idx.includes('id="topGrid"') && homejs.includes('data/groups.json'), '홈이 잘 팔리는 품목(품목군)을 그린다');
+ok(/picked\s*=\s*picked\.slice\(0,\s*8\)/.test(homejs), '홈 잘 팔리는 품목 타일은 8개 고정 (7b5aa84)');
 ok(catjs.includes('data/groups.json') && catjs.includes('groupRank'), '카탈로그가 품목군·순위를 그린다');
 const imageError = String.raw`onerror="this.style.display=\'none\';this.parentNode.classList.add(\'noimg\')"`;
 ok(catalogJs.split(imageError).length - 1 === 2, '깨진 카탈로그 사진은 숨기고 일반 썸네일로 바꾸지 않음');

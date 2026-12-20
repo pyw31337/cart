@@ -121,6 +121,11 @@ ok(read('functions/api/private/summary.js').includes('renewal_alerts.json') && r
 const evalSrc = read('scripts/eval_alerts.mjs');
 ok(evalSrc.includes('loadRivalCandidates') && evalSrc.includes("kind: 'rival'") && evalSrc.includes('renewal_alerts.json'), 'eval_alerts 가 동종 타사 평균가 이하 알림을 판정');
 ok(evalSrc.includes('recentRival'), 'eval_alerts 는 같은 동종 알림을 10일 안에 반복하지 않음');
+const sendSrc = read('scripts/send_alerts.mjs');
+ok(/kinds \|\| 'price,restock,rival'/.test(sendSrc), 'send_alerts 기본 KINDS 에 rival 포함 (목표가·재입고·동종 타사)');
+ok(/rival:\s*'동종 타사 평균가 이하'/.test(sendSrc) && /KIND_SHORT\s*=\s*\{[^}]*rival:\s*'동종 타사'/.test(sendSrc), 'send_alerts rival 라벨·푸시 제목');
+ok(sendSrc.includes("a.kind === 'rival'") && sendSrc.includes('rival ? \'평균 \''), 'send_alerts rival 분기(평균 표기·판매 링크)');
+ok(read('functions/api/private/alerts.js').includes("'rival'"), '/api/private/alerts kind 필터에 rival 허용');
 
 // spend.js SQL 문법·컬럼 검사 (node:sqlite 가 있으면 실행)
 try {

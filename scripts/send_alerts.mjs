@@ -8,7 +8,9 @@
 //   node scripts/send_alerts.mjs --send --test          # [테스트] 제목, 1건
 //
 // 안전
-//   · 기본 발송 대상 종류는 목표가·재입고다(설계 결정 2). 주기·급등락은 피클 다이제스트에만.
+//   · 기본 발송 대상 종류는 목표가·재입고·동종 타사(rival)다. 주기·급등락은 피클 다이제스트에만.
+//     (동종 타사 평균가 이하 알림은 2026-12-20 리뉴얼에서 추가 — eval_alerts 가 10일 쿨다운으로
+//      alert_event(kind='rival') 에 쌓고, 여기서 다른 알림과 같은 푸시·메일로 내보낸다.)
 //   · 비밀값(VAPID 개인키·SMTP 비밀번호)은 환경변수 또는 D1 app_setting 에서만 읽고 출력하지 않는다.
 //   · 만료된 구독(404/410)은 지운다. 실패는 fail_count 로 남긴다.
 import { query, run, getSetting, kstNow } from './lib/d1.mjs';
@@ -24,10 +26,11 @@ const PUSH_ONLY = !!args['push-only'];
 const MAIL_ONLY = !!args['mail-only'];
 const TEST = !!args.test;
 const LIMIT = Math.max(1, Math.min(20, Number(args.limit) || 10));
-const KINDS = String(args.kinds || 'price,restock').split(',').map((s) => s.trim()).filter(Boolean);
+const KINDS = String(args.kinds || 'price,restock,rival').split(',').map((s) => s.trim()).filter(Boolean);
 const SUBJECT_ENV = process.env.BRIEFING_MAIL_TO || 'pyw213@naver.com';
 
-const KIND_LABEL = { price: '목표가 이하', restock: '재입고', surge: '급등락', cycle: '구매 주기' };
+const KIND_LABEL = { price: '목표가 이하', restock: '재입고', surge: '급등락', cycle: '구매 주기', rival: '동종 타사 평균가 이하' };
+const KIND_SHORT = { price: '목표가', restock: '재입고', rival: '동종 타사', surge: '급등락', cycle: '구매 주기' };
 
 function won(n) { return n === null || n === undefined ? '–' : Number(n).toLocaleString('ko-KR') + '원'; }
 
@@ -41,7 +44,7 @@ async function pending() {
        LEFT JOIN products p ON p.product_id = w.product_id
        LEFT JOIN offer o ON o.offer_id = w.offer_id
       WHERE a.sent_at IS NULL AND a.kind IN (${ph})
-      ORDER BY CASE a.kind WHEN 'restock' THEN 0 WHEN 'price' THEN 1 ELSE 2 END, a.created_at ASC
+      ORDER BY CASE a.kind WHEN 'restock' THEN 0 WHEN 'price' THEN 1 WHEN 'rival' THEN 2 ELSE 3 END, a.created_at ASC
       LIMIT ${LIMIT}`, KINDS).then((rows) => rows.map((r) => {
     let p = {};
     try { p = r.payload_json ? JSON.parse(r.payload_json) : {}; } catch (e) { p = {}; }
@@ -50,7 +53,7 @@ async function pending() {
       label: r.canonical_name || p.label || r.watch_id,
       price: p.price === undefined ? null : p.price, target: p.target || null,
       pct: p.pct === undefined ? null : p.pct, reason: p.reason || null,
-      market: r.market_code || null, url: p.url || null, unit: r.unit_label || null,
+      market: r.market_code || p.market || null, url: p.url || null, unit: r.unit_label || null,
       at: r.created_at, channel: r.channel || 'pickle',
     };
   }));
@@ -59,15 +62,20 @@ async function pending() {
 function pushPayload(alerts) {
   if (alerts.length === 1) {
     const a = alerts[0];
+    const rival = a.kind === 'rival';
+    const head = a.kind === 'restock' ? '재입고' : rival ? '동종 타사 평균가 이하' : '목표가 도달';
     return {
-      title: a.kind === 'restock' ? '재입고 — ' + a.label : '목표가 도달 — ' + a.label,
-      body: [won(a.price), a.target ? '목표 ' + won(a.target) : null, a.market].filter(Boolean).join(' · '),
-      url: '/my#watch', tag: 'letscart-' + a.id,
+      title: head + ' — ' + a.label,
+      body: [won(a.price),
+        a.target ? (rival ? '평균 ' : '목표 ') + won(a.target) : null,
+        rival ? (a.reason ? String(a.reason).split(' · ')[0] : a.market) : a.market].filter(Boolean).join(' · '),
+      // 동종 타사 알림은 그 상품의 실제 판매 링크로 보낸다(없으면 추적 화면).
+      url: rival && /^https?:\/\//.test(String(a.url || '')) ? a.url : '/my#watch', tag: 'letscart-' + a.id,
     };
   }
   return {
     title: '렛츠카트 추적 알림 ' + alerts.length + '건',
-    body: alerts.slice(0, 3).map((a) => `${a.kind === 'restock' ? '재입고' : '목표가'} ${a.label} ${won(a.price)}`).join(' / '),
+    body: alerts.slice(0, 3).map((a) => `${KIND_SHORT[a.kind] || '목표가'} ${a.label} ${won(a.price)}`).join(' / '),
     url: '/my#watch', tag: 'letscart-digest',
   };
 }
@@ -75,11 +83,12 @@ function pushPayload(alerts) {
 function mailParts(alerts) {
   const today = kstNow().slice(0, 10).replace(/-/g, '.');
   const subject = `${TEST ? '[테스트] ' : ''}렛츠카트 추적 알림 ${today} · ${alerts.length}건`;
-  const text = alerts.map((a) => `[${KIND_LABEL[a.kind] || a.kind}] ${a.label} ${won(a.price)}${a.target ? ' (목표 ' + won(a.target) + ')' : ''}${a.market ? ' · ' + a.market : ''}${a.url ? '\n  ' + a.url : ''}`).join('\n');
+  const tgtName = (a) => (a.kind === 'rival' ? '평균' : '목표');
+  const text = alerts.map((a) => `[${KIND_LABEL[a.kind] || a.kind}] ${a.label} ${won(a.price)}${a.target ? ' (' + tgtName(a) + ' ' + won(a.target) + ')' : ''}${a.market ? ' · ' + a.market : ''}${a.url ? '\n  ' + a.url : ''}`).join('\n');
   const rows = alerts.map((a) => `<tr><td style="padding:8px 6px;border-bottom:1px solid #eee;font-weight:700">${escapeHtml(KIND_LABEL[a.kind] || a.kind)}</td>` +
     `<td style="padding:8px 6px;border-bottom:1px solid #eee">${a.url ? `<a href="${escapeHtml(a.url)}" style="color:#111;text-decoration:none">${escapeHtml(a.label)}</a>` : escapeHtml(a.label)}` +
     `<div style="color:#777;font-size:12px">${escapeHtml(a.reason || '')}</div></td>` +
-    `<td style="padding:8px 6px;border-bottom:1px solid #eee;text-align:right;white-space:nowrap">${won(a.price)}${a.target ? `<div style="color:#777;font-size:12px">목표 ${won(a.target)}</div>` : ''}</td></tr>`).join('');
+    `<td style="padding:8px 6px;border-bottom:1px solid #eee;text-align:right;white-space:nowrap">${won(a.price)}${a.target ? `<div style="color:#777;font-size:12px">${tgtName(a)} ${won(a.target)}</div>` : ''}</td></tr>`).join('');
   const html = `<div style="font-family:-apple-system,Malgun Gothic,sans-serif;max-width:560px;margin:0 auto;color:#111">` +
     `<h2 style="font-size:18px;margin:0 0 4px">렛츠카트 추적 알림</h2>` +
     `<p style="color:#666;font-size:13px;margin:0 0 14px">${today} · ${alerts.length}건 · 매일 09시 수집 기준</p>` +

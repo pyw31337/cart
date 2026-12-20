@@ -172,9 +172,10 @@ node scripts/eval_alerts.mjs                  # 드라이런(판정만)
 node scripts/eval_alerts.mjs --sync --write   # 트래커 data.json 반영 + alert_event 기록 + 다이제스트
 node scripts/check_watch_parity.mjs           # 39종 data.json ↔ D1 watch 대조(MATCH/DIFF)
 node scripts/send_alerts.mjs                  # 미발송 알림 드라이런
-node scripts/send_alerts.mjs --send --push-only   # 웹 푸시(목표가·재입고)
+node scripts/send_alerts.mjs --send --push-only   # 웹 푸시(목표가·재입고·동종 타사)
 ```
 
+- 웹 푸시·메일 기본 발송 종류(`KINDS`)는 `price,restock,rival` — 목표가·재입고·동종 타사 평균가 이하(`rival`, 10일 쿨다운). 주기·급등락은 피클 다이제스트에만 남긴다. 동종 타사 알림은 단건이면 그 상품의 판매 링크로, 여러 건이면 추적 화면(`/my#watch`)으로 묶어 보낸다.
 - 다이제스트는 `reports/letscart-alerts/YYYY-MM-DD.md`(워크스페이스, 저장소 아님 — 개인 알림).
 - 스케줄 `🛒-렛츠카트-추적-알림`(매일 09:20)이 판정·대조·푸시를 돌리고, 새 알림이 있을 때만 피클 다이제스트로 보고합니다.
 - `data.json` 은 09:00 수집기가 쓰는 파일이므로 이 경로들은 **읽기만** 합니다.

@@ -1,6 +1,6 @@
 // /api/private/alerts — 알림 이력·오늘 다이제스트 (Cloudflare Access 필수)
 //
-// GET ?days=14&kind=price|restock|surge|cycle&pending=1
+// GET ?days=14&kind=price|restock|surge|cycle|rival&pending=1
 //   alert_event 는 판정 스크립트(scripts/eval_alerts.mjs)가 쓰고, 화면·피클 다이제스트가 읽는다.
 //   sent_at 이 비어 있는 행 = 아직 채널로 나가지 않은 알림.
 import { requireAccess } from '../../_lib/access.js';
@@ -19,7 +19,7 @@ export async function onRequestGet(context) {
     const pending = u.searchParams.get('pending') === '1';
     const where = [`a.created_at >= datetime('now','+9 hours','-${days} days')`];
     const binds = [];
-    if (kind && ['price', 'restock', 'surge', 'cycle'].includes(kind)) { where.push('a.kind = ?'); binds.push(kind); }
+    if (kind && ['price', 'restock', 'surge', 'cycle', 'rival'].includes(kind)) { where.push('a.kind = ?'); binds.push(kind); }
     if (pending) where.push('a.sent_at IS NULL');
 
     const stmt = db.prepare(
