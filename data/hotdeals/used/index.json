@@ -1,23 +1,23 @@
 {
- "generatedAt": "2026-12-20T10:42:55+09:00",
+ "generatedAt": "2026-12-21T06:42:27+09:00",
  "models": [
   {
    "model": "iphone13",
    "label": "아이폰 13",
-   "sample": 10,
+   "sample": 8,
    "median": 320000,
-   "lowSample": false,
+   "lowSample": true,
    "newRef": 1090000,
    "sanity": null,
    "headlineVariant": null,
    "platforms": {
     "joongna": {
      "label": "중고나라",
-     "fetched": 50,
-     "kept": 2,
+     "fetched": 0,
+     "kept": 0,
      "droppedBelowFloor": 0,
-     "status": 200,
-     "error": null
+     "status": 503,
+     "error": "HTTP 503"
     },
     "hellomarket": {
      "label": "헬로마켓",
@@ -36,13 +36,13 @@
      "error": null
     }
    },
-   "observedAt": "2026-12-20T10:42:57+09:00"
+   "observedAt": "2026-12-21T06:42:28+09:00"
   },
   {
    "model": "iphone13-mini",
    "label": "아이폰 13 미니",
-   "sample": 82,
-   "median": 260000,
+   "sample": 52,
+   "median": 245000,
    "lowSample": false,
    "newRef": 950000,
    "sanity": null,
@@ -50,17 +50,17 @@
    "platforms": {
     "joongna": {
      "label": "중고나라",
-     "fetched": 50,
-     "kept": 31,
+     "fetched": 0,
+     "kept": 0,
      "droppedBelowFloor": 0,
-     "status": 200,
-     "error": null
+     "status": 503,
+     "error": "HTTP 503"
     },
     "hellomarket": {
      "label": "헬로마켓",
      "fetched": 30,
-     "kept": 27,
-     "droppedBelowFloor": 2,
+     "kept": 28,
+     "droppedBelowFloor": 1,
      "status": 200,
      "error": null
     },
@@ -73,12 +73,12 @@
      "error": null
     }
    },
-   "observedAt": "2026-12-20T10:42:58+09:00"
+   "observedAt": "2026-12-21T06:42:30+09:00"
   },
   {
    "model": "iphone15",
    "label": "아이폰 15",
-   "sample": 25,
+   "sample": 17,
    "median": 530000,
    "lowSample": false,
    "newRef": 1250000,
@@ -87,11 +87,11 @@
    "platforms": {
     "joongna": {
      "label": "중고나라",
-     "fetched": 50,
-     "kept": 8,
+     "fetched": 0,
+     "kept": 0,
      "droppedBelowFloor": 0,
-     "status": 200,
-     "error": null
+     "status": 503,
+     "error": "HTTP 503"
     },
     "hellomarket": {
      "label": "헬로마켓",
@@ -110,13 +110,13 @@
      "error": null
     }
    },
-   "observedAt": "2026-12-20T10:42:59+09:00"
+   "observedAt": "2026-12-21T06:42:31+09:00"
   },
   {
    "model": "galaxy-s23",
    "label": "갤럭시 S23",
-   "sample": 59,
-   "median": 345000,
+   "sample": 37,
+   "median": 357000,
    "lowSample": false,
    "newRef": 1155000,
    "sanity": null,
@@ -124,11 +124,11 @@
    "platforms": {
     "joongna": {
      "label": "중고나라",
-     "fetched": 50,
-     "kept": 22,
+     "fetched": 0,
+     "kept": 0,
      "droppedBelowFloor": 0,
-     "status": 200,
-     "error": null
+     "status": 503,
+     "error": "HTTP 503"
     },
     "hellomarket": {
      "label": "헬로마켓",
@@ -147,13 +147,13 @@
      "error": null
     }
    },
-   "observedAt": "2026-12-20T10:43:01+09:00"
+   "observedAt": "2026-12-21T06:42:32+09:00"
   },
   {
    "model": "switch",
    "label": "닌텐도 스위치",
-   "sample": 45,
-   "median": 290000,
+   "sample": 32,
+   "median": 300000,
    "lowSample": false,
    "newRef": 410000,
    "sanity": null,
@@ -161,17 +161,17 @@
    "platforms": {
     "joongna": {
      "label": "중고나라",
-     "fetched": 50,
-     "kept": 14,
-     "droppedBelowFloor": 22,
-     "status": 200,
-     "error": null
+     "fetched": 0,
+     "kept": 0,
+     "droppedBelowFloor": 0,
+     "status": 503,
+     "error": "HTTP 503"
     },
     "hellomarket": {
      "label": "헬로마켓",
      "fetched": 30,
-     "kept": 19,
-     "droppedBelowFloor": 10,
+     "kept": 20,
+     "droppedBelowFloor": 8,
      "status": 200,
      "error": null
     },
@@ -184,13 +184,13 @@
      "error": null
     }
    },
-   "observedAt": "2026-12-20T10:43:03+09:00"
+   "observedAt": "2026-12-21T06:42:34+09:00"
   },
   {
    "model": "airfryer",
    "label": "에어프라이어",
-   "sample": 119,
-   "median": 42000,
+   "sample": 69,
+   "median": 41500,
    "lowSample": false,
    "newRef": null,
    "sanity": null,
@@ -198,11 +198,11 @@
    "platforms": {
     "joongna": {
      "label": "중고나라",
-     "fetched": 50,
-     "kept": 48,
+     "fetched": 0,
+     "kept": 0,
      "droppedBelowFloor": 0,
-     "status": 200,
-     "error": null
+     "status": 503,
+     "error": "HTTP 503"
     },
     "hellomarket": {
      "label": "헬로마켓",
@@ -215,19 +215,19 @@
     "bunjang": {
      "label": "번개장터",
      "fetched": 53,
-     "kept": 44,
+     "kept": 42,
      "droppedBelowFloor": 0,
      "status": 200,
      "error": null
     }
    },
-   "observedAt": "2026-12-20T10:43:05+09:00"
+   "observedAt": "2026-12-21T06:42:35+09:00"
   },
   {
    "model": "dyson-v8",
    "label": "다이슨 V8",
-   "sample": 15,
-   "median": 99000,
+   "sample": 12,
+   "median": 104500,
    "lowSample": false,
    "newRef": 399000,
    "sanity": null,
@@ -235,11 +235,11 @@
    "platforms": {
     "joongna": {
      "label": "중고나라",
-     "fetched": 50,
-     "kept": 3,
-     "droppedBelowFloor": 7,
-     "status": 200,
-     "error": null
+     "fetched": 0,
+     "kept": 0,
+     "droppedBelowFloor": 0,
+     "status": 503,
+     "error": "HTTP 503"
     },
     "hellomarket": {
      "label": "헬로마켓",
@@ -258,13 +258,13 @@
      "error": null
     }
    },
-   "observedAt": "2026-12-20T10:43:06+09:00"
+   "observedAt": "2026-12-21T06:42:36+09:00"
   },
   {
    "model": "macbook-air-m1",
    "label": "맥북 에어 M1",
-   "sample": 79,
-   "median": 550000,
+   "sample": 41,
+   "median": 585000,
    "lowSample": false,
    "newRef": 1290000,
    "sanity": null,
@@ -272,11 +272,11 @@
    "platforms": {
     "joongna": {
      "label": "중고나라",
-     "fetched": 50,
-     "kept": 38,
-     "droppedBelowFloor": 1,
-     "status": 200,
-     "error": null
+     "fetched": 0,
+     "kept": 0,
+     "droppedBelowFloor": 0,
+     "status": 503,
+     "error": "HTTP 503"
     },
     "hellomarket": {
      "label": "헬로마켓",
@@ -295,7 +295,7 @@
      "error": null
     }
    },
-   "observedAt": "2026-12-20T10:43:08+09:00"
+   "observedAt": "2026-12-21T06:42:37+09:00"
   }
  ],
  "platforms": [
