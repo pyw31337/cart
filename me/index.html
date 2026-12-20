@@ -18,6 +18,7 @@
 <link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-base.css?v=5.9.0">
 <link rel="stylesheet" href="../assets/lc.css?v=20261220a" />
 <link rel="stylesheet" href="../assets/cart.css?v=20261220a" />
+<link rel="stylesheet" href="../assets/renewal.css?v=20261220a" />
 <link rel="icon" href="../favicon.ico?v=20261208" sizes="any">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg?v=20261208">
 <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon-180.png?v=20261208">
@@ -84,6 +85,12 @@
       <div class="list" id="dueList"></div>
       <div class="sec-head"><h2>지금 더 싸게 살 수 있는 곳</h2><span class="tagline">내 평균 구매가 − 현재 최저가</span></div>
       <div class="list" id="saveList"></div>
+      <div class="sec-head" style="margin-top:var(--s8)">
+        <h2>쇼핑 지출 분석</h2>
+        <span class="tagline">실제 주문·가계부 원장</span>
+        <button type="button" class="lds-info" id="spendInfo" data-info="주문 원장(13개 마켓)과 가계부 쇼핑 지출로 월별·마켓별·카테고리별 지출, 반복구매 비중, 누적 절약액을 봅니다."></button>
+      </div>
+      <div id="spendPanel" aria-busy="true"><div class="rn-spend-demo"><span class="lds-skeleton lds-skeleton--title" style="display:block;width:40%"></span><div class="rn-shot lds-skeleton lds-skeleton--block" style="margin-top:10px"></div></div></div>
       <p class="tagline" style="margin-top:var(--s5)">
         <a href="../tracker/">가격 트래커</a> · <a href="../local/">내 브라우저 기록</a>
       </p>
@@ -138,6 +145,6 @@
 <script src="../assets/cart.js?v=20261220a"></script>
 <script src="../assets/engine/core.js?v=3.1.6"></script>
 <script src="../assets/thumbs.js?v=20261217b"></script>
-<script src="../assets/me-page.js?v=20261220a"></script>
+<script src="../assets/me-page.js?v=20261220b"></script>
 </body>
 </html>

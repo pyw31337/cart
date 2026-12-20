@@ -13,8 +13,9 @@ import { onRequestGet as watch } from '../../../api/private/watch.js';
 import { onRequestGet as rebuy } from '../../../api/private/rebuy.js';
 import { onRequestGet as orders } from '../../../api/private/orders.js';
 import { onRequestGet as ledger } from '../../../api/private/ledger.js';
+import { onRequestGet as spend } from '../../../api/private/spend.js';
 
-const ROUTES = { summary, watch, rebuy, orders, ledger };
+const ROUTES = { summary, watch, rebuy, orders, ledger, spend };
 
 function preflight(request) {
   const h = corsHeaders(request);

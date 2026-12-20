@@ -179,6 +179,45 @@
     return '<i class="pd-stars" aria-label="별점 ' + n.toFixed(1) + '">' + "★★★★★".slice(0, f) + '<u>' + "★★★★★".slice(f) + "</u></i>";
   }
 
+  /* ---------------------------------------------------------------- 동종 타사 비교 (2026-12-20) */
+  function rivalPane(p) {
+    if (!p) return '<div class="pd-empty"><span class="lds-skeleton lds-skeleton--text" aria-hidden="true"></span></div>';
+    var rivals = p.rivals || [];
+    if (!rivals.length) {
+      return '<div class="pd-empty">이 상품은 아직 같은 단위(100g·100ml·1개)로 비교할 동종 타사 상품이 없습니다.</div>' +
+        (p.rebuy ? '<p class="pd-note">단위 비교는 용량·수량이 확인된 상품만 합니다. 내 구매 평균가 ' + C.won(p.rebuy.avg) + ' · ' + C.num(p.rebuy.count) + '회.</p>' : '');
+    }
+    var b = p.rivalBest;
+    var sum = '';
+    if (b) {
+      sum = '<div class="rn-rival-sum">' +
+        '<div class="s"><span>내 평균 단위가격</span><b>' + (p.rebuy && p.rebuy.unitAvg != null ? C.won(p.rebuy.unitAvg) : '—') + '</b><span>' + esc(p.rebuy && p.rebuy.unitLabel || '') + '</span></div>' +
+        '<div class="s"><span>가장 싼 동종 타사</span><b>' + C.won(b.unitPrice) + '</b><span>' + esc(b.unitLabel || '') + ' · ' + esc(String(b.name || '').slice(0, 24)) + '</span></div>' +
+        '<div class="s"><span>갈아타면 1회</span><b class="save">' + C.won(b.perBuy) + '</b><span>' + (b.savePct || 0) + '%↓ · ' + C.num(b.refQty) + ' ' + esc(b.refLabel || '') + ' 기준</span></div>' +
+        '<div class="s"><span>월·연 예상</span><b class="save">' + (b.monthly != null ? C.won(b.monthly) + ' / ' + C.won(b.yearly) : '주기 미상') + '</b><span>' + (b.cycle ? '구매 주기 ' + Math.round(b.cycle) + '일' : '주기 2~400일일 때만 환산') + '</span></div>' +
+        '</div>';
+    }
+    var rows = rivals.map(function (r) {
+      var below = r.belowAvg ? ' <span class="below">평균 ' + Math.abs(r.vsAvgPct || 0) + '%↓</span>' : '';
+      return '<li><span class="shot">' + (r.image ? '<img src="' + esc(C.media(r.image)) + '" alt="" loading="lazy" decoding="async" data-lds-blur>' : (LC.icon ? LC.icon('box', 'icon-sm') : '')) + '</span>' +
+        '<div><div class="nm">' + esc(r.name) + '</div>' +
+        '<div class="sub">' + esc(r.brand || '') + (r.brand ? ' · ' : '') + (r.rating ? '★ ' + Number(r.rating).toFixed(1) + ' · ' : '') + '후기 ' + C.num(r.reviews) + '건 · ' + esc(r.unitText || '') + '</div></div>' +
+        '<div class="pr">' + C.won(r.price) + '<small>' + esc(r.unitLabel || '') + ' ' + C.won(r.unitPrice) + below + '</small>' +
+        (r.url ? '<a class="btn btn-ghost pd-go" href="' + esc(r.url) + '" target="_blank" rel="noopener sponsored">보러 가기</a>' : '') + '</div></li>';
+    }).join('');
+    var best = rivals.filter(function (r) { return r.belowAvg; }).length;
+    return sum + '<ul class="rn-rivals">' + rows + '</ul>' +
+      '<p class="pd-note">같은 품목군·같은 단위의 동종 타사 상품입니다. 단위가격 = 판매가 ÷ 용량(수량). ' +
+      (best ? '이 중 ' + best + '개는 자기 시계열 평균가보다 지금 싸졌습니다.' : '평균가는 각 상품의 수집 시계열 평균입니다.') + '</p>';
+  }
+  function reviewsUl(list) {
+    return '<ul class="pd-reviews">' + list.slice(0, 6).map(function (r) {
+      var t = String(r.text || "").replace(/\s+/g, " ").trim();
+      return "<li><div><span>" + stars(Number(r.rating)) + "</span><em>" + esc([r.author, r.date, r.mall].filter(Boolean).join(" · ")) + "</em></div>" +
+        "<p>" + esc(t.length > 180 ? t.slice(0, 180) + "…" : t) + "</p></li>";
+    }).join("") + "</ul>";
+  }
+
   /* ---------------------------------------------------------------- 조립 */
   function crumb(it, grp) {
     var T = C.TAXO;
@@ -213,13 +252,14 @@
       (window.LetsAuth && window.LetsAuth.likeButton ? window.LetsAuth.likeButton("p:" + it.id, { title: it.name, subtitle: it.brand || "", image: it.image ? C.media(it.image) : "", url: "https://pyw31337.github.io/cart/#catalog" }) : "") +
       (it.catalogUrl && it.catalogUrl !== it.url ? '<a class="btn btn-ghost" href="' + esc(it.catalogUrl) + '" target="_blank" rel="noopener">에누리·다나와</a>' : "") + "</div>" +
       '<div class="pd-tabs" role="tablist">' +
-      [["price", "가격 추이"], ["spec", "상품 스펙"], ["seller", "판매처별 가격"], ["review", "리뷰"]].map(function (t, i) {
+      ([["price", "가격 추이"], ["spec", "상품 스펙"], ["seller", "판매처별 가격"], ["review", "리뷰"]].concat(it.src === "catalog" ? [["rival", "동종 비교"]] : [])).map(function (t, i) {
         return '<button type="button" role="tab" class="pd-tab" data-tab="' + t[0] + '" aria-selected="' + (i === 0) + '">' + t[1] + "</button>";
       }).join("") + "</div>" +
       '<div class="pd-pane" data-pane="price">' + pricePane(it, pts) + "</div>" +
       '<div class="pd-pane" data-pane="spec" hidden><div class="pd-empty"><span class="lds-skeleton lds-skeleton--text" aria-hidden="true"></span></div></div>' +
       '<div class="pd-pane" data-pane="seller" hidden>' + sellerPane(it, it.markets) + "</div>" +
       '<div class="pd-pane" data-pane="review" hidden><div class="pd-empty"><span class="lds-skeleton lds-skeleton--text" aria-hidden="true"></span></div></div>' +
+      (it.src === "catalog" ? '<div class="pd-pane" data-pane="rival" hidden><div class="pd-empty"><span class="lds-skeleton lds-skeleton--text" aria-hidden="true"></span></div></div>' : "") +
       (grp ? '<div class="draw-sec"><a class="btn btn-ghost" style="width:100%" href="' + C.url("catalog/?group=" + encodeURIComponent(grp.slug)) + '">' + esc(grp.label) + " 전체 보기</a></div>" : "");
   }
 
@@ -241,15 +281,45 @@
       getJson("catalog", "data/catalog.json").then(function (d) {
         var p = d && (d.products || []).filter(function (x) { return x.id === it.id; })[0];
         var st = (p && (p.specTable || [])) || [];
-        pane("spec").innerHTML = specPane(st.map(function (s) { return { k: s.k, v: s.v }; }), "다나와");
+        var tags = "";
+        if (p && p.rebuy) {
+          tags = '<div class="pd-tags">' +
+            (p.rebuy.unitAvg != null ? '<span>' + esc(p.rebuy.unitLabel || '단위가격') + ' <b>' + C.won(p.rebuy.unitAvg) + '</b></span>' : '') +
+            '<span>평균 구매가 <b>' + C.won(p.rebuy.avg) + '</b></span><span>' + C.num(p.rebuy.count) + '회 구매</span>' +
+            (p.rebuy.cycle ? '<span>주기 ' + Math.round(p.rebuy.cycle) + '일</span>' : '') +
+            (p.belowAvg ? '<span>평균가보다 <b>' + C.won(p.belowAvg.saving) + '</b> 저렴</span>' : '') + '</div>';
+        }
+        pane("spec").innerHTML = tags + specPane(st.map(function (s) { return { k: s.k, v: s.v }; }), "다나와");
         if (p && p.markets && p.markets.length) pane("seller").innerHTML = sellerPane(it, p.markets);
         pane("review").innerHTML = reviewPane(it, []);
+        var rp = pane("rival");
+        if (rp) rp.innerHTML = rivalPane(p);
+        // 이 제품의 실제 후기 본문은 다나와에 없다 — 같은 품목군 동종 타사의 에누리 후기에서 보여 준다
+        if (p && p.rivals && p.rivals.length) {
+          var rid = (p.rivalBest && p.rivalBest.id) || p.rivals[0].id;
+          var rname = ((p.rivals.filter(function (r) { return r.id === rid; })[0] || {}).name) || "";
+          getJson("details", "data/trending_details.json").then(function (dd) {
+            var x = dd && dd.items && dd.items[rid];
+            if (x && x.reviews && x.reviews.length) {
+              pane("review").innerHTML += '<h4 class="pd-h4">동종 타사 최근 후기 · ' + esc(rname) + '</h4>' + reviewsUl(x.reviews);
+            }
+          });
+        }
       });
     } else {
       getJson("details", "data/trending_details.json").then(function (d) {
         var x = d && d.items && d.items[it.id];
         pane("spec").innerHTML = specPane(x && x.specs, "에누리");
         pane("review").innerHTML = reviewPane(it, x && x.reviews);
+      });
+      // 에누리 상품은 일별 가격 시계열을 따로 보관한다 — 상세를 열 때 그린다
+      getJson("series", "data/trending_series.json").then(function (s) {
+        var pts = (s && s.series && s.series[it.id] && s.series[it.id].points) || [];
+        if (pts.length >= 2) {
+          it.__pts = daily(toPts(pts.map(function (p) { return [p[0], p[1]]; })));
+          var pe = pane("price");
+          if (pe) { pe.innerHTML = pricePane(it, it.__pts); bindChart(root, it); }
+        }
       });
     }
   }

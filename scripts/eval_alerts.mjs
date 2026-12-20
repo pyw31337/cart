@@ -38,6 +38,35 @@ const DO_WRITE = !!args.write && !args['dry-run'];
 const DO_SYNC = !!args.sync;
 const JSON_ONLY = !!args.json;
 const TRACKER = String(args.tracker || '/workspace/coupang-price-tracker/data.json');
+const RIVAL_ALERTS = path.join(ROOT, 'data/renewal_alerts.json');
+
+/* 동종 타사 평균가 이하 알림 — `scripts/build_rebuy_intel.py` 가 만든 정적 JSON.
+   타사 상품이 자기 수집 시계열 평균가보다 3% 이상 싸졌을 때만 후보로 올린다(같은 타사 상품은 가장 크게 싸진 한 번만). */
+function loadRivalCandidates() {
+  try {
+    const doc = JSON.parse(fs.readFileSync(RIVAL_ALERTS, 'utf8'));
+    const seen = new Set();
+    const list = (doc.rivalAlerts || [])
+      .filter((a) => a && a.rivalId && Number(a.belowPct) >= 3)
+      .sort((a, b) => Number(b.belowPct) - Number(a.belowPct));
+    const out = [];
+    for (const a of list) {
+      if (seen.has(a.rivalId)) continue;
+      seen.add(a.rivalId);
+      out.push({
+        watchId: 'rival:' + a.productId + ':' + a.rivalId, kind: 'rival',
+        price: Number(a.price), target: Number(a.avg), pct: -Number(a.belowPct),
+        reason: '동종 타사 평균가 대비 ' + a.belowPct + '% 저렴 · ' + (a.productName || ''),
+        label: a.rivalName + ' (' + (a.productName || '내 반복구매') + ' 동종)',
+        productId: a.productId, rivalId: a.rivalId, rivalName: a.rivalName, belowPct: a.belowPct,
+        unitPrice: a.unitPrice, unitLabel: a.unitLabel, url: a.url || a.catalogUrl || null,
+        channel: 'pickle',
+      });
+      if (out.length >= 15) break;
+    }
+    return out;
+  } catch (e) { return []; }
+}
 
 const sha1 = (s) => crypto.createHash('sha1').update(String(s)).digest('hex');
 const CHUNK = 90;
@@ -153,10 +182,11 @@ async function writeAlerts(cands, watches) {
     const w = byWatch[c.watchId] || {};
     const dedupe = dedupeKey({ watchId: c.watchId, kind: c.kind, price: c.price, date: coreDate() });
     const payload = {
-      label: w.canonical_name || c.watchId,
+      label: w.canonical_name || c.label || c.watchId,
       price: c.price, target: c.target || w.target_krw || null, pct: c.pct === undefined ? null : c.pct,
-      reason: c.reason || null, market: w.market_code || null, url: w.url || null,
+      reason: c.reason || null, market: w.market_code || (c.kind === 'rival' ? '동종 타사' : null), url: c.url || w.url || null,
       observed_at: c.observedAt || null, unit: w.unit_label || null,
+      ...(c.kind === 'rival' ? { rival: true, productId: c.productId, rivalId: c.rivalId, belowPct: c.belowPct } : {}),
     };
     const alertId = 'al_' + sha1(dedupe).slice(0, 20);
     rows.push({ alertId, dedupe, kind: c.kind, watchId: c.watchId, payload });
@@ -198,17 +228,19 @@ async function writeAlerts(cands, watches) {
 /* ------------------------------------------------------------ digest */
 function buildDigest({ cands, watches, sync, written, today, todayAlerts }) {
   const byWatch = Object.fromEntries(watches.map((w) => [w.watch_id, w]));
-  const order = ['restock', 'price', 'surge', 'cycle'];
-  const label = { restock: '재입고', price: '목표가 이하', surge: '급등락', cycle: '구매 주기 도래' };
+  const order = ['restock', 'price', 'surge', 'cycle', 'rival'];
+  const label = { restock: '재입고', price: '목표가 이하', surge: '급등락', cycle: '구매 주기 도래', rival: '동종 타사 평균가 이하' };
   const groups = {};
   order.forEach((k) => { groups[k] = []; });
   cands.forEach((c) => { (groups[c.kind] = groups[c.kind] || []).push(c); });
   const line = (c) => {
     const w = byWatch[c.watchId] || {};
-    const name = w.canonical_name || c.watchId;
+    const name = w.canonical_name || c.label || c.watchId;
     const price = c.price ? Number(c.price).toLocaleString('ko-KR') + '원' : '';
-    const tgt = (c.target || w.target_krw) ? '목표 ' + Number(c.target || w.target_krw).toLocaleString('ko-KR') + '원' : '';
-    return `- **${name}** ${price}${tgt ? ' (' + tgt + ')' : ''} — ${c.reason || ''}${w.market_code ? ' · ' + w.market_code : ''}${w.url ? ' · ' + w.url : ''}`;
+    const tgt = (c.target || w.target_krw) ? (c.kind === 'rival' ? '평균 ' : '목표 ') + Number(c.target || w.target_krw).toLocaleString('ko-KR') + '원' : '';
+    const market = w.market_code || (c.kind === 'rival' ? '동종 타사' : '');
+    const url = c.url || w.url;
+    return `- **${name}** ${price}${tgt ? ' (' + tgt + ')' : ''} — ${c.reason || ''}${market ? ' · ' + market : ''}${url ? ' · ' + url : ''}`;
   };
   const lines = [`# 렛츠카트 추적 알림 — ${today}`, ''];
   if (sync) {
@@ -244,7 +276,7 @@ function buildDigest({ cands, watches, sync, written, today, todayAlerts }) {
     schema: 'letscart.alerts.v1', date: today, generatedAt: kstNow(),
     counts: order.reduce((m, k) => { m[k] = (groups[k] || []).length; return m; }, {}),
     total, written: written ? written.length : 0,
-    alerts: cands.map((c) => Object.assign({}, c, { name: (byWatch[c.watchId] || {}).canonical_name || c.watchId })),
+    alerts: cands.map((c) => Object.assign({}, c, { name: (byWatch[c.watchId] || {}).canonical_name || c.label || c.watchId })),
     recordedToday: (todayAlerts || []).length,
     sync: sync || null,
   };
@@ -259,8 +291,13 @@ async function main() {
   if (DO_SYNC) { sync = await syncTracker(); log('sync', JSON.stringify(sync)); }
   const { watches, obs, cycles, recent } = await loadContext();
   const cands = evaluateAll({ watches, observations: obs, cycles, recent, today, now: Date.now() });
+  // 동종 타사 평균가 이하 알림도 같은 다이제스트·alert_event 로 보낸다(watch 가 없는 공개 데이터 알림).
+  // 같은 타사 상품이 10일 안에 이미 알림됐으면 다시 올리지 않는다(매일 같은 알림 방지).
+  const recentRival = new Set(recent.filter((r) => r.kind === 'rival').map((r) => r.watch_id));
+  const rivalCands = loadRivalCandidates().filter((c) => !recentRival.has(c.watchId));
+  cands.push(...rivalCands);
   // 같은 추적에서 재입고+목표가가 같이 뜨면 재입고를 먼저 보여 준다(정렬만).
-  const order = { restock: 0, price: 1, surge: 2, cycle: 3 };
+  const order = { restock: 0, price: 1, surge: 2, cycle: 3, rival: 4 };
   cands.sort((a, b) => (order[a.kind] - order[b.kind]) || String(a.watchId).localeCompare(String(b.watchId)));
   const written = await writeAlerts(cands, watches);
   let todayAlerts = [];

@@ -1,0 +1,131 @@
+/* 렛츠카트 전면 리뉴얼 (2026-12-20) — 반복구매 평균가 알림 · 동종 타사 비교 · 쇼핑 지출 분석
+   lc.css 토큰 위에 얹는다. 라이트 기본 + html[data-lets-theme="dark"].
+   320px~PC 가로 넘침 0 · OS 기본 UI 없음 · LDS §19(4px 배수) §22(덩어리+핵심 먼저). */
+
+/* ---------------------------------------------------------------- 구역 간격 */
+.rn-sec-gap { margin-top: var(--s8); }
+main > section { margin-top: var(--s8); }
+main > section:first-of-type { margin-top: 0; }
+.rn-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr)); gap: var(--s3); }
+
+/* ---------------------------------------------------------------- 카드 (알림·후기) */
+.rn-card {
+  position: relative; background: var(--c-surface); border: 1px solid var(--c-border);
+  border-radius: var(--r-md); padding: var(--s3); display: flex; flex-direction: column; gap: 6px;
+  min-width: 0; text-align: left; cursor: pointer;
+  transition: border-color .14s ease, box-shadow .14s ease, transform .14s ease;
+}
+.rn-card:hover { border-color: var(--c-border-strong); box-shadow: var(--sh-card); }
+.rn-card:active { transform: translateY(1px); }
+.rn-card:focus-visible { outline: 2px solid var(--lds-focus, #111315); outline-offset: 2px; }
+.rn-shot {
+  position: relative; display: block; aspect-ratio: 4 / 3; border-radius: var(--r-sm);
+  background: var(--c-subtle); overflow: hidden; display: grid; place-items: center;
+}
+.rn-shot img { width: 100%; height: 100%; object-fit: contain; }
+.rn-card .rn-nm { font-size: var(--lds-fs-sm, 13px); font-weight: 800; letter-spacing: -.02em; line-height: 1.4;
+  color: var(--c-text); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.rn-price { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
+.rn-price b { font-size: var(--lds-fs-h3, 20px); font-weight: 800; letter-spacing: -.045em; }
+.rn-price .rn-avg { font-size: var(--lds-fs-caption, 12px); font-weight: 600; color: var(--c-text-3); text-decoration: line-through; }
+.rn-meta { display: flex; flex-wrap: wrap; gap: 2px 8px; font-size: var(--lds-fs-caption, 12px); font-weight: 600;
+  color: var(--c-text-3); line-height: 1.5; }
+.rn-meta b { color: var(--c-text-2); font-weight: 800; }
+.rn-badge-above {
+  position: absolute; top: 8px; left: 8px; z-index: 2; display: inline-flex; align-items: center;
+  min-height: 22px; padding: 0 8px; border-radius: var(--lds-r-sm, 6px); white-space: nowrap;
+  background: var(--c-lime); color: #111315; font-size: 11px; font-weight: 800; letter-spacing: -.01em;
+}
+.rn-badge-soft { display: inline-flex; align-items: center; min-height: 22px; padding: 0 8px; border-radius: var(--lds-r-sm, 6px);
+  background: var(--c-subtle); color: var(--c-text-2); font-size: 11px; font-weight: 800; }
+.rn-stars { color: #f5a524; letter-spacing: 1px; font-size: 12px; }
+.rn-spec { font-size: var(--lds-fs-caption, 12px); color: var(--c-text-3); line-height: 1.5;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+/* ---------------------------------------------------------------- 동종 비교 (VS) */
+.rn-card.rn-vs { gap: var(--s2); }
+.rn-vs-head { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.rn-vs-pair { display: grid; grid-template-columns: minmax(0, 1fr) 22px minmax(0, 1fr); gap: 6px; align-items: start; }
+.rn-vs-col { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.rn-vs-col .rn-shot { aspect-ratio: 1 / 1; }
+.rn-vs-col .rn-k { font-size: 11px; font-weight: 800; color: var(--c-text-3); letter-spacing: -.01em; }
+.rn-vs-col.mine .rn-k { color: var(--c-text-2); }
+.rn-vs-col.rival .rn-k { color: var(--c-lime-text); }
+.rn-vs-col .rn-vs-nm { font-size: 12px; font-weight: 700; line-height: 1.35; color: var(--c-text);
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.rn-vs-col .rn-up { font-size: 11px; font-weight: 800; color: var(--c-text-2); }
+.rn-vs-col.rival .rn-up { color: var(--c-lime-text); }
+.rn-vs-col .rn-sub { font-size: 11px; font-weight: 600; color: var(--c-text-3); }
+.rn-vs-pair .vs-dot { align-self: center; width: 22px; height: 22px; font-size: 10px; }
+.rn-save-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; padding-top: var(--s2);
+  border-top: 1px solid var(--c-border); font-size: var(--lds-fs-caption, 12px); font-weight: 700; color: var(--c-text-2); }
+.rn-save-line b { color: var(--c-lime-text); font-weight: 800; font-size: var(--lds-fs-body, 15px); letter-spacing: -.02em; }
+.rn-save-line .yr { margin-left: auto; color: var(--c-text-3); font-weight: 600; }
+.rn-more { width: 100%; margin-top: var(--s3); }
+
+/* ---------------------------------------------------------------- 동종 타사 알림 목록 */
+#rivalAlertList .item { width: 100%; text-align: left; align-items: center; }
+#rivalAlertList .item .thumb { width: 54px; height: 54px; border-radius: var(--r-sm); background: var(--c-subtle); overflow: hidden; display: grid; place-items: center; flex: none; }
+#rivalAlertList .item .thumb img { width: 100%; height: 100%; object-fit: contain; }
+#rivalAlertList .item .t { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+/* ---------------------------------------------------------------- 쇼핑 지출 분석 */
+.rn-spend-demo { border: 1px dashed var(--c-border-strong); border-radius: var(--r-md); padding: var(--s4); background: var(--c-surface); }
+.rn-spend-top { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2); margin-bottom: var(--s3); }
+.rn-spend-top h3 { margin: 0; font-size: var(--lds-fs-body, 15px); font-weight: 800; letter-spacing: -.03em; }
+.rn-spend-top p { margin: 0; font-size: var(--lds-fs-caption, 12px); color: var(--c-text-3); font-weight: 600; }
+.rn-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: var(--s3); }
+.rn-panel { background: var(--c-surface); border: 1px solid var(--c-border); border-radius: var(--r-md); padding: var(--s3); min-width: 0; }
+.rn-panel h4 { margin: 0 0 var(--s2); font-size: var(--lds-fs-caption, 12px); font-weight: 800; color: var(--c-text-2); }
+.rn-months { display: flex; align-items: flex-end; gap: 4px; height: 96px; padding-top: var(--s2); }
+.rn-months .m { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 4px; height: 100%; }
+.rn-months .m i { display: block; width: 100%; max-width: 26px; border-radius: 4px 4px 0 0; background: var(--c-lime); min-height: 2px; }
+.rn-months .m.demo i { background: var(--c-border-strong); }
+.rn-months .m em { font-style: normal; font-size: 10px; font-weight: 700; color: var(--c-text-3); white-space: nowrap; }
+.rn-months .m b { font-size: 10px; font-weight: 800; color: var(--c-text-2); white-space: nowrap; }
+.rn-bar-row { display: grid; grid-template-columns: minmax(64px, 92px) minmax(0, 1fr) auto; gap: 8px; align-items: center; padding: 6px 0; border-top: 1px solid var(--c-border); font-size: 12px; }
+.rn-bar-row:first-of-type { border-top: 0; }
+.rn-bar-row .lbl { font-weight: 700; color: var(--c-text-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rn-bar-row .val { font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.rn-bar-row .val small { display: block; text-align: right; font-weight: 600; color: var(--c-text-3); font-size: 10px; }
+.rn-track { height: 8px; border-radius: 999px; background: var(--c-subtle); overflow: hidden; }
+.rn-track i { display: block; height: 100%; border-radius: 999px; background: var(--c-ink-surface); }
+.rn-bar-row.demo .rn-track i { background: var(--c-border-strong); }
+.rn-note { margin: var(--s2) 0 0; font-size: 11px; color: var(--c-text-3); line-height: 1.5; }
+.rn-cta-row { display: flex; flex-wrap: wrap; gap: var(--s2); margin-top: var(--s3); }
+.rn-cta-row .btn { height: 36px; font-size: 12px; }
+
+/* ---------------------------------------------------------------- 출처 접힘 */
+.rn-foot { display: flex; flex-direction: column; gap: var(--s3); }
+.rn-src { font-size: var(--lds-fs-caption, 12px); color: var(--c-text-3); line-height: 1.6; }
+.rn-src summary { cursor: pointer; font-weight: 700; color: var(--c-text-2); }
+.rn-src p { margin: var(--s2) 0 0; }
+
+/* ---------------------------------------------------------------- 상세 시트 동종 비교 탭 */
+.rn-rivals { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--c-border); }
+.rn-rivals li { display: grid; grid-template-columns: 46px minmax(0, 1fr) auto; gap: 8px; align-items: center;
+  padding: 10px 0; border-bottom: 1px solid var(--c-border); }
+.rn-rivals .shot { width: 46px; height: 46px; border-radius: var(--r-sm); background: var(--c-subtle); overflow: hidden; display: grid; place-items: center; }
+.rn-rivals .shot img { width: 100%; height: 100%; object-fit: contain; }
+.rn-rivals .nm { font-size: 12px; font-weight: 800; line-height: 1.35; color: var(--c-text);
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.rn-rivals .sub { font-size: 11px; color: var(--c-text-3); font-weight: 600; margin-top: 2px; }
+.rn-rivals .pr { text-align: right; font-weight: 800; font-size: 13px; font-variant-numeric: tabular-nums; }
+.rn-rivals .pr small { display: block; font-weight: 600; font-size: 11px; color: var(--c-text-3); }
+.rn-rivals .pr .below { color: var(--c-lime-text); font-weight: 800; }
+.rn-rival-sum { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; margin: 0 0 12px;
+  background: var(--c-border); border: 1px solid var(--c-border); border-radius: var(--r-md); overflow: hidden; }
+.rn-rival-sum .s { background: var(--c-canvas); padding: 10px 12px; }
+.rn-rival-sum .s span { display: block; font-size: 11px; color: var(--c-text-3); font-weight: 600; }
+.rn-rival-sum .s b { font-size: 14px; font-weight: 800; letter-spacing: -.02em; }
+.rn-rival-sum .s b.save { color: var(--c-lime-text); }
+
+@media (max-width: 400px) {
+  .rn-card { padding: 10px; }
+  .rn-price b { font-size: 18px; }
+  .rn-badge-above { font-size: 10px; padding: 0 6px; }
+  .rn-bar-row { grid-template-columns: 70px minmax(0, 1fr) auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rn-card { transition: none; }
+}

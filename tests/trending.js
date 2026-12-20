@@ -23,7 +23,7 @@ const details = (T && T.items) || {};
 /* 1. 목록 계약 — 누적 카탈로그 */
 ok(D.ok === true && DATE.test(D.date), '오늘 날짜의 수집본');
 ok(items.length >= 500, '상품 500개 이상 (' + items.length + ')');
-ok(items.length <= 1600, '상품 수 상한 안 (' + items.length + ')');
+ok(items.length <= 2000, '상품 수 상한 안 (' + items.length + ')');
 ok(D.count === items.length, 'count == items 길이');
 ok(D.todayCount === items.filter((i) => i.lastSeen === D.date).length, 'todayCount == 오늘 관측 수 (' + D.todayCount + ')');
 ok(D.todayCount >= 200, '오늘 관측 200개 이상 (' + D.todayCount + ')');

@@ -36,7 +36,7 @@
   C.buyLink = function (name, url, cls) {
     var direct = !!(url && /^https?:\/\//i.test(String(url)));
     return '<a class="' + (cls || "btn btn-dark") + '" href="' + C.esc(C.buyUrl(name, url)) + '" target="_blank" rel="noopener">' +
-      (direct ? "구매 페이지" : "쿠팡에서 구매 찾기") + "</a>";
+      (direct ? "구매 페이지" : "판매처에서 찾기") + "</a>";
   };
   /* 데일리 가격 추이: 같은 날 여러 관측은 그날 최저가 1점으로 접는다 */
   C.priceStats = function (points) {

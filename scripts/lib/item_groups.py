@@ -305,6 +305,15 @@ OVERRIDES = [
     ("바디필로우", "bedding"),
     ("텀블러", "kitchenware"),
     ("비타민", "supplement"),
+    # 2026-12-20 전수 편입(2회 이상 구매 생필품) 뒤 분류 보강 — 명백히 잡을 수 있는 것만.
+    ("오이오차", "coffee"), ("이토엔", "coffee"),
+    ("쑥갓", "vegetable"), ("청양고추", "vegetable"), ("무,", "vegetable"),
+    ("바게트", "bakery"), ("펜네", "noodle"), ("떡국떡", "instant-rice"),
+    ("스크류바", "dessert"), ("죠스바", "dessert"), ("링키바", "dessert"),
+    ("함박", "frozen-meal"), ("동태탕", "frozen-meal"), ("버팔로윙", "frozen-meal"),
+    ("돼지불백", "frozen-meal"), ("한맥", "frozen-meal"),
+    ("사골", "sauce"), ("우엉절임", "kimchi"), ("반려동물", "pet"),
+    ("시트지", "bedding"), ("우편함", "home-goods"), ("우드픽스", "home-goods"),
 ]
 MAX_HOT = 120          # HOT 순위 1~120을 1.0~0으로 본다(그 밖은 0)
 MAX_SHOP_RANK = 60     # 마켓 판매순위 1~60을 1.0~0으로 본다

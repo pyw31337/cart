@@ -3,6 +3,22 @@
 자주 사는 생필품을 100g·1개 단가로 비교하고, 에누리 인기 품목·오늘의 핫딜·중고 시세를 한 곳에서 봅니다.
 내 주문·목표가·구매 주기·지출은 **렛츠 통합 로그인(lets-account)** 뒤에서만 보입니다.
 
+## 2026-12-20 전면 리뉴얼 — 반복구매 평균가 알림 · 동종 타사 비교 · 쇼핑 지출
+
+`index.html` 만 덮어썼던 PR #40·#41 이후 백지 수준으로 다시 세웠습니다. LDS v5.9.0·5메뉴 탭바·PWA·OG·`#topGrid` 를 되살리고, 데이터를 실제 원장과 연결했습니다.
+
+| 요구 | 데이터·구현 |
+|---|---|
+| 2회 이상 구매 생필품 전수 | `scripts/export_rebuy_catalog.mjs` — D1 `rebuy_alerts`⋈`products`⋈`danawa_specs`⋈`purchase_line` 를 읽어(쓰기 0) `functions/_lib/rebuy-filter.js` 판정으로 생필품 252종을 `data/catalog.json` 에 편입(비생필품 24종 제외). `rebuy.unitAvg·unitKind·unitLabel·unitsPerBuy` 는 구매 라인의 `unit_json` 실측 |
+| 평균가 이하 알림 | `rebuy.avg`(내 구매 평균) > 지금 최저가 → `belowAvg`(29종). 홈 `#alerts`, 상세 시트, `/api/private/rebuy`·`summary` |
+| 동종 타사 비교·절약액 | `scripts/build_rebuy_intel.py` — 같은 품목군(`data/groups.json`)·같은 단위의 에누리 인기 상품(1,665개)을 매칭해 `catalog.rivals`(200종에 5개씩)·`data/renewal.json` 생성. 타사 시계열 평균가(`trending_series.json`) 대비 낮아지면 `belowAvg`(81건) → `data/renewal_alerts.json`·홈 `#rivalAlerts`·`scripts/eval_alerts.mjs`(kind `rival`, 10일 쿨다운) |
+| 갈아타기 절약액 | `(내 평균 단위가격 − 타사 단위가격) × 한 번 사는 양(중앙값)` = 1회 절약, 구매 주기(2~400일)로 월·연 환산 → `rivalBest.perBuy/monthly/yearly` |
+| 후기·스펙·추이 | 상세 시트 「동종 비교」 탭 + 리뷰 탭이 `trending_details.json` 실후기·스펙, `trending_series.json` 가격 추이를 직접 읽음 |
+| 전체 쇼핑 지출 | `functions/api/private/spend.js` (`/tracker/api/me/spend`) — `orders`·`order_items`·`ledger_shopping`·`purchase_line` 로 월별(18개월)·마켓별·카테고리별 지출, 반복구매 비중, 누적 절약액·현재 절약 잔여액. 홈 비로그인은 **데모(예시)** 만 표시 |
+
+데이터 갱신 순서(읽기 전용, D1 쓰기 0): `node scripts/export_rebuy_catalog.mjs` → `python3 scripts/collect_trending.py --groups-only` → `python3 scripts/build_rebuy_intel.py` → `python3 scripts/hotdeal/totals.py`. 검증은 `node tests/renewal.js` · `npm test`.
+
+
 ## 정본은 한 곳이다 (2026-12-11 통합)
 
 | 역할 | 주소 | 내용 | 보호 |

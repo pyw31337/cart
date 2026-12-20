@@ -80,10 +80,11 @@
       if (S.summary) return;
       $("kpis").innerHTML = skeletonStats();
       /* 목표가 이하는 추적 목록에서 센다(요약의 due 는 주기 기준 8건만 온다) */
-      Promise.all([C.me("/summary"), C.me("/watch").catch(function () { return null; })]).then(function (r) {
+      Promise.all([C.me("/summary"), C.me("/watch").catch(function () { return null; }), C.me("/spend").catch(function () { return null; })]).then(function (r) {
         S.summary = r[0];
         if (r[1]) S.watch = r[1];
         paintSummary(r[0], r[1]);
+        paintSpend(r[2]);
       }).catch(fail);
     }
     if (pane === "watch") {
@@ -111,9 +112,9 @@
     var msg = e && e.message === "login_required"
       ? "로그인이 만료되었습니다. 다시 로그인해 주세요."
       : "개인 데이터를 불러오지 못했습니다. " + (e && e.message ? "(" + e.message + ")" : "");
-    ["kpis", "watchList", "rebuyBody", "orderList", "ledgerList"].forEach(function (id) {
+    ["kpis", "watchList", "rebuyBody", "orderList", "ledgerList", "spendPanel"].forEach(function (id) {
       var el = $(id);
-      if (el && !el.querySelector(".item")) el.innerHTML = '<div class="empty2">' + esc(msg) + "</div>";
+      if (el && !el.querySelector(".item") && !el.querySelector(".statrow")) el.innerHTML = '<div class="empty2">' + esc(msg) + "</div>";
     });
     var who = $("who");
     if (who && /403/.test(String(e && e.message))) who.textContent = "이 계정에는 렛츠카트 개인 데이터가 없습니다";
@@ -174,6 +175,49 @@
         "마켓 " + col.length + "곳 중 " + okCount + "곳이 최근 수집에 성공했습니다. " +
         (col.length ? col.map(function (c) { return (c.name || c.market_code) + " " + (c.last_run || c.last_success || "—"); }).slice(0, 6).join(" · ") : "수집 기록이 없습니다."));
     }
+  }
+
+  /* ---------------------------------------------------------------- 쇼핑 지출 분석 (2026-12-20) */
+  function mBarRow(label, amount, share) {
+    return '<div class="rn-bar-row"><span class="lbl">' + esc(label) + '</span>' +
+      '<span class="rn-track" aria-hidden="true"><i style="width:' + Math.max(2, Math.min(100, Math.round(share || 0))) + '%"></i></span>' +
+      '<span class="val">' + C.won(amount) + '<small>' + (share != null ? share + '%' : '&nbsp;') + '</small></span></div>';
+  }
+  function mMonths(months) {
+    var list = (months || []).slice(-12);
+    if (!list.length) return '<p class="rn-note">표시할 월별 지출이 없습니다.</p>';
+    var max = Math.max.apply(null, list.map(function (m) { return Number(m.amount) || 0; })) || 1;
+    return '<div class="rn-months" role="list" aria-label="월별 지출">' + list.map(function (m, i) {
+      var v = Number(m.amount) || 0, h = Math.max(3, Math.round(v / max * 100));
+      var mm = String(m.month || '').slice(5).replace(/^0/, '') + '월';
+      var showLbl = i === 0 || i === list.length - 1 || i % 3 === 2;
+      return '<span class="m" role="listitem" aria-label="' + esc(m.month) + ' ' + C.won(v) + '"><b>' + (showLbl ? C.num(Math.round(v / 10000)) : '&nbsp;') + '</b>' +
+        '<i style="height:' + h + '%"></i><em>' + (showLbl ? esc(mm) : '&nbsp;') + '</em></span>';
+    }).join('') + '</div>';
+  }
+  function paintSpend(d) {
+    var box = $("spendPanel");
+    if (!box) return;
+    if (!d) { box.innerHTML = '<div class="empty2">지출 분석을 불러오지 못했습니다.</div>'; box.removeAttribute("aria-busy"); return; }
+    var o = d.orders || {}, rp = d.repeat || {}, sv = d.savings || {}, lg = d.ledger || {};
+    var months = o.months || [];
+    var nz = months.filter(function (m) { return m.amount > 0; });
+    var avg = nz.length ? Math.round(nz.reduce(function (s, m) { return s + m.amount; }, 0) / nz.length) : 0;
+    box.innerHTML = '<div class="statrow">' +
+      '<div class="s"><div class="k">이번 달 주문 결제</div><div class="v">' + C.won((o.thisMonth || {}).amount || 0) + '</div><div class="m">' + C.num((o.thisMonth || {}).orders || 0) + '건</div></div>' +
+      '<div class="s"><div class="k">월평균 (최근 18개월)</div><div class="v">' + C.won(avg) + '</div><div class="m">기록 있는 ' + nz.length + '개월</div></div>' +
+      '<div class="s"><div class="k">반복구매 비중</div><div class="v">' + (rp.sharePct || 0) + '<small>%</small></div><div class="m">' + C.won(rp.amount || 0) + ' · ' + C.num(rp.products || 0) + '종</div></div>' +
+      '<div class="s"><div class="k">누적 절약액</div><div class="v">' + C.won(sv.cumulative || 0) + '</div><div class="m">현재 절약 잔여 ' + C.won(sv.potential || 0) + '</div></div>' +
+      '</div>' +
+      '<div class="rn-cols" style="margin-top:var(--s3)">' +
+      '<div class="rn-panel"><h4>월별 주문 결제 (최근 12개월)</h4>' + mMonths(months) + '</div>' +
+      '<div class="rn-panel"><h4>마켓별 지출</h4>' + (o.markets || []).slice(0, 6).map(function (m) { return mBarRow(m.name, m.amount, m.sharePct); }).join('') + '</div>' +
+      '<div class="rn-panel"><h4>카테고리별 지출</h4>' + (o.categories || []).slice(0, 6).map(function (c) { return mBarRow(c.category, c.amount, c.sharePct); }).join('') + '</div>' +
+      '</div>' +
+      '<p class="rn-note">주문 원장 ' + C.num(o.count || 0) + '건 · ' + C.won(o.amount || 0) + ' (' + esc(o.first || '—') + ' ~ ' + esc(o.last || '—') + ') · 가계부 쇼핑 지출 ' + C.num(lg.rows || 0) + '건 · ' + C.won(lg.amount || 0) + ' (기준 ' + esc(lg.last || '—') + ')</p>';
+    var info = $("spendInfo");
+    if (info) info.setAttribute("data-info", "주문 원장(13개 마켓 실제 결제)과 가계부 온라인 쇼핑 지출을 합쳐 봅니다. 반복구매 비중은 2회 이상 구매한 생필품의 주문 라인 결제액 비율, 누적 절약액은 평균가보다 싸게 산 금액의 합입니다.");
+    box.removeAttribute("aria-busy");
   }
 
   /* ---------------------------------------------------------------- 목표가 */

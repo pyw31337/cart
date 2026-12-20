@@ -35,7 +35,7 @@ assert(background.includes('if (off[s.name] >= SOURCE_FAILURE_LIMIT) { stat.skip
 assert(!background.includes('if (blob || off[s.name] >= 3) break;'), '한 검색원 실패가 전체 검색을 중단하지 않는다');
 assert(background.includes('openOrderPhotoPages'), '실제 주문 사진 수집 탭을 연다');
 assert(background.includes('mergeOrderMedia') && background.includes('mediaMatch'), '주문 행 파서와 별개로 실제 카드 사진을 기존 구매명에 대조한다');
-assert(background.includes('www.coupang.com/np/mycoupang/orderlist') && !background.includes('mc.coupang.com/ssr/desktop/mycoupang/orders/list'), '차단되는 쿠팡 SSR 대신 일반 주문목록을 연다');
+assert(background.includes('const COUPANG_COLLECTION_STOPPED = true') && /COUPANG_COLLECTION_STOPPED \? SOURCES\.filter/.test(background), '쿠팡 수집 중지 중에는 쿠팡 검색원을 제외하고 대체 수집원으로 계속한다');
 assert(background.includes('resumeThumbJob') && background.includes("chrome.alarms.create('thumb-resume'"), '업데이트 뒤에도 멈춘 사진 대기열을 재개한다');
 assert(background.includes('profileWithCategory') && background.includes('policyVersion: 2'), '사진·가격·알림 대상을 품목 정책에 따라 제한한다');
 // 렛츠카트 /local 화면은 '실물 소모품만 판정, 정산·결제·디지털은 분리'를 화면 문구와 필터로 드러낸다.

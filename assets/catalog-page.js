@@ -10,7 +10,7 @@
 
   var S = {
     groups: [], items: [], byGroup: {}, l1: "", group: "", q: "", sort: "heat",
-    shown: PAGE,
+    shown: PAGE, rebuy: {}, onlyRebuy: false,
   };
 
   var SORTS = [
@@ -43,6 +43,7 @@
   S.q = (qs.get("q") || "").trim();
   S.group = qs.get("group") || "";
   S.l1 = qs.get("l1") || "";
+  S.onlyRebuy = qs.get("rebuy") === "1";
   if (S.group) {
     S.l1 = "";
   }
@@ -50,9 +51,13 @@
   $("q").value = S.q;
   $("qClear").hidden = !S.q;
 
-  fetch(C.url("data/groups.json"), { cache: "no-cache" })
-    .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
-    .then(function (d) {
+  Promise.all([
+    fetch(C.url("data/groups.json"), { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }),
+    fetch(C.url("data/renewal.json"), { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
+  ])
+    .then(function (res) {
+      var d = res[0], rn = res[1];
+      if (rn && rn.products) rn.products.forEach(function (e) { S.rebuy[e.id] = e; });
       /* 수집기의 품목군(56개)은 그대로 두고, 화면의 분류는 쇼핑몰 표준(대분류 16 · 소분류)으로 상품마다 다시 매긴다. */
       var T = C.TAXO, virtual = {};
       (d.groups || []).forEach(function (g) {
@@ -91,7 +96,7 @@
 
   function paintHead(d) {
     var t = d.totals || {};
-    $("catSub").innerHTML = C.num(S.items.length) + "개 상품 · " + S.groups.length + "개 소분류";
+    $("catSub").innerHTML = C.num(S.items.length) + "개 상품 · " + S.groups.length + "개 소분류" + (S.onlyRebuy ? " · 반복구매만" : "");
     var info = $("catInfo");
     if (info) {
       info.setAttribute("data-info",
@@ -161,6 +166,7 @@
   function pick() {
     var q = S.q.toLowerCase();
     return S.items.filter(function (it) {
+      if (S.onlyRebuy && !S.rebuy[it.id]) return false;
       if (S.group && it._g.slug !== S.group) return false;
       if (!S.group && S.l1 && it._g.l1 !== S.l1) return false;
       if (q) {
@@ -186,12 +192,19 @@
     return arr;
   }
   function tile(it) {
-    var g = it._g;
+    var g = it._g, rb = S.rebuy[it.id];
+    var badges = "";
+    if (rb) {
+      if (rb.belowAvg) badges += '<span class="badge-state hit">평균가 ' + (rb.savePct || 0) + "%↓</span>";
+      if (rb.rivalBest) badges += '<span class="badge-state mute">동종 ' + (rb.rivalBest.savePct || 0) + "%↓</span>";
+      if (rb.unitAvg != null) badges += '<span class="tagline">' + esc(rb.unitLabel || "") + " " + C.won(rb.unitAvg) + "</span>";
+    }
     return '<button type="button" class="ptile" data-item="' + esc(it.id) + '" data-group="' + esc(g.slug) + '">' +
       '<span class="pic">' +
       (it.image ? '<img src="' + esc(C.media(it.image)) + '" alt="" loading="lazy" decoding="async" data-lds-blur>' : (LC.icon ? LC.icon("box") : "")) +
       '<span class="grp">' + esc(g.label) + "</span></span>" +
       '<span class="nm">' + esc(it.name) + "</span>" +
+      (badges ? '<span class="rn-meta">' + badges + "</span>" : "") +
       '<span class="pr"><b>' + C.won(it.price) + "</b>" +
       (it.reviews ? "<span>리뷰 " + C.num(it.reviews) + "</span>" : "") + "</span></button>";
   }

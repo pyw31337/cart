@@ -3,6 +3,17 @@ import { requireUser } from '../../_lib/auth.js';
 import { json, fail } from '../../_lib/http.js';
 import { classifyRow } from '../../_lib/rebuy-filter.js';
 
+// 동종 타사 평균가 이하 알림 — 정적 JSON(data/renewal_alerts.json)에서 읽는다(개인 주문 행 없음).
+// ASSETS 바인딩이 없는 테스트·로컬 환경에서는 null 로 조용히 넘긴다.
+async function loadRivalDoc(request, env) {
+  try {
+    if (!env || !env.ASSETS || typeof env.ASSETS.fetch !== 'function') return null;
+    const res = await env.ASSETS.fetch(new URL('/data/renewal_alerts.json', request.url));
+    if (!res || !res.ok) return null;
+    return await res.json();
+  } catch (e) { return null; }
+}
+
 const MARKETS = {
   coupang: ['쿠팡', '#E52528'], kurly: ['컬리', '#6B21A8'], gmarket: ['지마켓', '#0B8A4B'],
   naver: ['네이버쇼핑', '#03C75A'], '11st': ['11번가', '#FF0038'], aliexpress: ['알리익스프레스', '#FF4747'],
@@ -126,10 +137,19 @@ export async function onRequestGet(context) {
     savings.sort((a, b) => b.saving - a.saving);
 
     const orderTotal = lo.reduce((s, r) => s + (r.total || 0), 0);
+    const rivalDoc = await loadRivalDoc(request, env);
     return json({
       ok: true,
       identity: identity.email,
       generatedAt: new Date().toISOString(),
+      rivalAlerts: {
+        count: (rivalDoc && rivalDoc.stats && rivalDoc.stats.rivalAlerts) || 0,
+        myBelowAvg: (rivalDoc && rivalDoc.stats && rivalDoc.stats.myBelowAvg) || 0,
+        monthlySavePotential: (rivalDoc && rivalDoc.stats && rivalDoc.stats.monthlySavePotential) || 0,
+        yearlySavePotential: (rivalDoc && rivalDoc.stats && rivalDoc.stats.yearlySavePotential) || 0,
+        top: ((rivalDoc && rivalDoc.rivalAlerts) || []).slice(0, 6),
+        myTop: ((rivalDoc && rivalDoc.myAlerts) || []).slice(0, 6),
+      },
       totals: {
         ledgerRows, ledgerTotal,
         orders: lo.reduce((s, r) => s + (r.orders || 0), 0),

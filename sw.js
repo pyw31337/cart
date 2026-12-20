@@ -8,7 +8,7 @@
  * 경로는 모두 이 워커의 위치(scope) 기준 상대경로다 — 루트 "/sw.js" 로 등록하면
  * 다른 서비스까지 덮는 사고가 난다(2026-12-17 수정).
  */
-const VERSION = 'lc-v4-5';
+const VERSION = 'lc-v4-6';
 const SHELL = `${VERSION}-shell`;
 const RUNTIME = `${VERSION}-rt`;
 const API = `${VERSION}-api`;
@@ -16,7 +16,7 @@ const PREFIX = 'lc-v4-';
 const SCOPE = new URL('./', self.location.href);
 const ROOT = SCOPE.href;
 const SHELL_FILES = [
-  './', './assets/lc.css', './assets/cart.css', './assets/lc.js', './assets/cart.js', './assets/home.js',
+  './', './assets/lc.css', './assets/cart.css', './assets/renewal.css', './assets/lc.js', './assets/cart.js', './assets/home.js',
   './manifest.webmanifest', './assets/pwa/icon-192.png', './assets/pwa/icon-512.png',
 ];
 const API_MAX_AGE = 7 * 24 * 3600 * 1000;

@@ -11,6 +11,16 @@ import { requireUser } from '../../_lib/auth.js';
 import { json, fail } from '../../_lib/http.js';
 import { classifyRow } from '../../_lib/rebuy-filter.js';
 
+// 동종 타사 평균가 이하 알림 — 정적 JSON(data/renewal_alerts.json)에서 읽는다(개인 주문 행 없음).
+async function loadRivalDoc(request, env) {
+  try {
+    if (!env || !env.ASSETS || typeof env.ASSETS.fetch !== 'function') return null;
+    const res = await env.ASSETS.fetch(new URL('/data/renewal_alerts.json', request.url));
+    if (!res || !res.ok) return null;
+    return await res.json();
+  } catch (e) { return null; }
+}
+
 export async function onRequestGet(context) {
   const { request, env } = context;
   try {
@@ -84,6 +94,9 @@ export async function onRequestGet(context) {
     const bySaving = rows.slice().sort((a, b) => b.saving - a.saving);
     const byReason = {};
     excluded.forEach((e) => { byReason[e.reason] = (byReason[e.reason] || 0) + 1; });
+    const rivalDoc = await loadRivalDoc(request, env);
+    const rivalAlerts = ((rivalDoc && rivalDoc.rivalAlerts) || []).slice(0, 12);
+    const myBelow = ((rivalDoc && rivalDoc.myAlerts) || []).slice(0, 12);
 
     return json({
       ok: true,
@@ -96,6 +109,15 @@ export async function onRequestGet(context) {
       rows,
       byDue: byDue.slice(0, 12),
       bySaving: bySaving.filter((r) => r.saving > 0).slice(0, 12),
+      rivalAlerts,
+      myBelowAvgAlerts: myBelow,
+      rivalCounts: {
+        rivalAlerts: (rivalDoc && rivalDoc.stats && rivalDoc.stats.rivalAlerts) || 0,
+        myBelowAvg: (rivalDoc && rivalDoc.stats && rivalDoc.stats.myBelowAvg) || 0,
+        withRivals: (rivalDoc && rivalDoc.stats && rivalDoc.stats.withRivals) || 0,
+        monthlySavePotential: (rivalDoc && rivalDoc.stats && rivalDoc.stats.monthlySavePotential) || 0,
+        yearlySavePotential: (rivalDoc && rivalDoc.stats && rivalDoc.stats.yearlySavePotential) || 0,
+      },
     });
   } catch (e) {
     return fail(e);

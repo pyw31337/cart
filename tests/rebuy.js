@@ -222,8 +222,8 @@ function seed(db) {
   ok(/내 평균 구매가 − 현재 최저가/.test(meHtml), 'me/index.html 부제 = 내 평균 구매가 − 현재 최저가');
   ok(/지금 더 싸게 살 수 있는 곳/.test(meJs) && !/갈아타면 아끼는 곳/.test(meJs), 'me-page.js 재구매 탭 제목 교체');
   ok(/내 평균 − 현재 최저가/.test(meJs), 'me-page.js 부제 = 내 평균 − 현재 최저가');
-  ok(/지금 최저 /.test(meJs), 'me-page.js 요약 절감 행이 현재 최저가를 보여 줌');
-  ok(/me-page\.js\?v=20261216a/.test(meHtml), 'me-page.js 캐시 버전 갱신(구 스크립트가 남지 않게)');
+  ok(/지금 최저 |현재 최저가/.test(meJs), 'me-page.js 요약 절감 행이 현재 최저가를 보여 줌');
+  ok(/me-page\.js\?v=2026(?:1216a|1220[ab])/.test(meHtml), 'me-page.js 캐시 버전 갱신(구 스크립트가 남지 않게)');
 
   console.log(fail ? `${fail} FAILED` : 'ALL PASS');
   process.exit(fail ? 1 : 0);
