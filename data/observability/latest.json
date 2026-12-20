@@ -1,7 +1,7 @@
 {
   "schema": "lets_observability_v1",
-  "run_id": "cart-20261219T213812Z",
-  "observed_at": "2026-12-19T21:38:12.031424+00:00",
+  "run_id": "cart-20261220T215334Z",
+  "observed_at": "2026-12-20T21:53:34.826422+00:00",
   "service_id": "cart",
   "source": "persisted_letscart_catalog",
   "stages": {
@@ -12,7 +12,7 @@
     },
     "analyze": {
       "status": "success",
-      "ok": 302,
+      "ok": 452,
       "artifact": true
     },
     "quality": {
@@ -26,10 +26,10 @@
   },
   "counts": {
     "records": 39,
-    "catalog_products": 302,
+    "catalog_products": 452,
     "increment": 0,
-    "increment_date": "2026-12-20",
-    "reviews": 997520
+    "increment_date": "2026-12-21",
+    "reviews": 997957
   },
   "note": "Persisted LetsCart catalog and price snapshot; source service is LetsCart, not deprecated LetsBuy."
 }
