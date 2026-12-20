@@ -52,7 +52,7 @@ for (const [name, html] of Object.entries(pages)) {
   const navs = [...html.matchAll(/data-nav="([a-z]+)"/g)].map((m) => m[1]);
   ok(MENUS.every((v) => navs.includes(v)), `${name}: 5개 메뉴 모두 있음`);
   ok((html.match(/class="tb"/g) || []).length === 5, `${name}: 하단 메뉴 정확히 5개`);
-  ok(html.includes('lets-auth.js?v=20261211b'), `${name}: SDK v20261211b`);
+  ok(html.includes('lets-auth.js?v=20261220a'), `${name}: SDK v20261220a`);
   ok(html.includes('assets/cart.css'), `${name}: 공통 셸 CSS`);
   ok(html.includes('lds-info.js') && html.includes('lds-info.css'), `${name}: LDS ⓘ 부품`);
   ok(!/<select[\s>]/i.test(html), `${name}: OS 기본 select 없음`);

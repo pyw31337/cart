@@ -200,7 +200,7 @@
     return '<div class="draw-head"><h2>' + esc(crumb(it, grp)) + "</h2>" +
       '<button type="button" class="draw-close" data-draw-close aria-label="닫기">' + icon("close") + "</button></div>" +
       '<div class="pd-top">' +
-      '<div class="pd-pic">' + (it.image ? '<img src="' + esc(C.media(it.image)) + '" alt="">' : "") + "</div>" +
+      '<div class="pd-pic">' + (it.image ? '<img src="' + esc(C.media(it.image)) + '" alt="" data-lds-blur>' : "") + "</div>" +
       '<div class="pd-meta">' +
       (it.brand ? '<span class="pd-brand">' + esc(it.brand) + "</span>" : "") +
       '<p class="pd-name">' + esc(it.name) + "</p>" +
@@ -210,15 +210,16 @@
       (low && cur && low < cur ? '<div class="pd-sub">수집 기간 최저 ' + C.won(low) + "</div>" : "") +
       "</div></div>" +
       '<div class="draw-actions">' + C.buyLink(it.name, it.url, "btn btn-dark") +
+      (window.LetsAuth && window.LetsAuth.likeButton ? window.LetsAuth.likeButton("p:" + it.id, { title: it.name, subtitle: it.brand || "", image: it.image ? C.media(it.image) : "", url: "https://pyw31337.github.io/cart/#catalog" }) : "") +
       (it.catalogUrl && it.catalogUrl !== it.url ? '<a class="btn btn-ghost" href="' + esc(it.catalogUrl) + '" target="_blank" rel="noopener">에누리·다나와</a>' : "") + "</div>" +
       '<div class="pd-tabs" role="tablist">' +
       [["price", "가격 추이"], ["spec", "상품 스펙"], ["seller", "판매처별 가격"], ["review", "리뷰"]].map(function (t, i) {
         return '<button type="button" role="tab" class="pd-tab" data-tab="' + t[0] + '" aria-selected="' + (i === 0) + '">' + t[1] + "</button>";
       }).join("") + "</div>" +
       '<div class="pd-pane" data-pane="price">' + pricePane(it, pts) + "</div>" +
-      '<div class="pd-pane" data-pane="spec" hidden><div class="pd-empty">불러오는 중…</div></div>' +
+      '<div class="pd-pane" data-pane="spec" hidden><div class="pd-empty"><span class="lds-skeleton lds-skeleton--text" aria-hidden="true"></span></div></div>' +
       '<div class="pd-pane" data-pane="seller" hidden>' + sellerPane(it, it.markets) + "</div>" +
-      '<div class="pd-pane" data-pane="review" hidden><div class="pd-empty">불러오는 중…</div></div>' +
+      '<div class="pd-pane" data-pane="review" hidden><div class="pd-empty"><span class="lds-skeleton lds-skeleton--text" aria-hidden="true"></span></div></div>' +
       (grp ? '<div class="draw-sec"><a class="btn btn-ghost" style="width:100%" href="' + C.url("catalog/?group=" + encodeURIComponent(grp.slug)) + '">' + esc(grp.label) + " 전체 보기</a></div>" : "");
   }
 
@@ -300,9 +301,9 @@
     });
   }
 
-  /* 홈·카탈로그가 부르는 진입점 */
-  C.showItem = function (it, grp) {
-    var d = C.openDrawer(build(it, grp));
+  /* 홈·카탈로그가 부르는 진입점 — from(누른 타일)을 주면 그 자리에서 펼쳐진다 */
+  C.showItem = function (it, grp, from) {
+    var d = C.openDrawer(build(it, grp), from);
     hydrate(d.querySelector("#drawBody"), it);
   };
 })();

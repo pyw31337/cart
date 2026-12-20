@@ -365,7 +365,7 @@
       '<button type="button" class="lc-like" data-lets-like="' + LC.esc('p:' + p.id) + '"' +
       ' data-lets-title="' + LC.esc(p.name) + '" data-lets-image="' + LC.esc(imgSrc || '') + '"' +
       ' data-lets-url="https://pyw31337.github.io/cart/#catalog" aria-pressed="false"' +
-      ' aria-label="좋아요 — ' + LC.esc(p.name) + '" title="좋아요 — 마이페이지에 모읍니다">' + heartIcon() + '</button>' +
+      ' data-lds-heart="true" aria-label="좋아요 — ' + LC.esc(p.name) + '" title="좋아요 — 마이페이지에 모읍니다">' + heartIcon() + '</button>' +
       prefBar(p) + '</div>';
   }
 
@@ -374,7 +374,7 @@
     var imgSrc = p.media ? LC.mediaUrl(state.mediaBase, p.media) : "";
     var img = p.media
       ? '<img src="' + LC.esc(imgSrc) + '" alt="' + LC.esc(p.name) +
-        '" loading="lazy" decoding="async" width="240" height="240" onerror="this.style.display=\'none\';this.parentNode.classList.add(\'noimg\')" />'
+        '" loading="lazy" decoding="async" width="240" height="240" data-lds-blur onerror="this.style.display=\'none\';this.parentNode.classList.add(\'noimg\')" />'
       : "";
     var badges = [];
     var a = actionOf(p);
@@ -437,7 +437,7 @@
       render: function (b) {
         var img = p.media
           ? '<img src="' + LC.esc(LC.mediaUrl(state.mediaBase, p.media)) + '" alt="' + LC.esc(p.name) +
-            '" loading="eager" onerror="this.style.display=\'none\';this.parentNode.classList.add(\'noimg\')" />'
+            '" loading="eager" data-lds-blur onerror="this.style.display=\'none\';this.parentNode.classList.add(\'noimg\')" />'
           : LC.placeholder("box");
         var meta = [];
         if (p.group) meta.push('<span class="badge">' + LC.esc(p.group) + "</span>");

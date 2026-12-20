@@ -198,7 +198,7 @@
     var cls = 'hd-thumb' + (size === 'lg' ? ' hd-thumb--lg' : '');
     if (imgOk(d.image)) {
       return '<span class="' + cls + '"><img src="' + esc(d.image) + '" alt="' + esc(d.imageAlt || '') +
-        '" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-emoji="' + esc(g.emoji || '🛒') +
+        '" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-lds-blur data-emoji="' + esc(g.emoji || '🛒') +
         '" onerror="window.__hdThumbFail(this)"></span>';
     }
     return '<span class="' + cls + ' hd-thumb--ph" role="img" aria-label="' + esc((g.label || '상품') + ' 사진 없음') + '">' +
@@ -278,8 +278,15 @@
   function renderStats() {
     if (!S.data) return;
     var t = S.data.totals || {};
-    if ($('#statDeals')) $('#statDeals').textContent = (t.deals || 0).toLocaleString('ko-KR');
-    if ($('#statMulti')) $('#statMulti').textContent = (t.multiSource || 0).toLocaleString('ko-KR');
+    /* LDS §32-5 숫자 굴리기 — 내부 data-lds-roll span 의 텍스트를 바꾸면 SDK 가 굴린다 */
+    var roll = function (sel, val) {
+      var host = $(sel);
+      if (!host) return;
+      var el = host.querySelector('[data-lds-roll]');
+      (el || host).textContent = val;
+    };
+    roll('#statDeals', (t.deals || 0).toLocaleString('ko-KR'));
+    roll('#statMulti', (t.multiSource || 0).toLocaleString('ko-KR'));
     var hdInfo = document.querySelector('.hd-hero-desc .lds-info');
     if (hdInfo && S.data.generatedAt) { if (!hdInfo.dataset.baseInfo) hdInfo.dataset.baseInfo = hdInfo.getAttribute('data-info') || ''; hdInfo.setAttribute('data-info', hdInfo.dataset.baseInfo + ' · 마지막 수집 ' + hm(S.data.generatedAt)); }
     var nSrc = Object.keys(S.data.sources || {}).filter(function (k) { return (S.data.sources[k].status === 200); }).length;
@@ -353,12 +360,12 @@
       var fb = p.small && p.small !== p.src ? ' data-fb="' + esc(p.small) + '"' : '';
       return '<figure class="dt-slide" data-i="' + i + '" data-emoji="' + esc((d.group && d.group.emoji) || '🛒') + '">' +
         '<span class="dt-slide-ph" aria-hidden="true">' + esc((d.group && d.group.emoji) || '🛒') + '</span>' +
-        '<img src="' + esc(p.src) + '"' + srcset + fb + ' alt="' + esc(p.alt || d.title) + '" decoding="async" referrerpolicy="no-referrer"' +
+        '<img src="' + esc(p.src) + '"' + srcset + fb + ' alt="' + esc(p.alt || d.title) + '" decoding="async" referrerpolicy="no-referrer" data-lds-blur' +
         ' onload="window.__dtSlideLoad(this)" onerror="window.__dtSlideFail(this)" /></figure>';
     }).join('');
     var thumbs = g.length > 1 ? '<div class="dt-thumbs" role="group" aria-label="사진 선택">' + g.map(function (p, i) {
       return '<button type="button" class="dt-thumb' + (i === 0 ? ' is-on' : '') + '" data-thumb="' + i + '" aria-label="사진 ' + (i + 1) + '">' +
-        '<img src="' + esc(p.small || p.src) + '" alt="" referrerpolicy="no-referrer" loading="lazy" /></button>';
+        '<img src="' + esc(p.small || p.src) + '" alt="" referrerpolicy="no-referrer" loading="lazy" data-lds-blur /></button>';
     }).join('') + '</div>' : '<span></span>';
     return '<div class="dt-media">' +
       '<div class="dt-gal" id="dtGal" tabindex="0" aria-roledescription="carousel" aria-label="상품 사진 ' + g.length + '장">' + slides + '</div>' +
@@ -524,7 +531,7 @@
       var p = P[id];
       if (!p) return '';
       return '<a class="dt-simcard" href="' + esc(p.u || '#') + '" target="_blank" rel="noopener">' +
-        '<span class="dt-simimg">' + (p.i ? '<img src="' + esc(p.i) + '" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" />' : '<i>🛒</i>') + '</span>' +
+        '<span class="dt-simimg">' + (p.i ? '<img src="' + esc(p.i) + '" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-lds-blur />' : '<i>🛒</i>') + '</span>' +
         '<span class="dt-simname">' + esc(p.n) + '</span>' +
         '<span class="dt-simprice">' + won(p.p) + '</span></a>';
     }).join('');
@@ -608,20 +615,28 @@
     if (form) {
       form.addEventListener('submit', function (e) {
         e.preventDefault();
-        var v = parseInt(String($('#hdAlertTarget').value).replace(/[^0-9]/g, ''), 10);
-        if (!v) return;
+        var input = $('#hdAlertTarget');
+        var v = parseInt(String(input.value).replace(/[^0-9]/g, ''), 10);
+        var motion = function (fn) { if (window.LC && LC.whenMotion) LC.whenMotion(fn); };
+        if (!v) { motion(function (m) { m.shake(input); }); return; }
         addAlarm({ kind: 'price', dealId: d.id, title: d.title, target: v, url: d.url });
         renderAlarmList(d);
+        var btn = form.querySelector('button[type="submit"]');
+        if (btn) motion(function (m) { m.setButtonDone(btn, { resetAfter: 1600 }); });
       });
     }
     var kform = $('#hdKeywordForm');
     if (kform) {
       kform.addEventListener('submit', function (e) {
         e.preventDefault();
-        var kw = String($('#hdAlertKeyword').value || '').trim();
-        if (kw.length < 2) return;
+        var input = $('#hdAlertKeyword');
+        var kw = String(input.value || '').trim();
+        var motion = function (fn) { if (window.LC && LC.whenMotion) LC.whenMotion(fn); };
+        if (kw.length < 2) { motion(function (m) { m.shake(input); }); return; }
         addAlarm({ kind: 'keyword', dealId: d.id, title: kw, target: null, url: d.url });
         renderAlarmList(d);
+        var btn = kform.querySelector('button[type="submit"]');
+        if (btn) motion(function (m) { m.setButtonDone(btn, { resetAfter: 1600 }); });
       });
     }
     renderAlarmList(d);
@@ -661,7 +676,7 @@
     });
   }
 
-  function openDetail(id) {
+  function openDetail(id, from) {
     var d = S.deals.filter(function (x) { return x.id === id; })[0];
     if (!d) return;
     var drawer = $('#hdDrawer');
@@ -673,10 +688,15 @@
     }
     S.detailId = id;
     body.innerHTML = '<div class="dt"><div class="dt-bar"><button type="button" class="dt-back" data-close="1" aria-label="닫기">' + CHEV_L + '</button><span class="dt-bar-t">상품 상세</span></div>' +
-      '<div class="dt-skel"><div class="dt-skel-img"></div><div class="dt-skel-l"></div><div class="dt-skel-l short"></div></div></div>';
+      '<div class="dt-skel"><div class="dt-skel-img lds-skeleton"></div><div class="dt-skel-l lds-skeleton lds-skeleton--text"></div><div class="dt-skel-l short lds-skeleton lds-skeleton--text"></div></div></div>';
     if (drawer) {
       drawer.hidden = false;
       document.body.style.overflow = 'hidden';
+      /* LDS §32-2 그 자리에서 펩치기 — 누른 딜 행(from) 자리에서 상세 드로어가 펩쳐 나온다 */
+      if (from && window.LC && LC.whenMotion) {
+        var panel = drawer.querySelector('.hd-drawer-panel');
+        if (panel) LC.whenMotion(function (m) { m.expandInPlace(from, function () { /* 이미 표시됨 */ }, { target: panel }); });
+      }
     }
     // 뒤로가기로 닫히게 — 해시에 딜 id 를 남긴다.
     if (drawer && location.hash.slice(1) !== id) {
@@ -737,10 +757,18 @@
   }
 
   /* 공유 — 늘 같은 공개 주소(딥링크)를 복사한다. 클립보드가 막히면 주소창 안내. */
-  function shareDeal(id) {
+  function shareDeal(id, btn) {
     var url = 'https://pyw31337.github.io/cart/hotdeal/product.html?id=' + encodeURIComponent(id);
-    var done = function () { toast('상품 링크를 복사했습니다'); };
-    var fail = function () { toast('복사가 막혔습니다 — 주소창의 주소를 복사해 주세요'); };
+    var motion = function (fn) { if (window.LC && LC.whenMotion) LC.whenMotion(fn); };
+    var done = function () {
+      toast('상품 링크를 복사했습니다');
+      motion(function (m) { m.setButtonLoading(btn, false); m.setButtonDone(btn, { resetAfter: 1600 }); });
+    };
+    var fail = function () {
+      toast('복사가 막혔습니다 — 주소창의 주소를 복사해 주세요');
+      motion(function (m) { m.setButtonLoading(btn, false); m.shake(btn); });
+    };
+    if (btn) motion(function (m) { m.setButtonLoading(btn, true); });
     try {
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(url).then(done, fail);
@@ -847,17 +875,27 @@
     if (form) {
       form.addEventListener('submit', function (e) {
         e.preventDefault();
-        var email = $('#hdEmail').value.trim();
-        var pw = $('#hdPw').value;
+        var emailEl = $('#hdEmail'), pwEl = $('#hdPw');
+        var email = emailEl.value.trim();
+        var pw = pwEl.value;
         var err = $('#hdLoginErr');
+        var btn = $('#hdLoginBtn');
+        var motion = function (fn) { if (window.LC && LC.whenMotion) LC.whenMotion(fn); };
         err.hidden = true;
-        if (!email || !pw) { err.textContent = '이메일과 비밀번호를 입력해 주세요.'; err.hidden = false; return; }
-        $('#hdLoginBtn').disabled = true;
+        if (!email || !pw) {
+          err.textContent = '이메일과 비밀번호를 입력해 주세요.'; err.hidden = false;
+          motion(function (m) { m.shake(!email ? emailEl : pwEl); });
+          return;
+        }
+        btn.disabled = true;
+        motion(function (m) { m.setButtonLoading(btn, true); });
         login(email, pw).then(function (r) {
-          $('#hdLoginBtn').disabled = false;
+          btn.disabled = false;
+          motion(function (m) { m.setButtonLoading(btn, false); });
           if (!r.ok || !r.body.token) {
             err.textContent = (r.body && (r.body.message || r.body.error)) || '로그인하지 못했습니다.';
             err.hidden = false;
+            motion(function (m) { m.shake(btn); });
             return;
           }
           S.token = r.body.token;
@@ -868,7 +906,8 @@
           syncAccount();
           toast('로그인했습니다');
         }).catch(function () {
-          $('#hdLoginBtn').disabled = false;
+          btn.disabled = false;
+          motion(function (m) { m.setButtonLoading(btn, false); m.shake(btn); });
           err.textContent = '네트워크 오류로 로그인하지 못했습니다.';
           err.hidden = false;
         });
@@ -919,7 +958,7 @@
         return;
       }
       var share = e.target.closest('[data-share]');
-      if (share) { shareDeal(share.getAttribute('data-share')); return; }
+      if (share) { shareDeal(share.getAttribute('data-share'), share); return; }
       var jump = e.target.closest('[data-jump]');
       if (jump) {
         var target = document.getElementById(jump.getAttribute('data-jump'));
@@ -959,7 +998,7 @@
         return;
       }
       var row = e.target.closest('.hd-row');
-      if (row) { openDetail(row.getAttribute('data-id')); return; }
+      if (row) { openDetail(row.getAttribute('data-id'), row); return; }
       if (e.target.closest('[data-close]')) closeDetail();
     });
     window.addEventListener('popstate', function () {
@@ -995,7 +1034,7 @@
   /* ------------------------------------------------------------ 공개 API */
   function mount(el, opts) {
     opts = opts || {};
-    el.innerHTML = '<div class="hd-skel"></div><div class="hd-skel"></div>';
+    el.innerHTML = '<div class="hd-skel lds-skeleton"></div><div class="hd-skel lds-skeleton"></div>';
     return load().then(function () {
       var list = (S.deals || []).slice(0, opts.limit || 8);
       el.innerHTML = list.map(function (d) { return rowHTML(d, true); }).join('') ||

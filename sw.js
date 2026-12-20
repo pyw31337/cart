@@ -8,7 +8,7 @@
  * 경로는 모두 이 워커의 위치(scope) 기준 상대경로다 — 루트 "/sw.js" 로 등록하면
  * 다른 서비스까지 덮는 사고가 난다(2026-12-17 수정).
  */
-const VERSION = 'lc-v4-4';
+const VERSION = 'lc-v4-5';
 const SHELL = `${VERSION}-shell`;
 const RUNTIME = `${VERSION}-rt`;
 const API = `${VERSION}-api`;

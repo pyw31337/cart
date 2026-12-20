@@ -30,7 +30,7 @@
   /* 썸네일은 상품에 직접 붙은 사진(key)만 쓴다. 상품명 앞 토큰으로 캐시를 맞추면 설화수 자음/본윤처럼
      이름이 겹치는 다른 상품 사진이 붙는 오매칭이 생긴다. 사진이 없으면 틀린 사진 대신 아이콘. */
   function thumb(key) {
-    var inner = key ? '<img src="' + esc(img(key)) + '" alt="" loading="lazy" decoding="async">' : (LC.icon ? LC.icon("box", "icon-sm") : "");
+    var inner = key ? '<img src="' + esc(img(key)) + '" alt="" loading="lazy" decoding="async" data-lds-blur>' : (LC.icon ? LC.icon("box", "icon-sm") : "");
 
 
     return '<span class="thumb">' + inner + "</span>";
@@ -119,11 +119,11 @@
     if (who && /403/.test(String(e && e.message))) who.textContent = "이 계정에는 렛츠카트 개인 데이터가 없습니다";
   }
   function skeletonStats() {
-    var one = '<div class="s"><div class="skel" style="height:11px;width:60%"></div><div class="skel" style="height:20px;width:44%;margin-top:8px"></div></div>';
+    var one = '<div class="s"><div class="skel lds-skeleton" style="height:11px;width:60%"></div><div class="skel lds-skeleton" style="height:20px;width:44%;margin-top:8px"></div></div>';
     return one + one + one + one;
   }
   function skelRows(n) {
-    var row = '<div class="item"><span class="thumb skel" style="border:0"></span><span class="body"><span class="skel" style="display:block;height:13px;width:72%"></span><span class="skel" style="display:block;height:11px;width:36%;margin-top:8px"></span></span></div>';
+    var row = '<div class="item"><span class="thumb skel lds-skeleton" style="border:0"></span><span class="body"><span class="skel lds-skeleton" style="display:block;height:13px;width:72%"></span><span class="skel lds-skeleton" style="display:block;height:11px;width:36%;margin-top:8px"></span></span></div>';
     var out = "";
     for (var i = 0; i < n; i++) out += row;
     return out;

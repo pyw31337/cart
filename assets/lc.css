@@ -389,7 +389,8 @@ a:hover { text-decoration: underline; text-underline-offset: 2px; }
 
 /* ---------------------------------------------------------------- sheet / drawer */
 .backdrop {
-  position: fixed; inset: 0; background: rgba(17, 19, 21, .42); z-index: 60;
+  position: fixed; inset: 0; background: var(--lds-scrim, rgba(0, 0, 0, .5)); z-index: 60;
+  -webkit-backdrop-filter: blur(var(--lds-scrim-blur, 2px)); backdrop-filter: blur(var(--lds-scrim-blur, 2px));
   display: flex; align-items: flex-end; justify-content: center;
   animation: fadein .18s ease-out;
 }
@@ -508,6 +509,7 @@ a:hover { text-decoration: underline; text-underline-offset: 2px; }
 /* ---------------------------------------------------------------- misc */
 .skel { background: linear-gradient(90deg, #eef1e6 25%, #f7f8f2 37%, #eef1e6 63%);
   background-size: 400% 100%; animation: skel 1.2s ease infinite; border-radius: var(--lds-r-md, 10px); }
+@media (prefers-reduced-motion: reduce) { .skel { animation: none !important; } }
 @keyframes skel { 0% { background-position: 100% 50%; } 100% { background-position: 0 50%; } }
 .fade-in { animation: fadein .25s ease-out; }
 .divider { height: 1px; background: var(--c-border); margin: var(--lds-sp-4, 16px) 0; }

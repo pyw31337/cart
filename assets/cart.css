@@ -341,7 +341,7 @@ html[data-lets-theme="dark"] .ptile .pic img { background: #fff; }
 /* ------------------------------------------------------------------ 드로어 */
 .drawwrap { position: fixed; inset: 0; z-index: 80; display: flex; justify-content: flex-end; }
 .drawwrap[hidden] { display: none; }
-.drawwrap .bg { position: absolute; inset: 0; background: rgba(10, 12, 10, .44); }
+.drawwrap .bg { position: absolute; inset: 0; background: var(--lds-scrim, rgba(0, 0, 0, .5)); -webkit-backdrop-filter: blur(var(--lds-scrim-blur, 2px)); backdrop-filter: blur(var(--lds-scrim-blur, 2px)); }
 .drawwrap .panel {
   position: relative; width: min(520px, 100%); height: 100%; background: var(--c-canvas);
   border-left: 1px solid var(--c-border); overflow-y: auto; -webkit-overflow-scrolling: touch;
@@ -370,8 +370,12 @@ html[data-lets-theme="dark"] .ptile .pic img { background: #fff; }
 .draw-sec .kv:first-of-type { border-top: 0; }
 .draw-sec .kv span { color: var(--c-text-3); font-weight: 600; }
 .draw-sec .kv b { font-weight: 800; letter-spacing: -.02em; text-align: right; }
-.draw-actions { display: flex; gap: var(--lds-sp-2, 8px); margin-top: var(--s5); }
+.draw-actions { display: flex; gap: var(--lds-sp-2, 8px); margin-top: var(--s5); flex-wrap: wrap; align-items: center; }
 .draw-actions .btn { flex: 1 1 auto; }
+/* LDS §32-1 좋아요 하트 — 44px 터치 타깃 (상세 드로어의 lauth-like) */
+.draw-actions .lauth-like { flex: none; width: 44px; height: 44px; border: 1px solid var(--c-border); border-radius: 50%; background: var(--c-surface); color: var(--c-text-2); }
+.draw-actions .lauth-like .lauth-i { width: 20px; height: 20px; }
+.draw-actions .lauth-like.on { color: #e0407a; border-color: #f3c6d4; background: #fff6f9; }
 
 /* 표(정보성) */
 .tbl { width: 100%; border-collapse: collapse; font-size: var(--lds-fs-caption, 12px); }

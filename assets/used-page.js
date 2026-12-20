@@ -48,7 +48,7 @@
         var img = $("img-" + model);
         if (img && day && day.representative && day.representative.length) {
           var rep0 = day.representative[0];
-          img.innerHTML = '<img src="' + esc(rep0.image) + '" alt="" loading="lazy" referrerpolicy="no-referrer" ' +
+          img.innerHTML = '<img src="' + esc(rep0.image) + '" alt="" loading="lazy" referrerpolicy="no-referrer" data-lds-blur ' +
             'style="width:100%;height:120px;object-fit:cover;border-radius:8px;display:block">';
         }
         var vr = $("variants-" + model);

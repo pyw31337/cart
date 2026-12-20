@@ -251,13 +251,19 @@
     document.addEventListener("keydown", onKey);
     var origClose = api.close;
     api.close = function () { document.removeEventListener("keydown", onKey); origClose(); };
-    requestAnimationFrame(function () {
+    var reveal = function () {
       backdrop.classList.add("open");
       el.classList.add("open");
       document.body.classList.add("locked");
       var c = el.querySelector(".sheet-close");
       if (c) c.focus({ preventScroll: true });
-    });
+    };
+    /* LDS §32-2 그 자리에서 펼치기 — opts.from(누른 카드)이 있으면 그 자리에서 시트로 펼쳐진다 */
+    if (opts.from && LC.whenMotion) {
+      LC.whenMotion(function (m) { m.expandInPlace(opts.from, reveal, { target: el }); });
+    } else {
+      requestAnimationFrame(reveal);
+    }
     return api;
   };
 
@@ -398,13 +404,72 @@
   LC.skeletonCards = function (n) {
     var out = "";
     for (var i = 0; i < n; i++) out += '<div class="card"><div class="card-hit">' +
-      '<div class="thumb skel" style="border:0"></div><div class="card-body" style="padding-top:4px">' +
-      '<div class="skel" style="height:10px;width:52px"></div>' +
-      '<div class="skel" style="height:14px;width:90%;margin-top:8px"></div>' +
-      '<div class="skel" style="height:14px;width:64%;margin-top:5px"></div>' +
-      '<div class="skel" style="height:18px;width:44%;margin-top:12px"></div></div></div></div>';
+      '<div class="thumb skel lds-skeleton" style="border:0"></div><div class="card-body" style="padding-top:4px">' +
+      '<div class="skel lds-skeleton" style="height:10px;width:52px"></div>' +
+      '<div class="skel lds-skeleton" style="height:14px;width:90%;margin-top:8px"></div>' +
+      '<div class="skel lds-skeleton" style="height:14px;width:64%;margin-top:5px"></div>' +
+      '<div class="skel lds-skeleton" style="height:18px;width:44%;margin-top:12px"></div></div></div></div>';
     return out;
   };
+
+  /* ------------------------------------------------------------------ LDS §32 마이크로인터랙션 (v5.9.0)
+     공용 SDK(sdk/lds-motion.js)는 lets-auth.js 가 비동기로 싣는다. 로드가 늦어 첫 클릭이
+     누락되지 않도록 50ms 간격으로 짧게 재시도하는 whenMotion 을 모든 페이지가 쓴다. */
+  LC.whenMotion = function (fn, tries) {
+    var left = tries == null ? 100 : tries;
+    var tick = function () {
+      if (window.LDSMotion) { try { fn(window.LDSMotion); } catch (e) { /* 화면을 막지 않는다 */ } return; }
+      if (left-- <= 0) return;
+      setTimeout(tick, 50);
+    };
+    tick();
+  };
+
+  /* 01 하트 터뜨리기 — 좋아요를 새로 누를 때(aria-pressed=false) 1회.
+     lets-auth 의 전역 클릭 핸들러(캡처)가 전파를 끊으므로, 같은 캡처 단계에서 먼저/같이 도는
+     이 리스너가 공용 SDK 의 heartBurst 를 직접 부른다. 끄기 클릭에서는 터뜨리지 않는다. */
+  document.addEventListener("click", function (e) {
+    var btn = e.target && e.target.closest ? e.target.closest("[data-lets-like], [data-like]") : null;
+    if (!btn || btn.getAttribute("aria-pressed") === "true") return;
+    LC.whenMotion(function (m) { m.heartBurst(btn, { size: 96 }); });
+  }, true);
+
+  /* 01 보조 — 동적으로 그려지는 [data-lets-like] 좋아요 버튼에 data-lds-heart 표식을 붙인다 */
+  LC.markLikes = function (root) {
+    (root || document).querySelectorAll("[data-lets-like]:not([data-lds-heart])").forEach(function (b) {
+      b.setAttribute("data-lds-heart", "true");
+    });
+  };
+  if (typeof document !== "undefined" && window.MutationObserver) {
+    new MutationObserver(function () { LC.markLikes(document); })
+      .observe(document.documentElement, { childList: true, subtree: true });
+  }
+  if (typeof document !== "undefined") {
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { LC.markLikes(document); });
+    else LC.markLikes(document);
+  }
+
+  /* 07 당기면 늘어나기 — 창 스크롤 페이지(documentElement.scrollTop)에서 당기면 새로고침.
+     data-lds-pull 속성은 직접 바인드 직전에 붙인다 — DOMContentLoaded 자동 훅이
+     html.firstElementChild(head)를 내용으로 잡지 않게. */
+  LC.bindPullRefresh = function (onRefresh) {
+    LC.whenMotion(function (m) {
+      var de = document.documentElement;
+      if (de.__ldsPullBound) return;
+      var content = document.querySelector("main") || document.body;
+      de.setAttribute("data-lds-pull", "64");
+      m.bindPull(de, {
+        content: content,
+        threshold: 64,
+        onRefresh: onRefresh || function () { location.reload(); },
+      });
+    });
+  };
+  if (typeof document !== "undefined") {
+    var startPull = function () { LC.bindPullRefresh(); };
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", startPull);
+    else startPull();
+  }
 })();
 
 /* 서비스 워커 등록 — /cart/ 스코프. manifest 위치를 기준으로 sw.js 주소를 잡아

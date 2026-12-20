@@ -25,6 +25,16 @@
   let toastTimer = null;
   const chartRegistry = {};
 
+  /* LDS §32 공용 motion SDK 로더 대기 — lets-auth.js 가 lds-motion.js 를 비동기로 싣는다 */
+  function whenMotion(fn) {
+    let left = 100;
+    (function tick() {
+      if (window.LDSMotion) { try { fn(window.LDSMotion); } catch (e) { /* 화면을 막지 않는다 */ } return; }
+      if (left-- <= 0) return;
+      setTimeout(tick, 50);
+    })();
+  }
+
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
@@ -341,9 +351,16 @@
     const q = searchEl ? searchEl.value.trim().toLowerCase() : '';
     if (clearBtn) clearBtn.classList.toggle('visible', q.length > 0);
 
-    document.getElementById('kpiTotal').textContent = all.length + '개';
-    document.getElementById('kpiBuy').textContent = all.filter(function (p) { return getStatus(p).key === 'buy'; }).length + '개';
-    document.getElementById('kpiDue').textContent = all.filter(isDueSoon).length + '개';
+    /* LDS §32-5 숫자 굴리기 — 숫자 + 단위를 한 텍스트로 넣어 SDK 가 굴리게 한다 */
+    const setKpi = function (id, text) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      const roll = el.querySelector('[data-lds-roll]');
+      (roll || el).textContent = text;
+    };
+    setKpi('kpiTotal', all.length + '개');
+    setKpi('kpiBuy', all.filter(function (p) { return getStatus(p).key === 'buy'; }).length + '개');
+    setKpi('kpiDue', all.filter(isDueSoon).length + '개');
     const platformKpi = document.getElementById('kpiPlatforms');
     if (platformKpi) {
       platformKpi.textContent = PLATFORMS.filter(function (pf) {
@@ -429,9 +446,15 @@
     }).join('');
   }
 
-  function openModal(id) {
+  function openModal(id, from) {
     const el = document.getElementById(id);
-    if (el) el.classList.add('is-open');
+    if (!el) return;
+    el.classList.add('is-open');
+    /* LDS §32-2 그 자리에서 펼치기 — 누른 버튼(from) 자리에서 모달 패널이 펼쳐진다 */
+    if (from) {
+      const panel = el.querySelector('.dialog-panel');
+      if (panel) whenMotion(function (m) { m.expandInPlace(from, function () { /* 이미 표시됨 */ }, { target: panel }); });
+    }
   }
 
   function closeModal(id) {
@@ -523,7 +546,7 @@
       document.getElementById('addError').classList.remove('visible');
       renderPlatformPicker();
       renderCategoryPicker();
-      openModal('addModal');
+      openModal('addModal', this);
     });
 
     document.getElementById('searchInput').addEventListener('input', render);
@@ -581,7 +604,7 @@
         document.getElementById('editTargetName').textContent = p.title;
         document.getElementById('editTargetInput').value = p.targetPrice || '';
         document.getElementById('editError').classList.remove('visible');
-        openModal('editTargetModal');
+        openModal('editTargetModal', editBtn);
         return;
       }
 
@@ -592,7 +615,7 @@
         if (!p) return;
         pendingDeleteId = id;
         document.getElementById('deleteTargetName').textContent = p.title;
-        openModal('deleteModal');
+        openModal('deleteModal', delBtn);
         return;
       }
 
@@ -610,7 +633,7 @@
           const issueBody = '플랫폼: ' + plat + '\n상품명: ' + p.title + '\nURL: ' + p.url + '\n목표가: ' + fmt(p.targetPrice) + '\n카테고리: ' + p.category;
           ghBtn.href = 'https://github.com/' + window.__GITHUB_REPO__ + '/issues/new?title=' + encodeURIComponent(issueTitle) + '&body=' + encodeURIComponent(issueBody) + '&labels=track-request';
         }
-        openModal('shareReqModal');
+        openModal('shareReqModal', shareBtn);
         return;
       }
 
@@ -701,27 +724,34 @@
     });
 
     document.getElementById('btnSaveAdd').addEventListener('click', function () {
-      const url = document.getElementById('fUrl').value.trim();
-      const title = document.getElementById('fTitle').value.trim();
-      const targetPrice = parseInt(document.getElementById('fTarget').value.replace(/[^0-9]/g, ''), 10);
+      const urlEl = document.getElementById('fUrl');
+      const titleEl = document.getElementById('fTitle');
+      const targetEl = document.getElementById('fTarget');
+      const url = urlEl.value.trim();
+      const title = titleEl.value.trim();
+      const targetPrice = parseInt(targetEl.value.replace(/[^0-9]/g, ''), 10);
       const liveRaw = document.getElementById('fLive').value.replace(/[^0-9]/g, '');
       const livePrice = liveRaw ? parseInt(liveRaw, 10) : null;
       const errEl = document.getElementById('addError');
+      const saveBtn = document.getElementById('btnSaveAdd');
       const plat = PLATFORM_LABEL[selectedAddPlatform];
 
       if (!url || !/^https?:\/\//i.test(url)) {
         errEl.textContent = '올바른 상품 URL(https://...)을 입력해 주세요.';
         errEl.classList.add('visible');
+        whenMotion(function (m) { m.shake(urlEl); });
         return;
       }
       if (!title) {
         errEl.textContent = '상품명을 입력해 주세요.';
         errEl.classList.add('visible');
+        whenMotion(function (m) { m.shake(titleEl); });
         return;
       }
       if (!targetPrice) {
         errEl.textContent = '목표 알림가(원)를 숫자로 입력해 주세요.';
         errEl.classList.add('visible');
+        whenMotion(function (m) { m.shake(targetEl); });
         return;
       }
 
@@ -755,26 +785,32 @@
       document.getElementById('fTitle').value = '';
       document.getElementById('fTarget').value = '';
       document.getElementById('fLive').value = '';
-      closeModal('addModal');
+      /* LDS §32-9 체크로 끝내기 — 원형 체크를 잠깐 보여 주고 모달을 닫는다 */
+      whenMotion(function (m) { m.setButtonDone(saveBtn, { resetAfter: 1000 }); });
       activeFilter = '전체';
       showToast(plat + ' 상품을 추가했어요');
       render();
+      setTimeout(function () { closeModal('addModal'); }, 380);
     });
 
     document.getElementById('btnSaveTarget').addEventListener('click', function () {
-      const val = parseInt(document.getElementById('editTargetInput').value.replace(/[^0-9]/g, ''), 10);
+      const targetInput = document.getElementById('editTargetInput');
+      const val = parseInt(targetInput.value.replace(/[^0-9]/g, ''), 10);
       const errEl = document.getElementById('editError');
+      const saveBtn = document.getElementById('btnSaveTarget');
       if (!val || !pendingEditId) {
         errEl.textContent = '목표 금액을 1원 이상 숫자로 입력해 주세요.';
         errEl.classList.add('visible');
+        whenMotion(function (m) { m.shake(targetInput); });
         return;
       }
       const targets = getTargets();
       targets[pendingEditId] = val;
       localStorage.setItem(LS_TARGETS, JSON.stringify(targets));
-      closeModal('editTargetModal');
       showToast('목표가를 ' + fmt(val) + '으로 바꿨어요');
       render();
+      whenMotion(function (m) { m.setButtonDone(saveBtn, { resetAfter: 1000 }); });
+      setTimeout(function () { closeModal('editTargetModal'); }, 380);
     });
 
     document.getElementById('btnConfirmDelete').addEventListener('click', function () {
@@ -789,21 +825,36 @@
 
     document.getElementById('btnCopyShareReq').addEventListener('click', function () {
       if (!pendingShareText) return;
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(pendingShareText).then(function () {
-          closeModal('shareReqModal');
-          showToast('문구를 복사했어요. 채팅에 붙여 넣어 주세요!');
-        }).catch(function () {
-          showToast('아래 박스를 길게 눌러 복사해 주세요');
-        });
-      } else {
+      const btn = this;
+      const done = function () {
+        whenMotion(function (m) { m.setButtonLoading(btn, false); m.setButtonDone(btn, { resetAfter: 1600 }); });
+        showToast('문구를 복사했어요. 채팅에 붙여 넣어 주세요!');
+        setTimeout(function () { closeModal('shareReqModal'); }, 500);
+      };
+      const fail = function () {
+        whenMotion(function (m) { m.setButtonLoading(btn, false); m.shake(btn); });
         showToast('아래 박스를 길게 눌러 복사해 주세요');
+      };
+      whenMotion(function (m) { m.setButtonLoading(btn, true); });
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(pendingShareText).then(done, fail);
+      } else {
+        fail();
       }
     });
   }
 
   setupEvents();
   bindInfoTips();
+  /* LDS §32-7 당기면 늘어나기 — 맨 위에서 당기면 새로고침 */
+  whenMotion(function (m) {
+    const de = document.documentElement;
+    if (de.__ldsPullBound) return;
+    const content = document.querySelector('main');
+    if (!content) return;
+    de.setAttribute('data-lds-pull', '64');
+    m.bindPull(de, { content: content, threshold: 64, onRefresh: function () { location.reload(); } });
+  });
   render();
 
   fetch('../data.json')

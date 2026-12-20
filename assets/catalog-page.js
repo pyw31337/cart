@@ -189,7 +189,7 @@
     var g = it._g;
     return '<button type="button" class="ptile" data-item="' + esc(it.id) + '" data-group="' + esc(g.slug) + '">' +
       '<span class="pic">' +
-      (it.image ? '<img src="' + esc(C.media(it.image)) + '" alt="" loading="lazy" decoding="async">' : (LC.icon ? LC.icon("box") : "")) +
+      (it.image ? '<img src="' + esc(C.media(it.image)) + '" alt="" loading="lazy" decoding="async" data-lds-blur>' : (LC.icon ? LC.icon("box") : "")) +
       '<span class="grp">' + esc(g.label) + "</span></span>" +
       '<span class="nm">' + esc(it.name) + "</span>" +
       '<span class="pr"><b>' + C.won(it.price) + "</b>" +
@@ -264,7 +264,7 @@
       if (!t) return;
       var g = S.byGroup[t.getAttribute("data-group")];
       var it = g && (g.items || []).filter(function (x) { return x.id === t.getAttribute("data-item"); })[0];
-      if (it) (C.showItem || function (a, b) { C.openDrawer(C.itemDrawer(a, b)); })(it, g);
+      if (it) (C.showItem || function (a, b, src) { C.openDrawer(C.itemDrawer(a, b), src); })(it, g, t);
     });
 
     if (LC.paintIcons) LC.paintIcons(document);

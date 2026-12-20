@@ -297,7 +297,7 @@
       var id = r.kind === "p" ? "p:" + r.obj.id : "d:" + r.obj.id;
       var img = r.image || "";
       return '<article class="rec">' +
-        '<div class="rimg">' + (img ? '<img src="' + esc(img) + '" alt="" loading="lazy" onerror="this.style.display=\'none\'">' : '<span class="ph">□</span>') + heartBtn(id, r.title, img, r.url) + "</div>" +
+        '<div class="rimg">' + (img ? '<img src="' + esc(img) + '" alt="" loading="lazy" data-lds-blur onerror="this.style.display=\'none\'">' : '<span class="ph">□</span>') + heartBtn(id, r.title, img, r.url) + "</div>" +
         '<h3 class="rname">' + esc(r.title) + "</h3>" +
         '<div class="rmeta">' + esc(r.kind === "p" ? (r.obj.group || "상품") : "핫딜") + "</div></article>";
     }).join("") + "</div>";
@@ -339,7 +339,7 @@
       var img = mediaOf(p);
       var id = "p:" + p.id;
       return '<article class="rec">' +
-        '<div class="rimg">' + (img ? '<img src="' + esc(img) + '" alt="" loading="lazy" onerror="this.style.display=\'none\'">' : '<span class="ph">□</span>') + heartBtn(id, p.name, img, productUrl(p)) + "</div>" +
+        '<div class="rimg">' + (img ? '<img src="' + esc(img) + '" alt="" loading="lazy" data-lds-blur onerror="this.style.display=\'none\'">' : '<span class="ph">□</span>') + heartBtn(id, p.name, img, productUrl(p)) + "</div>" +
         '<h3 class="rname">' + esc(p.name) + "</h3>" +
         '<div class="rprice">' + num(p.price) + "<small>원</small></div>" +
         '<div class="rmeta">' + esc(p.group || "기타") + (p.brand ? " · " + esc(p.brand) : "") + "</div>" +
@@ -385,7 +385,7 @@
     return '<section class="tsec"><div class="tsec-h"><h2>지금 많이 보는 상품</h2><span class="hint">좋아요가 없어도 둘러보기</span></div>' +
       '<div class="recs">' + ps.map(function (p) {
         var img = mediaOf(p);
-        return '<article class="rec"><div class="rimg">' + (img ? '<img src="' + esc(img) + '" alt="" loading="lazy">' : '<span class="ph">□</span>') + heartBtn("p:" + p.id, p.name, img, productUrl(p)) + "</div>" +
+        return '<article class="rec"><div class="rimg">' + (img ? '<img src="' + esc(img) + '" alt="" loading="lazy" data-lds-blur>' : '<span class="ph">□</span>') + heartBtn("p:" + p.id, p.name, img, productUrl(p)) + "</div>" +
           '<h3 class="rname">' + esc(p.name) + "</h3><div class=\"rprice\">" + num(p.price) + "<small>원</small></div><div class=\"rmeta\">" + esc(p.group || "기타") + '</div><div class="rfoot">' + prefBar("p:" + p.id, p.name, productTags(p)) + "</div></article>";
       }).join("") + "</div></section>" +
       '<section class="tsec"><div class="tsec-h"><h2>최신 핫딜</h2><span class="hint">♥는 모으기 · 👍👎는 취향</span></div>' +

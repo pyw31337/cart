@@ -14,7 +14,8 @@
       var set = function (id, v, unit) {
         var el = $(id);
         if (!el) return;
-        el.innerHTML = C.num(v) + (unit ? "<small>" + unit + "</small>" : "");
+        /* LDS §32-5 숫자 굴리기 — 숫자만 data-lds-roll 안에 두고 단위는 밖에 둔다 */
+        el.innerHTML = '<span data-lds-roll>' + C.num(v) + '</span>' + (unit ? "<small>" + unit + "</small>" : "");
       };
       set("kpiProducts", t.products, "개");
       set("kpiGroups", t.groups, "개");
@@ -91,7 +92,7 @@
   };
   function dealRow(d) {
     var p = dealPrice(d);
-    var img = d.image ? '<img src="' + esc(d.image) + '" alt="" loading="lazy" decoding="async" onerror="window.__cartDealImgFail&&window.__cartDealImgFail(this)">' : (LC.icon ? LC.icon("box") : "");
+    var img = d.image ? '<img src="' + esc(d.image) + '" alt="" loading="lazy" decoding="async" data-lds-blur onerror="window.__cartDealImgFail&&window.__cartDealImgFail(this)">' : (LC.icon ? LC.icon("box") : "");
     return '<button type="button" class="item" data-deal="' + esc(d.id) + '">' +
       '<span class="thumb">' + img + "</span>" +
       '<span class="body"><span class="t">' + esc(d.title) + "</span>" +
@@ -147,7 +148,7 @@
     C.openDrawer(
       '<div class="draw-head"><h2>핫딜</h2><button type="button" class="draw-close" data-draw-close aria-label="닫기">' +
       (LC.icon ? LC.icon("close", "icon-sm") : "×") + "</button></div>" +
-      (d.image ? '<div class="draw-pic"><img src="' + esc(d.image) + '" alt=""></div>' : "") +
+      (d.image ? '<div class="draw-pic"><img src="' + esc(d.image) + '" alt="" data-lds-blur></div>' : "") +
       '<p class="draw-name">' + esc(d.title) + "</p>" +
       '<div class="draw-price"><b>' + (p == null ? "가격 미상" : C.won(p)) + "</b>" +
       (d.shipping ? "<span>배송 " + C.won(d.shipping) + "</span>" : "") + "</div>" +
@@ -166,7 +167,7 @@
       '<div class="draw-actions"><a class="btn btn-dark" href="' + esc(d.url || "#") + '" target="_blank" rel="noopener">원문에서 보기</a>' +
       '<a class="btn btn-ghost" href="' + C.url("catalog/?q=" + encodeURIComponent(dealSearchQ(d))) + '">카탈로그에서 찾기</a></div>' +
       '<div class="draw-sec"><p class="tagline">가격·재고는 원문에서 확인하세요. 딜은 3일간 보관합니다.</p></div>'
-    );
+      , row);
   });
 
   /* ---------------------------------------------------------------- 잘 팔리는 품목 */
@@ -190,7 +191,7 @@
         var it = (grp.items || [])[0];
         if (!it) return "";
         return '<button type="button" class="ptile" data-item="' + esc(it.id) + '" data-group="' + esc(grp.slug) + '">' +
-          '<span class="pic">' + (it.image ? '<img src="' + esc(C.media(it.image)) + '" alt="" loading="lazy" decoding="async">' : (LC.icon ? LC.icon("box") : "")) +
+          '<span class="pic">' + (it.image ? '<img src="' + esc(C.media(it.image)) + '" alt="" loading="lazy" decoding="async" data-lds-blur>' : (LC.icon ? LC.icon("box") : "")) +
           '<span class="grp">' + esc(grp.label) + "</span></span>" +
           '<span class="nm">' + esc(it.name) + "</span>" +
           '<span class="pr"><b>' + C.won(it.price) + "</b>" +
@@ -212,7 +213,7 @@
         var grp = groups.filter(function (x) { return x.slug === slug; })[0];
         var it = grp && (grp.items || []).filter(function (x) { return x.id === t.getAttribute("data-item"); })[0];
         if (!it) return;
-        (C.showItem || function (a, b) { C.openDrawer(C.itemDrawer(a, b)); })(it, grp);
+        (C.showItem || function (a, b) { C.openDrawer(C.itemDrawer(a, b), t); })(it, grp, t);
       });
     })
     .catch(function () {

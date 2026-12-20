@@ -859,7 +859,9 @@ input:focus-visible {
 .dialog-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(25, 31, 40, 0.48);
+  background: var(--lds-scrim, rgba(0, 0, 0, .5));
+  -webkit-backdrop-filter: blur(var(--lds-scrim-blur, 2px));
+  backdrop-filter: blur(var(--lds-scrim-blur, 2px));
   display: none;
   align-items: flex-end;
   justify-content: center;

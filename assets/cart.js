@@ -238,7 +238,7 @@
       (grp ? '<div class="draw-sec"><a class="btn btn-ghost" style="width:100%" href="' + C.url("catalog/?group=" + encodeURIComponent(grp.slug)) + '">' + C.esc(grp.label) + " 전체 보기</a></div>" : "");
   };
 
-  C.openDrawer = function (html) {
+  C.openDrawer = function (html, from) {
     if (!drawer) {
       drawer = document.createElement("div");
       drawer.className = "drawwrap";
@@ -259,6 +259,10 @@
     if (panel) panel.scrollTop = 0;
     var close = drawer.querySelector(".draw-close");
     if (close) close.focus({ preventScroll: true });
+    /* LDS §32-2 그 자리에서 펼치기 — 누른 카드(from)에서 패널까지 이어서 펼진다 */
+    if (from && LC.whenMotion && panel) {
+      LC.whenMotion(function (m) { m.expandInPlace(from, function () { /* 이미 표시됨 */ }, { target: panel }); });
+    }
     return drawer;
   };
   C.closeDrawer = function () {
