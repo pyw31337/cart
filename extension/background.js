@@ -246,6 +246,7 @@ async function fetchText(u) { const c = new AbortController(); const t = setTime
 const SHOPS = [
 
   { name: '네이버', url: q => 'https://search.shopping.naver.com/search/all?query=' + q + '&lb=1' },
+  { name: 'G마켓', url: q => 'https://browse.gmarket.co.kr/search?keyword=' + q + '&lb=1' },
 ];
 const waiters = {};
 chrome.runtime.onMessage.addListener((m, s) => { if (m && m.type === 'searchHtml' && s.tab && waiters[s.tab.id]) { waiters[s.tab.id](m.html); delete waiters[s.tab.id]; } });

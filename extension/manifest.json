@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "렛츠카트 수집기",
-  "version": "0.20.0",
+  "version": "0.21.0",
   "description": "렛츠카트 수집기 — 로그인된 메일·주문목록의 구매 기록을 내 브라우저에만 저장하고, 실물 소모품만 재구매·가격·사진 대상으로 분석합니다. 개인 데이터는 외부 서버로 보내지 않습니다(로컬-퍼스트).",
   "permissions": [
     "storage",
@@ -111,7 +111,8 @@
     },
     {
       "matches": [
-        "https://search.shopping.naver.com/search/*"
+        "https://search.shopping.naver.com/search/*",
+        "https://browse.gmarket.co.kr/search*"
       ],
       "js": [
         "price-page.js"

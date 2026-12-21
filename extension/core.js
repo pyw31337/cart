@@ -258,6 +258,20 @@
       while ((m = re.exec(h)) && out.length < 20) { const seg = h.slice(Math.max(0, m.index - 3000), m.index + 3000), g = k => ((seg.match(new RegExp('"' + k + '"\\s*:\\s*"((?:[^"\\\\]|\\\\.)*)"')) || [])[1]); out.push({ title: unesc(m[1]), price: +m[2], img: g('imageUrl') ? unesc(g('imageUrl')).replace(/\\\//g, '/') : null, url: g('crUrl') || g('mallProductUrl') ? unesc(g('crUrl') || g('mallProductUrl')).replace(/\\\//g, '/') : null, cat: g('category1Name') ? unesc(g('category1Name')) + '>' + unesc(g('category2Name') || '') : null }); }
       if (!out.length) { const re2 = /class="[^"]*product_title[^"]*"[^>]*>([\s\S]*?)<\/[a-z]+>[\s\S]{0,3000}?class="[^"]*price_num[^"]*"[^>]*>[\s\S]*?([0-9]{1,3}(?:,[0-9]{3})+)/g; while ((m = re2.exec(h)) && out.length < 20) out.push({ title: unesc(m[1]), price: +m[2].replace(/,/g, '') }); }
     }
+    if (src === 'G마켓') {
+      // G마켓 검색 결과: 상품 카드(box__item-container)마다 제목(text__item)과 판매가(box__price-seller 의 text__value).
+      // 마크업이 바뀌어도 읽히게, 카드가 안 보이면 상품 링크(goodscode=)를 기준으로 가까운 제목·가격을 찾는다.
+      let cards = h.split(/class="[^"]*box__item-container/).slice(1);
+      if (!cards.length) cards = h.split(/goodscode=/).slice(1);
+      for (const c of cards.slice(0, 40)) {
+        const seg = c.slice(0, 4000);
+        const t = (seg.match(/class="[^"]*text__item[^"]*"[^>]*>([\s\S]*?)<\/(?:span|a|strong)>/) || seg.match(/<a[^>]+title="([^"]{6,})"/) || seg.match(/<img[^>]+alt="([^"]{6,})"/) || [])[1];
+        const pr = (seg.match(/box__price-seller[\s\S]{0,400}?class="[^"]*text__value[^"]*"[^>]*>\s*([0-9]{1,3}(?:,[0-9]{3})+)/) || seg.match(/class="[^"]*text__value[^"]*"[^>]*>\s*([0-9]{1,3}(?:,[0-9]{3})+)/) || seg.match(/([0-9]{1,3}(?:,[0-9]{3})+)\s*원/) || [])[1];
+        const im = (seg.match(/<img[^>]+(?:data-src|src)="((?:https?:)?\/\/[^"]*gdimg\.gmarket\.co\.kr[^"]*)"/) || [])[1];
+        const u = (seg.match(/href="(https?:\/\/[^"]*(?:item\.gmarket\.co\.kr|gmarket\.co\.kr\/item)[^"]*)"/) || [])[1];
+        if (t && pr) out.push({ title: unesc(t), price: +pr.replace(/,/g, ''), img: im ? (im.startsWith('//') ? 'https:' + im : im) : null, url: u ? u.replace(/&amp;/g, '&') : null });
+      }
+    }
     if (src === '다나와') { for (const p of h.split(/class="prod_item/).slice(1)) { const t = (p.match(/class="prod_name"[^>]*>\s*<a[^>]*>([\s\S]*?)<\/a>/) || [])[1]; const v = (p.match(/class="price_sect"[\s\S]{0,500}?<strong>([0-9,]+)<\/strong>/) || p.match(/<em class="prc_c">([0-9,]+)<\/em>/) || [])[1]; const im = (p.match(/class="thumb_image"[\s\S]{0,400}?<img[^>]+(?:data-original|src)="([^"]+)"/) || [])[1]; const u = (p.match(/class="prod_name"[^>]*>\s*<a[^>]+href="([^"]+)"/) || [])[1]; if (t && v) out.push({ title: unesc(t), price: +v.replace(/,/g, ''), img: im && !/noImg|blank/i.test(im) ? (im.startsWith('//') ? 'https:' + im : im) : null, url: u ? u.replace(/&amp;/g, '&') : null }); } } return out.filter(x => x.title && x.price >= 100).slice(0, 20);
   }
   // 내 품목과 가장 비슷한 검색 결과 중 최저가 (토큰 절반 이상 겹침)
