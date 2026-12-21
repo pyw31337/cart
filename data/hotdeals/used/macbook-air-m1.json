@@ -5990,8 +5990,635 @@
     "saved": 60,
     "method": "변형 비례 배분(최소 4건) 후 가격순 등간격 추출, 최대 60건"
    }
+  },
+  "2026-12-22": {
+   "all": {
+    "n": 73,
+    "median": 550000,
+    "p25": 480000,
+    "p75": 630000,
+    "min": 299000,
+    "max": 860000,
+    "lowSample": false,
+    "shown": true,
+    "newRef": 1290000,
+    "refRatio": 0.4264
+   },
+   "newRef": 1290000,
+   "headlineVariant": null,
+   "sanity": null,
+   "variants": {
+    "기본": {
+     "n": 35,
+     "median": 540000,
+     "p25": 450000,
+     "p75": 600000,
+     "min": 330000,
+     "max": 820000,
+     "lowSample": false,
+     "shown": true,
+     "newRef": 1290000,
+     "refRatio": 0.4186
+    },
+    "512gb": {
+     "n": 6,
+     "median": 610000,
+     "p25": 569750,
+     "p75": 635000,
+     "min": 539000,
+     "max": 650000,
+     "lowSample": true,
+     "shown": false,
+     "newRef": 1290000,
+     "refRatio": 0.4729
+    },
+    "16gb": {
+     "n": 13,
+     "median": 860000,
+     "p25": 636000,
+     "p75": 1249500,
+     "min": 530000,
+     "max": 1490000,
+     "lowSample": false,
+     "shown": true,
+     "newRef": 1290000,
+     "refRatio": 0.6667
+    },
+    "256gb": {
+     "n": 24,
+     "median": 515000,
+     "p25": 472500,
+     "p75": 627500,
+     "min": 299000,
+     "max": 700000,
+     "lowSample": false,
+     "shown": true,
+     "newRef": 1290000,
+     "refRatio": 0.3992
+    }
+   },
+   "platforms": {
+    "joongna": 530000,
+    "hellomarket": 622000,
+    "bunjang": 550000
+   },
+   "representative": [
+    {
+     "platform": "joongna",
+     "id": "234896132",
+     "title": "애플 맥북에어 M1 실버 8GB 256GB",
+     "price": 550000,
+     "variant": "256gb",
+     "postedAt": "2026-12-20T11:15:55+09:00",
+     "region": "경기도 화성시",
+     "url": "https://web.joongna.com/product/234896132",
+     "image": "https://img2.joongna.com/media/original/2026/12/16/1797385576289j94_FaR3l.jpg?impolicy=thumb&size=150"
+    },
+    {
+     "platform": "joongna",
+     "id": "233835450",
+     "title": "애플 맥북 에어 M1 실버",
+     "price": 550000,
+     "variant": "기본",
+     "postedAt": "2026-11-05T23:28:23+09:00",
+     "region": "경기도 양주시",
+     "url": "https://web.joongna.com/product/233835450",
+     "image": "https://img2.joongna.com/media/original/2026/11/05/1793888903222UqK_sM34x.jpg?impolicy=thumb&size=150"
+    },
+    {
+     "platform": "joongna",
+     "id": "233330784",
+     "title": "맥북 m1 에어",
+     "price": 550000,
+     "variant": "기본",
+     "postedAt": "2026-10-18T19:25:42+09:00",
+     "region": "부산광역시 해운대구",
+     "url": "https://web.joongna.com/product/233330784",
+     "image": "https://img2.joongna.com/media/original/2026/10/18/1792319142577XDV_vnPC9.jpg?impolicy=thumb&size=150"
+    },
+    {
+     "platform": "bunjang",
+     "id": "455985580",
+     "title": "맥북 에어 m",
+     "price": 550000,
+     "variant": "기본",
+     "postedAt": null,
+     "region": null,
+     "url": "https://m.bunjang.co.kr/products/455985580?imp_id=01M9A0VKYXRE6N502EPPS6TDEG&content_position=32",
+     "image": "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+    },
+    {
+     "platform": "bunjang",
+     "id": "455891554",
+     "title": "애플 맥북에어 M1 2020 8GB",
+     "price": 550000,
+     "variant": "기본",
+     "postedAt": null,
+     "region": null,
+     "url": "https://m.bunjang.co.kr/products/455891554?imp_id=01M9A0VKYXRE6N502EPPS6TDEJ&content_position=34",
+     "image": "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+    },
+    {
+     "platform": "bunjang",
+     "id": "449919921",
+     "title": "맥북 에어 2020 M1 실버8GB256GB",
+     "price": 550000,
+     "variant": "256gb",
+     "postedAt": null,
+     "region": null,
+     "url": "https://m.bunjang.co.kr/products/449919921?imp_id=01M9A0VKYXRE6N502EPPS6TDF3&content_position=59",
+     "image": "https://media.bunjang.co.kr/product/449919921_1_1794901605_w360.jpg?crop=0"
+    }
+   ],
+   "auditSample": [
+    {
+     "platform": "joongna",
+     "id": "234929135",
+     "title": "맥북에어 M1 16G/512G",
+     "price": 530000,
+     "variant": "16gb",
+     "url": "https://web.joongna.com/product/234929135"
+    },
+    {
+     "platform": "joongna",
+     "id": "234967718",
+     "title": "애플 맥북 에어 M1 램16g",
+     "price": 560000,
+     "variant": "16gb",
+     "url": "https://web.joongna.com/product/234967718"
+    },
+    {
+     "platform": "hellomarket",
+     "id": "185452878",
+     "title": "맥북 에어 13인치 M1 16GB 256GB 판매합니다.",
+     "price": 650000,
+     "variant": "16gb",
+     "url": "https://www.hellomarket.com/item/185452878"
+    },
+    {
+     "platform": "bunjang",
+     "id": "455673346",
+     "title": "애플 맥북 에어 13 M1 실버 16GB 256GB 스페이스그레이",
+     "price": 800000,
+     "variant": "16gb",
+     "url": "https://m.bunjang.co.kr/products/455673346?imp_id=01M9A0VKYXRE6N502EPPS6TDE3&content_position=17"
+    },
+    {
+     "platform": "joongna",
+     "id": "234125885",
+     "title": "맥북 에어 M1 16GB/256GB",
+     "price": 850000,
+     "variant": "16gb",
+     "url": "https://web.joongna.com/product/234125885"
+    },
+    {
+     "platform": "bunjang",
+     "id": "457932032",
+     "title": "맥북에어 M1 13 16Gb",
+     "price": 860000,
+     "variant": "16gb",
+     "url": "https://m.bunjang.co.kr/products/457932032?imp_id=01M9A0VKYXRE6N502EPPS6TDE6&content_position=20"
+    },
+    {
+     "platform": "bunjang",
+     "id": "449538717",
+     "title": "맥북 에어 M1 16GB 256GB 로즈골드",
+     "price": 910000,
+     "variant": "16gb",
+     "url": "https://m.bunjang.co.kr/products/449538717?imp_id=01M9A0VKYXRE6N502EPPS6TDF2&content_position=57"
+    },
+    {
+     "platform": "joongna",
+     "id": "234146365",
+     "title": "맥북 에어 노트북 15인치 M1칩 16GB/512GB",
+     "price": 1100000,
+     "variant": "16gb",
+     "url": "https://web.joongna.com/product/234146365"
+    },
+    {
+     "platform": "hellomarket",
+     "id": "182998899",
+     "title": "맥북에어 M4 15인치 실버 16g 256g 1회 사용 사이클 2 새상품",
+     "price": 1450000,
+     "variant": "16gb",
+     "url": "https://www.hellomarket.com/item/182998899"
+    },
+    {
+     "platform": "bunjang",
+     "id": "451585902",
+     "title": "베터리 효율 100% 16g 2tb m1맥북에어",
+     "price": 1490000,
+     "variant": "16gb",
+     "url": "https://m.bunjang.co.kr/products/451585902?imp_id=01M9A0VKYXRE6N502EPPS6TDF1&content_position=55"
+    },
+    {
+     "platform": "bunjang",
+     "id": "431621040",
+     "title": "[A등급] 맥북 에어 2018 13 i5-1.6GHz 256GB 16GB RAM 스페이스그레이",
+     "price": 299000,
+     "variant": "256gb",
+     "url": "https://m.bunjang.co.kr/products/431621040?imp_id=01M9A0VKYXRE6N502EPPS6TDDW&content_position=9"
+    },
+    {
+     "platform": "joongna",
+     "id": "235014814",
+     "title": "맥북 에어M1 256gb",
+     "price": 400000,
+     "variant": "256gb",
+     "url": "https://web.joongna.com/product/235014814"
+    },
+    {
+     "platform": "hellomarket",
+     "id": "185462603",
+     "title": "맥북 에어 13인치 M1 8GB 256GB 판매합니다.",
+     "price": 460000,
+     "variant": "256gb",
+     "url": "https://www.hellomarket.com/item/185462603"
+    },
+    {
+     "platform": "joongna",
+     "id": "234967780",
+     "title": "S급 맥북에어 M1 256GB 급처",
+     "price": 470000,
+     "variant": "256gb",
+     "url": "https://web.joongna.com/product/234967780"
+    },
+    {
+     "platform": "bunjang",
+     "id": "457885638",
+     "title": "맥북에어 M1 13인치 실버8메모리256GB 상태좋음",
+     "price": 470000,
+     "variant": "256gb",
+     "url": "https://m.bunjang.co.kr/products/457885638?imp_id=01M9A0VKYXRE6N502EPPS6TDE8&content_position=23"
+    },
+    {
+     "platform": "hellomarket",
+     "id": "185241364",
+     "title": "맥북에어 M1 13인치 스페이스그레이 8/256GB | 키보드 상태 좋음",
+     "price": 480000,
+     "variant": "256gb",
+     "url": "https://www.hellomarket.com/item/185241364"
+    },
+    {
+     "platform": "joongna",
+     "id": "234970829",
+     "title": "맥북에어 M1 8GB 256GB 실버",
+     "price": 490000,
+     "variant": "256gb",
+     "url": "https://web.joongna.com/product/234970829"
+    },
+    {
+     "platform": "joongna",
+     "id": "234923874",
+     "title": "맥북 에어 M1 13인치 8GB 256GB 실버",
+     "price": 500000,
+     "variant": "256gb",
+     "url": "https://web.joongna.com/product/234923874"
+    },
+    {
+     "platform": "bunjang",
+     "id": "450272679",
+     "title": "맥북 에어 m1 13인치 256기가 상태 s급",
+     "price": 500000,
+     "variant": "256gb",
+     "url": "https://m.bunjang.co.kr/products/450272679?imp_id=01M9A0VKYXRE6N502EPPS6TDF0&content_position=54"
+    },
+    {
+     "platform": "joongna",
+     "id": "234361796",
+     "title": "맥북에어 m1 8gb 256gb",
+     "price": 530000,
+     "variant": "256gb",
+     "url": "https://web.joongna.com/product/234361796"
+    },
+    {
+     "platform": "joongna",
+     "id": "234896132",
+     "title": "애플 맥북에어 M1 실버 8GB 256GB",
+     "price": 550000,
+     "variant": "256gb",
+     "url": "https://web.joongna.com/product/234896132"
+    },
+    {
+     "platform": "joongna",
+     "id": "233191829",
+     "title": "맥북에어m1 256gb 매직마우스 일괄",
+     "price": 570000,
+     "variant": "256gb",
+     "url": "https://web.joongna.com/product/233191829"
+    },
+    {
+     "platform": "hellomarket",
+     "id": "182990190",
+     "title": "맥북 에어 13 스페이스그레이/M1/256GB/8G/13.3인치",
+     "price": 590000,
+     "variant": "256gb",
+     "url": "https://www.hellomarket.com/item/182990190"
+    },
+    {
+     "platform": "bunjang",
+     "id": "458570683",
+     "title": "애플 맥북 에어 m1 스페이스그레이 256GB",
+     "price": 620000,
+     "variant": "256gb",
+     "url": "https://m.bunjang.co.kr/products/458570683?imp_id=01M9A0VKYXRE6N502EPPS6TDDP&content_position=2"
+    },
+    {
+     "platform": "joongna",
+     "id": "234137952",
+     "title": "맥북에어13 M1 8GB RAM 256GB SSD",
+     "price": 650000,
+     "variant": "256gb",
+     "url": "https://web.joongna.com/product/234137952"
+    },
+    {
+     "platform": "bunjang",
+     "id": "452074810",
+     "title": "맥북에어13 m1 8gb 256gb [풀박스]",
+     "price": 650000,
+     "variant": "256gb",
+     "url": "https://m.bunjang.co.kr/products/452074810?imp_id=01M9A0VKYXRE6N502EPPS6TDER&content_position=43"
+    },
+    {
+     "platform": "joongna",
+     "id": "234946836",
+     "title": "애플 맥북에어 M1 A2337 8GB 256GB 스페이스그레이 박스풀",
+     "price": 670000,
+     "variant": "256gb",
+     "url": "https://web.joongna.com/product/234946836"
+    },
+    {
+     "platform": "bunjang",
+     "id": "323547352",
+     "title": "[최상급 극미중고] 맥북 에어 M1 256GB",
+     "price": 700000,
+     "variant": "256gb",
+     "url": "https://m.bunjang.co.kr/products/323547352?imp_id=01M9A0VKYXRE6N502EPPS6TDDR&content_position=5"
+    },
+    {
+     "platform": "bunjang",
+     "id": "434533983",
+     "title": "맥북 에어 15 M3 256GB 8GB 판매합니다71",
+     "price": 1100000,
+     "variant": "256gb",
+     "url": "https://m.bunjang.co.kr/products/434533983?imp_id=01M9A0VKYT7BR8C9FG4B55CBA8&ref_code=%22%7B%5C%22level1%5C%22%3A%5C%22ad%5C%22%2C%5C%22level2%5C%22%3A%5C%22sa%5C%22%2C%5C%22level3%5C%22%3A%5C%22keyword%5C%22%2C%5C%22level4%5C%22%3A%5C%22keyword-search%5C%22%7D%22&ref_source=sa&ref_medium=AD_N&ref_campaign=%22%7B%5C%22adSetId%5C%22%3A539544%2C%5C%22adPid%5C%22%3A1786121%2C%5C%22uid%5C%22%3A84606279%2C%5C%22matchKeywordId%5C%22%3A0%7D%22&ref_content=0%3AjmauxduDvM1wvAdMd8zlKYrUwoL3M54UyOCq5C1V4BNglaH%2FBP3va6W4HK9KaUj8EeHJ4HIptKutZVSwQXHqX4JTIRJnN9Zf1DZ4RQSYrQRSRt%2FpNtyJBQdyU3bi%2BLabFiMz8GCbHaPFf6J1loI%2FCN2Fs6vsdeC3IoZjdShhzQ4%3D%3A5%3A15&content_position=1"
+    },
+    {
+     "platform": "bunjang",
+     "id": "455424615",
+     "title": "(A 급 풀박스 ) 맥북 에어 로즈골드 M1 13인치 8GB 512GB",
+     "price": 539000,
+     "variant": "512gb",
+     "url": "https://m.bunjang.co.kr/products/455424615?imp_id=01M9A0VKYXRE6N502EPPS6TDET&content_position=45"
+    },
+    {
+     "platform": "hellomarket",
+     "id": "182634336",
+     "title": "(급처) 맥북 에어 m1 512GB 실사용 깨끗",
+     "price": 580000,
+     "variant": "512gb",
+     "url": "https://www.hellomarket.com/item/182634336"
+    },
+    {
+     "platform": "bunjang",
+     "id": "455519719",
+     "title": "맥북에어 M1(8G/512G)로즈골드 [2023-02 제조]",
+     "price": 590000,
+     "variant": "512gb",
+     "url": "https://m.bunjang.co.kr/products/455519719?imp_id=01M9A0VKYXRE6N502EPPS6TDDX&content_position=10"
+    },
+    {
+     "platform": "joongna",
+     "id": "233550987",
+     "title": "애플 맥북 에어 M1칩 8GB/512GB",
+     "price": 630000,
+     "variant": "512gb",
+     "url": "https://web.joongna.com/product/233550987"
+    },
+    {
+     "platform": "bunjang",
+     "id": "452774951",
+     "title": "맥북 에어 실버 M1 13인치 8GB 512GB",
+     "price": 650000,
+     "variant": "512gb",
+     "url": "https://m.bunjang.co.kr/products/452774951?imp_id=01M9A0VKYXRE6N502EPPS6TDEQ&content_position=42"
+    },
+    {
+     "platform": "joongna",
+     "id": "235009976",
+     "title": "m1 맥북에어 8/256",
+     "price": 330000,
+     "variant": "기본",
+     "url": "https://web.joongna.com/product/235009976"
+    },
+    {
+     "platform": "joongna",
+     "id": "234132232",
+     "title": "m1 맥북에어 8/256 화면 파손",
+     "price": 350000,
+     "variant": "기본",
+     "url": "https://web.joongna.com/product/234132232"
+    },
+    {
+     "platform": "bunjang",
+     "id": "456820807",
+     "title": "맥북에어 m",
+     "price": 399000,
+     "variant": "기본",
+     "url": "https://m.bunjang.co.kr/products/456820807?imp_id=01M9A0VKYXRE6N502EPPS6TDEC&content_position=27"
+    },
+    {
+     "platform": "joongna",
+     "id": "235025916",
+     "title": "맥북에어 m1 13인치",
+     "price": 410000,
+     "variant": "기본",
+     "url": "https://web.joongna.com/product/235025916"
+    },
+    {
+     "platform": "joongna",
+     "id": "235025915",
+     "title": "맥북에어 m1 13인치",
+     "price": 410000,
+     "variant": "기본",
+     "url": "https://web.joongna.com/product/235025915"
+    },
+    {
+     "platform": "bunjang",
+     "id": "456152078",
+     "title": "맥북에어 m1 13인치",
+     "price": 425000,
+     "variant": "기본",
+     "url": "https://m.bunjang.co.kr/products/456152078?imp_id=01M9A0VKYXRE6N502EPPS6TDEE&content_position=29"
+    },
+    {
+     "platform": "joongna",
+     "id": "235036635",
+     "title": "맥북 에어 M1 8GB",
+     "price": 450000,
+     "variant": "기본",
+     "url": "https://web.joongna.com/product/235036635"
+    },
+    {
+     "platform": "joongna",
+     "id": "235011240",
+     "title": "애플 맥북 에어 M1 스페이스그레이",
+     "price": 470000,
+     "variant": "기본",
+     "url": "https://web.joongna.com/product/235011240"
+    },
+    {
+     "platform": "joongna",
+     "id": "233821334",
+     "title": "맥북에어 M1 8/256 스페이스그레이 판매합니다",
+     "price": 500000,
+     "variant": "기본",
+     "url": "https://web.joongna.com/product/233821334"
+    },
+    {
+     "platform": "joongna",
+     "id": "232360326",
+     "title": "맥북에어 m1 2020",
+     "price": 500000,
+     "variant": "기본",
+     "url": "https://web.joongna.com/product/232360326"
+    },
+    {
+     "platform": "bunjang",
+     "id": "455808274",
+     "title": "맥북에어 13 M1 8 256 스그",
+     "price": 530000,
+     "variant": "기본",
+     "url": "https://m.bunjang.co.kr/products/455808274?imp_id=01M9A0VKYXRE6N502EPPS6TDEH&content_position=33"
+    },
+    {
+     "platform": "bunjang",
+     "id": "452303412",
+     "title": "맥북 에어 13인치 실버 2020년형 M",
+     "price": 531910,
+     "variant": "기본",
+     "url": "https://m.bunjang.co.kr/products/452303412?imp_id=01M9A0VKYXRE6N502EPPS6TDES&content_position=44"
+    },
+    {
+     "platform": "bunjang",
+     "id": "458248159",
+     "title": "애플 맥북 에어 M1 스페이스 그레이 8GB, 애플 키보드&마우스 포함",
+     "price": 540000,
+     "variant": "기본",
+     "url": "https://m.bunjang.co.kr/products/458248159?imp_id=01M9A0VKYXRE6N502EPPS6TDE1&content_position=15"
+    },
+    {
+     "platform": "joongna",
+     "id": "233835450",
+     "title": "애플 맥북 에어 M1 실버",
+     "price": 550000,
+     "variant": "기본",
+     "url": "https://web.joongna.com/product/233835450"
+    },
+    {
+     "platform": "joongna",
+     "id": "233330784",
+     "title": "맥북 m1 에어",
+     "price": 550000,
+     "variant": "기본",
+     "url": "https://web.joongna.com/product/233330784"
+    },
+    {
+     "platform": "bunjang",
+     "id": "455985580",
+     "title": "맥북 에어 m",
+     "price": 550000,
+     "variant": "기본",
+     "url": "https://m.bunjang.co.kr/products/455985580?imp_id=01M9A0VKYXRE6N502EPPS6TDEG&content_position=32"
+    },
+    {
+     "platform": "joongna",
+     "id": "233968281",
+     "title": "2020 맥북 에어 M1 8/256",
+     "price": 560000,
+     "variant": "기본",
+     "url": "https://web.joongna.com/product/233968281"
+    },
+    {
+     "platform": "bunjang",
+     "id": "457595345",
+     "title": "애플 맥북 에어 M1 8GB 256",
+     "price": 560000,
+     "variant": "기본",
+     "url": "https://m.bunjang.co.kr/products/457595345?imp_id=01M9A0VKYXRE6N502EPPS6TDEB&content_position=26"
+    },
+    {
+     "platform": "joongna",
+     "id": "234979623",
+     "title": "맥북에어 M1 풀박 100%",
+     "price": 600000,
+     "variant": "기본",
+     "url": "https://web.joongna.com/product/234979623"
+    },
+    {
+     "platform": "joongna",
+     "id": "233909064",
+     "title": "맥북에어 m1 13인치 8GB/1tb",
+     "price": 600000,
+     "variant": "기본",
+     "url": "https://web.joongna.com/product/233909064"
+    },
+    {
+     "platform": "joongna",
+     "id": "233863864",
+     "title": "맥북에어m1 8GB/1tb",
+     "price": 600000,
+     "variant": "기본",
+     "url": "https://web.joongna.com/product/233863864"
+    },
+    {
+     "platform": "bunjang",
+     "id": "317721009",
+     "title": "맥북에어13 M",
+     "price": 644000,
+     "variant": "기본",
+     "url": "https://m.bunjang.co.kr/products/317721009?imp_id=01M9A0VKYXRE6N502EPPS6TDE4&content_position=18"
+    },
+    {
+     "platform": "bunjang",
+     "id": "450317884",
+     "title": "맥북 에어 m1 8기가 256실버",
+     "price": 670000,
+     "variant": "기본",
+     "url": "https://m.bunjang.co.kr/products/450317884?imp_id=01M9A0VKYXRE6N502EPPS6TDEY&content_position=52"
+    },
+    {
+     "platform": "joongna",
+     "id": "219960292",
+     "title": "Apple 맥북 에어 13 실버 M1",
+     "price": 700000,
+     "variant": "기본",
+     "url": "https://web.joongna.com/product/219960292"
+    },
+    {
+     "platform": "hellomarket",
+     "id": "182998398",
+     "title": "맥북 에어 m1 256 / 성능 최대치 99%",
+     "price": 780000,
+     "variant": "기본",
+     "url": "https://www.hellomarket.com/item/182998398"
+    },
+    {
+     "platform": "hellomarket",
+     "id": "182494485",
+     "title": "맥북 에어 M1 13인치 256/8 스페이스그레이 풀박",
+     "price": 820000,
+     "variant": "기본",
+     "url": "https://www.hellomarket.com/item/182494485"
+    }
+   ],
+   "auditSampleMeta": {
+    "kept": 79,
+    "saved": 60,
+    "method": "변형 비례 배분(최소 4건) 후 가격순 등간격 추출, 최대 60건"
+   }
   }
  },
- "updatedAt": "2026-12-21T14:42:39+09:00",
+ "updatedAt": "2026-12-22T06:42:29+09:00",
  "label": "맥북 에어 M1"
 }
