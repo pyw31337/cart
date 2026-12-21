@@ -1,9 +1,45 @@
 {
  "ok": true,
  "schema": "letscart.hotdeal.detail.v1",
- "generatedAt": "2026-12-22T07:36:04+09:00",
- "feedGeneratedAt": "2026-12-22T07:36:03+09:00",
+ "generatedAt": "2026-12-22T08:07:43+09:00",
+ "feedGeneratedAt": "2026-12-22T08:07:41+09:00",
  "products": {
+  "enuri-8380355": {
+   "n": "코카콜라음료 코카콜라 제로 300ml [24개]",
+   "p": 18850,
+   "i": "https://pyw31337.github.io/cart/assets/trending-media/enuri-8380355.webp",
+   "u": "https://mobile.enuri.com/catalog/8380355",
+   "s": "G마켓",
+   "r": 4.9,
+   "v": 5335
+  },
+  "enuri-127507474": {
+   "n": "코카콜라음료 코카콜라 제로 490ml [24개]",
+   "p": 23650,
+   "i": "https://pyw31337.github.io/cart/assets/trending-media/enuri-127507474.webp",
+   "u": "https://mobile.enuri.com/catalog/127507474",
+   "s": "G마켓",
+   "r": 4.8,
+   "v": 4591
+  },
+  "enuri-148750406": {
+   "n": "동아제약 가그린 어드밴스드 제로 오리지널 750ml [3개]",
+   "p": 14900,
+   "i": "https://pyw31337.github.io/cart/assets/trending-media/enuri-148750406.webp",
+   "u": "https://mobile.enuri.com/catalog/148750406",
+   "s": "11번가",
+   "r": 4.8,
+   "v": 1047
+  },
+  "enuri-39263793": {
+   "n": "코카콜라음료 코카콜라 190ml [30개]",
+   "p": 15870,
+   "i": "https://pyw31337.github.io/cart/assets/trending-media/enuri-39263793.webp",
+   "u": "https://mobile.enuri.com/catalog/39263793",
+   "s": "G마켓",
+   "r": 4.8,
+   "v": 33642
+  },
   "enuri-147347544": {
    "n": "Lapiaf 헤링본 팬츠 3종 2264749",
    "p": 16650,
@@ -183,42 +219,6 @@
    "s": "에누리",
    "r": 4.6,
    "v": 581
-  },
-  "enuri-8380355": {
-   "n": "코카콜라음료 코카콜라 제로 300ml [24개]",
-   "p": 18850,
-   "i": "https://pyw31337.github.io/cart/assets/trending-media/enuri-8380355.webp",
-   "u": "https://mobile.enuri.com/catalog/8380355",
-   "s": "G마켓",
-   "r": 4.9,
-   "v": 5335
-  },
-  "enuri-127507474": {
-   "n": "코카콜라음료 코카콜라 제로 490ml [24개]",
-   "p": 23650,
-   "i": "https://pyw31337.github.io/cart/assets/trending-media/enuri-127507474.webp",
-   "u": "https://mobile.enuri.com/catalog/127507474",
-   "s": "G마켓",
-   "r": 4.8,
-   "v": 4591
-  },
-  "enuri-148750406": {
-   "n": "동아제약 가그린 어드밴스드 제로 오리지널 750ml [3개]",
-   "p": 14900,
-   "i": "https://pyw31337.github.io/cart/assets/trending-media/enuri-148750406.webp",
-   "u": "https://mobile.enuri.com/catalog/148750406",
-   "s": "11번가",
-   "r": 4.8,
-   "v": 1047
-  },
-  "enuri-39263793": {
-   "n": "코카콜라음료 코카콜라 190ml [30개]",
-   "p": 15870,
-   "i": "https://pyw31337.github.io/cart/assets/trending-media/enuri-39263793.webp",
-   "u": "https://mobile.enuri.com/catalog/39263793",
-   "s": "G마켓",
-   "r": 4.8,
-   "v": 33642
   },
   "enuri-149502645": {
    "n": "제주농협 귤로장생 조생 노지 로얄과(2S-M) 감귤 4.5kg",
@@ -888,8 +888,114 @@
   }
  },
  "items": {
+  "d92f74335df99": {
+   "gallery": [
+    {
+     "src": "https://img.danuri.io/catalog-image/203/013/074/3c50e61d5828425c81052b858de13ec1.jpg",
+     "small": null,
+     "kind": "catalog",
+     "caption": "에누리 카탈로그 사진 — 같은 상품으로 검색된 상품",
+     "alt": "롯데칠성음료 펩시콜라 210ml + 칠성사이다 210ml [60개]"
+    }
+   ],
+   "specs": [
+    [
+     "딜 구성",
+     "6.3L"
+    ],
+    [
+     "단위가격",
+     "100ml당 353원"
+    ],
+    [
+     "브랜드",
+     "롯데칠성음료"
+    ],
+    [
+     "품목",
+     "탄산음료"
+    ],
+    [
+     "세트종류",
+     "2종세트"
+    ],
+    [
+     "용량",
+     "210ml"
+    ],
+    [
+     "용기형태",
+     "캔류"
+    ],
+    [
+     "구성",
+     "펩시콜라 210ml x 30개 · 칠성사이다 210ml x 30개"
+    ],
+    [
+     "분류",
+     "탄산수/탄산음료 · 에이드/기타탄산음료"
+    ]
+   ],
+   "match": {
+    "id": "enuri-131126704",
+    "how": "sku",
+    "score": 1.0,
+    "name": "롯데칠성음료 펩시콜라 210ml + 칠성사이다 210ml [60개]"
+   },
+   "reviews": {
+    "source": "에누리",
+    "rating": 4.8,
+    "count": 4217,
+    "url": "https://price.enuri.com/catalog/131126704",
+    "items": [
+     {
+      "rating": 1,
+      "date": "2026-07-21",
+      "author": "ph****",
+      "mall": "옥션",
+      "text": "지금까지 받아본 택배 중 역대급 배송상태네요,, 장마 기간이라 배송전이건 배송중이던 박스가 젖을 수는 있다고는 생각은 듭니다. 하지만 안에 제품 상태도 확인 안된상태에서 테이프로 덕지덕지 덧붙여 보내면 끝인가요?? (젖은 상태에서 테이프 붙은티 너무 많이 나요!) 또한 제품 이상여부 확인 및 뒷수습은 소비자 몫이 맞나요?? 상품이 캔 제품이라 제품 자체에는 문제가 없으나 2박스 중 하단에 있던 박스는 다 젖어 혹시나 캔 터진거 아닌가 일일히 확인하고 물로 행궜습…"
+     },
+     {
+      "rating": 4,
+      "date": "2026-06-02",
+      "author": "ws****",
+      "mall": "G마켓",
+      "text": "아니 무거운 음료 캔 2박스를 다른 상품(겁나 무거운 세제2통)하고 묶어서 같이 보내시면… 그걸 드는 배송기사님 외 주문자의 허리는 어쩌라고… 세제가 샐 거라는 생각은 못하셨나요? ㅠㅠ세제 뚜껑이 새서 박스가 흥건히 젖고 펩시 콜라 입구에 다 묻어서 일일히 하나씩 씻어야했어요. 세제도 제가 개봉하자마자 닦아서 저 정도지 진짜 처참했습니다. 음료는 급해서 반품 안하는데 진짜 이러지 마세요 ㅜㅜ하나씩 배송해주세여."
+     },
+     {
+      "rating": 5,
+      "date": "2026-06-20",
+      "author": "ca****",
+      "mall": "G마켓",
+      "text": "탄산을 항상 먹고 있는데 콜라랑 사이다는 쟁겨두는 편이에요. 가장 저렴하고 쿠팡보다 저렴합니다. 배송도 빨라서 너무 좋고 캐니 휘거나 훼손된 거 없이 잘 왔습니다. 박스에 담겨져서 하나 또 훼손이 없네요."
+     },
+     {
+      "rating": 5,
+      "date": "2026-03-10",
+      "author": "ko****",
+      "mall": "옥션",
+      "text": "펩시, 칠성 사이다 둘 다 구매해서 너무 좋네요. 한번에 마시기 좋은 사이즈이고 둘 다 짜릿하고 시원하네요. 저렴한 가격으로 잘 구매했습니다. 안전하게 잘 받았습니다."
+     }
+    ]
+   },
+   "series": null,
+   "similar": [
+    "enuri-8380355",
+    "enuri-127507474",
+    "enuri-148750406",
+    "enuri-39263793"
+   ]
+  },
   "d4846914167c2": {
-   "gallery": [],
+   "gallery": [
+    {
+     "src": "https://pyw31337.github.io/cart/assets/hotdeal-media/lg/d4846914167c2.webp",
+     "small": "https://pyw31337.github.io/cart/assets/hotdeal-media/d4846914167c2.webp",
+     "kind": "page",
+     "caption": "원문 페이지에서 가져온 사진입니다",
+     "alt": "엘무드 톤온톤 트위드 가디건 1.9만원"
+    }
+   ],
    "specs": [],
    "match": null,
    "reviews": null,
@@ -2317,8 +2423,8 @@
   "d0f0193d6e851": {
    "gallery": [
     {
-     "src": "https://img2.quasarzone.com/qb_saleinfo/2026/12/22/qt_305a36315287c0f50016f1d49b6f98f9.webp?",
-     "small": null,
+     "src": "https://pyw31337.github.io/cart/assets/hotdeal-media/lg/d0f0193d6e851.webp",
+     "small": "https://pyw31337.github.io/cart/assets/hotdeal-media/d0f0193d6e851.webp",
      "kind": "source",
      "caption": null,
      "alt": "ARCTIC MX-7 서린 8g (MX 제품류 할인)"
@@ -2419,8 +2525,8 @@
   "d58f74709bc17": {
    "gallery": [
     {
-     "src": "https://img2.quasarzone.com/qb_saleinfo/2026/12/22/qt_c131be3921dcc04df3fbacc55e96f29f.webp?",
-     "small": null,
+     "src": "https://pyw31337.github.io/cart/assets/hotdeal-media/lg/d58f74709bc17.webp",
+     "small": "https://pyw31337.github.io/cart/assets/hotdeal-media/d58f74709bc17.webp",
      "kind": "source",
      "caption": null,
      "alt": "KLEVV DDR5-6000 CL30 FIT V 32GB"
@@ -5627,13 +5733,13 @@
   }
  },
  "stats": {
-  "deals": 116,
-  "matched": 27,
-  "reviews": 22,
+  "deals": 117,
+  "matched": 28,
+  "reviews": 23,
   "series": 2,
-  "photos": 114,
-  "specs": 38,
-  "enuriScraped": 27,
-  "reviewItems": 80
+  "photos": 116,
+  "specs": 39,
+  "enuriScraped": 28,
+  "reviewItems": 84
  }
 }

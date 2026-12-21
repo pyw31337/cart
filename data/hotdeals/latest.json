@@ -1,93 +1,93 @@
 {
  "ok": true,
  "schema": "letscart.hotdeals.v1",
- "generatedAt": "2026-12-22T07:36:03+09:00",
+ "generatedAt": "2026-12-22T08:07:41+09:00",
  "date": "2026-12-22",
  "sources": {
   "ppomppu": {
    "source": "ppomppu",
    "label": "뽐뿌",
-   "lastRun": "2026-12-22T07:35:42+09:00",
+   "lastRun": "2026-12-22T08:07:26+09:00",
    "status": 200,
    "count": 0,
    "error": "XML no element found: line 1, column 0",
    "lastSuccess": "2026-12-11T08:05:00+09:00",
-   "fails": 174
+   "fails": 175
   },
   "ppomppu2": {
    "source": "ppomppu2",
    "label": "뽐뿌(휴대폰)",
-   "lastRun": "2026-12-22T07:35:42+09:00",
+   "lastRun": "2026-12-22T08:07:26+09:00",
    "status": 200,
    "count": 0,
    "error": "XML no element found: line 1, column 0",
    "lastSuccess": "2026-12-11T08:05:00+09:00",
-   "fails": 174
+   "fails": 175
   },
   "clien": {
    "source": "clien",
    "label": "클리앙",
-   "lastRun": "2026-12-22T07:35:43+09:00",
+   "lastRun": "2026-12-22T08:07:27+09:00",
    "status": 200,
    "count": 14,
    "error": null,
-   "lastSuccess": "2026-12-22T07:35:43+09:00",
+   "lastSuccess": "2026-12-22T08:07:27+09:00",
    "fails": 0
   },
   "dealbada": {
    "source": "dealbada",
    "label": "딜바다",
-   "lastRun": "2026-12-22T07:35:43+09:00",
+   "lastRun": "2026-12-22T08:07:28+09:00",
    "status": 200,
    "count": 14,
    "error": null,
-   "lastSuccess": "2026-12-22T07:35:43+09:00",
+   "lastSuccess": "2026-12-22T08:07:28+09:00",
    "fails": 0
   },
   "quasarzone": {
    "source": "quasarzone",
    "label": "퀘이사존",
-   "lastRun": "2026-12-22T07:35:45+09:00",
+   "lastRun": "2026-12-22T08:07:32+09:00",
    "status": 200,
    "count": 19,
    "error": null,
-   "lastSuccess": "2026-12-22T07:35:45+09:00",
+   "lastSuccess": "2026-12-22T08:07:32+09:00",
    "fails": 0
   },
   "ruliweb": {
    "source": "ruliweb",
    "label": "루리웹",
-   "lastRun": "2026-12-22T07:35:43+09:00",
+   "lastRun": "2026-12-22T08:07:30+09:00",
    "status": 200,
    "count": 32,
    "error": null,
    "fails": 0,
-   "lastSuccess": "2026-12-22T07:35:43+09:00"
+   "lastSuccess": "2026-12-22T08:07:30+09:00"
   },
   "algumon": {
    "source": "algumon",
    "label": "알구몬",
-   "lastRun": "2026-12-22T07:35:45+09:00",
+   "lastRun": "2026-12-22T08:07:32+09:00",
    "status": 200,
    "count": 0,
    "error": null,
-   "fails": 129,
+   "fails": 130,
    "lastSuccess": "2026-12-13T18:34:46+09:00"
   },
   "eomisae": {
    "source": "eomisae",
    "label": "어미새",
-   "lastRun": "2026-12-22T07:35:45+09:00",
+   "lastRun": "2026-12-22T08:07:32+09:00",
    "status": 200,
    "count": 35,
    "error": null,
    "fails": 0,
-   "lastSuccess": "2026-12-22T07:35:45+09:00"
+   "lastSuccess": "2026-12-22T08:07:32+09:00"
   }
  },
  "stats": {
-  "classified": 89,
-  "coverage": 0.7672,
+  "classified": 90,
+  "coverage": 0.7692,
   "groups": {
    "etc": 27,
    "fashion": 26,
@@ -97,9 +97,9 @@
    "meat": 5,
    "kitchenware": 4,
    "frozen-meal": 4,
+   "soda": 3,
    "wet-wipes": 2,
    "bedding": 2,
-   "soda": 2,
    "fruit": 2,
    "kitchen-appliance": 2,
    "supplement": 2,
@@ -230,6 +230,105 @@
  },
  "deals": [
   {
+   "id": "d92f74335df99",
+   "signature": "92f74335df995347e5ca",
+   "sigs": [
+    "92f74335df995347e5ca"
+   ],
+   "market": "gmarket",
+   "marketLabel": "지마켓",
+   "marketFrom": "prefix",
+   "title": "칠성사이다 210ml 30캔+350ml 24캔 (22,230원...",
+   "titleRaw": "[지마켓] 칠성사이다 210ml 30캔+350ml 24캔 (22,230원...",
+   "price": 22230,
+   "listPrice": null,
+   "shipping": null,
+   "url": "https://bbs.ruliweb.com/market/board/1020/read/110095?",
+   "source": "ruliweb",
+   "sourceLabel": "루리웹",
+   "sources": [
+    {
+     "source": "ruliweb",
+     "label": "루리웹",
+     "url": "https://bbs.ruliweb.com/market/board/1020/read/110095?",
+     "postedAt": null,
+     "price": 22230
+    }
+   ],
+   "postedAt": null,
+   "firstSeen": "2026-12-22T08:07:32+09:00",
+   "author": null,
+   "board": "핫딜/예판",
+   "categoryHint": null,
+   "body": "",
+   "image": null,
+   "tokens": [
+    "210ml",
+    "22",
+    "230원",
+    "24캔",
+    "30캔+350ml",
+    "칠성사이다"
+   ],
+   "qty": [
+    "210ml",
+    "24캔",
+    "30캔",
+    "350ml"
+   ],
+   "variant": [],
+   "pkey": "txt:4bb8fd91a066e692",
+   "primary": true,
+   "lastSeen": "2026-12-22T08:07:32+09:00",
+   "obs": [
+    {
+     "t": "2026-12-22T08:07:32+09:00",
+     "p": 22230
+    }
+   ],
+   "group": {
+    "slug": "soda",
+    "label": "탄산·음료",
+    "emoji": "🥤",
+    "score": 5.0
+   },
+   "imageKind": null,
+   "enuri": {
+    "sku": "131126704",
+    "name": "롯데칠성음료 펩시콜라 210ml + 칠성사이다 210ml",
+    "lowPrice": 24900,
+    "highPrice": 55200,
+    "image": "https://image.enuri.info/webimage_300/20528500000/20528540000/20528542859",
+    "url": "https://price.enuri.com/catalog/131126704",
+    "rating": 4.8,
+    "reviews": 4155,
+    "brand": "롯데칠성음료"
+   },
+   "baseline": {
+    "label": null,
+    "days": 0,
+    "low": 22230,
+    "current": 22230,
+    "hist": [
+     {
+      "t": "2026-12-22T08:07:32+09:00",
+      "p": 22230
+     }
+    ]
+   },
+   "spec": {
+    "total": 6300.0,
+    "dim": "ml",
+    "totalText": "6.3L",
+    "unitPrice": 353,
+    "per": 100,
+    "unitLabel": "ml",
+    "unitText": "100ml당 353원"
+   },
+   "unitPrice": 353,
+   "unitText": "100ml당 353원"
+  },
+  {
    "id": "d4846914167c2",
    "signature": "4846914167c223ca38bf",
    "sigs": [
@@ -261,7 +360,7 @@
    "board": "핫딜",
    "categoryHint": "패션",
    "body": "",
-   "image": null,
+   "image": "https://pyw31337.github.io/cart/assets/hotdeal-media/d4846914167c2.webp",
    "tokens": [
     "1",
     "9만원",
@@ -274,7 +373,7 @@
    "variant": [],
    "pkey": "txt:4a28d8ded726492a",
    "primary": true,
-   "lastSeen": "2026-12-22T07:35:45+09:00",
+   "lastSeen": "2026-12-22T08:07:32+09:00",
    "obs": [
     {
      "t": "2026-12-22T07:16:38+09:00",
@@ -287,7 +386,7 @@
     "emoji": "👕",
     "score": 5.8
    },
-   "imageKind": null,
+   "imageKind": "page",
    "enuri": {
     "miss": true,
     "keyword": "엘무드 톤온톤"
@@ -304,7 +403,8 @@
      }
     ]
    },
-   "lastPrice": 19000
+   "lastPrice": 19000,
+   "imageAlt": "엘무드 톤온톤 트위드 가디건 1.9만원"
   },
   {
    "id": "ddae79d7d2619",
@@ -346,7 +446,7 @@
    "variant": [],
    "pkey": "txt:8f42e97faa779c2d",
    "primary": true,
-   "lastSeen": "2026-12-22T07:35:45+09:00",
+   "lastSeen": "2026-12-22T08:07:32+09:00",
    "obs": [
     {
      "t": "2026-12-22T07:16:38+09:00",
@@ -421,7 +521,7 @@
    "variant": [],
    "pkey": "txt:f8c33f27b16099ce",
    "primary": true,
-   "lastSeen": "2026-12-22T07:35:45+09:00",
+   "lastSeen": "2026-12-22T08:07:32+09:00",
    "obs": [
     {
      "t": "2026-12-22T06:35:21+09:00",
@@ -492,7 +592,7 @@
    "variant": [],
    "pkey": "txt:81584f628fc5c240",
    "primary": true,
-   "lastSeen": "2026-12-22T07:35:45+09:00",
+   "lastSeen": "2026-12-22T08:07:32+09:00",
    "obs": [
     {
      "t": "2026-12-22T04:05:22+09:00",
@@ -570,7 +670,7 @@
    "variant": [],
    "pkey": "txt:c2c4fd58512142e0",
    "primary": true,
-   "lastSeen": "2026-12-22T07:35:45+09:00",
+   "lastSeen": "2026-12-22T08:07:32+09:00",
    "obs": [
     {
      "t": "2026-12-22T04:05:22+09:00",
@@ -646,7 +746,7 @@
    "variant": [],
    "pkey": "txt:a59ef697936d330e",
    "primary": true,
-   "lastSeen": "2026-12-22T07:35:45+09:00",
+   "lastSeen": "2026-12-22T08:07:32+09:00",
    "obs": [
     {
      "t": "2026-12-22T04:05:22+09:00",
@@ -724,7 +824,7 @@
    "variant": [],
    "pkey": "txt:81b46413f6a062ed",
    "primary": true,
-   "lastSeen": "2026-12-22T07:35:45+09:00",
+   "lastSeen": "2026-12-22T08:07:32+09:00",
    "obs": [
     {
      "t": "2026-12-22T04:05:22+09:00",
@@ -805,7 +905,7 @@
    "variant": [],
    "pkey": "txt:a54f723126fe3199",
    "primary": true,
-   "lastSeen": "2026-12-22T07:35:45+09:00",
+   "lastSeen": "2026-12-22T08:07:32+09:00",
    "obs": [
     {
      "t": "2026-12-22T04:05:22+09:00",
@@ -975,7 +1075,7 @@
    "variant": [],
    "pkey": "txt:2829ac22a76c06ce",
    "primary": true,
-   "lastSeen": "2026-12-22T07:35:45+09:00",
+   "lastSeen": "2026-12-22T08:07:32+09:00",
    "obs": [
     {
      "t": "2026-12-22T04:05:22+09:00",
@@ -1055,7 +1155,7 @@
    "variant": [],
    "pkey": "txt:12cb813211125757",
    "primary": true,
-   "lastSeen": "2026-12-22T07:35:45+09:00",
+   "lastSeen": "2026-12-22T08:07:32+09:00",
    "obs": [
     {
      "t": "2026-12-22T04:05:22+09:00",
@@ -1139,7 +1239,7 @@
    "variant": [],
    "pkey": "txt:dee55b4ecfacf878",
    "primary": true,
-   "lastSeen": "2026-12-22T07:35:45+09:00",
+   "lastSeen": "2026-12-22T08:07:32+09:00",
    "obs": [
     {
      "t": "2026-12-22T04:05:22+09:00",
@@ -1235,7 +1335,7 @@
    "variant": [],
    "pkey": "txt:2e008fff0bc4111d",
    "primary": true,
-   "lastSeen": "2026-12-22T07:35:45+09:00",
+   "lastSeen": "2026-12-22T08:07:32+09:00",
    "obs": [
     {
      "t": "2026-12-22T04:05:22+09:00",
@@ -1404,7 +1504,7 @@
    "variant": [],
    "pkey": "txt:bf1ced19ffc0f50a",
    "primary": true,
-   "lastSeen": "2026-12-22T07:35:45+09:00",
+   "lastSeen": "2026-12-22T08:07:32+09:00",
    "obs": [
     {
      "t": "2026-12-22T04:05:22+09:00",
@@ -1480,7 +1580,7 @@
    "variant": [],
    "pkey": "txt:34f4aad12f18426c",
    "primary": true,
-   "lastSeen": "2026-12-22T07:35:45+09:00",
+   "lastSeen": "2026-12-22T08:07:32+09:00",
    "obs": [
     {
      "t": "2026-12-22T04:05:22+09:00",
@@ -1555,7 +1655,7 @@
    "variant": [],
    "pkey": "txt:9040042496748569",
    "primary": true,
-   "lastSeen": "2026-12-22T07:35:45+09:00",
+   "lastSeen": "2026-12-22T08:07:32+09:00",
    "obs": [
     {
      "t": "2026-12-22T04:05:22+09:00",
@@ -1625,7 +1725,7 @@
    "variant": [],
    "pkey": "txt:09c01235d4be18c4",
    "primary": true,
-   "lastSeen": "2026-12-22T07:35:45+09:00",
+   "lastSeen": "2026-12-22T08:07:32+09:00",
    "obs": [
     {
      "t": "2026-12-22T04:05:22+09:00",
@@ -1695,7 +1795,7 @@
    "variant": [],
    "pkey": "txt:7d10affeb2e47b4b",
    "primary": true,
-   "lastSeen": "2026-12-22T07:35:45+09:00",
+   "lastSeen": "2026-12-22T08:07:32+09:00",
    "obs": [
     {
      "t": "2026-12-22T04:05:22+09:00",
@@ -1763,7 +1863,7 @@
    "variant": [],
    "pkey": "txt:bea87f3364917b51",
    "primary": true,
-   "lastSeen": "2026-12-22T07:35:45+09:00",
+   "lastSeen": "2026-12-22T08:07:32+09:00",
    "obs": [
     {
      "t": "2026-12-22T04:05:22+09:00",
@@ -1835,7 +1935,7 @@
    "variant": [],
    "pkey": "txt:d83af08c9e0f846e",
    "primary": true,
-   "lastSeen": "2026-12-22T07:35:45+09:00",
+   "lastSeen": "2026-12-22T08:07:32+09:00",
    "obs": [
     {
      "t": "2026-12-22T04:05:22+09:00",
@@ -1903,7 +2003,7 @@
    "variant": [],
    "pkey": "txt:c544328bcc22f00e",
    "primary": true,
-   "lastSeen": "2026-12-22T07:35:45+09:00",
+   "lastSeen": "2026-12-22T08:07:32+09:00",
    "obs": [
     {
      "t": "2026-12-22T04:05:22+09:00",
@@ -1974,7 +2074,7 @@
    "variant": [],
    "pkey": "txt:c44f4cded12ca5f2",
    "primary": true,
-   "lastSeen": "2026-12-22T07:35:45+09:00",
+   "lastSeen": "2026-12-22T08:07:32+09:00",
    "obs": [
     {
      "t": "2026-12-22T04:05:22+09:00",
@@ -2044,7 +2144,7 @@
    "variant": [],
    "pkey": "txt:846de01bf8ac383c",
    "primary": true,
-   "lastSeen": "2026-12-22T07:35:45+09:00",
+   "lastSeen": "2026-12-22T08:07:32+09:00",
    "obs": [
     {
      "t": "2026-12-22T04:05:22+09:00",
@@ -2114,7 +2214,7 @@
    "variant": [],
    "pkey": "txt:f8847f625010e4ba",
    "primary": true,
-   "lastSeen": "2026-12-22T07:35:45+09:00",
+   "lastSeen": "2026-12-22T08:07:32+09:00",
    "obs": [
     {
      "t": "2026-12-22T04:05:22+09:00",
@@ -2184,7 +2284,7 @@
    "variant": [],
    "pkey": "txt:b198117f6fd21979",
    "primary": true,
-   "lastSeen": "2026-12-22T07:35:45+09:00",
+   "lastSeen": "2026-12-22T08:07:32+09:00",
    "obs": [
     {
      "t": "2026-12-22T04:05:22+09:00",
@@ -2261,7 +2361,7 @@
    "variant": [],
    "pkey": "txt:fa1626a6ebd140fd",
    "primary": true,
-   "lastSeen": "2026-12-22T07:35:45+09:00",
+   "lastSeen": "2026-12-22T08:07:32+09:00",
    "obs": [
     {
      "t": "2026-12-22T04:05:22+09:00",
@@ -2329,7 +2429,7 @@
    "variant": [],
    "pkey": "txt:78d7a4f5f789ce6b",
    "primary": true,
-   "lastSeen": "2026-12-22T07:35:45+09:00",
+   "lastSeen": "2026-12-22T08:07:32+09:00",
    "obs": [
     {
      "t": "2026-12-22T04:05:22+09:00",
@@ -2398,7 +2498,7 @@
    "variant": [],
    "pkey": "txt:586280ceea3ced9f",
    "primary": true,
-   "lastSeen": "2026-12-22T07:35:45+09:00",
+   "lastSeen": "2026-12-22T08:07:32+09:00",
    "obs": [
     {
      "t": "2026-12-22T04:05:22+09:00",
@@ -2465,7 +2565,7 @@
    "variant": [],
    "pkey": "txt:2e05e45bae3362d7",
    "primary": true,
-   "lastSeen": "2026-12-22T07:35:45+09:00",
+   "lastSeen": "2026-12-22T08:07:32+09:00",
    "obs": [
     {
      "t": "2026-12-22T04:05:22+09:00",
@@ -2535,7 +2635,7 @@
    "variant": [],
    "pkey": "txt:a07889bdb39c77a8",
    "primary": true,
-   "lastSeen": "2026-12-22T07:35:45+09:00",
+   "lastSeen": "2026-12-22T08:07:32+09:00",
    "obs": [
     {
      "t": "2026-12-22T04:05:22+09:00",
@@ -2604,7 +2704,7 @@
    "variant": [],
    "pkey": "txt:29b928f3d285d687",
    "primary": true,
-   "lastSeen": "2026-12-22T07:35:45+09:00",
+   "lastSeen": "2026-12-22T08:07:32+09:00",
    "obs": [
     {
      "t": "2026-12-22T04:05:22+09:00",
@@ -2674,7 +2774,7 @@
    "variant": [],
    "pkey": "txt:65324449093aa358",
    "primary": true,
-   "lastSeen": "2026-12-22T07:35:45+09:00",
+   "lastSeen": "2026-12-22T08:07:32+09:00",
    "obs": [
     {
      "t": "2026-12-22T04:05:22+09:00",
@@ -2754,7 +2854,7 @@
    "variant": [],
    "pkey": "txt:cd9da0666cd3bb60",
    "primary": true,
-   "lastSeen": "2026-12-22T07:35:45+09:00",
+   "lastSeen": "2026-12-22T08:07:32+09:00",
    "obs": [
     {
      "t": "2026-12-22T04:05:22+09:00",
@@ -2838,7 +2938,7 @@
    "variant": [],
    "pkey": "txt:61c5788a9265e747",
    "primary": true,
-   "lastSeen": "2026-12-22T07:35:45+09:00",
+   "lastSeen": "2026-12-22T08:07:32+09:00",
    "obs": [
     {
      "t": "2026-12-22T04:05:22+09:00",
@@ -2922,7 +3022,7 @@
    "variant": [],
    "pkey": "txt:24243f4bfe8d2275",
    "primary": true,
-   "lastSeen": "2026-12-22T07:35:45+09:00",
+   "lastSeen": "2026-12-22T08:07:32+09:00",
    "obs": [
     {
      "t": "2026-12-22T04:05:22+09:00",
@@ -3002,7 +3102,7 @@
    "variant": [],
    "pkey": "txt:15152b7c96dd7818",
    "primary": true,
-   "lastSeen": "2026-12-22T07:35:45+09:00",
+   "lastSeen": "2026-12-22T08:07:32+09:00",
    "obs": [
     {
      "t": "2026-12-22T04:05:22+09:00",
@@ -3086,7 +3186,7 @@
    "variant": [],
    "pkey": "txt:1ec188c2c671cadf",
    "primary": true,
-   "lastSeen": "2026-12-22T07:35:45+09:00",
+   "lastSeen": "2026-12-22T08:07:32+09:00",
    "obs": [
     {
      "t": "2026-12-22T04:05:22+09:00",
@@ -3160,7 +3260,7 @@
    "variant": [],
    "pkey": "txt:553015de3a2f3895",
    "primary": true,
-   "lastSeen": "2026-12-22T07:35:45+09:00",
+   "lastSeen": "2026-12-22T08:07:32+09:00",
    "obs": [
     {
      "t": "2026-12-22T04:05:22+09:00",
@@ -3229,7 +3329,7 @@
    "variant": [],
    "pkey": "txt:00879caaeec917cf",
    "primary": true,
-   "lastSeen": "2026-12-22T07:35:43+09:00",
+   "lastSeen": "2026-12-22T08:07:28+09:00",
    "obs": [
     {
      "t": "2026-12-22T04:05:17+09:00",
@@ -3294,7 +3394,7 @@
    "board": "핫딜",
    "categoryHint": "PC/하드웨어",
    "body": "",
-   "image": "https://img2.quasarzone.com/qb_saleinfo/2026/12/22/qt_305a36315287c0f50016f1d49b6f98f9.webp?",
+   "image": "https://pyw31337.github.io/cart/assets/hotdeal-media/d0f0193d6e851.webp",
    "tokens": [
     "7",
     "8g",
@@ -3309,7 +3409,7 @@
    "variant": [],
    "pkey": "txt:fb184e32fd427536",
    "primary": true,
-   "lastSeen": "2026-12-22T07:35:45+09:00",
+   "lastSeen": "2026-12-22T08:07:32+09:00",
    "obs": [
     {
      "t": "2026-12-22T07:16:38+09:00",
@@ -3386,7 +3486,7 @@
    "board": "핫딜",
    "categoryHint": "PC/하드웨어",
    "body": "",
-   "image": "https://img2.quasarzone.com/qb_saleinfo/2026/12/22/qt_c131be3921dcc04df3fbacc55e96f29f.webp?",
+   "image": "https://pyw31337.github.io/cart/assets/hotdeal-media/d58f74709bc17.webp",
    "tokens": [
     "32gb",
     "6000",
@@ -3401,7 +3501,7 @@
    "variant": [],
    "pkey": "txt:bb3967ffbd3fbc4c",
    "primary": true,
-   "lastSeen": "2026-12-22T07:35:45+09:00",
+   "lastSeen": "2026-12-22T08:07:32+09:00",
    "obs": [
     {
      "t": "2026-12-22T07:16:38+09:00",
@@ -3486,7 +3586,7 @@
    "variant": [],
    "pkey": "txt:161f31c74b0a6bb1",
    "primary": true,
-   "lastSeen": "2026-12-22T07:35:45+09:00",
+   "lastSeen": "2026-12-22T08:07:32+09:00",
    "obs": [
     {
      "t": "2026-12-22T06:35:21+09:00",
@@ -3573,7 +3673,7 @@
    "variant": [],
    "pkey": "txt:ac564b9f68fcc1be",
    "primary": true,
-   "lastSeen": "2026-12-22T07:35:43+09:00",
+   "lastSeen": "2026-12-22T08:07:28+09:00",
    "obs": [
     {
      "t": "2026-12-22T04:05:17+09:00",
@@ -3643,7 +3743,7 @@
    "variant": [],
    "pkey": "txt:15f9f6041da4e6d9",
    "primary": true,
-   "lastSeen": "2026-12-22T07:35:45+09:00",
+   "lastSeen": "2026-12-22T08:07:32+09:00",
    "obs": [
     {
      "t": "2026-12-22T04:05:23+09:00",
@@ -3732,7 +3832,7 @@
    "variant": [],
    "pkey": "txt:c326b6cf501cbbfb",
    "primary": true,
-   "lastSeen": "2026-12-22T07:35:45+09:00",
+   "lastSeen": "2026-12-22T08:07:32+09:00",
    "obs": [
     {
      "t": "2026-12-22T04:05:23+09:00",
@@ -3819,7 +3919,7 @@
    "variant": [],
    "pkey": "txt:9afbc371bef966dc",
    "primary": true,
-   "lastSeen": "2026-12-22T07:35:45+09:00",
+   "lastSeen": "2026-12-22T08:07:32+09:00",
    "obs": [
     {
      "t": "2026-12-22T04:05:23+09:00",
@@ -3916,7 +4016,7 @@
    "variant": [],
    "pkey": "txt:9872ed2b100a824c",
    "primary": true,
-   "lastSeen": "2026-12-22T07:35:45+09:00",
+   "lastSeen": "2026-12-22T08:07:32+09:00",
    "obs": [
     {
      "t": "2026-12-22T04:05:23+09:00",
@@ -3999,7 +4099,7 @@
    "variant": [],
    "pkey": "txt:5fc11a9114478377",
    "primary": true,
-   "lastSeen": "2026-12-22T07:35:45+09:00",
+   "lastSeen": "2026-12-22T08:07:32+09:00",
    "obs": [
     {
      "t": "2026-12-22T04:05:23+09:00",
@@ -4078,7 +4178,7 @@
    "variant": [],
    "pkey": "txt:31fe29327e4f0ca3",
    "primary": true,
-   "lastSeen": "2026-12-22T07:35:45+09:00",
+   "lastSeen": "2026-12-22T08:07:32+09:00",
    "obs": [
     {
      "t": "2026-12-22T04:05:23+09:00",
@@ -4149,7 +4249,7 @@
    "variant": [],
    "pkey": "txt:422177560699ce9d",
    "primary": true,
-   "lastSeen": "2026-12-22T07:35:45+09:00",
+   "lastSeen": "2026-12-22T08:07:32+09:00",
    "obs": [
     {
      "t": "2026-12-22T04:05:23+09:00",
@@ -4243,7 +4343,7 @@
    "variant": [],
    "pkey": "txt:7d64c2fbb10fd9c7",
    "primary": true,
-   "lastSeen": "2026-12-22T07:35:45+09:00",
+   "lastSeen": "2026-12-22T08:07:32+09:00",
    "obs": [
     {
      "t": "2026-12-22T04:05:23+09:00",
@@ -4339,7 +4439,7 @@
    "variant": [],
    "pkey": "txt:7085522b32af6573",
    "primary": true,
-   "lastSeen": "2026-12-22T07:35:45+09:00",
+   "lastSeen": "2026-12-22T08:07:32+09:00",
    "obs": [
     {
      "t": "2026-12-22T04:05:23+09:00",
@@ -4416,7 +4516,7 @@
    "variant": [],
    "pkey": "txt:d1cf0d9192dcf326",
    "primary": true,
-   "lastSeen": "2026-12-22T07:35:45+09:00",
+   "lastSeen": "2026-12-22T08:07:32+09:00",
    "obs": [
     {
      "t": "2026-12-22T04:05:23+09:00",
@@ -4557,7 +4657,7 @@
    "variant": [],
    "pkey": "txt:9cb95774817efa73",
    "primary": true,
-   "lastSeen": "2026-12-22T07:35:45+09:00",
+   "lastSeen": "2026-12-22T08:07:32+09:00",
    "obs": [
     {
      "t": "2026-12-22T04:05:23+09:00",
@@ -4638,7 +4738,7 @@
    "variant": [],
    "pkey": "txt:4dc8f77ec5b76cbc",
    "primary": true,
-   "lastSeen": "2026-12-22T07:35:45+09:00",
+   "lastSeen": "2026-12-22T08:07:32+09:00",
    "obs": [
     {
      "t": "2026-12-21T14:05:25+09:00",
@@ -4709,7 +4809,7 @@
    "variant": [],
    "pkey": "txt:b7dc03d80f71121c",
    "primary": true,
-   "lastSeen": "2026-12-22T07:35:45+09:00",
+   "lastSeen": "2026-12-22T08:07:32+09:00",
    "obs": [
     {
      "t": "2026-12-22T04:05:23+09:00",
@@ -4795,7 +4895,7 @@
    "variant": [],
    "pkey": "txt:e95548a6e7666bd7",
    "primary": true,
-   "lastSeen": "2026-12-22T07:35:45+09:00",
+   "lastSeen": "2026-12-22T08:07:32+09:00",
    "obs": [
     {
      "t": "2026-12-22T04:05:23+09:00",
@@ -4883,7 +4983,7 @@
    "variant": [],
    "pkey": "txt:e7131f5b7c74bfe9",
    "primary": true,
-   "lastSeen": "2026-12-22T07:35:43+09:00",
+   "lastSeen": "2026-12-22T08:07:28+09:00",
    "obs": [
     {
      "t": "2026-12-21T13:35:03+09:00",
@@ -5034,7 +5134,7 @@
    "variant": [],
    "pkey": "txt:3de311c2cacdcd81",
    "primary": true,
-   "lastSeen": "2026-12-22T07:35:45+09:00",
+   "lastSeen": "2026-12-22T08:07:32+09:00",
    "obs": [
     {
      "t": "2026-12-22T04:05:23+09:00",
@@ -5128,7 +5228,7 @@
    "variant": [],
    "pkey": "txt:7fda759bee2b5b40",
    "primary": true,
-   "lastSeen": "2026-12-22T07:35:45+09:00",
+   "lastSeen": "2026-12-22T08:07:32+09:00",
    "obs": [
     {
      "t": "2026-12-22T04:36:01+09:00",
@@ -5215,7 +5315,7 @@
    "variant": [],
    "pkey": "txt:9cf85a20a7c71274",
    "primary": true,
-   "lastSeen": "2026-12-22T07:35:45+09:00",
+   "lastSeen": "2026-12-22T08:07:32+09:00",
    "obs": [
     {
      "t": "2026-12-22T04:36:01+09:00",
@@ -5715,7 +5815,7 @@
    "variant": [],
    "pkey": "txt:220ebf8b3fda983e",
    "primary": true,
-   "lastSeen": "2026-12-22T07:35:43+09:00",
+   "lastSeen": "2026-12-22T08:07:28+09:00",
    "obs": [
     {
      "t": "2026-12-21T08:34:54+09:00",
@@ -5787,7 +5887,7 @@
    "variant": [],
    "pkey": "txt:2f015a0f3ab22091",
    "primary": true,
-   "lastSeen": "2026-12-22T07:35:45+09:00",
+   "lastSeen": "2026-12-22T08:07:32+09:00",
    "obs": [
     {
      "t": "2026-12-21T07:11:09+09:00",
@@ -5863,7 +5963,7 @@
    "variant": [],
    "pkey": "txt:c5a78634c40502bf",
    "primary": true,
-   "lastSeen": "2026-12-22T07:35:45+09:00",
+   "lastSeen": "2026-12-22T08:07:32+09:00",
    "obs": [
     {
      "t": "2026-12-21T04:05:27+09:00",
@@ -5934,7 +6034,7 @@
    "variant": [],
    "pkey": "txt:89dac23860a552d8",
    "primary": true,
-   "lastSeen": "2026-12-22T07:35:43+09:00",
+   "lastSeen": "2026-12-22T08:07:28+09:00",
    "obs": [
     {
      "t": "2026-12-22T04:05:17+09:00",
@@ -6017,7 +6117,7 @@
    "variant": [],
    "pkey": "txt:9d8a4bd5ffdd85b6",
    "primary": true,
-   "lastSeen": "2026-12-22T07:35:43+09:00",
+   "lastSeen": "2026-12-22T08:07:28+09:00",
    "obs": [
     {
      "t": "2026-12-22T04:05:17+09:00",
@@ -6094,7 +6194,7 @@
    "variant": [],
    "pkey": "txt:e4b52ff43d7c34ed",
    "primary": true,
-   "lastSeen": "2026-12-22T07:35:43+09:00",
+   "lastSeen": "2026-12-22T08:07:28+09:00",
    "obs": [
     {
      "t": "2026-12-22T04:05:17+09:00",
@@ -6170,7 +6270,7 @@
    "variant": [],
    "pkey": "txt:4b7b7df2620568ce",
    "primary": true,
-   "lastSeen": "2026-12-22T07:35:43+09:00",
+   "lastSeen": "2026-12-22T08:07:28+09:00",
    "obs": [
     {
      "t": "2026-12-22T04:05:17+09:00",
@@ -6259,7 +6359,7 @@
    "variant": [],
    "pkey": "txt:fd55e42bd54a8502",
    "primary": true,
-   "lastSeen": "2026-12-22T07:35:43+09:00",
+   "lastSeen": "2026-12-22T08:07:28+09:00",
    "obs": [
     {
      "t": "2026-12-22T04:05:17+09:00",
@@ -6343,7 +6443,7 @@
    "variant": [],
    "pkey": "txt:3f15ddf58166fd46",
    "primary": true,
-   "lastSeen": "2026-12-22T07:35:43+09:00",
+   "lastSeen": "2026-12-22T08:07:28+09:00",
    "obs": [
     {
      "t": "2026-12-22T04:05:17+09:00",
@@ -6430,7 +6530,7 @@
    "variant": [],
    "pkey": "txt:57bd6b5858b91ce9",
    "primary": true,
-   "lastSeen": "2026-12-22T07:35:43+09:00",
+   "lastSeen": "2026-12-22T08:07:28+09:00",
    "obs": [
     {
      "t": "2026-12-22T04:05:17+09:00",
@@ -6515,7 +6615,7 @@
    "variant": [],
    "pkey": "txt:6c028b8f1ff89ac0",
    "primary": true,
-   "lastSeen": "2026-12-22T07:35:43+09:00",
+   "lastSeen": "2026-12-22T08:07:28+09:00",
    "obs": [
     {
      "t": "2026-12-22T04:05:17+09:00",
@@ -6602,7 +6702,7 @@
    "variant": [],
    "pkey": "txt:e3ce57b7424ba05a",
    "primary": true,
-   "lastSeen": "2026-12-22T07:35:43+09:00",
+   "lastSeen": "2026-12-22T08:07:28+09:00",
    "obs": [
     {
      "t": "2026-12-22T04:05:17+09:00",
@@ -6688,7 +6788,7 @@
    "variant": [],
    "pkey": "txt:d76fef4f144ba5ab",
    "primary": true,
-   "lastSeen": "2026-12-22T07:35:43+09:00",
+   "lastSeen": "2026-12-22T08:07:28+09:00",
    "obs": [
     {
      "t": "2026-12-22T04:05:17+09:00",
@@ -6781,7 +6881,7 @@
    "variant": [],
    "pkey": "txt:dcb9d3068b1bc225",
    "primary": true,
-   "lastSeen": "2026-12-22T07:35:43+09:00",
+   "lastSeen": "2026-12-22T08:07:28+09:00",
    "obs": [
     {
      "t": "2026-12-22T04:05:17+09:00",
@@ -6869,7 +6969,7 @@
    "variant": [],
    "pkey": "txt:3489a4fe8a1acfac",
    "primary": true,
-   "lastSeen": "2026-12-22T07:35:43+09:00",
+   "lastSeen": "2026-12-22T08:07:28+09:00",
    "obs": [
     {
      "t": "2026-12-22T04:05:17+09:00",
@@ -6946,7 +7046,7 @@
    "variant": [],
    "pkey": "txt:7a7a6413245f2f9d",
    "primary": true,
-   "lastSeen": "2026-12-22T07:35:43+09:00",
+   "lastSeen": "2026-12-22T08:07:28+09:00",
    "obs": [
     {
      "t": "2026-12-22T04:05:17+09:00",
@@ -7013,7 +7113,7 @@
    "variant": [],
    "pkey": "txt:cbd11fd83806c7d1",
    "primary": true,
-   "lastSeen": "2026-12-22T07:35:45+09:00",
+   "lastSeen": "2026-12-22T08:07:32+09:00",
    "obs": [
     {
      "t": "2026-12-22T04:05:22+09:00",
@@ -7090,7 +7190,7 @@
    "variant": [],
    "pkey": "txt:77c031f431b4a656",
    "primary": true,
-   "lastSeen": "2026-12-22T07:35:45+09:00",
+   "lastSeen": "2026-12-22T08:07:32+09:00",
    "obs": [
     {
      "t": "2026-12-22T04:05:22+09:00",
@@ -7165,7 +7265,7 @@
    "variant": [],
    "pkey": "txt:bcdefcff3602a288",
    "primary": true,
-   "lastSeen": "2026-12-22T07:35:45+09:00",
+   "lastSeen": "2026-12-22T08:07:32+09:00",
    "obs": [
     {
      "t": "2026-12-22T04:05:22+09:00",
@@ -7252,7 +7352,7 @@
    "variant": [],
    "pkey": "txt:aaa34603a561f5a4",
    "primary": true,
-   "lastSeen": "2026-12-22T07:35:45+09:00",
+   "lastSeen": "2026-12-22T08:07:32+09:00",
    "obs": [
     {
      "t": "2026-12-22T04:05:22+09:00",
@@ -7343,7 +7443,7 @@
    "variant": [],
    "pkey": "txt:3e83f4fc57319d1e",
    "primary": true,
-   "lastSeen": "2026-12-22T07:35:45+09:00",
+   "lastSeen": "2026-12-22T08:07:32+09:00",
    "obs": [
     {
      "t": "2026-12-22T04:05:22+09:00",
@@ -7425,7 +7525,7 @@
    "variant": [],
    "pkey": "txt:73c09e9bb338a646",
    "primary": true,
-   "lastSeen": "2026-12-22T07:35:45+09:00",
+   "lastSeen": "2026-12-22T08:07:32+09:00",
    "obs": [
     {
      "t": "2026-12-22T04:05:22+09:00",
@@ -7516,7 +7616,7 @@
    "variant": [],
    "pkey": "txt:65a2ec096b932d56",
    "primary": true,
-   "lastSeen": "2026-12-22T07:35:45+09:00",
+   "lastSeen": "2026-12-22T08:07:32+09:00",
    "obs": [
     {
      "t": "2026-12-22T04:05:22+09:00",
@@ -7610,7 +7710,7 @@
    "variant": [],
    "pkey": "txt:efdc0bd70c207fb4",
    "primary": true,
-   "lastSeen": "2026-12-22T07:35:45+09:00",
+   "lastSeen": "2026-12-22T08:07:32+09:00",
    "obs": [
     {
      "t": "2026-12-22T04:05:22+09:00",
@@ -7689,7 +7789,7 @@
    "variant": [],
    "pkey": "txt:a73466126cd1aebf",
    "primary": true,
-   "lastSeen": "2026-12-22T07:35:45+09:00",
+   "lastSeen": "2026-12-22T08:07:32+09:00",
    "obs": [
     {
      "t": "2026-12-22T04:05:22+09:00",
@@ -7772,7 +7872,7 @@
    "variant": [],
    "pkey": "txt:7c1c08be794109e4",
    "primary": true,
-   "lastSeen": "2026-12-22T07:35:45+09:00",
+   "lastSeen": "2026-12-22T08:07:32+09:00",
    "obs": [
     {
      "t": "2026-12-22T04:05:22+09:00",
@@ -7850,7 +7950,7 @@
    "variant": [],
    "pkey": "txt:6da5c5ce9f2ebd15",
    "primary": true,
-   "lastSeen": "2026-12-22T07:35:45+09:00",
+   "lastSeen": "2026-12-22T08:07:32+09:00",
    "obs": [
     {
      "t": "2026-12-22T04:05:22+09:00",
@@ -7941,7 +8041,7 @@
    "variant": [],
    "pkey": "txt:3b8047312472c6f9",
    "primary": true,
-   "lastSeen": "2026-12-22T07:35:45+09:00",
+   "lastSeen": "2026-12-22T08:07:32+09:00",
    "obs": [
     {
      "t": "2026-12-22T04:05:22+09:00",
@@ -8031,7 +8131,7 @@
    "variant": [],
    "pkey": "txt:11e11a7773239de9",
    "primary": true,
-   "lastSeen": "2026-12-22T07:35:45+09:00",
+   "lastSeen": "2026-12-22T08:07:32+09:00",
    "obs": [
     {
      "t": "2026-12-22T04:05:22+09:00",
@@ -8122,7 +8222,7 @@
    "variant": [],
    "pkey": "txt:81c86022cbadaea2",
    "primary": true,
-   "lastSeen": "2026-12-22T07:35:45+09:00",
+   "lastSeen": "2026-12-22T08:07:32+09:00",
    "obs": [
     {
      "t": "2026-12-22T04:05:22+09:00",
@@ -8199,7 +8299,7 @@
    "variant": [],
    "pkey": "txt:82b2963023e95523",
    "primary": true,
-   "lastSeen": "2026-12-22T07:35:45+09:00",
+   "lastSeen": "2026-12-22T08:07:32+09:00",
    "obs": [
     {
      "t": "2026-12-22T04:05:22+09:00",
@@ -8272,7 +8372,7 @@
    "variant": [],
    "pkey": "txt:3492bc6adba492d1",
    "primary": true,
-   "lastSeen": "2026-12-22T07:35:45+09:00",
+   "lastSeen": "2026-12-22T08:07:32+09:00",
    "obs": [
     {
      "t": "2026-12-22T04:05:22+09:00",
@@ -8338,7 +8438,7 @@
    "variant": [],
    "pkey": "txt:6d029526da92a3bd",
    "primary": true,
-   "lastSeen": "2026-12-22T07:35:45+09:00",
+   "lastSeen": "2026-12-22T08:07:32+09:00",
    "obs": [
     {
      "t": "2026-12-22T04:05:22+09:00",
@@ -8409,7 +8509,7 @@
    "variant": [],
    "pkey": "txt:dea483ed506f41ca",
    "primary": true,
-   "lastSeen": "2026-12-22T07:35:45+09:00",
+   "lastSeen": "2026-12-22T08:07:32+09:00",
    "obs": [
     {
      "t": "2026-12-22T04:05:22+09:00",
@@ -8475,7 +8575,7 @@
    "variant": [],
    "pkey": "txt:5bf718ae4a421021",
    "primary": true,
-   "lastSeen": "2026-12-22T07:35:45+09:00",
+   "lastSeen": "2026-12-22T08:07:32+09:00",
    "obs": [
     {
      "t": "2026-12-22T04:05:22+09:00",
@@ -8541,7 +8641,7 @@
    "variant": [],
    "pkey": "txt:9298dfb26d30dfab",
    "primary": true,
-   "lastSeen": "2026-12-22T07:35:45+09:00",
+   "lastSeen": "2026-12-22T08:07:32+09:00",
    "obs": [
     {
      "t": "2026-12-22T04:05:22+09:00",
@@ -8611,7 +8711,7 @@
    "variant": [],
    "pkey": "txt:b364025d132f7c14",
    "primary": true,
-   "lastSeen": "2026-12-22T07:35:45+09:00",
+   "lastSeen": "2026-12-22T08:07:32+09:00",
    "obs": [
     {
      "t": "2026-12-22T04:05:22+09:00",
@@ -8677,7 +8777,7 @@
    "variant": [],
    "pkey": "txt:5988658e1b3073d2",
    "primary": true,
-   "lastSeen": "2026-12-22T07:35:45+09:00",
+   "lastSeen": "2026-12-22T08:07:32+09:00",
    "obs": [
     {
      "t": "2026-12-22T04:05:22+09:00",
@@ -8817,7 +8917,7 @@
    "variant": [],
    "pkey": "txt:f5026e14c0c8ac06",
    "primary": true,
-   "lastSeen": "2026-12-22T07:35:43+09:00",
+   "lastSeen": "2026-12-22T08:07:28+09:00",
    "obs": [
     {
      "t": "2026-12-20T06:35:05+09:00",
@@ -8886,7 +8986,7 @@
    "variant": [],
    "pkey": "txt:2b183c2486989bab",
    "primary": true,
-   "lastSeen": "2026-12-22T07:35:43+09:00",
+   "lastSeen": "2026-12-22T08:07:28+09:00",
    "obs": [
     {
      "t": "2026-12-20T04:04:57+09:00",
@@ -8958,7 +9058,7 @@
    "variant": [],
    "pkey": "txt:b5196c6500fa6863",
    "primary": true,
-   "lastSeen": "2026-12-22T07:35:43+09:00",
+   "lastSeen": "2026-12-22T08:07:28+09:00",
    "obs": [
     {
      "t": "2026-12-18T04:06:58+09:00",
@@ -9032,7 +9132,7 @@
    "variant": [],
    "pkey": "txt:9047f888800252d0",
    "primary": true,
-   "lastSeen": "2026-12-22T07:35:43+09:00",
+   "lastSeen": "2026-12-22T08:07:28+09:00",
    "obs": [
     {
      "t": "2026-12-13T04:05:16+09:00",
@@ -9110,7 +9210,7 @@
    "variant": [],
    "pkey": "url:b5d42b3b2e70ce2c",
    "primary": true,
-   "lastSeen": "2026-12-22T07:35:43+09:00",
+   "lastSeen": "2026-12-22T08:07:28+09:00",
    "obs": [
     {
      "t": "2026-12-11T04:08:00+09:00",
@@ -9186,7 +9286,7 @@
    ],
    "pkey": "txt:718f938bca27f6d8",
    "primary": true,
-   "lastSeen": "2026-12-22T07:35:43+09:00",
+   "lastSeen": "2026-12-22T08:07:28+09:00",
    "obs": [
     {
      "t": "2026-12-11T04:08:00+09:00",
@@ -9257,7 +9357,7 @@
    "variant": [],
    "pkey": "txt:6cab2a28d78e8afb",
    "primary": true,
-   "lastSeen": "2026-12-22T07:35:43+09:00",
+   "lastSeen": "2026-12-22T08:07:28+09:00",
    "obs": [
     {
      "t": "2026-12-09T04:07:52+09:00",
@@ -9332,7 +9432,7 @@
    "variant": [],
    "pkey": "txt:fb994941f1d19b7e",
    "primary": true,
-   "lastSeen": "2026-12-22T07:35:43+09:00",
+   "lastSeen": "2026-12-22T08:07:28+09:00",
    "obs": [
     {
      "t": "2026-12-09T04:07:52+09:00",
@@ -9367,14 +9467,13 @@
   }
  ],
  "totals": {
-  "deals": 116,
+  "deals": 117,
   "multiSource": 0,
-  "withImage": 113,
-  "withUnitPrice": 17,
+  "withImage": 114,
+  "withUnitPrice": 18,
   "imageKinds": {
    "none": 3,
-   "cached": 111,
-   "keep": 2
+   "cached": 114
   }
  }
 }
