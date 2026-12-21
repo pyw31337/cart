@@ -35,7 +35,7 @@ assert(background.includes('if (off[s.name] >= SOURCE_FAILURE_LIMIT) { stat.skip
 assert(!background.includes('if (blob || off[s.name] >= 3) break;'), '한 검색원 실패가 전체 검색을 중단하지 않는다');
 assert(background.includes('openOrderPhotoPages'), '실제 주문 사진 수집 탭을 연다');
 assert(background.includes('mergeOrderMedia') && background.includes('mediaMatch'), '주문 행 파서와 별개로 실제 카드 사진을 기존 구매명에 대조한다');
-assert(background.includes('const COUPANG_COLLECTION_STOPPED = true') && /COUPANG_COLLECTION_STOPPED \? SOURCES\.filter/.test(background), '쿠팡 수집 중지 중에는 쿠팡 검색원을 제외하고 대체 수집원으로 계속한다');
+assert(!/coupang\.com\/np\/search/.test(background) && !background.includes('COUPANG_COLLECTION_STOPPED'), '쿠팡 검색원이 코드에서 제거되어 대체 수집원으로만 가격을 모은다');
 assert(background.includes('resumeThumbJob') && background.includes("chrome.alarms.create('thumb-resume'"), '업데이트 뒤에도 멈춘 사진 대기열을 재개한다');
 assert(background.includes('profileWithCategory') && background.includes('policyVersion: 2'), '사진·가격·알림 대상을 품목 정책에 따라 제한한다');
 // 렛츠카트 /local 화면은 '실물 소모품만 판정, 정산·결제·디지털은 분리'를 화면 문구와 필터로 드러낸다.
@@ -63,6 +63,6 @@ assert(LetsBuy.itemProfile('반려견 배변패드 100매').recommend, '반려�
 
 assert(orderList.includes('isBlocked') && orderList.includes('findNextPagerNode'), '주문목록 순회 시 보안 차단 감지 및 안전 페이지네이션 탐색을 수행한다');
 const widget = fs.readFileSync(require('path').join(__dirname, '../extension/widget.js'), 'utf8');
-assert(widget.includes('moved permanently') && widget.includes('cloudfront') && widget.includes('isCoupangProd'), '위젯이 에러 화면에서 오작동하지 않고 상품 상세에서만 동작한다');
+assert(widget.includes('moved permanently') && widget.includes('cloudfront') && widget.includes('isGmarketProd') && !widget.includes('isCoupangProd'), '위젯이 에러 화면에서 오작동하지 않고 상품 상세에서만 동작한다');
 
 console.log('V15 SAFETY PASS');

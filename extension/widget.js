@@ -6,13 +6,12 @@
   const path = location.pathname;
 
   // 1. 주문목록, 장바구니, 결제, 로그인, 오류 화면에서는 실행하지 않는다
-  if (/(?:mycoupang|purchase|order|cart|checkout|login|member|error|signin)/i.test(path + location.search)) return;
+  if (/(?:purchase|order|cart|checkout|login|member|error|signin)/i.test(path + location.search)) return;
 
   // 2. 실제 상품 상세 페이지(PDP)에서만 동작한다
-  const isCoupangProd = /coupang\.com$/.test(host) && /\/(?:vp\/products|products|np\/products)\//.test(path);
   const isGmarketProd = /gmarket\.co\.kr$/.test(host) && /\/item/i.test(path);
   const isNaverProd = /(?:shopping\.naver\.com|smartstore\.naver\.com)$/.test(host) && (/\/products\//.test(path) || /\/detail\//.test(path));
-  if (!isCoupangProd && !isGmarketProd && !isNaverProd) return;
+  if (!isGmarketProd && !isNaverProd) return;
 
   // 3. 에러 문구나 시스템 텍스트는 상품명에서 배제한다
   const titleEl = document.querySelector('h1.prod-buy-header__title, h1.itemtit, h2.product_title, .itemtit, h1');

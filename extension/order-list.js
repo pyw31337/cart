@@ -1,6 +1,6 @@
-/* 로그인된 쿠팡·네이버페이 주문목록에서 실제 주문 사진과 상품 링크를 우선 수집합니다. */
+/* 로그인된 네이버페이 주문목록에서 실제 주문 사진과 상품 링크를 우선 수집합니다. */
 (() => {
-  const mall = /coupang/.test(location.host) ? '쿠팡' : '네이버페이';
+  const mall = '네이버페이';
   const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
   const clean = value => String(value || '').replace(/\s+/g, ' ').trim();
   const imageUrl = image => {

@@ -1,6 +1,5 @@
 importScripts('core.js');
-// 긴급 중지: 맥미니 쿠팡 수집 장치를 중지한다. 쿠팡 가격·주문 사진 수집은 하지 않는다. 가격추이는 다나와·에누리·네이버쇼핑 대체 수집원으로 계속한다.
-const COUPANG_COLLECTION_STOPPED = true;
+// 쿠팡 수집은 하지 않는다(코드·권한 모두 제거됨). 가격추이는 다나와·에누리·네이버쇼핑으로 모은다.
 const diag = (step, ok, info) => chrome.storage.local.get('diag', d => { const a = (d.diag || []).slice(-199); a.push({ t: new Date().toISOString(), step, ok, info: String(info || '').slice(0, 200), where: 'background' }); chrome.storage.local.set({ diag: a }); });
 const todayStr = () => new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10); // 한국 날짜
 
@@ -33,14 +32,12 @@ chrome.alarms.onAlarm.addListener(async a => {
 const WEB = 'https://letscart.pages.dev/local/';
 const WEB_ALT = 'https://pyw31337.github.io/cart/local/';
 const CATALOG = 'https://letscart.pages.dev/data/catalog.json';
-const COLLECTABLE = /^https:\/\/(mail\.naver\.com|mail\.google\.com|mc\.coupang\.com|my\.coupang\.com|www\.coupang\.com\/(?:my|np\/mycoupang)|order\.pay\.naver\.com|pay\.naver\.com)/;
+const COLLECTABLE = /^https:\/\/(mail\.naver\.com|mail\.google\.com|order\.pay\.naver\.com|pay\.naver\.com)/;
 const badge = (text, color = '#FF5A36') => { chrome.action.setBadgeBackgroundColor({ color }); chrome.action.setBadgeText({ text: String(text) }); };
 let orderSaveQueue = Promise.resolve();
 const queueOrderSave = work => { const next = orderSaveQueue.then(work, work); orderSaveQueue = next.catch(() => {}); return next; };
 const ORDER_PHOTO_PAGES = [
   { mall: '네이버페이', url: 'https://order.pay.naver.com/home' },
-  // mc.coupang.com의 SSR 주소는 로그인된 브라우저에서도 Access Denied가 날 수 있다.
-  // 사용자가 일반 웹에서 로그인하는 마이쿠팡 주문목록 경로를 사용한다.
 
 ];
 const pendingOrderPhotoTabs = new Map();
@@ -110,7 +107,7 @@ async function openOrderPhotoPages() {
     const spec = ORDER_PHOTO_PAGES[i], tab = await chrome.tabs.create({ url: spec.url, active: i === 0 });
     pendingOrderPhotoTabs.set(tab.id, spec.mall); opened.push(spec.mall);
   }
-  await chrome.storage.local.set({ orderPhotoProgress: { state: 'opening', text: '네이버페이·쿠팡 주문내역에서 실제 사진을 확인하고 있어요.', malls: opened, status: Object.fromEntries(opened.map(mall => [mall, { state: 'opening' }])), at: new Date().toISOString() } });
+  await chrome.storage.local.set({ orderPhotoProgress: { state: 'opening', text: '네이버페이 주문내역에서 실제 사진을 확인하고 있어요.', malls: opened, status: Object.fromEntries(opened.map(mall => [mall, { state: 'opening' }])), at: new Date().toISOString() } });
   return { ok: true, opened };
 }
 async function updateOrderPhotoProgress(mall, next) {
@@ -247,7 +244,6 @@ async function fetchText(u) { const c = new AbortController(); const t = setTime
 
 // 네이버쇼핑: 내 브라우저에서 검색 결과를 읽음. 먼저 조용히 요청, 막히면 비활성 탭으로 열어 읽고 닫음
 const SHOPS = [
-  // 쿠팡 수집 중지 — SHOPS 에 넣지 않는다.
 
   { name: '네이버', url: q => 'https://search.shopping.naver.com/search/all?query=' + q + '&lb=1' },
 ];
@@ -268,7 +264,8 @@ async function shopSearch(shop, q, state) {
   return list;
 }
 
-const isCoupangSource = s => /쿠팡|coupang/i.test(s.name || ''); async function collectPrices() {   /* 쿠팡 중지가 가격추이 전체를 멈추지 않도록, 중지 중에는 쿠팡만 제외하고 대체 수집원을 쓴다. */   const priceSources = COUPANG_COLLECTION_STOPPED ? SOURCES.filter(s => !isCoupangSource(s)) : SOURCES;   const priceShops = COUPANG_COLLECTION_STOPPED ? SHOPS.filter(s => !isCoupangSource(s)) : SHOPS;
+async function collectPrices() {
+  const priceSources = SOURCES, priceShops = SHOPS;
   const { orders = [], prices = {}, aliases = {}, cats = {} } = await chrome.storage.local.get(['orders', 'prices', 'aliases', 'cats']);
   const today = todayStr(), items = LetsBuy.analyze(orders, today, aliases, { all: true }).filter(it => LetsBuy.profileWithCategory(it.name, cats[it.key]).priceTrack).sort((a, b) => b.count - a.count).slice(0, 60); let ok = 0; const fails = {}, st = {};
   priceShops.forEach(s => st[s.name] = { tab: false, tabs: 0, off: false });
@@ -348,7 +345,6 @@ chrome.runtime.onMessage.addListener((m, _s, reply) => {
 const IMG_SEARCH = [
   { name: '네이버', url: q => 'https://search.shopping.naver.com/search/all?query=' + q, pick: (h, name) => (LetsBuy.bestMatch(name, LetsBuy.parseSearch('네이버', h)) || {}).img || null },
   { name: '다나와', url: q => 'https://search.danawa.com/dsearch.php?query=' + q, pick: (h, name) => (LetsBuy.bestMatch(name, LetsBuy.parseSearch('다나와', h)) || {}).img || null },
-  // 쿠팡 수집 중지 — 사진 검색원에도 넣지 않는다.
   { name: '11번가', url: q => 'https://search.11st.co.kr/Search.tmall?kwd=' + q, pick: h => LetsBuy.findImg('11번가', h) },
   { name: 'G마켓', url: q => 'https://browse.gmarket.co.kr/search?keyword=' + q, pick: h => LetsBuy.findImg('G마켓', h) },
   { name: '컬리', url: q => 'https://www.kurly.com/search?sword=' + q, pick: h => LetsBuy.findImg('컬리', h) },
