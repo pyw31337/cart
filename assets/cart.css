@@ -470,3 +470,13 @@ html[data-lets-theme="dark"] .lds-info-pop { background: #2c2c2e; color: #f4f4f5
 .pd-reviews em { font-style: normal; font-size: 11px; color: var(--c-text-3); font-weight: 600; }
 .pd-reviews p { margin: 6px 0 0; font-size: 13px; line-height: 1.55; color: var(--c-text-2); }
 .chip2 .cnt { margin-left: 2px; font-size: 11px; font-weight: 700; opacity: .55; }
+
+/* 카탈로그 페이지 번호 */
+.pager { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px; margin: 28px 0 8px; }
+.pager[hidden] { display: none; }
+.pager .pg { min-width: 38px; height: 38px; padding: 0 10px; border: 1px solid var(--c-line, #e5e8eb); border-radius: 10px; background: var(--c-surface, #fff); color: var(--c-text-2, #4e5968); font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
+.pager .pg:hover:not(:disabled):not(.on) { background: var(--c-bg-2, #f2f4f6); }
+.pager .pg.on { background: var(--c-text, #191f28); border-color: var(--c-text, #191f28); color: #fff; cursor: default; }
+.pager .pg:disabled { opacity: .35; cursor: default; }
+.pager .pg-gap { color: var(--c-text-3, #8b95a1); padding: 0 2px; }
+.pager .pg-info { flex-basis: 100%; text-align: center; font-size: 12px; color: var(--c-text-3, #8b95a1); margin-top: 4px; }
