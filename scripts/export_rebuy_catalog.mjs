@@ -20,7 +20,10 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { createRequire } from 'node:module';
 import { query, d1Ready } from './lib/d1.mjs';
+const require = createRequire(import.meta.url);
+const { autoTrusted, loadList } = require('./lib/media_trust.cjs');
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 // functions/_lib/rebuy-filter.js 는 Pages Functions 용 ESM 이라 package.json type=module 이 아니다 —
@@ -86,7 +89,7 @@ async function main() {
   const byId = new Map(catalog.products.map((p) => [p.id, p]));
   const today = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
 
-  const [alerts, media, plines, olines, latestObs] = await Promise.all([
+  const [alerts, media, plines, olines, latestObs, matches] = await Promise.all([
     query(`SELECT a.product_id, a.buy_count, a.avg_cycle_days, a.last_bought, a.next_expected,
                   a.avg_price_krw, a.min_price_krw, a.max_price_krw, a.target_price_krw, a.alert_state, a.market_code,
                   p.canonical_name, p.brand, p.category_path, p.unit_label, p.unit_qty, p.unit_base, p.unit_json,
@@ -106,10 +109,21 @@ async function main() {
             WHERE i.valid = 1 AND i.paid_krw > 0 AND i.product_id IS NOT NULL`),
     query(`SELECT product_id, price_krw, observed_at, source, collector FROM price_observation
             WHERE collector <> 'purchase' AND price_krw > 0 ORDER BY observed_at ASC`),
+    query(`SELECT product_id, status, danawa_name FROM danawa_specs`),
   ]);
 
   const mediaMap = new Map();
   for (const m of media) if (!mediaMap.has(m.product_id) || m.role === 'primary') mediaMap.set(m.product_id, m.r2_key);
+  // 사진 신뢰 판정: 다나와 매칭이 확실하지 않은(low_confidence) 상품은 상품명과 매칭된 상품이 같은 종류일 때만 사진을 쓴다.
+  // 사람이 확인한 오매칭(blocked)은 항상 뺀다. 예전에는 '신발 매칭'이 뷰티세트의 대표 사진이 됐다.
+  const mediaList = loadList(ROOT);
+  const blockedMedia = new Set(mediaList.blocked || []);
+  const matchBy = new Map(matches.map((m) => [m.product_id, m]));
+  const isMediaOk = (pid, name) => {
+    if (blockedMedia.has(pid)) return false;
+    const m = matchBy.get(pid);
+    return !m || m.status === 'ok' || autoTrusted(name, m.danawa_name);
+  };
   const obsMap = new Map();
   for (const o of latestObs) obsMap.set(o.product_id, { price: o.price_krw, date: o.observed_at, source: o.source });
 
@@ -255,6 +269,15 @@ async function main() {
     byId.set(pid, item);
     results.added++;
   }
+
+  // 사진 신뢰 판정 적용(기존 항목에 남은 예전 사진 포함) + 사람이 지정한 올바른 사진
+  let mediaDropped = 0;
+  for (const p of catalog.products) {
+    const fixed = (mediaList.overrides || {})[p.id];
+    if (fixed) { p.media = fixed; continue; }
+    if (p.media && !isMediaOk(p.id, p.name)) { p.media = null; mediaDropped++; }
+  }
+  console.log(`사진 신뢰 판정: ${mediaDropped}개 제외`);
 
   // 예전 export 가 남긴 rebuy 중 지금 rebuy_alerts 에 없는 것(또는 비생필품으로 제외된 것)은 지운다.
   for (const p of catalog.products) {
