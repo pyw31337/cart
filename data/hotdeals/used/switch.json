@@ -4580,7 +4580,7 @@
    "all": {
     "n": 11,
     "median": 300000,
-    "p25": 185000,
+    "p25": 200000,
     "p75": 400000,
     "min": 150000,
     "max": 700000,
@@ -4593,30 +4593,6 @@
    "headlineVariant": "기본",
    "sanity": null,
    "variants": {
-    "oled": {
-     "n": 4,
-     "median": 224000,
-     "p25": 157500,
-     "p75": 276250,
-     "min": 139000,
-     "max": 290000,
-     "lowSample": true,
-     "shown": false,
-     "newRef": 465000,
-     "refRatio": 0.4817
-    },
-    "기본": {
-     "n": 11,
-     "median": 300000,
-     "p25": 185000,
-     "p75": 400000,
-     "min": 150000,
-     "max": 700000,
-     "lowSample": false,
-     "shown": true,
-     "newRef": 410000,
-     "refRatio": 0.7317
-    },
     "2세대": {
      "n": 8,
      "median": 635000,
@@ -4629,17 +4605,41 @@
      "newRef": 758000,
      "refRatio": 0.8377
     },
-    "라이트": {
-     "n": 8,
-     "median": 157000,
-     "p25": 104250,
-     "p75": 200000,
-     "min": 90000,
-     "max": 210000,
+    "기본": {
+     "n": 11,
+     "median": 300000,
+     "p25": 200000,
+     "p75": 400000,
+     "min": 150000,
+     "max": 700000,
      "lowSample": false,
      "shown": true,
+     "newRef": 410000,
+     "refRatio": 0.7317
+    },
+    "oled": {
+     "n": 4,
+     "median": 224000,
+     "p25": 157500,
+     "p75": 276250,
+     "min": 139000,
+     "max": 290000,
+     "lowSample": true,
+     "shown": false,
+     "newRef": 465000,
+     "refRatio": 0.4817
+    },
+    "라이트": {
+     "n": 7,
+     "median": 159000,
+     "p25": 120000,
+     "p75": 200000,
+     "min": 99000,
+     "max": 210000,
+     "lowSample": true,
+     "shown": false,
      "newRef": 279800,
-     "refRatio": 0.5611
+     "refRatio": 0.5683
     },
     "256gb+라이트": {
      "n": 1,
@@ -4656,7 +4656,7 @@
    },
    "platforms": {
     "joongna": null,
-    "hellomarket": 295000,
+    "hellomarket": 300000,
     "bunjang": 157000
    },
    "representative": [
@@ -4684,6 +4684,17 @@
     },
     {
      "platform": "hellomarket",
+     "id": "183394928",
+     "title": "닌텐도 스위치 풀세트",
+     "price": 280000,
+     "variant": "기본",
+     "postedAt": "2025-10-30T22:26:22+09:00",
+     "region": null,
+     "url": "https://www.hellomarket.com/item/183394928",
+     "image": "https://ccimg.hellomarket.com/images/2025/item/10/30/22/2622770_6195268_1.jpg?size=s4"
+    },
+    {
+     "platform": "hellomarket",
      "id": "183909118",
      "title": "닌텐도 스위치",
      "price": 250000,
@@ -4699,7 +4710,7 @@
      "title": "닌텐도 스위치 마리오 레드 블루 미개봉 + 슈퍼마리오 3D월드 퓨리월드",
      "price": 400000,
      "variant": "기본",
-     "postedAt": "2026-12-20T09:03:47+09:00",
+     "postedAt": "2026-12-21T07:23:45+09:00",
      "region": null,
      "url": "https://www.hellomarket.com/item/181423218",
      "image": "https://ccimg.hellomarket.com/images/2026/item/08/12/13/4438201_5018608_1.jpg?size=s4"
@@ -4710,21 +4721,10 @@
      "title": "닌텐도 스위치 포트나이트 미개봉 + 슈퍼마리오 3D월드 퓨리월드 미개봉",
      "price": 400000,
      "variant": "기본",
-     "postedAt": "2026-12-20T09:03:48+09:00",
+     "postedAt": "2026-12-21T07:23:46+09:00",
      "region": null,
      "url": "https://www.hellomarket.com/item/178766891",
      "image": "https://ccimg.hellomarket.com/images/2026/item/08/18/07/5923559_5018608_1.jpg?size=s4"
-    },
-    {
-     "platform": "hellomarket",
-     "id": "182948950",
-     "title": "닌텐도 스위치",
-     "price": 200000,
-     "variant": "기본",
-     "postedAt": "2025-07-31T22:26:07+09:00",
-     "region": null,
-     "url": "https://www.hellomarket.com/item/182948950",
-     "image": "https://ccimg.hellomarket.com/images/2025/item/07/31/19/2707776_6092395_1.jpg?size=s4"
     }
    ],
    "auditSample": [
@@ -4850,14 +4850,6 @@
     },
     {
      "platform": "hellomarket",
-     "id": "183003336",
-     "title": "닌텐도 스위치 풀박스",
-     "price": 185000,
-     "variant": "기본",
-     "url": "https://www.hellomarket.com/item/183003336"
-    },
-    {
-     "platform": "hellomarket",
      "id": "182948950",
      "title": "닌텐도 스위치",
      "price": 200000,
@@ -4871,6 +4863,14 @@
      "price": 250000,
      "variant": "기본",
      "url": "https://www.hellomarket.com/item/183909118"
+    },
+    {
+     "platform": "hellomarket",
+     "id": "183394928",
+     "title": "닌텐도 스위치 풀세트",
+     "price": 280000,
+     "variant": "기본",
+     "url": "https://www.hellomarket.com/item/183394928"
     },
     {
      "platform": "hellomarket",
@@ -4919,14 +4919,6 @@
      "price": 700000,
      "variant": "기본",
      "url": "https://m.bunjang.co.kr/products/458797755?imp_id=01M9BGXEZ60YC1JG870KNWA0F3&content_position=41"
-    },
-    {
-     "platform": "hellomarket",
-     "id": "183193653",
-     "title": "닌텐도 스위치 라이트 팝니다",
-     "price": 90000,
-     "variant": "라이트",
-     "url": "https://www.hellomarket.com/item/183193653"
     },
     {
      "platform": "bunjang",
@@ -4986,12 +4978,12 @@
     }
    ],
    "auditSampleMeta": {
-    "kept": 32,
-    "saved": 32,
+    "kept": 31,
+    "saved": 31,
     "method": "전체 60건 이하 전수"
    }
   }
  },
- "updatedAt": "2026-12-21T06:42:34+09:00",
+ "updatedAt": "2026-12-21T10:42:37+09:00",
  "label": "닌텐도 스위치"
 }
