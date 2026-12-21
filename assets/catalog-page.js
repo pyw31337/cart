@@ -6,11 +6,11 @@
   var C = window.Cart, LC = window.LC || {};
   var $ = function (id) { return document.getElementById(id); };
   var esc = C.esc;
-  var PAGE = 24;
+  var PAGE = 50;
 
   var S = {
     groups: [], items: [], byGroup: {}, l1: "", group: "", q: "", sort: "heat",
-    shown: PAGE, rebuy: {}, onlyRebuy: false,
+    page: 1, rebuy: {}, onlyRebuy: false,
   };
 
   var SORTS = [
@@ -43,6 +43,7 @@
   S.q = (qs.get("q") || "").trim();
   S.group = qs.get("group") || "";
   S.l1 = qs.get("l1") || "";
+  S.page = Math.max(1, parseInt(qs.get("page"), 10) || 1);
   S.onlyRebuy = qs.get("rebuy") === "1";
   if (S.group) {
     S.l1 = "";
@@ -123,7 +124,7 @@
       var on = box.querySelector('.chip2[aria-pressed="true"]');
       S.l1 = on ? on.getAttribute("data-l1") : "";
       S.group = "";
-        S.shown = PAGE;
+        S.page = 1;
       paintL1();
       paintL2();
       render();
@@ -153,7 +154,7 @@
     chipGroup2(box, function () {
       var on = box.querySelector('.chip2[aria-pressed="true"]');
       S.group = on ? on.getAttribute("data-group") : "";
-      S.shown = PAGE;
+      S.page = 1;
       render();
       setUrl();
     });
@@ -228,15 +229,39 @@
             S.q = ""; S.l1 = ""; S.group = ""; $("q").value = ""; $("qClear").hidden = true;
             paintL1(); paintL2();
           }
-          S.shown = PAGE; render(); setUrl();
+          S.page = 1; render(); setUrl();
         });
       });
-      $("more").hidden = true;
+      if ($("pager")) { $("pager").hidden = true; }
       return;
     }
-    box.innerHTML = list.slice(0, S.shown).map(tile).join("");
-    $("more").hidden = S.shown >= list.length;
-    $("more").textContent = "더 보기 (" + C.num(Math.min(S.shown, list.length)) + " / " + C.num(list.length) + ")";
+    var pages = Math.max(1, Math.ceil(list.length / PAGE));
+    if (S.page > pages) S.page = pages;
+    if (S.page < 1) S.page = 1;
+    box.innerHTML = list.slice((S.page - 1) * PAGE, S.page * PAGE).map(tile).join("");
+    paintPager(pages, list.length);
+  }
+
+  /* 페이지 번호: 처음·끝 + 현재 앞뒤 2쪽, 사이는 … */
+  function paintPager(pages, total) {
+    var nav = $("pager");
+    if (!nav) return;
+    if (pages <= 1) { nav.hidden = true; nav.innerHTML = ""; return; }
+    var cur = S.page, show = {};
+    [1, pages].forEach(function (n) { show[n] = 1; });
+    for (var i = cur - 2; i <= cur + 2; i++) if (i >= 1 && i <= pages) show[i] = 1;
+    var nums = Object.keys(show).map(Number).sort(function (a, b) { return a - b; });
+    var html = '<button type="button" class="pg pg-nav" data-pg="' + (cur - 1) + '"' + (cur <= 1 ? " disabled" : "") + ' aria-label="이전 페이지">‹</button>';
+    var prev = 0;
+    nums.forEach(function (n) {
+      if (prev && n - prev > 1) html += '<span class="pg-gap" aria-hidden="true">…</span>';
+      html += '<button type="button" class="pg' + (n === cur ? " on" : "") + '" data-pg="' + n + '"' + (n === cur ? ' aria-current="page"' : "") + ">" + n + "</button>";
+      prev = n;
+    });
+    html += '<button type="button" class="pg pg-nav" data-pg="' + (cur + 1) + '"' + (cur >= pages ? " disabled" : "") + ' aria-label="다음 페이지">›</button>';
+    html += '<span class="pg-info">' + C.num((cur - 1) * PAGE + 1) + "–" + C.num(Math.min(cur * PAGE, total)) + " / " + C.num(total) + "</span>";
+    nav.innerHTML = html;
+    nav.hidden = false;
   }
 
   function setUrl() {
@@ -244,6 +269,7 @@
     if (S.l1) p.set("l1", S.l1);
     if (S.group) p.set("group", S.group);
     if (S.q) p.set("q", S.q);
+    if (S.page > 1) p.set("page", S.page);
     var s = p.toString();
     try { history.replaceState(null, "", location.pathname + (s ? "?" + s : "")); } catch (e) { /* 무시 */ }
   }
@@ -253,24 +279,32 @@
     var q = $("q"), clear = $("qClear");
     var onQ = LC.debounce(function () {
       S.q = q.value.trim();
-      S.shown = PAGE;
+      S.page = 1;
       clear.hidden = !S.q;
       render();
       setUrl();
     }, 170);
     q.addEventListener("input", onQ);
-    clear.addEventListener("click", function () { q.value = ""; S.q = ""; clear.hidden = true; S.shown = PAGE; render(); setUrl(); q.focus(); });
+    clear.addEventListener("click", function () { q.value = ""; S.q = ""; clear.hidden = true; S.page = 1; render(); setUrl(); q.focus(); });
 
     var dd = $("sortDD");
     if (dd) {
       LC.dropdown(dd, function (v) {
         var s = SORTS.filter(function (x) { return x.v === v; })[0];
         S.sort = s ? s.v : "heat";
-        S.shown = PAGE;
+        S.page = 1;
         render();
       });
     }
-    $("more").addEventListener("click", function () { S.shown += PAGE; render(); });
+    $("pager").addEventListener("click", function (e) {
+      var b = e.target.closest && e.target.closest("[data-pg]");
+      if (!b || b.disabled) return;
+      S.page = +b.getAttribute("data-pg");
+      render();
+      setUrl();
+      var top = $("grid").getBoundingClientRect().top + window.pageYOffset - 140;
+      window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+    });
 
     $("grid").addEventListener("click", function (e) {
       var t = e.target.closest && e.target.closest("[data-item]");
