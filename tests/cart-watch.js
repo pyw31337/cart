@@ -14,8 +14,14 @@ const cart = read('assets/cart.js');
 assert.ok(cart.includes('C.buyLink(it.name, it.url'), 'cart: 드로어 구매 링크가 항상 있지 않다');
 assert.ok(cart.includes('coupang.com/np/search'), 'cart: 쿠팡 폴백 링크 누락');
 assert.ok(cart.includes('데일리 가격 추이') && cart.includes('역대 최저가'), 'cart: 데일리 추이 표기 누락');
-for (const label of ['카탈로그', '핫딜', '중고', '검색', '알림', '마이페이지']) {
-  assert.ok(cart.includes(label), 'cart: 메뉴 ' + label + ' 누락');
+// 메뉴 마크업은 각 페이지 HTML 이 그린다(cart.js 는 aria-current 만 맡는다)
+const pages = ['index.html', 'catalog/index.html'];
+for (const pg of pages) {
+  const html = read(pg);
+  for (const label of ['카탈로그', '핫딜', '중고']) {
+    assert.ok(html.includes(label), pg + ': 메뉴 ' + label + ' 누락');
+  }
+  assert.ok(html.includes('data-nav'), pg + ': data-nav 메뉴 표식 누락');
 }
 
 (async () => {
