@@ -2476,16 +2476,16 @@
   },
   "2026-12-21": {
    "all": {
-    "n": 10,
-    "median": 330000,
-    "p25": 305000,
-    "p75": 346250,
+    "n": 15,
+    "median": 345000,
+    "p25": 320000,
+    "p75": 400000,
     "min": 280000,
-    "max": 380000,
+    "max": 434000,
     "lowSample": false,
     "shown": true,
     "newRef": 1090000,
-    "refRatio": 0.3028
+    "refRatio": 0.3165
    },
    "newRef": 1090000,
    "headlineVariant": null,
@@ -2495,13 +2495,37 @@
      "n": 9,
      "median": 330000,
      "p25": 300000,
-     "p75": 342500,
+     "p75": 361000,
      "min": 280000,
-     "max": 380000,
+     "max": 388000,
      "lowSample": false,
      "shown": true,
      "newRef": 1090000,
      "refRatio": 0.3028
+    },
+    "512gb": {
+     "n": 2,
+     "median": 410000,
+     "p25": 400000,
+     "p75": 420000,
+     "min": 400000,
+     "max": 420000,
+     "lowSample": true,
+     "shown": false,
+     "newRef": 1090000,
+     "refRatio": 0.3761
+    },
+    "256gb": {
+     "n": 3,
+     "median": 411000,
+     "p25": 342000,
+     "p75": 434000,
+     "min": 342000,
+     "max": 434000,
+     "lowSample": true,
+     "shown": false,
+     "newRef": 1090000,
+     "refRatio": 0.3771
     },
     "기본": {
      "n": 1,
@@ -2517,43 +2541,32 @@
     }
    },
    "platforms": {
-    "joongna": 330000,
+    "joongna": 394000,
     "hellomarket": 330000,
     "bunjang": 280000
    },
    "representative": [
     {
-     "platform": "joongna",
-     "id": "235023352",
-     "title": "애플 아이폰 13 Pro 128GB 화이트 판매합니다",
-     "price": 330000,
-     "variant": "128gb",
-     "postedAt": "2026-12-21T10:15:26+09:00",
-     "region": null,
-     "url": "https://web.joongna.com/product/235023352",
-     "image": "https://img2.joongna.com/media/original/2026/12/21/1797815725912crm_QWyT8.jpg?impolicy=thumb&size=150"
-    },
-    {
-     "platform": "joongna",
-     "id": "234878812",
-     "title": "(부산중고폰) 아이폰13 블랙 128기가 공기계 판매해요",
-     "price": 330000,
-     "variant": "128gb",
-     "postedAt": "2026-12-21T08:32:00+09:00",
-     "region": "부산광역시 금정구",
-     "url": "https://web.joongna.com/product/234878812",
-     "image": "https://img2.joongna.com/media/original/2026/12/15/1797321592642TF4_i3XOf.jpg?impolicy=thumb&size=150"
-    },
-    {
      "platform": "hellomarket",
-     "id": "185475362",
-     "title": "아이폰13 128기가 화이트 / 1215",
-     "price": 320000,
+     "id": "185095702",
+     "title": "(부산중고폰) 아이폰13 블랙 128기가 공기계 판매해요",
+     "price": 345000,
      "variant": "128gb",
-     "postedAt": "2026-12-20T17:25:00+09:00",
+     "postedAt": "2026-12-15T11:18:24+09:00",
      "region": null,
-     "url": "https://www.hellomarket.com/item/185475362",
-     "image": "https://ccimg.hellomarket.com/images/2026/item/12/16/16/4015386_5884056_1.jpg?size=s4"
+     "url": "https://www.hellomarket.com/item/185095702",
+     "image": "https://ccimg.hellomarket.com/images/2026/item/10/28/15/5511848_1792200_1.jpg?size=s4"
+    },
+    {
+     "platform": "joongna",
+     "id": "235001391",
+     "title": "아이폰13 256G 스타라이트 A급!이체시30만",
+     "price": 342000,
+     "variant": "256gb",
+     "postedAt": "2026-12-21T12:12:54+09:00",
+     "region": "인천광역시 서구",
+     "url": "https://web.joongna.com/product/235001391",
+     "image": "https://img2.joongna.com/media/original/2026/12/20/1797735137480SbN_QctLZ.jpg?impolicy=thumb&size=150"
     },
     {
      "platform": "hellomarket",
@@ -2568,36 +2581,39 @@
     },
     {
      "platform": "hellomarket",
-     "id": "185095702",
-     "title": "(부산중고폰) 아이폰13 블랙 128기가 공기계 판매해요",
-     "price": 345000,
-     "variant": "128gb",
-     "postedAt": "2026-12-15T11:18:24+09:00",
+     "id": "185231801",
+     "title": "애플 아이폰13",
+     "price": 350000,
+     "variant": "기본",
+     "postedAt": "2026-12-16T16:34:03+09:00",
      "region": null,
-     "url": "https://www.hellomarket.com/item/185095702",
-     "image": "https://ccimg.hellomarket.com/images/2026/item/10/28/15/5511848_1792200_1.jpg?size=s4"
+     "url": "https://www.hellomarket.com/item/185231801",
+     "image": "https://ccimg.hellomarket.com/images/2026/item/11/19/18/0238483_5477768_1.jpg?size=s4"
+    },
+    {
+     "platform": "joongna",
+     "id": "235023352",
+     "title": "애플 아이폰 13 Pro 128GB 화이트 판매합니다",
+     "price": 330000,
+     "variant": "128gb",
+     "postedAt": "2026-12-21T14:11:47+09:00",
+     "region": null,
+     "url": "https://web.joongna.com/product/235023352",
+     "image": "https://img2.joongna.com/media/original/2026/12/21/1797815725912crm_QWyT8.jpg?impolicy=thumb&size=150"
     },
     {
      "platform": "hellomarket",
-     "id": "185475357",
-     "title": "아이폰13 128기가 블랙 / 1214",
-     "price": 310000,
+     "id": "185475362",
+     "title": "아이폰13 128기가 화이트 / 1215",
+     "price": 320000,
      "variant": "128gb",
-     "postedAt": "2026-12-20T17:20:00+09:00",
+     "postedAt": "2026-12-20T17:25:00+09:00",
      "region": null,
-     "url": "https://www.hellomarket.com/item/185475357",
-     "image": "https://ccimg.hellomarket.com/images/2026/item/12/16/16/3951314_5884056_1.jpg?size=s4"
+     "url": "https://www.hellomarket.com/item/185475362",
+     "image": "https://ccimg.hellomarket.com/images/2026/item/12/16/16/4015386_5884056_1.jpg?size=s4"
     }
    ],
    "auditSample": [
-    {
-     "platform": "hellomarket",
-     "id": "185162462",
-     "title": "아이폰 13 블루 128GB",
-     "price": 150000,
-     "variant": "128gb",
-     "url": "https://www.hellomarket.com/item/185162462"
-    },
     {
      "platform": "bunjang",
      "id": "458596899",
@@ -2639,14 +2655,6 @@
      "url": "https://web.joongna.com/product/235023352"
     },
     {
-     "platform": "joongna",
-     "id": "234878812",
-     "title": "(부산중고폰) 아이폰13 블랙 128기가 공기계 판매해요",
-     "price": 330000,
-     "variant": "128gb",
-     "url": "https://web.joongna.com/product/234878812"
-    },
-    {
      "platform": "hellomarket",
      "id": "185462391",
      "title": "아이폰13 128기가 화이트 / 1214",
@@ -2664,11 +2672,59 @@
     },
     {
      "platform": "joongna",
-     "id": "234594098",
-     "title": "18. 아이폰13 128GB 95%",
-     "price": 380000,
+     "id": "234635517",
+     "title": "아이폰13 128G 미드나이트 S급!이체시33만",
+     "price": 377000,
      "variant": "128gb",
-     "url": "https://web.joongna.com/product/234594098"
+     "url": "https://web.joongna.com/product/234635517"
+    },
+    {
+     "platform": "joongna",
+     "id": "234771509",
+     "title": "아이폰13 128G 블루 카메라무음 S급!이체시34만",
+     "price": 388000,
+     "variant": "128gb",
+     "url": "https://web.joongna.com/product/234771509"
+    },
+    {
+     "platform": "joongna",
+     "id": "235001391",
+     "title": "아이폰13 256G 스타라이트 A급!이체시30만",
+     "price": 342000,
+     "variant": "256gb",
+     "url": "https://web.joongna.com/product/235001391"
+    },
+    {
+     "platform": "joongna",
+     "id": "234753269",
+     "title": "아이폰13 256G 미드나이트 S급!이체시36만",
+     "price": 411000,
+     "variant": "256gb",
+     "url": "https://web.joongna.com/product/234753269"
+    },
+    {
+     "platform": "joongna",
+     "id": "234690803",
+     "title": "아이폰13 256G 핑크 S급!이체시38만",
+     "price": 434000,
+     "variant": "256gb",
+     "url": "https://web.joongna.com/product/234690803"
+    },
+    {
+     "platform": "joongna",
+     "id": "232515704",
+     "title": "아이폰13 512GB",
+     "price": 400000,
+     "variant": "512gb",
+     "url": "https://web.joongna.com/product/232515704"
+    },
+    {
+     "platform": "joongna",
+     "id": "234927526",
+     "title": "(풀박) 아이폰 13 512기가 핑크",
+     "price": 420000,
+     "variant": "512gb",
+     "url": "https://web.joongna.com/product/234927526"
     },
     {
      "platform": "hellomarket",
@@ -2680,12 +2736,12 @@
     }
    ],
    "auditSampleMeta": {
-    "kept": 11,
-    "saved": 11,
+    "kept": 15,
+    "saved": 15,
     "method": "전체 60건 이하 전수"
    }
   }
  },
- "updatedAt": "2026-12-21T10:42:31+09:00",
+ "updatedAt": "2026-12-21T14:42:26+09:00",
  "label": "아이폰 13"
 }

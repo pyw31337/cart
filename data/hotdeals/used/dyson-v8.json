@@ -2128,40 +2128,51 @@
   },
   "2026-12-21": {
    "all": {
-    "n": 12,
-    "median": 104500,
-    "p25": 88500,
-    "p75": 172749,
+    "n": 14,
+    "median": 103000,
+    "p25": 85000,
+    "p75": 164249,
     "min": 45000,
     "max": 213000,
     "lowSample": false,
     "shown": true,
     "newRef": 399000,
-    "refRatio": 0.2619
+    "refRatio": 0.2581
    },
    "newRef": 399000,
    "headlineVariant": null,
    "sanity": null,
    "variants": {
     "기본": {
-     "n": 12,
-     "median": 104500,
-     "p25": 88500,
-     "p75": 172749,
+     "n": 14,
+     "median": 103000,
+     "p25": 85000,
+     "p75": 164249,
      "min": 45000,
      "max": 213000,
      "lowSample": false,
      "shown": true,
      "newRef": 399000,
-     "refRatio": 0.2619
+     "refRatio": 0.2581
     }
    },
    "platforms": {
-    "joongna": null,
+    "joongna": 96000,
     "hellomarket": 85000,
     "bunjang": 110000
    },
    "representative": [
+    {
+     "platform": "joongna",
+     "id": "234816720",
+     "title": "깨끗하게 세척한 다이슨 무선 청소기 V8(27분 연속동작)",
+     "price": 107000,
+     "variant": "기본",
+     "postedAt": "2026-12-21T14:13:20+09:00",
+     "region": "경상북도 포항시",
+     "url": "https://web.joongna.com/product/234816720",
+     "image": "https://img2.joongna.com/media/original/2026/12/13/1797128321633BPJ_l18hO.jpg?impolicy=thumb&size=150"
+    },
     {
      "platform": "bunjang",
      "id": "457637306",
@@ -2207,26 +2218,15 @@
      "image": "https://media.bunjang.co.kr/product/447508416_1_1794312809_w360.jpg?crop=0"
     },
     {
-     "platform": "hellomarket",
-     "id": "184963868",
-     "title": "다이슨 V8",
+     "platform": "joongna",
+     "id": "233641163",
+     "title": "다이슨 v8 플러피프로",
      "price": 85000,
      "variant": "기본",
-     "postedAt": "2026-11-03T06:25:01+09:00",
-     "region": null,
-     "url": "https://www.hellomarket.com/item/184963868",
-     "image": "https://ccimg.hellomarket.com/images/2026/item/10/06/06/1901894_5322243_1.jpg?size=s4"
-    },
-    {
-     "platform": "bunjang",
-     "id": "447398281",
-     "title": "다이슨 싸이클론 스틱청소기 V8 226622-",
-     "price": 140000,
-     "variant": "기본",
-     "postedAt": null,
-     "region": null,
-     "url": "https://m.bunjang.co.kr/products/447398281?imp_id=01M9ARWJ41HZM3H5V7TCBY0WRP&content_position=55",
-     "image": "https://media.bunjang.co.kr/product/447398281_1_1794287902_w360.jpg?crop=0"
+     "postedAt": "2026-12-17T14:25:45+09:00",
+     "region": "서울특별시 성북구",
+     "url": "https://web.joongna.com/product/233641163",
+     "image": "https://img2.joongna.com/media/original/2026/10/29/1793278258844ZB4_zVuxh.jpg?impolicy=thumb&size=150"
     }
    ],
    "auditSample": [
@@ -2245,6 +2245,14 @@
      "price": 50000,
      "variant": "기본",
      "url": "https://m.bunjang.co.kr/products/413818287?imp_id=01M9ARWJ41HZM3H5V7TCBY0WRE&content_position=46"
+    },
+    {
+     "platform": "joongna",
+     "id": "233641163",
+     "title": "다이슨 v8 플러피프로",
+     "price": 85000,
+     "variant": "기본",
+     "url": "https://web.joongna.com/product/233641163"
     },
     {
      "platform": "hellomarket",
@@ -2277,6 +2285,14 @@
      "price": 99000,
      "variant": "기본",
      "url": "https://m.bunjang.co.kr/products/447884237?imp_id=01M9ARWJ41HZM3H5V7TCBY0WQV&content_position=25"
+    },
+    {
+     "platform": "joongna",
+     "id": "234816720",
+     "title": "깨끗하게 세척한 다이슨 무선 청소기 V8(27분 연속동작)",
+     "price": 107000,
+     "variant": "기본",
+     "url": "https://web.joongna.com/product/234816720"
     },
     {
      "platform": "bunjang",
@@ -2328,12 +2344,12 @@
     }
    ],
    "auditSampleMeta": {
-    "kept": 12,
-    "saved": 12,
+    "kept": 14,
+    "saved": 14,
     "method": "전체 60건 이하 전수"
    }
   }
  },
- "updatedAt": "2026-12-21T10:42:40+09:00",
+ "updatedAt": "2026-12-21T14:42:37+09:00",
  "label": "다이슨 V8"
 }
