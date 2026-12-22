@@ -40,7 +40,7 @@ def fetch(limit: int = 30) -> dict:
             "postedAt": None,
             "author": None,
             "board": "핫딜",
-            "category": "패션",
+            "category": None,  # 어미새는 패션 게시판이지만 식품·생활 글도 많아 게시판 분류를 근거로 쓰지 않는다
             "body": "",
         })
         if len(items) >= limit:

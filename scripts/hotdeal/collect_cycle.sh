@@ -15,7 +15,7 @@ export PATH="/workspace/.local/node/bin:$PATH"
 STAMP="$(date -u +'%Y-%m-%d %H:%M UTC')"
 
 python3 scripts/hotdeal/kr_import.py --repo /workspace/repos/macmini-workflow-handoff || true
-python3 scripts/hotdeal/run.py --sources ppomppu,ppomppu2,clien,dealbada --limit 30 --export
+python3 scripts/hotdeal/run.py --sources ppomppu,ppomppu2,clien,dealbada,arca --limit 30 --export
 # 한국 IP 수집분이 3시간 안에 들어왔을 때만 합친다(아이맥이 꺼져 있으면 마지막 수집분을 그대로 둔다).
 if python3 - <<'PY'
 import json, sys, datetime
@@ -64,6 +64,7 @@ print('exported', len(latest['deals']), 'deals, coverage', latest['stats']['cove
 PY
 # 상세 화면용 사진·보강 — 새 딜의 사진을 우리 저장소로 복사하고 큰 사본을 만들며,
 # 그 결과로 상세 JSON(큰 사진·스펙·후기·추이)을 다시 만든다.
+python3 scripts/hotdeal/images.py --audit-media --write || true
 python3 scripts/hotdeal/images.py --cache-media 240 --write || true
 python3 scripts/hotdeal/detail.py --build || true
 # 홈 규모 수치(data/totals.json)도 같은 수집분으로 맞춘다 — 안 맞추면 홈 '오늘 핫딜'

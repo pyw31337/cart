@@ -223,6 +223,64 @@ def _referer_for(url: str) -> str:
     return "https://" + host + "/"
 
 
+BAD_CACHE = DATA / "img_bad.json"
+
+
+def image_flaw(im) -> str | None:
+    """썸네일로 쓰면 안 되는 사진이면 이유를, 괜찮으면 None.
+
+    · flat   — 거의 단색(로고·빈 이미지·품절 표시)
+    · streak — 가로줄만 보이는 깨진 이미지(원본 CDN 이 중간에 끊긴 경우)
+    · tiny   — 너무 작아 늘리면 뭉개진다
+    """
+    try:
+        import numpy as np
+        w, h = im.size
+        if min(w, h) < 60:
+            return "tiny"
+        small = im.convert("RGB").resize((64, 64))
+        q = (np.asarray(small) >> 4).reshape(-1, 3)
+        if len({tuple(x) for x in q}) <= 14:
+            return "flat"
+        g = np.asarray(im.convert("L").resize((96, 96))).astype(float)
+        dv = float(np.abs(np.diff(g, axis=0)).mean())
+        dh = float(np.abs(np.diff(g, axis=1)).mean())
+        lo, hi = min(dv, dh), max(dv, dh)
+        if lo < 4 and hi / max(lo, 0.1) >= 8:
+            return "streak"
+    except Exception:
+        return None
+    return None
+
+
+def audit_media(write: bool = False) -> dict:
+    """이미 저장된 썸네일을 훑어 깨진 것을 걸러 낸다 — 걸러진 딜은 다음 후보(다른 출처·에누리 유사 상품)로 넘어간다."""
+    from PIL import Image
+    store = C.read_json(MEDIA_CACHE, {}) or {}
+    bad = C.read_json(BAD_CACHE, {}) or {}
+    found = {}
+    for did, row in list(store.items()):
+        f = MEDIA_DIR / f"{did}.webp"
+        if not f.exists():
+            continue
+        try:
+            why = image_flaw(Image.open(f))
+        except Exception:
+            why = "unreadable"
+        if why:
+            found[did] = why
+    if write and found:
+        for did, why in found.items():
+            bad[did] = {"why": why, "origin": (store.get(did) or {}).get("origin")}
+            store.pop(did, None)
+            for f in (MEDIA_DIR / f"{did}.webp", LG_DIR / f"{did}.webp"):
+                f.unlink(missing_ok=True)
+        C.write_json(MEDIA_CACHE, store)
+        C.write_json(BAD_CACHE, bad)
+    return {"checked": len(store), "flawed": len(found), "reasons": dict(Counter(found.values())),
+            "titles": list(found)[:20]}
+
+
 def download(url: str, dest: Path, box: int = 360, quality: int = 82, timeout: int = 25, retries: int = 1) -> bool:
     """이미지 1장 → WebP(기본 360px 상자). 핫링크 차단은 브라우저 UA·referer 로 푼다.
 
@@ -242,6 +300,8 @@ def download(url: str, dest: Path, box: int = 360, quality: int = 82, timeout: i
         from PIL import Image
 
         im = Image.open(BytesIO(body))
+        if image_flaw(im):
+            return False
         im = im.convert("RGB")
         im.thumbnail((box, box))
         dest.parent.mkdir(parents=True, exist_ok=True)
@@ -259,6 +319,8 @@ def from_raw(raw_path: Path, dest: Path, box: int = 360, quality: int = 82) -> b
         from PIL import Image
 
         im = Image.open(raw_path)
+        if image_flaw(im):
+            return False
         im = im.convert("RGB")
         im.thumbnail((box, box))
         dest.parent.mkdir(parents=True, exist_ok=True)
@@ -343,10 +405,15 @@ def apply(deals: list[dict], verbose: bool = False) -> dict:
     pages = _pages_cache()
     matches = C.read_json(MATCH_CACHE, {}) or {}
     media = C.read_json(MEDIA_CACHE, {}) or {}
+    bad = C.read_json(BAD_CACHE, {}) or {}
     stats = Counter()
 
     for d in deals:
         did = d.get("id") or ""
+        if did in bad and not media.get(did, {}).get("url"):
+            # 깨진 사진으로 판정된 딜 — 원래 사진을 버리고 다른 후보로 채운다.
+            if d.get("image") and (d.get("image") or "") == (bad[did].get("origin") or ""):
+                d["image"] = None
         if media.get(did, {}).get("url"):
             d["image"] = media[did]["url"]
             d["imageKind"] = media[did].get("kind") or d.get("imageKind") or "source"
@@ -397,6 +464,7 @@ def main(argv=None) -> int:
     ap.add_argument("--match-enuri", type=int, default=0)
     ap.add_argument("--cache-media", type=int, default=0)
     ap.add_argument("--cache-large", type=int, default=0)
+    ap.add_argument("--audit-media", action="store_true", help="저장된 썸네일 중 깨진 것(단색·가로줄·너무 작음)을 걸러 낸다")
     ap.add_argument("--apply", action="store_true")
     ap.add_argument("--report", action="store_true")
     ap.add_argument("--limit", type=int, default=200)
@@ -406,6 +474,8 @@ def main(argv=None) -> int:
     latest = C.read_json(DATA / "latest.json", {}) or {}
     deals = latest.get("deals") or []
 
+    if args.audit_media:
+        print(json.dumps(audit_media(write=args.write), ensure_ascii=False))
     if args.fetch_pages:
         print(json.dumps(fetch_pages(deals, limit=args.limit), ensure_ascii=False))
     if args.match_enuri:
