@@ -134,7 +134,8 @@ Object.entries(S.series || {}).forEach(([id, rec]) => {
     if (!pts.some((p) => p[0] === D.date)) badPoints++;
     else if (pts.filter((p) => p[0] === D.date)[0][1] !== item.price) badPoints++;
   } else if (pts.some((p) => p[0] === D.date)) {
-    staleToday++;
+    // 순위 밖 상품은 가격 직접 갱신(#48)으로 오늘 점이 찍힌다 — 그 점은 현재 가격과 같아야 한다.
+    if (pts.filter((p) => p[0] === D.date)[0][1] !== item.price) staleToday++;
   }
 });
 ok(badPoints === 0, '시계열 점 형식·오늘 가격 일치 (' + badPoints + '개 불일치)');
