@@ -7,7 +7,7 @@
 
 하는 일(순서 고정, 겹치지 않음)
   1) `~/Development/cart-hotdeal` 을 origin/main 으로 맞춘다(공개 저장소, 인증 불필요)
-  2) curl 소스: 루리웹·알구몬·어미새(`kr_collect.py`) → `~/Developer/hotdeal-kr/*.json`
+  2) curl 소스: 뽐뿌(RSS)·루리웹·어미새(`kr_collect.py`) + 에누리 판매처별 가격(`prices/imac_prices.py`) → `~/Developer/hotdeal-kr/*.json`
   3) 브라우저 소스: 퀘이사존(30분 주기)·번개장터 검색어 순환(3시간 주기) — `browser_harvest.py`
   4) 결과를 비공개 저장소 `hotdeal-data` 브랜치로 올린다(/tmp 별도 클론 — 워커 체크아웃은 건드리지 않는다)
 
@@ -70,6 +70,7 @@ def main(argv=None) -> int:
     ap.add_argument("--no-push", action="store_true")
     ap.add_argument("--force-browser", action="store_true")
     ap.add_argument("--no-browser", action="store_true")
+    ap.add_argument("--no-prices", action="store_true")
     args = ap.parse_args(argv)
 
     LOG_DIR.mkdir(parents=True, exist_ok=True)
@@ -121,6 +122,25 @@ def main(argv=None) -> int:
         except Exception as e:  # noqa: BLE001
             report["steps"]["kr_images"] = {"rc": -1, "sec": round(time.time() - t, 1),
                                             "error": "%s: %s" % (type(e).__name__, str(e)[:200])}
+
+        # 2-3) 판매처별 가격 — 에누리 카탈로그(클라우드 403)에서 카드할인·배송비 포함 가격을 매일 한 점씩.
+        #      사이클마다 예산 안에서 '오늘 아직 안 읽은 것 중 가장 오래된 상품'부터 읽는다.
+        if not args.no_prices:
+            t = time.time()
+            try:
+                budget = int(float(os.environ.get("PRICES_BUDGET", "80")))
+                r = sh("nice -n 10 python3 scripts/prices/imac_prices.py --out '%s' --budget-s %d" % (OUT, budget),
+                       cwd=WORK, timeout=budget + 90)
+                line = r.stdout.strip().splitlines()[-1] if r.stdout.strip() else "{}"
+                try:
+                    pr = json.loads(line)
+                except Exception:  # noqa: BLE001
+                    pr = {"raw": line[-200:]}
+                report["steps"]["prices"] = {"rc": r.returncode, "sec": round(time.time() - t, 1),
+                                             **({k: v for k, v in pr.items() if k != "sec"}), "err": r.stderr[-200:]}
+            except Exception as e:  # noqa: BLE001
+                report["steps"]["prices"] = {"rc": -1, "sec": round(time.time() - t, 1),
+                                             "error": "%s: %s" % (type(e).__name__, str(e)[:200])}
 
         # 3) 브라우저 소스 (퀘이사존 30분, 번개장터 3시간 — 필요할 때만)
         if not args.no_browser:

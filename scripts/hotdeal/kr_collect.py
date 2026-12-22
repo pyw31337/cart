@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""한국 IP 수집기(iMac) — 루리웹·알구몬·어미새만 모아 JSON 으로 남긴다.
+"""한국 IP 수집기(iMac) — 뽐뿌(RSS)·루리웹·어미새만 모아 JSON 으로 남긴다.
 
 집 아이맥에서 20~30분마다 launchd 로 돌리고, 결과 파일을 비공개 저장소의
 `hotdeal-data` 브랜치로 올린다. 클라우드는 그 파일을 읽어 피드에 합친다.
@@ -23,7 +23,7 @@ from hotdeal import sources as S  # noqa: E402
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", required=True, help="JSON 을 남길 디렉터리")
-    ap.add_argument("--sources", default="ruliweb,algumon,eomisae")
+    ap.add_argument("--sources", default="ppomppu,ppomppu2,ruliweb,eomisae")
     ap.add_argument("--limit", type=int, default=35)
     args = ap.parse_args(argv)
     out = Path(args.out).expanduser()
@@ -36,7 +36,7 @@ def main(argv=None) -> int:
         mod = S.load(name)
         started = time.time()
         try:
-            res = mod.fetch(limit=args.limit) if name != "algumon" else mod.fetch(limit=args.limit)
+            res = mod.fetch(name, limit=args.limit) if name.startswith("ppomppu") else mod.fetch(limit=args.limit)
         except Exception as e:
             res = {"status": 0, "items": [], "error": f"{type(e).__name__}: {e}"}
         items = res.get("items") or []

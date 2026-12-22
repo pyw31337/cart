@@ -218,6 +218,42 @@
     }).join("") + "</ul>";
   }
 
+  /* ---------------------------------------------------------------- 판매처별 오퍼(카드할인·배송비·직구) */
+  /* data/offers/<xx>.json 조각 — scripts/prices/merge_offers.py 와 같은 해시(FNV-1a 하위 1바이트) */
+  function offerShard(id) {
+    var h = 0x811c9dc5;
+    for (var i = 0; i < id.length; i++) { h ^= id.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; }
+    return ("0" + (h & 255).toString(16)).slice(-2);
+  }
+  function offersPane(rec) {
+    var offers = ((rec && rec.offers) || []).slice().sort(function (a, b) { return (a.bestPrice || a.price) - (b.bestPrice || b.price); });
+    if (!offers.length) return "";
+    var best = Math.min.apply(null, offers.map(function (o) { return o.bestPrice || o.price; }));
+    var originTag = function (o) {
+      return o.origin === "overseas" ? '<i class="pd-tag warn">해외직구</i>' : o.origin === "domestic" ? '<i class="pd-tag">국내배송</i>' : '<i class="pd-tag mute">배송지 미확인</i>';
+    };
+    return '<h4 class="pd-h4">판매처별 가격 · ' + esc(shortDate(rec.date)) + ' 기준' + (rec.offerCount ? " · 전체 " + C.num(rec.offerCount) + "곳 중 상위" : "") + "</h4>" +
+      '<ul class="pd-sellers pd-offers">' + offers.map(function (o) {
+        var sub = [];
+        if (o.card) sub.push((o.card.name || "카드") + " " + C.won(o.card.price));
+        if (o.member) sub.push((o.member.name || "멤버십") + " " + C.won(o.member.price));
+        if (o.points) sub.push("적립 " + C.num(o.points) + "점");
+        if (o.quick) sub.push("빠른배송");
+        var ship = o.shipping === 0 ? "무료배송" : (o.shipping != null ? "배송비 " + C.won(o.shipping) : (o.shippingText || "배송비 미확인"));
+        var bp = o.bestPrice || o.price;
+        return "<li><span class=\"pd-shop\">" + esc(o.shop) + (bp === best ? ' <i class="pd-best">최저가</i>' : "") + " " + originTag(o) +
+          "<em>" + esc([ship].concat(sub).join(" · ")) + "</em></span>" +
+          '<b class="' + (bp === best ? "down" : "") + '">' + C.won(bp) + "</b></li>";
+      }).join("") + "</ul>" +
+      '<p class="pd-note">카드·멤버십 할인은 해당 조건이 있을 때만 적용됩니다. 구매 수량 제한은 에누리에 없어 표시하지 못합니다. 직구/국내는 판매처 이름·배송 문구로 구분합니다.</p>';
+  }
+  function mergeLow(pts, low) {
+    var seen = {};
+    pts.forEach(function (p) { seen[p.d] = 1; });
+    var add = (low || []).filter(function (r) { return !seen[r[0]]; }).map(function (r) { return [r[0], r[1]]; });
+    return add.length ? daily(toPts(pts.map(function (p) { return [p.d, p.p]; }).concat(add))) : pts;
+  }
+
   /* ---------------------------------------------------------------- 조립 */
   function crumb(it, grp) {
     var T = C.TAXO;
@@ -312,11 +348,24 @@
         pane("spec").innerHTML = specPane(x && x.specs, "에누리");
         pane("review").innerHTML = reviewPane(it, x && x.reviews);
       });
+      // 판매처별 가격(카드할인·배송비·직구 구분) — iMac 이 매일 에누리에서 읽어 data/offers/ 에 쌓는다
+      fetch(C.url("data/offers/" + offerShard(it.id) + ".json"), { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }).then(function (sh) {
+        var rec = sh && sh[it.id];
+        if (!rec) return;
+        var sp = pane("seller");
+        if (sp) sp.innerHTML = offersPane(rec) + (it.catalogUrl ? '<p class="pd-note"><a href="' + esc(it.catalogUrl) + '" target="_blank" rel="noopener">에누리에서 판매처 전체 보기</a></p>' : "");
+        it.__low = rec.low || [];
+        if (rec.low && rec.low.length) {
+          it.__pts = mergeLow(it.__pts || [], rec.low);
+          var pe2 = pane("price");
+          if (pe2 && it.__pts.length >= 2) { pe2.innerHTML = pricePane(it, it.__pts); bindChart(root, it); }
+        }
+      });
       // 에누리 상품은 일별 가격 시계열을 따로 보관한다 — 상세를 열 때 그린다
       getJson("series", "data/trending_series.json").then(function (s) {
         var pts = (s && s.series && s.series[it.id] && s.series[it.id].points) || [];
         if (pts.length >= 2) {
-          it.__pts = daily(toPts(pts.map(function (p) { return [p[0], p[1]]; })));
+          it.__pts = mergeLow(daily(toPts(pts.map(function (p) { return [p[0], p[1]]; }))), it.__low);
           var pe = pane("price");
           if (pe) { pe.innerHTML = pricePane(it, it.__pts); bindChart(root, it); }
         }

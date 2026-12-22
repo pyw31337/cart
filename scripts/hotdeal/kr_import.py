@@ -102,6 +102,23 @@ def main(argv=None) -> int:
                                     "media": len(data.get("media") or {}), "new_media": got}
         except Exception as e:  # noqa: BLE001
             summary["img_pages"] = {"ok": False, "error": f"parse {e}"}
+    # 판매처별 가격(에누리, 카드할인·배송비 포함) — 아이맥 imac_prices.py 가 올린 latest/prices/*.json
+    try:
+        pdir = C.ROOT / "data" / "hotdeals" / "kr" / "prices"
+        names = [n.strip().strip('"') for n in _git(repo, "-c", "core.quotepath=false", "ls-tree", "-r", "--name-only",
+                                                    f"origin/{args.branch}", "mac-worker/hotdeal/latest/prices").splitlines()]
+        got = 0
+        for name in names:
+            if not name.endswith(".json"):
+                continue
+            raw = _git(repo, "show", f"origin/{args.branch}:{name}")
+            if raw.strip():
+                pdir.mkdir(parents=True, exist_ok=True)
+                (pdir / name.rsplit("/", 1)[-1]).write_text(raw, encoding="utf-8")
+                got += 1
+        summary["prices"] = {"ok": True, "files": got}
+    except Exception as e:  # noqa: BLE001
+        summary["prices"] = {"ok": False, "error": str(e)[:120]}
     print(json.dumps({"ok": True, "at": C.now_iso(), "sources": summary, "harvest": harvest},
                      ensure_ascii=False, indent=1))
     return 0
