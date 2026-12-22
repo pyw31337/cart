@@ -89,7 +89,7 @@
 .tempty { margin-top: var(--lds-sp-5, 20px); padding: var(--lds-sp-8, 32px) 0 var(--lds-sp-2, 8px); border-top: 1px solid var(--c-border, #e3e6db); }
 .tempty h3 { margin: 0 0 var(--lds-sp-2, 8px); font-size: var(--lds-fs-h3, 20px); font-weight: 800; letter-spacing: -.03em; }
 .tempty p { margin: 0; font-size: var(--lds-fs-sm, 13px); line-height: 1.7; color: var(--c-text-2, #4a4f4a); max-width: 60ch; }
-.tempty .tcta { display: inline-flex; align-items: center; gap: var(--lds-sp-2, 8px); margin-top: var(--lds-sp-4, 16px); height: 42px; padding: 0 var(--lds-sp-5, 20px); border: 0;
+.tempty .tcta { display: inline-flex; align-items: center; gap: var(--lds-sp-2, 8px); margin-top: var(--lds-sp-4, 16px); height: var(--lds-btn-h, 40px); padding: 0 var(--lds-sp-5, 20px); border: 0;
   border-radius: var(--lds-r-full, 999px); background: var(--c-lime, #84f000); color: var(--c-ink, #111315); font-size: var(--lds-fs-sm, 13px); font-weight: 800; cursor: pointer; }
 .tempty .tcta:hover { background: var(--c-lime-hover, #76d900); }
 .tskel { margin-top: var(--lds-sp-6, 24px); height: 120px; border-radius: var(--lds-r-xl, 24px); background: linear-gradient(90deg, #f1f3ec, #fafbf7, #f1f3ec); background-size: 200% 100%; animation: tsk 1.2s linear infinite; }

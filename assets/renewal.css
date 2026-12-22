@@ -122,6 +122,7 @@ main > section:first-of-type { margin-top: 0; }
 
 @media (max-width: 400px) {
   .rn-card { padding: 10px; }
+  .rn-card .rn-shot { border-radius: 6px; } /* LDS §33-2: 바깥 16 − 여백 10 */
   .rn-price b { font-size: 18px; }
   .rn-badge-above { font-size: 10px; padding: 0 6px; }
   .rn-bar-row { grid-template-columns: 70px minmax(0, 1fr) auto; }
