@@ -36,7 +36,7 @@
 사용
   python3 scripts/collect_trending.py                    # 오늘 날짜로 증분 수집
   python3 scripts/collect_trending.py --fresh-categories 58 --new-limit 700   # 첫 대량 수집
-  python3 scripts/collect_trending.py --limit 2000 --new-limit 120            # 매일 증분(상한까지)
+  python3 scripts/collect_trending.py --limit 3000 --new-limit 120            # 매일 증분(상한까지)
   python3 scripts/collect_trending.py --limit 2500 --new-limit 200            # 상한을 더 키울 때
   python3 scripts/collect_trending.py --verify            # 저장된 정적 데이터 자체 검사
   python3 scripts/collect_trending.py --dry-run           # 파일 쓰기 없이 요약만
@@ -749,7 +749,7 @@ def migrate_details(items: list[dict], details: dict) -> int:
 
 # 누적 보관 상한 기본값(2026-12-10: 1,200 → 2,000). 상한을 올려도 한 번에 늘어나는 것은
 # --new-limit(기본 120)까지만이라, 파일·사진 용량과 수집 시간이 하루씩 증분으로 커진다.
-DEFAULT_LIMIT = 2000
+DEFAULT_LIMIT = 3000
 
 
 def verify() -> int:
@@ -903,7 +903,7 @@ def write_partial(date: str, now_iso: str, snapshot: str, items: list[dict], det
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description="렛츠카트 인기 상품 대량 수집기")
     ap.add_argument("--limit", type=int, default=DEFAULT_LIMIT,
-                    help="누적 보관 상품 상한(기본 2000 — 올리면 --new-limit 만큼씩 증분으로 채운다)")
+                    help="누적 보관 상품 상한(기본 3000 — 올리면 --new-limit 만큼씩 증분으로 채운다)")
     ap.add_argument("--new-limit", type=int, default=120, help="이번 실행에서 새로 편입할 상품 수(기본 120)")
     ap.add_argument("--categories", type=int, default=0,
                     help="이번 실행에서 볼 카테고리 수(기본 0=날짜별 10곳)")
