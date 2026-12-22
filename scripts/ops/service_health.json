@@ -1,0 +1,18 @@
+{
+  "_설명": "데이터 갱신일 점검 대상. path 의 마지막 커밋이 max_days 보다 오래되면 DATA 로 표시. size_file 은 7일 전보다 40% 넘게 줄면 SHRINK.",
+  "data": {
+    "cart":   [{"path": "data", "max_days": 2}],
+    "music":  [{"path": "data", "max_days": 2}],
+    "law":    [{"path": "data", "max_days": 2}],
+    "lets":   [{"path": "data", "max_days": 2}],
+    "limery": [{"path": "data", "max_days": 3}],
+    "cctv":   [{"path": "data", "max_days": 2}],
+    "people": [{"path": "data", "max_days": 2}],
+    "art":    [{"path": "data", "max_days": 2}],
+    "asset":  [{"path": "data", "max_days": 2}],
+    "meat":   [{"path": "data", "max_days": 3}],
+    "camp":   [{"path": "data", "max_days": 2}],
+    "insu":   [{"path": "data", "max_days": 3}],
+    "news":   [{"path": "v4_archive", "branch": "data", "max_days": 2}]
+  }
+}
