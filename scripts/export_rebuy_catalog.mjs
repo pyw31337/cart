@@ -118,9 +118,11 @@ async function main() {
   // 사람이 확인한 오매칭(blocked)은 항상 뺀다. 예전에는 '신발 매칭'이 뷰티세트의 대표 사진이 됐다.
   const mediaList = loadList(ROOT);
   const blockedMedia = new Set(mediaList.blocked || []);
+  const trustedMedia = new Set(mediaList.trusted || []);
   const matchBy = new Map(matches.map((m) => [m.product_id, m]));
   const isMediaOk = (pid, name) => {
     if (blockedMedia.has(pid)) return false;
+    if (trustedMedia.has(pid)) return true; // 사람이 같은 상품으로 확인
     const m = matchBy.get(pid);
     return !m || m.status === 'ok' || autoTrusted(name, m.danawa_name);
   };
