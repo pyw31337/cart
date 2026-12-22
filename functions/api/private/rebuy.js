@@ -10,16 +10,7 @@
 import { requireUser } from '../../_lib/auth.js';
 import { json, fail } from '../../_lib/http.js';
 import { classifyRow } from '../../_lib/rebuy-filter.js';
-
-// 동종 타사 평균가 이하 알림 — 정적 JSON(data/renewal_alerts.json)에서 읽는다(개인 주문 행 없음).
-async function loadRivalDoc(request, env) {
-  try {
-    if (!env || !env.ASSETS || typeof env.ASSETS.fetch !== 'function') return null;
-    const res = await env.ASSETS.fetch(new URL('/data/renewal_alerts.json', request.url));
-    if (!res || !res.ok) return null;
-    return await res.json();
-  } catch (e) { return null; }
-}
+import { loadRivalDoc, verifiedBelowAvg } from '../../_lib/below-avg.js';
 
 export async function onRequestGet(context) {
   const { request, env } = context;
@@ -33,7 +24,7 @@ export async function onRequestGet(context) {
                          a.last_bought, a.next_expected, a.avg_price_krw, a.min_price_krw, a.max_price_krw,
                          a.target_price_krw, a.alert_state,
                          p.canonical_name, p.category_path,
-                         s.danawa_name, s.spec_summary, s.rating, s.review_count, s.low_price_krw, s.product_url
+                         s.danawa_name, s.spec_summary, s.rating, s.review_count, s.low_price_krw, s.product_url, s.collected_at
                   FROM rebuy_alerts a
                   LEFT JOIN products p ON p.product_id = a.match_product_id
                   LEFT JOIN danawa_specs s ON s.product_id = a.match_product_id`),
@@ -44,6 +35,8 @@ export async function onRequestGet(context) {
     const today = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
     const dayOf = (iso) => Math.round((new Date(iso + 'T00:00:00Z') - new Date(today + 'T00:00:00Z')) / 86400000);
 
+    const rivalDoc = await loadRivalDoc(request, env);
+    const verified = verifiedBelowAvg(rivalDoc);
     const excluded = [];
     const rows = [];
     (res.results || []).forEach((a) => {
@@ -60,8 +53,10 @@ export async function onRequestGet(context) {
       /* 절감액 = 내 평균 구매가 − 다나와 현재 최저가(low_price_krw).
          과거 내 최저 구매가(min_price_krw)는 '내가 가장 싸게 산 값'이라 비교 기준이 아니다(2026-12-16 사용자 지적).
          현재 최저가가 없거나 평균 이상이면 0 — 절감 목록에 올리지 않는다. */
-      const nowLow = a.low_price_krw;
-      const saving = (!priceFlagged && nowLow && a.avg_price_krw && a.avg_price_krw > nowLow)
+      /* 확인된 목록이 있으면 그것만 절감으로 친다(가격 기준일·용량을 맞춘 값). */
+      const hit = verified ? verified.get(a.match_product_id || a.product_id) : null;
+      const nowLow = hit ? hit.price : a.low_price_krw;
+      const saving = verified ? (hit ? hit.saving : 0) : (!priceFlagged && nowLow && a.avg_price_krw && a.avg_price_krw > nowLow)
         ? a.avg_price_krw - nowLow : 0;
       rows.push({
         id: a.product_id,
@@ -74,14 +69,15 @@ export async function onRequestGet(context) {
         last: a.last_bought,
         next: a.next_expected,
         daysLeft: d,
-        avg: a.avg_price_krw, min: a.min_price_krw, max: a.max_price_krw, target: a.target_price_krw,
+        avg: hit ? hit.avg : a.avg_price_krw, min: a.min_price_krw, max: a.max_price_krw, target: a.target_price_krw,
         now: nowLow,
+        nowDate: hit ? hit.priceDate : (nowLow ? String(a.collected_at || '').slice(0, 10) || null : null),
         rating: a.rating, reviews: a.review_count,
         spec: a.spec_summary,
         url: a.product_url,
         media: a.match_product_id ? (mMap[a.match_product_id] || null) : null,
         saving, priceFlagged,
-        savingPct: a.avg_price_krw ? Math.round((1000 * saving) / a.avg_price_krw) / 10 : 0,
+        savingPct: hit ? hit.pct : a.avg_price_krw ? Math.round((1000 * saving) / a.avg_price_krw) / 10 : 0,
         state: d === null ? 'unknown'
           : d < -30 ? 'stale'
           : d <= 0 ? 'due'
@@ -94,7 +90,6 @@ export async function onRequestGet(context) {
     const bySaving = rows.slice().sort((a, b) => b.saving - a.saving);
     const byReason = {};
     excluded.forEach((e) => { byReason[e.reason] = (byReason[e.reason] || 0) + 1; });
-    const rivalDoc = await loadRivalDoc(request, env);
     const rivalAlerts = ((rivalDoc && rivalDoc.rivalAlerts) || []).slice(0, 12);
     const myBelow = ((rivalDoc && rivalDoc.myAlerts) || []).slice(0, 12);
 

@@ -37,6 +37,11 @@
   }
   function primeThumbs() { /* 이름 기반 썸네일 매칭 중단 */ }
   function buy(name, url) { return C.buyLink ? C.buyLink(name, url, "buy-link") : ""; }
+  /* 가격 옆에는 확인한 날을 적는다 — 몇 주 전 값을 '현재'로 읽지 않게 */
+  function lowLabel(iso) {
+    var m = /^\d{4}-(\d{2})-(\d{2})/.exec(String(iso || ""));
+    return "현재 최저가" + (m ? " · " + (+m[1]) + "." + (+m[2]) + " 확인" : "");
+  }
   function dday(n) {
     if (n === null || n === undefined) return "주기 모름";
     if (n < 0) return Math.abs(n) + "일 지남";
@@ -59,7 +64,96 @@
     body.hidden = false;
     if (who) who.textContent = (user.name || user.email || "") + " · 통합 로그인";
     load("summary");
+    initPush();
+    if (location.hash === "#watch") openPane("watch");   // 알림을 눌러 들어온 경우
   });
+  window.addEventListener("hashchange", function () { if (location.hash === "#watch" && !$("body").hidden) openPane("watch"); });
+  function openPane(name) {
+    var b = document.querySelector('#subnav [data-pane="' + name + '"]');
+    if (b) b.click();
+  }
+
+  /* ---------------------------------------------------------------- 이 기기로 알림 받기 (웹 푸시) */
+  var PUSH = { key: null, on: false, busy: false, bound: false };
+  function b64ToU8(base64) {
+    var s = (base64 + "=".repeat((4 - (base64.length % 4)) % 4)).replace(/-/g, "+").replace(/_/g, "/");
+    var raw = atob(s), arr = new Uint8Array(raw.length);
+    for (var i = 0; i < raw.length; i++) arr[i] = raw.charCodeAt(i);
+    return arr;
+  }
+  function isIOS() { return /iPhone|iPad|iPod/.test(navigator.userAgent); }
+  function paintPush(msg) {
+    var t = $("pushText"), b = $("pushBtn");
+    if (!t || !b) return;
+    b.textContent = PUSH.busy ? "처리 중" : PUSH.on ? "알림 끄기" : "알림 켜기";
+    b.className = "btn " + (PUSH.on ? "btn-ghost" : "btn-dark");
+    b.disabled = PUSH.busy || !PUSH.key;
+    t.textContent = msg || (PUSH.on ? "이 기기로 알림을 받고 있습니다." : "목표가 도달·재입고·동종 타사 할인을 하루 한 번 알려 드립니다.");
+  }
+  function registerPush(sub) {
+    return C.me("/push", {}, { method: "POST", body: {
+      subscription: sub.toJSON(),
+      device: /Android/i.test(navigator.userAgent) ? "안드로이드 폰" : isIOS() ? "아이폰" : "PC",
+    } });
+  }
+  function currentSub() {
+    return navigator.serviceWorker.getRegistration("../").then(function (reg) {
+      return reg && reg.pushManager ? reg.pushManager.getSubscription() : null;
+    });
+  }
+  function initPush() {
+    var row = $("pushRow");
+    if (!row || PUSH.bound) return;
+    PUSH.bound = true;
+    row.hidden = false;
+    if (!("serviceWorker" in navigator) || !("PushManager" in window) || !("Notification" in window)) {
+      paintPush(isIOS() ? "아이폰은 공유 → 홈 화면에 추가한 뒤, 그 아이콘으로 열어야 알림을 켤 수 있습니다." : "이 브라우저는 알림을 지원하지 않습니다.");
+      return;
+    }
+    $("pushBtn").addEventListener("click", function () { if (!PUSH.busy) (PUSH.on ? pushOff : pushOn)(); });
+    Promise.all([C.me("/push"), currentSub()]).then(function (r) {
+      PUSH.key = r[0].enabled ? r[0].publicKey : null;
+      PUSH.on = !!r[1];
+      paintPush(PUSH.key ? "" : "알림 서버 설정이 아직 끝나지 않았습니다.");
+      // 브라우저에는 구독이 있는데 서버 기록이 없으면 다시 등록한다(켜진 것처럼만 보이는 일 방지)
+      if (PUSH.key && r[1] && !r[0].count) return registerPush(r[1]);
+    }).catch(function () { PUSH.key = null; paintPush("알림 상태를 확인하지 못했습니다. 잠시 뒤 다시 열어 주세요."); });
+  }
+  function pushOn() {
+    // 권한 요청은 누른 직후에 불러야 한다(사파리는 비동기 뒤에 부르면 막는다)
+    Promise.resolve(Notification.requestPermission()).then(function (p) {
+      if (p !== "granted") { paintPush("알림이 차단돼 있습니다. 브라우저의 사이트 설정에서 알림을 허용해 주세요."); return; }
+      PUSH.busy = true; paintPush();
+      return navigator.serviceWorker.register("../sw.js").then(function () { return navigator.serviceWorker.getRegistration("../"); })
+        .then(function (reg) { return waitActive(reg); })
+        .then(function (reg) {
+          return reg.pushManager.getSubscription().then(function (sub) {
+            return sub || reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64ToU8(PUSH.key) });
+          });
+        })
+        .then(registerPush)
+        .then(function () { PUSH.busy = false; PUSH.on = true; paintPush(); });
+    }).catch(function (e) { PUSH.busy = false; paintPush("알림을 켜지 못했습니다. (" + (e && e.message || "브라우저 거부") + ")"); });
+  }
+  function waitActive(reg) {
+    if (reg.active) return reg;
+    return new Promise(function (ok, no) {
+      var w = reg.installing || reg.waiting;
+      if (!w) { no(new Error("서비스워커 없음")); return; }
+      w.addEventListener("statechange", function () {
+        if (w.state === "activated") ok(reg);
+        if (w.state === "redundant") no(new Error("서비스워커 설치 실패"));
+      });
+    });
+  }
+  function pushOff() {
+    PUSH.busy = true; paintPush();
+    currentSub().then(function (sub) {
+      if (!sub) return null;
+      return C.me("/push", {}, { method: "DELETE", body: { endpoint: sub.endpoint } }).then(function () { return sub.unsubscribe(); });
+    }).then(function () { PUSH.busy = false; PUSH.on = false; paintPush(); })
+      .catch(function (e) { PUSH.busy = false; paintPush("알림을 끄지 못했습니다. (" + (e && e.message || "오류") + ")"); });
+  }
 
   /* ---------------------------------------------------------------- 탭 */
   $("subnav").addEventListener("click", function (e) {
@@ -155,15 +249,15 @@
         '<span class="meta"><span class="badge-state ' + state + '">' + esc(label) + "</span>" +
         "<span>주기 " + (r.avg_cycle_days ? r.avg_cycle_days + "일" : "—") + "</span>" +
         "<span>내 평균가 " + C.won(r.avg_price_krw) + "</span></span>" + buy(r.label, r.url || r.buy_url) + "</span>" +
-        '<span class="price"><span>현재 최저가</span><b>' + C.won(r.low_price_krw || r.avg_price_krw) + "</b><span>" +
-        (r.target_price_krw ? "목표가 " + C.won(r.target_price_krw) : (r.avg_price_krw && r.low_price_krw && r.avg_price_krw > r.low_price_krw ? "절약액 " + C.won(r.avg_price_krw - r.low_price_krw) : "현재 최저가")) + "</span></span></div>";
+        '<span class="price"><span>' + (r.low_price_krw ? lowLabel(r.price_date) : "내 평균가") + '</span><b>' + C.won(r.low_price_krw || r.avg_price_krw) + "</b><span>" +
+        (r.target_price_krw ? "목표가 " + C.won(r.target_price_krw) : (r.saving > 0 ? "절약액 " + C.won(r.saving) : "")) + "</span></span></div>";
     }).join("") : '<div class="empty2">2주 안에 살 것이 없습니다.</div>';
 
     var sav = d.savings || [];
     $("saveList").innerHTML = sav.length ? sav.map(function (r) {
       return '<div class="item">' + thumb(r.media, [r.label]) + '<span class="body"><span class="t">' + esc(r.label) + "</span>" +
         '<span class="meta"><span>내 평균가 ' + C.won(r.avg_price_krw) + "</span></span>" + buy(r.label, r.url || r.buy_url) + "</span>" +
-        '<span class="price"><span>현재 최저가</span><b>' + C.won(r.low_price_krw) + '</b><span class="saving">절약액 ' + C.won(r.saving) + " · " + (r.saving_pct || 0) + "% 아낌</span></span></div>";
+        '<span class="price"><span>' + lowLabel(r.price_date) + '</span><b>' + C.won(r.low_price_krw) + '</b><span class="saving">절약액 ' + C.won(r.saving) + " · " + (r.saving_pct || 0) + "% 아낌</span></span></div>";
     }).join("") : '<div class="empty2">지금 더 싸게 살 수 있는 상품이 없습니다.</div>';
 
     primeThumbs($("dueList")); primeThumbs($("saveList"));
@@ -281,7 +375,7 @@
         var cls = kind === "due" ? (r.daysLeft !== null && r.daysLeft <= 14 ? "due" : "mute") : "hit";
         /* 가격 칸은 '지금 최저가'를 앞에, 내 평균을 뒤에 — 절감액이 두 값의 차이라는 것이 그대로 보이게 */
         var price = r.now
-          ? '<span>현재 최저가</span><b>' + C.won(r.now) + "</b><span>내 평균가 " + C.won(r.avg) + "</span>"
+          ? "<span>" + lowLabel(r.nowDate) + "</span><b>" + C.won(r.now) + "</b><span>내 평균가 " + C.won(r.avg) + "</span>"
           : '<b>' + C.won(r.avg) + "</b><span>평균 구매가</span>";
         return '<div class="item">' + thumb(r.media, [r.label]) +
           '<span class="body"><span class="t">' + esc(r.label) + "</span>" +

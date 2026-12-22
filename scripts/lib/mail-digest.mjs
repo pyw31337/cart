@@ -12,7 +12,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { query } from './d1.mjs';
 
-export const WATCH_URL = 'https://letscart.pages.dev/my#watch';
+export const WATCH_URL = 'https://pyw31337.github.io/cart/me/#watch';
 export const HOTDEAL_URL = 'https://letscart.pages.dev/hotdeal';
 // 상품 썸네일은 렛츠카트 자체 공개 호스팅을 먼저 쓴다.
 //   · D1 product_media/media_assets → R2 공개 경로(/media/products/...) 가 1순위
@@ -219,7 +219,7 @@ export async function loadWatchImageMap(root) {
 
 export async function collectDigestData({ today, alerts, repoRoot, trackerPath } = {}) {
   const root = repoRoot || path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..');
-  const tracker = readJson(trackerPath || '/workspace/coupang-price-tracker/data.json', []);
+  const tracker = readJson(trackerPath || '/workspace/coupang-price-tracker/data.json', null) || readJson(path.join(root, 'data.json'), []);
   const renewal = readJson(path.join(root, 'data/renewal_alerts.json'), null);
   const hotdeals = readJson(path.join(root, 'data/hotdeals/latest.json'), null);
   const list = alerts || await loadAlertsForDate(today);

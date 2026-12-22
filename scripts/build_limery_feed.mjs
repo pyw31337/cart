@@ -70,12 +70,7 @@ const usedTracker = new Set();
 const products = ps.map((p) => {
   const t = trackerOf(p); if (t) usedTracker.add(t.id);
   const hist = (p.history || []).filter((h) => h.date && h.price);
-  // 구매 기록: 트래커가 이어지면 트래커 기록(묶음 구매를 1개 단가로 환산해 둔 값)을 정본으로 쓰고, 아니면 카탈로그 구매 기록.
-  //   두 기록을 함께 넣으면 같은 날 구매가 두 번 잡히고 2개 묶음 합계가 단가처럼 보인다(2026-11-28 수정).
   const dedupe = (xs) => { const seen = new Set(); return xs.filter((h) => { const k = `${h.date}|${h.price}`; if (seen.has(k)) return false; seen.add(k); return true; }); };
-  const purchases = dedupe(t?.history?.length
-    ? t.history.map((h) => ({ date: String(h.date).slice(0, 10), price: h.price, ...(h.note ? { note: h.note } : {}) }))
-    : hist.filter((h) => h.source === 'purchase').map((h) => ({ date: h.date.slice(0, 10), price: h.price })));
   // 가격 관측: 다나와 등 판매 가격 + 트래커의 오늘 가격(구매 기록은 넣지 않는다)
   const priceHistory = dedupe([...hist.filter((h) => h.source && h.source !== 'purchase').map((h) => ({ date: h.date.slice(0, 10), price: h.price, source: h.source })),
     ...(t?.livePrice && t?.liveDate ? [{ date: String(t.liveDate).slice(0, 10), price: t.livePrice, source: 'live' }] : [])]).sort((a, b) => (a.date < b.date ? -1 : 1));
@@ -89,7 +84,7 @@ const products = ps.map((p) => {
     spec: p.spec || '', spec_table: (p.specTable || []).filter((r) => r.v),
     rating: p.rating ?? null, reviews: p.reviews ?? null, price: p.price ?? t?.livePrice ?? null, offers: p.offers ?? null,
     price_url: p.danawaUrl || null, platforms, main_platform: platforms[0]?.code || null,
-    purchases: [], purchase_count: t?.count || purchases.length || 0, last_purchase: null,
+    purchases: [], purchase_count: t?.count || p.rebuy?.count || 0, last_purchase: null,
     price_history: priceHistory,
     rebuy: rb || tr || t ? { cycle_days: rb?.cycle ?? tr?.cycleDays ?? t?.cycleDays ?? null, next: rb?.next ?? tr?.nextDate ?? t?.nextDate ?? null,
       target: rb?.target ?? tr?.targetPrice ?? t?.targetPrice ?? null, min: rb?.min ?? tr?.minPrice ?? t?.minPrice ?? null, max: rb?.max ?? tr?.maxPrice ?? t?.maxPrice ?? null,
@@ -112,7 +107,7 @@ for (const p of products) if (!p.img && lateThumbs.get(p.name)) { p.img = lateTh
 const markets = (catalog.markets || []).map((m) => ({ ...m, logo: LOGOS.has(m.code) ? `${SITE}/assets/logos/${m.code}.webp` : null }));
 const feed = {
   schema: 'letscart.limery.v1', generatedAt: new Date().toISOString(), catalogGeneratedAt: catalog.generatedAt || null,
-  note: '라임리 연동용 공개 피드. 상품 정보·사진·스펙·구매 날짜와 가격·가격 추이·판매처만 담고, 주소·결제수단·주문번호는 담지 않습니다.',
+  note: '라임리 연동용 공개 피드. 상품 정보·사진·스펙·시세 추이·판매처와 구매 횟수·평균가 집계만 담고, 구매 날짜·주소·결제수단·주문번호는 담지 않습니다.',
   markets,
   stats: { products: products.length, with_image: products.filter((p) => p.img).length, image_from_thumbs: products.filter((p) => p.img_source === 'thumbs').length,
     with_spec: products.filter((p) => p.spec_table.length).length, with_platform: products.filter((p) => p.main_platform).length,

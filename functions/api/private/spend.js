@@ -13,6 +13,7 @@
 import { requireUser } from '../../_lib/auth.js';
 import { json, fail } from '../../_lib/http.js';
 import { classifyRow } from '../../_lib/rebuy-filter.js';
+import { loadRivalDoc, verifiedBelowAvg } from '../../_lib/below-avg.js';
 
 const MARKETS = {
   coupang: '쿠팡', kurly: '컬리', gmarket: '지마켓', naver: '네이버쇼핑', naverpay: '네이버페이',
@@ -136,8 +137,11 @@ export async function onRequestGet(context) {
       }
     }
     // ③ 지금 살 수 있는 절약 잔여액 — 평균가 − 현재 최저가 (평균가가 최저가의 3배를 넘는 이상치는 뺀다)
+    //    가격 기준일·용량을 맞춰 확인한 목록이 있으면 그 값만 더한다.
     let potentialSum = 0, potentialCount = 0;
-    for (const p of rows(potential)) {
+    const verified = verifiedBelowAvg(await loadRivalDoc(request, env));
+    if (verified) for (const a of verified.values()) { potentialSum += num(a.saving); potentialCount++; }
+    for (const p of verified ? [] : rows(potential)) {
       if (!kept.has(p.product_id)) continue;
       const avg = num(p.avg_price_krw), low = num(p.low_price_krw);
       if (avg > 0 && low > 0 && avg <= 3 * low && avg > low) {

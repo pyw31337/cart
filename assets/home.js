@@ -46,6 +46,14 @@
   }
   function clearBusy(ids) { ids.forEach(function (id) { var el = $(id); if (el) el.removeAttribute("aria-busy"); }); }
 
+  /* 가격에는 언제 확인한 값인지를 함께 적는다 (LDS §27 날짜 표기) */
+  function priceDay(iso) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso || ""));
+    if (!m) return "";
+    var dow = "일월화수목금토".charAt(new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])).getUTCDay());
+    return m[1] + "." + m[2] + "." + m[3] + " (" + dow + ")";
+  }
+
   /* ---------------------------------------------------------------- 상품 상세 열기 */
   function renewalItem(e) {
     return {
@@ -53,7 +61,7 @@
       price: e.price, rating: e.rating, reviews: e.reviews,
       history: (e.history || []).map(function (h) { return [h[0], h[1]]; }),
       points: [], src: "catalog", catalogUrl: e.danawaUrl || null,
-      shop: e.price ? "다나와 최저가" : "",
+      shop: !e.price ? "" : (e.priceSource === "tracker" ? "판매처 확인가" : "다나와 최저가") + (priceDay(e.priceDate) ? " · " + priceDay(e.priceDate) : " · 기준일 미상"),
     };
   }
   function openRenewal(id, from) {
@@ -93,14 +101,14 @@
     var info = $("infoRivals");
     if (info) {
       info.setAttribute("data-info",
-        "2회 이상 구매한 생필품 " + C.num(s.rebuyProducts) + "개 중 " + C.num(s.withRivals) + "개를 같은 품목군·같은 단위의 " +
+        "2회 이상 구매한 생필품 " + C.num(s.rebuyProducts) + "개 중 " + C.num(s.withRivals) + "개를 같은 품종(식빵은 식빵끼리)·같은 단위의 " +
         "동종 타사 상품(에누리 인기 " + C.num(s.rivalMatched) + "개)과 단위가격으로 비교합니다. " +
         "평균가 이하 " + C.num(s.myBelowAvg) + "개 · 동종 타사 평균가 이하 알림 " + C.num(s.rivalAlerts) + "개 · 후기 " + C.num(s.totalReviews) + "건. 기준 " + (r.snapshot || r.date || "") + ".");
     }
     var infoA = $("infoAlerts");
-    if (infoA) infoA.setAttribute("data-info", "내 구매 평균가보다 지금 최저가가 낮은 상품 " + C.num(s.myBelowAvg) + "개. 합계 " + C.won(s.belowAvgSaving) + "을 지금 아낄 수 있습니다. 가격은 다나와 최저가(수집 시점) 기준.");
+    if (infoA) infoA.setAttribute("data-info", "같은 용량으로 맞췄을 때 내 구매 평균가보다 지금 싼 상품 " + C.num(s.myBelowAvg) + "개. 합계 " + C.won(s.belowAvgSaving) + "을 아낄 수 있습니다. 최근 " + (r.priceFreshDays || 14) + "일 안에 확인한 가격만 씁니다. 가격이 오래됐거나 용량을 알 수 없는 상품은 뺐습니다.");
     var infoC = $("infoCompare");
-    if (infoC) infoC.setAttribute("data-info", "동종 타사 " + C.num(s.withRivals) + "개 비교에서 갈아타면 1회 " + C.won(s.rebuyValue) + ", 월 " + C.won(s.monthlySavePotential) + ", 연 " + C.won(s.yearlySavePotential) + " 아낄 수 있습니다. 내 평균 단위가격 vs 타사 단위가격 차이 × 한 번 사는 양, 구매 주기로 월·연 환산.");
+    if (infoC) infoC.setAttribute("data-info", "요즘도 사는 상품 " + C.num(s.savingProducts) + "개를 갈아타면 1회 " + C.won(s.rebuyValue) + ", 월 " + C.won(s.monthlySavePotential) + ", 연 " + C.won(s.yearlySavePotential) + " 아낄 수 있습니다. 내 평균 단위가격 vs 타사 단위가격 차이 × 한 번 사는 양. 3회 이상 사고 최근까지 사고 있는 상품만 구매 주기로 월·연 환산해 더합니다.");
   }
 
   /* ---------------------------------------------------------------- 내 평균가 알림 */
@@ -110,7 +118,7 @@
     var list = (r.products || []).filter(function (e) { return e.belowAvg; })
       .sort(function (a, b) { return b.saving - a.saving; }).slice(0, 8);
     if (!list.length) {
-      box.innerHTML = '<div class="empty2" style="grid-column:1/-1"><h3>지금은 평균가 아래 상품이 없습니다</h3><p>동종 타사 비교에서 더 싼 제품을 확인해 보세요.</p>' +
+      box.innerHTML = '<div class="empty2" style="grid-column:1/-1"><h3>지금은 평균가 아래로 확인된 상품이 없습니다</h3><p>동종 타사 비교에서 더 싼 제품을 확인해 보세요.</p>' +
         '<div class="empty-actions"><a class="btn btn-primary" href="catalog/?rebuy=1">반복구매 카탈로그</a></div></div>';
       return;
     }
@@ -119,7 +127,8 @@
       return '<button type="button" class="rn-card" data-pid="' + esc(e.id) + '">' +
         '<span class="rn-shot">' + img(e.image) + badge("평균가보다 " + C.won(e.saving) + " 저렴") + "</span>" +
         '<span class="rn-nm">' + esc(e.name) + "</span>" +
-        '<span class="rn-price"><b>' + C.won(e.price) + '</b><span class="rn-avg">평균 ' + C.won(rb.avg) + "</span></span>" +
+        '<span class="rn-price"><b>' + C.won(e.price) + '</b><span class="rn-avg">평균 ' + C.won(e.avgRef) + "</span></span>" +
+        '<span class="rn-meta"><span>' + esc(priceDay(e.priceDate)) + " 확인가</span></span>" +
         '<span class="rn-meta"><span>' + C.num(rb.count) + "회 구매</span>" + (rb.cycle ? "<span>주기 " + Math.round(rb.cycle) + "일</span>" : "") +
         (e.unitAvg ? "<span>" + esc(e.unitLabel || "") + " <b>" + C.won(e.unitAvg) + "</b></span>" : "") + "</span>" +
         (e.rating ? '<span class="rn-meta">' + stars(e.rating) + "<span>후기 " + C.num(e.reviews) + "건</span>" + (e.spec ? '<span class="rn-spec" style="display:inline">' + esc(String(e.spec).slice(0, 46)) + "</span>" : "") + "</span>" : "") +
@@ -149,17 +158,20 @@
           (b.belowAvg ? badge("평균가 대비 " + Math.abs(b.vsAvgPct || 0) + "% ↓", true) : "") + "</span>" +
       "</span>" +
       '<span class="rn-save-line"><span>갈아타면 <b>' + C.won(b.perBuy) + "</b> 절약 · " + (b.savePct || 0) + "%↓</span>" +
-        (b.yearly ? '<span class="yr">연 ' + C.won(b.yearly) + " · 주기 " + Math.round(b.cycle || rb.cycle || 0) + "일</span>" : '<span class="yr">구매 주기 확인 필요</span>') + "</span>" +
+        (b.yearly ? '<span class="yr">연 ' + C.won(b.yearly) + " · 주기 " + Math.round(b.cycle || rb.cycle || 0) + "일</span>" : '<span class="yr">최근 구매가 뜸해 월 환산 안 함</span>') + "</span>" +
       "</button>";
   }
   function paintCompare(r) {
     var box = $("compareGrid"), more = $("compareMore");
     if (!box) return;
     CMP = (r.products || []).filter(function (e) { return e.rivalBest && e.rivalBest.perBuy > 0; })
-      .sort(function (a, b) { return (b.rivalBest.monthly || b.rivalBest.perBuy) - (a.rivalBest.monthly || a.rivalBest.perBuy); });
+      // 요즘도 사는 상품 먼저, 그 안에서 많이 아끼는 순
+      .sort(function (a, b) {
+        return (b.current ? 1 : 0) - (a.current ? 1 : 0) || (b.rivalBest.monthly || 0) - (a.rivalBest.monthly || 0) || b.rivalBest.perBuy - a.rivalBest.perBuy;
+      });
     CMP_SHOWN = 8;
     if (!CMP.length) {
-      box.innerHTML = '<div class="empty2" style="grid-column:1/-1"><h3>동종 타사 비교를 만들 수 있는 상품이 없습니다</h3><p>용량·단위가 같은 거래 상품이 아직 없습니다.</p></div>';
+      box.innerHTML = '<div class="empty2" style="grid-column:1/-1"><h3>동종 타사 비교를 만들 수 있는 상품이 없습니다</h3><p>품종과 단위가 같은 상품이 아직 없습니다.</p></div>';
       if (more) more.hidden = true;
       return;
     }
@@ -206,7 +218,7 @@
     if (info) {
       info.setAttribute("data-info",
         "동종 타사 상품의 현재가가 자신의 수집 시계열 평균가보다 내려간 경우입니다(총 " + C.num((r.stats || {}).rivalAlerts) + "건). " +
-        "알림 기준은 시계열 2일 이상 관측·평균 대비 하락이며, 매일 09:20 추적 알림 판정에서도 같은 목록을 봅니다.");
+        "알림 기준은 시계열 2일 이상 관측·평균 대비 하락이며, 매일 아침 추적 알림 판정에서도 같은 목록을 봅니다.");
     }
   }
 

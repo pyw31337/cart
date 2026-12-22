@@ -81,6 +81,8 @@ def _points_from_history(history) -> tuple[list, list]:
     for h in history or []:
         if not isinstance(h, dict):
             continue
+        if h.get("source") == "purchase":     # 공개 파일 — 구매일·결제가는 싣지 않는다
+            continue
         d, p = h.get("date"), h.get("price")
         if not isinstance(p, int) or p <= 0:
             continue
@@ -90,7 +92,8 @@ def _points_from_history(history) -> tuple[list, list]:
     for d in sorted(seen):
         pts.append([d, seen[d]])
     return pts[-60:], [[h.get("date"), h.get("price"), h.get("source") or ""]
-                       for h in (history or []) if isinstance(h, dict) and h.get("price")][-60:]
+                       for h in (history or [])
+                       if isinstance(h, dict) and h.get("price") and h.get("source") != "purchase"][-60:]
 
 
 def build(snapshot: str | None = None, now: dt.datetime | None = None) -> dict:
@@ -136,7 +139,7 @@ def build(snapshot: str | None = None, now: dt.datetime | None = None) -> dict:
         if key in seen:                      # 같은 이름·같은 가격의 중복 구매행은 한 장으로
             seen[key]["dupes"] = int(seen[key].get("dupes") or 1) + 1
             seen[key]["purchases"] = int(seen[key].get("purchases") or 0) + \
-                sum(1 for h in (p.get("history") or []) if h.get("source") == "purchase")
+                int((p.get("rebuy") or {}).get("count") or 0)
             continue
         pts, hist = _points_from_history(p.get("history"))
         markets = p.get("markets") or []
@@ -154,7 +157,7 @@ def build(snapshot: str | None = None, now: dt.datetime | None = None) -> dict:
             "hot": None, "rank": None,
             "group": g["label"], "groupSlug": g["slug"],
             "points": pts, "history": hist,
-            "purchases": sum(1 for h in (p.get("history") or []) if h.get("source") == "purchase"),
+            "purchases": int((p.get("rebuy") or {}).get("count") or 0),
             "markets": [{"label": m.get("label") or "", "price": m.get("price"),
                          "url": m.get("url") or "", "status": m.get("status") or ""}
                         for m in markets[:4] if isinstance(m, dict)],

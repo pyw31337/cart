@@ -209,6 +209,15 @@ export function corsHeaders(request) {
   ok(g.res.status === 404, '없는 조회 404');
   g = await gwCall('summary', { method: 'POST', headers: { ...ORIGIN, Authorization: 'Bearer owner' } });
   ok(g.res.status === 405, '쓰기는 405');
+  // 예외는 이 기기의 알림 구독(push)뿐 — 본인 확인은 똑같이 거친다
+  g = await gwCall('push', { method: 'OPTIONS', headers: ORIGIN });
+  ok(/POST/.test(g.res.headers.get('access-control-allow-methods') || '') && /DELETE/.test(g.res.headers.get('access-control-allow-methods') || ''), 'push 사전 요청이 POST·DELETE 허용');
+  g = await gwCall('push', { method: 'POST', headers: ORIGIN });
+  ok(g.res.status === 401, 'push 등록도 로그인 없으면 401');
+  g = await gwCall('push', { method: 'POST', headers: { ...ORIGIN, Authorization: 'Bearer other' } });
+  ok(g.res.status === 403, 'push 등록은 다른 계정이면 403');
+  g = await gwCall('constructor', { method: 'POST', headers: { ...ORIGIN, Authorization: 'Bearer owner' } });
+  ok(g.res.status === 404, '객체 기본 속성 이름은 경로가 아니다');
   g = await gwCall('summary', { headers: { Origin: 'https://evil.example', Authorization: 'Bearer owner' } });
   ok(!g.res.headers.get('access-control-allow-origin'), '다른 origin 에는 CORS 미허용');
   ok(g.res.headers.get('cache-control') === 'no-store', '개인 응답 no-store');
