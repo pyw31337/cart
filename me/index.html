@@ -77,7 +77,13 @@
     </div>
 
     <section id="pane-summary" role="tabpanel" aria-label="요약">
-      <div class="sec-head" style="margin-top:0">
+      <div class="list" id="pushRow" hidden>
+        <div class="item">
+          <span class="body"><span class="t">이 기기로 알림 받기</span><span class="meta" id="pushText" role="status">알림 상태를 확인하는 중입니다.</span></span>
+          <button type="button" class="btn btn-dark" id="pushBtn" disabled>알림 켜기</button>
+        </div>
+      </div>
+      <div class="sec-head">
         <h2>오늘 챙길 것</h2>
         <span class="tagline">구매 주기 · 목표가</span>
         <button type="button" class="lds-info" id="collectInfo" data-info="오늘 챙길 것(구매 주기·목표가)의 수집 상태입니다. 목표가를 넘거나 구매 주기가 되면 알려 줍니다."></button>
@@ -145,6 +151,6 @@
 <script src="../assets/cart.js?v=20261220a"></script>
 <script src="../assets/engine/core.js?v=3.1.6"></script>
 <script src="../assets/thumbs.js?v=20261217b"></script>
-<script src="../assets/me-page.js?v=20261220b"></script>
+<script src="../assets/me-page.js?v=20261222a"></script>
 </body>
 </html>

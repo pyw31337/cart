@@ -13,7 +13,7 @@
 // 함께 담는 것
 //   · rebuy.unitAvg / unitKind / unitLabel / unitsPerBuy — purchase_line.unit_json 으로 계산한
 //     "내가 실제로 낸 단위가격"과 "한 번 살 때 사는 양". 동종 타사와 단위가격(100g/100ml/1개) 비교의 기준이다.
-//   · history — 구매 라인(purchase_line + orders/order_items)의 날짜별 결제가(같은 날은 가장 싼 값).
+//   · history — 시세 관측만. 구매일·결제가는 공개 파일이라 쓰지 않는다(2026-12-22).
 //   · markets — 어느 마켓에서 샀는지(이름표만; 주문번호·주소·결제수단은 넣지 않는다).
 //
 // 사용: node scripts/export_rebuy_catalog.mjs [--dry]
@@ -218,9 +218,9 @@ async function main() {
     };
     const histMap = new Map();
     for (const h of (existing && existing.history) || []) {
-      if (h && h.date && Number(h.price) > 0) histMap.set(`${h.date}|${h.source || ''}`, { date: String(h.date).slice(0, 10), price: Math.round(Number(h.price)), source: h.source || 'purchase' });
+      if (h && h.source && h.source !== 'purchase' && h.date && Number(h.price) > 0) histMap.set(`${h.date}|${h.source || ''}`, { date: String(h.date).slice(0, 10), price: Math.round(Number(h.price)), source: h.source });
     }
-    if (b) for (const [d, price] of b.points) histMap.set(`${d}|purchase`, { date: d, price: Math.round(price), source: 'purchase' });
+    // 구매일·결제가는 공개 파일에 쓰지 않는다 — 집계(rebuy)만 남긴다.
     const history = [...histMap.values()].sort((x, y) => (x.date < y.date ? -1 : x.date > y.date ? 1 : 0));
 
     if (existing) {

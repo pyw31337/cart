@@ -177,7 +177,7 @@ export async function loadWatches(db, { days = 120, includeDeleted = false } = {
 }
 
 /** 한 추적의 상세 시계열 — 관측(offer)·다나와(상품)·구매(상품). */
-export async function loadSeries(db, { offerId, productId, days = 365 }) {
+export async function loadSeries(db, { offerId, productId, days = 365, skipDanawa = false }) {
   const d = Math.max(7, Math.min(1095, Number(days) || 365));
   const since = `date('now','+9 hours','-${d} days')`;
   const out = { obs: [], danawa: [], purchases: [] };
@@ -188,16 +188,21 @@ export async function loadSeries(db, { offerId, productId, days = 365 }) {
     out.obs = r.results || [];
   }
   if (productId) {
+    const buyStmt = db.prepare(
+      `SELECT p.ordered_at, l.paid_krw, l.qty FROM purchase_line l
+         JOIN purchase p ON p.purchase_id = l.purchase_id
+        WHERE l.product_id = ? AND l.paid_krw > 0 AND p.ordered_at >= ${since}
+        ORDER BY p.ordered_at ASC LIMIT 200`).bind(productId);
+    if (skipDanawa) {
+      out.purchases = (await buyStmt.all()).results || [];
+      return out;
+    }
     const [dw, buy] = await db.batch([
       db.prepare(
         `SELECT source, price_krw, observed_at FROM price_observation
           WHERE product_id = ? AND source IN ('danawa','danawa_trend')
             AND observed_at >= ${since} ORDER BY observed_at ASC LIMIT 400`).bind(productId),
-      db.prepare(
-        `SELECT p.ordered_at, l.paid_krw, l.qty FROM purchase_line l
-           JOIN purchase p ON p.purchase_id = l.purchase_id
-          WHERE l.product_id = ? AND l.paid_krw > 0 AND p.ordered_at >= ${since}
-          ORDER BY p.ordered_at ASC LIMIT 200`).bind(productId),
+      buyStmt,
     ]);
     out.danawa = dw.results || [];
     out.purchases = buy.results || [];

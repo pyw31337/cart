@@ -38,7 +38,7 @@ CREATE TABLE products (product_id TEXT PRIMARY KEY, canonical_name TEXT NOT NULL
   unit_label TEXT, unit_qty REAL, unit_base TEXT, unit_json TEXT, visibility TEXT DEFAULT 'public',
   source TEXT, first_seen TEXT, updated_at TEXT);
 CREATE TABLE danawa_specs (product_id TEXT PRIMARY KEY, danawa_name TEXT, spec_summary TEXT, rating REAL,
-  review_count INTEGER, low_price_krw INTEGER, product_url TEXT);
+  review_count INTEGER, low_price_krw INTEGER, product_url TEXT, collected_at TEXT);
 CREATE TABLE rebuy_alerts (product_id TEXT PRIMARY KEY, match_product_id TEXT, market_code TEXT, buy_count INTEGER,
   avg_cycle_days REAL, last_bought TEXT, next_expected TEXT, avg_price_krw INTEGER, min_price_krw INTEGER,
   max_price_krw INTEGER, target_price_krw INTEGER, alert_state TEXT);
@@ -214,6 +214,20 @@ function seed(db) {
   ok(s.savings[0] && s.savings[0].low_price_krw === 3300, 'summary 절감 행에 현재 최저가(low_price_krw) 포함');
   ok(!s.due.some((x) => ['ani', 'tax', 'camp', 'vac'].includes(x.product_id)), 'summary 오늘 챙길 것에서도 비생필품 제외');
 
+  /* ---------------------------------------------------------------- 3-2. 확인된 '평균가 이하' 목록이 있으면 그것만 절감으로 친다 */
+  const kstDay = (n) => new Date(Date.now() + 9 * 3600e3 + n * 86400e3).toISOString().slice(0, 10);
+  const doc = { stats: {}, rivalAlerts: [], myAlerts: [
+    { id: 'grape', price: 11000, avg: 14000, saving: 3000, pct: 21.4, priceDate: kstDay(-1) },
+    { id: 'dterg', price: 5000, avg: 9000, saving: 4000, pct: 44.4, priceDate: kstDay(-32) },   // 한 달 전 가격
+  ] };
+  const env2 = { ...env, ASSETS: { fetch: async () => new Response(JSON.stringify(doc)) } };
+  const call2 = async (fn, name) => (await fn({ request: new Request('https://letscart.pages.dev/api/private/' + name), env: env2 })).json();
+  const r2 = await call2(rebuy.onRequestGet, 'rebuy');
+  const s2 = await call2(summary.onRequestGet, 'summary');
+  ok(r2.bySaving.length === 1 && r2.bySaving[0].id === 'grape' && r2.potential === 3000, '기준일·용량을 맞춘 목록만 절감 (오래된 최저가 차액은 제외)');
+  ok(r2.bySaving[0].now === 11000 && r2.bySaving[0].nowDate === kstDay(-1), '절감 행에 가격과 확인한 날이 함께 온다');
+  ok(s2.totals.savingPotential === 3000 && s2.savings.length === 1 && s2.savings[0].price_date === kstDay(-1), '요약도 같은 목록을 쓴다');
+
   /* ---------------------------------------------------------------- 4. 화면 문구 */
   const meHtml = fs.readFileSync(path.join(ROOT, 'me/index.html'), 'utf8');
   const meJs = fs.readFileSync(path.join(ROOT, 'assets/me-page.js'), 'utf8');
@@ -223,7 +237,7 @@ function seed(db) {
   ok(/지금 더 싸게 살 수 있는 곳/.test(meJs) && !/갈아타면 아끼는 곳/.test(meJs), 'me-page.js 재구매 탭 제목 교체');
   ok(/내 평균 − 현재 최저가/.test(meJs), 'me-page.js 부제 = 내 평균 − 현재 최저가');
   ok(/지금 최저 |현재 최저가/.test(meJs), 'me-page.js 요약 절감 행이 현재 최저가를 보여 줌');
-  ok(/me-page\.js\?v=2026(?:1216a|1220[ab])/.test(meHtml), 'me-page.js 캐시 버전 갱신(구 스크립트가 남지 않게)');
+  ok(/me-page\.js\?v=20261222a/.test(meHtml), 'me-page.js 캐시 버전 갱신(구 스크립트가 남지 않게)');
 
   console.log(fail ? `${fail} FAILED` : 'ALL PASS');
   process.exit(fail ? 1 : 0);

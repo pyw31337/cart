@@ -7,6 +7,8 @@
 //   · 무거운 시계열은 **정적 JSON**(`/data/prices/series.json`, 공개 카탈로그 상품만)이 맡는다.
 //     이 파일은 `letscart/src/export_prices_static.py` 가 파이프라인에서 하루 한 번 만든다.
 //   · 실시간 값(목표가·재고 메타·이미지)과 개인 상품 시계열은 D1 이 계속 맡는다(작은 질의만).
+//   · 2026-12-22: 정적 파일은 누구나 읽으므로 다나와 시세만 거기서 쓴다. 내 구매 이력과
+//     마켓별 관측(구매일 결제가가 섞여 있다)은 로그인 뒤 D1 에서만 읽는다.
 //   · 정적 JSON 이 없거나(개인 상품) 낡았으면(3일 초과) 예전 그대로 D1 로 물러난다 → 무중단.
 //   · 응답 모양은 예전과 같고 `sources.origin` 만 늘었다('static-json' | 'd1').
 import { requireAccess } from '../../_lib/access.js';
@@ -47,26 +49,13 @@ function dayMinus(days) {
   return new Date(t).toISOString().slice(0, 10);
 }
 
-/** 정적 문서의 한 상품 → `loadSeries` 와 같은 모양(obs/danawa/purchases). */
-function seriesFromStatic(entry, { offerId, productId, days }) {
+/** 정적 문서의 한 상품 → `loadSeries` 의 danawa 와 같은 모양. */
+function danawaFromStatic(entry, days) {
   const since = dayMinus(days);
-  const out = { obs: [], danawa: [], purchases: [] };
-  if (offerId) {
-    out.obs = (entry.o || [])
-      .filter((r) => r[4] === offerId && r[0] >= since)
-      .map((r) => ({ offer_id: r[4], source: r[3], price_krw: r[1], in_stock: r[2], observed_at: r[0] }));
-  }
-  if (productId) {
-    out.danawa = (entry.d || [])
-      .filter((r) => r[0] >= since)
-      .slice(0, 400)
-      .map((r) => ({ source: 'danawa', price_krw: r[1], observed_at: r[0] }));
-    out.purchases = (entry.b || [])
-      .filter((r) => r[0] >= since)
-      .slice(0, 200)
-      .map((r) => ({ ordered_at: r[0], paid_krw: r[1], qty: r[2] }));
-  }
-  return out;
+  return (entry.d || [])
+    .filter((r) => r[0] >= since)
+    .slice(0, 400)
+    .map((r) => ({ source: 'danawa', price_krw: r[1], observed_at: r[0] }));
 }
 
 export async function onRequestGet(context) {
@@ -104,23 +93,13 @@ export async function onRequestGet(context) {
     }
     if (!offerId && !productId) throw new HttpError(400, 'watchId 또는 productId 가 필요합니다');
 
-    // 1) 정적 JSON 우선 — 없거나 낡았으면 null
-    let raw = null;
-    let origin = 'd1';
-    let generatedAt = null;
+    // 다나와 추이는 정적 JSON 우선(없거나 낡으면 D1), 관측·구매 마커는 항상 D1.
     const doc = await loadStaticDoc(env, request);
     const entry = doc && productId ? doc.products[productId] : null;
-    if (entry) {
-      const cand = seriesFromStatic(entry, { offerId, productId, days });
-      // 정적 파일에 이 오퍼의 관측이 하나도 없으면(익스포트 뒤 새 오퍼·새 관측) D1 로 확인한다.
-      if (!offerId || cand.obs.length) {
-        raw = cand;
-        origin = 'static-json';
-        generatedAt = doc.generatedAt || null;
-      }
-    }
-    // 2) fallback — D1 (개인 상품·정적 파일 없음·낡음)
-    if (!raw) raw = await loadSeries(db, { offerId, productId, days });
+    const raw = await loadSeries(db, { offerId, productId, days, skipDanawa: !!entry });
+    if (entry) raw.danawa = danawaFromStatic(entry, days);
+    const origin = entry ? 'static-json' : 'd1';
+    const generatedAt = entry ? doc.generatedAt || null : null;
 
     const series = buildSeries({
       obs: raw.obs, danawa: raw.danawa, purchases: raw.purchases,

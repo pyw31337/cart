@@ -184,8 +184,8 @@
     if (!p) return '<div class="pd-empty"><span class="lds-skeleton lds-skeleton--text" aria-hidden="true"></span></div>';
     var rivals = p.rivals || [];
     if (!rivals.length) {
-      return '<div class="pd-empty">이 상품은 아직 같은 단위(100g·100ml·1개)로 비교할 동종 타사 상품이 없습니다.</div>' +
-        (p.rebuy ? '<p class="pd-note">단위 비교는 용량·수량이 확인된 상품만 합니다. 내 구매 평균가 ' + C.won(p.rebuy.avg) + ' · ' + C.num(p.rebuy.count) + '회.</p>' : '');
+      return '<div class="pd-empty">품종과 단위가 같은 타사 상품이 아직 없습니다.</div>' +
+        (p.rebuy ? '<p class="pd-note">비교는 품종(식빵은 식빵끼리)과 용량이 확인된 상품만 합니다. 내 구매 평균가 ' + C.won(p.rebuy.avg) + ' · ' + C.num(p.rebuy.count) + '회.</p>' : '');
     }
     var b = p.rivalBest;
     var sum = '';
@@ -194,7 +194,7 @@
         '<div class="s"><span>내 평균 단위가격</span><b>' + (p.rebuy && p.rebuy.unitAvg != null ? C.won(p.rebuy.unitAvg) : '—') + '</b><span>' + esc(p.rebuy && p.rebuy.unitLabel || '') + '</span></div>' +
         '<div class="s"><span>가장 싼 동종 타사</span><b>' + C.won(b.unitPrice) + '</b><span>' + esc(b.unitLabel || '') + ' · ' + esc(String(b.name || '').slice(0, 24)) + '</span></div>' +
         '<div class="s"><span>갈아타면 1회</span><b class="save">' + C.won(b.perBuy) + '</b><span>' + (b.savePct || 0) + '%↓ · ' + C.num(b.refQty) + ' ' + esc(b.refLabel || '') + ' 기준</span></div>' +
-        '<div class="s"><span>월·연 예상</span><b class="save">' + (b.monthly != null ? C.won(b.monthly) + ' / ' + C.won(b.yearly) : '주기 미상') + '</b><span>' + (b.cycle ? '구매 주기 ' + Math.round(b.cycle) + '일' : '주기 2~400일일 때만 환산') + '</span></div>' +
+        '<div class="s"><span>월·연 예상</span><b class="save">' + (b.monthly != null ? C.won(b.monthly) + ' / ' + C.won(b.yearly) : '환산 안 함') + '</b><span>' + (b.cycle ? '구매 주기 ' + Math.round(b.cycle) + '일' : '3회 이상, 요즘도 사는 상품만 환산') + '</span></div>' +
         '</div>';
     }
     var rows = rivals.map(function (r) {
@@ -207,7 +207,7 @@
     }).join('');
     var best = rivals.filter(function (r) { return r.belowAvg; }).length;
     return sum + '<ul class="rn-rivals">' + rows + '</ul>' +
-      '<p class="pd-note">같은 품목군·같은 단위의 동종 타사 상품입니다. 단위가격 = 판매가 ÷ 용량(수량). ' +
+      '<p class="pd-note">같은 품종·같은 단위의 동종 타사 상품입니다. 단위가격 = 판매가 ÷ 용량(수량). ' +
       (best ? '이 중 ' + best + '개는 자기 시계열 평균가보다 지금 싸졌습니다.' : '평균가는 각 상품의 수집 시계열 평균입니다.') + '</p>';
   }
   function reviewsUl(list) {
@@ -330,7 +330,7 @@
         pane("review").innerHTML = reviewPane(it, []);
         var rp = pane("rival");
         if (rp) rp.innerHTML = rivalPane(p);
-        // 이 제품의 실제 후기 본문은 다나와에 없다 — 같은 품목군 동종 타사의 에누리 후기에서 보여 준다
+        // 이 제품의 실제 후기 본문은 다나와에 없다 — 같은 품종 동종 타사의 에누리 후기에서 보여 준다
         if (p && p.rivals && p.rivals.length) {
           var rid = (p.rivalBest && p.rivalBest.id) || p.rivals[0].id;
           var rname = ((p.rivals.filter(function (r) { return r.id === rid; })[0] || {}).name) || "";

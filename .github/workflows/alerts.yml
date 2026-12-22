@@ -1,6 +1,8 @@
 name: alerts
 # 평균가 이하(rival)·목표가(price)·재입고(restock) 알림 판정 후 실제 발송.
-# 필요한 저장소 시크릿: CF_D1_TOKEN, NAVER_SMTP_USER, NAVER_SMTP_PASS (값은 로그에 남기지 않음)
+# 저장소 시크릿(값은 로그에 남기지 않음)
+#   CF_D1_TOKEN — 필수. 이것만 있으면 웹 푸시가 나간다.
+#   NAVER_SMTP_USER, NAVER_SMTP_PASS — 메일까지 보내려면 필요. 없으면 푸시만 보낸다.
 on:
   workflow_dispatch:
     inputs:
@@ -9,7 +11,7 @@ on:
         type: boolean
         default: true
   schedule:
-    - cron: '20 0 * * *' # 09:20 KST
+    - cron: '50 0 * * *' # 09:50 KST — 09:20 로컬 판정·메일이 끝난 뒤(이미 보낸 알림은 channel 기록으로 건너뛴다)
 permissions:
   contents: read
 concurrency:
@@ -28,16 +30,17 @@ jobs:
         with: { node-version: '20' }
       - name: 시크릿 존재 확인(이름만)
         run: |
-          missing=''
-          [ -z "$CF_D1_TOKEN" ] && missing="$missing CF_D1_TOKEN"
-          [ -z "$NAVER_SMTP_USER" ] && missing="$missing NAVER_SMTP_USER"
-          [ -z "$NAVER_SMTP_PASS" ] && missing="$missing NAVER_SMTP_PASS"
-          if [ -n "$missing" ]; then echo "::error::저장소 시크릿 누락:$missing"; exit 1; fi
+          if [ -z "$CF_D1_TOKEN" ]; then echo "::error::저장소 시크릿 누락: CF_D1_TOKEN"; exit 1; fi
+          if [ -z "$NAVER_SMTP_USER" ] || [ -z "$NAVER_SMTP_PASS" ]; then
+            echo "::warning::NAVER_SMTP_USER/NAVER_SMTP_PASS 없음 — 메일 없이 웹 푸시만 보냅니다"
+            echo "ONLY=--push-only" >> "$GITHUB_ENV"
+          fi
       - name: 알림 판정(평균가 이하 rival 포함)
-        run: node scripts/eval_alerts.mjs
+        # 기록(--write)해야 발송 단계가 읽을 알림이 생긴다. 미리보기 실행은 아무것도 쓰지 않는다.
+        run: node scripts/eval_alerts.mjs ${{ (github.event_name == 'schedule' || inputs.dry_run == false) && '--write' || '' }}
       - name: 알림 발송
         if: github.event_name == 'schedule' || inputs.dry_run == false
-        run: node scripts/send_alerts.mjs --send --kinds=price,restock,rival
+        run: node scripts/send_alerts.mjs --send $ONLY --kinds=price,restock,rival
       - name: 발송 미리보기(dry-run)
         if: github.event_name == 'workflow_dispatch' && inputs.dry_run
-        run: node scripts/send_alerts.mjs --kinds=price,restock,rival
+        run: node scripts/send_alerts.mjs $ONLY --kinds=price,restock,rival

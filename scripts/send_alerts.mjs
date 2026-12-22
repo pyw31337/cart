@@ -31,7 +31,7 @@ import { query, run, getSetting, kstDate, kstNow } from './lib/d1.mjs';
 import { sendPush, publicKeyFromPrivate } from './lib/webpush.mjs';
 import { sendMail } from './lib/smtp.mjs';
 import {
-  loadAlertsForDate, collectDigestData, buildDigestModel, renderDigestBundle, imageStats,
+  loadAlertsForDate, collectDigestData, buildDigestModel, renderDigestBundle, imageStats, WATCH_URL,
 } from './lib/mail-digest.mjs';
 
 const args = Object.fromEntries(process.argv.slice(2).map((a) => {
@@ -82,13 +82,13 @@ function pushPayload(alerts) {
         a.target ? (rival ? '평균 ' : '목표 ') + won(a.target) : null,
         rival ? (a.reason ? String(a.reason).split(' · ')[0] : a.market) : a.market].filter(Boolean).join(' · '),
       // 동종 타사 알림은 그 상품의 실제 판매 링크로 보낸다(없으면 추적 화면).
-      url: rival && /^https?:\/\//.test(String(a.url || '')) ? a.url : '/my#watch', tag: 'letscart-' + a.id,
+      url: rival && /^https?:\/\//.test(String(a.url || '')) ? a.url : WATCH_URL, tag: 'letscart-' + a.id,
     };
   }
   return {
     title: '렛츠카트 추적 알림 ' + alerts.length + '건',
     body: alerts.slice(0, 3).map((a) => `${KIND_SHORT[a.kind] || '목표가'} ${a.label} ${won(a.price)}`).join(' / '),
-    url: '/my#watch', tag: 'letscart-digest',
+    url: WATCH_URL, tag: 'letscart-digest',
   };
 }
 
