@@ -43,7 +43,8 @@ const path = require('node:path');
   const renewal = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'renewal_alerts.json'), 'utf8'));
   const hotdeals = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'hotdeals', 'latest.json'), 'utf8'));
 
-  const model = md.buildDigestModel({ today, alerts, tracker, renewal, hotdeals, obsByWatch });
+  const IMG = 'https://letscart.pages.dev/media/products/31/31d83a388cb7e89a.webp';
+  const model = md.buildDigestModel({ today, alerts, tracker, renewal, hotdeals, obsByWatch, images: { 'kurly-1': IMG } });
   ok(model.counts.total === 2 && model.counts.price === 1 && model.counts.restock === 1, '요약 카운트(목표가 1·재입고 1)');
   ok(model.tracked.total === 3 && model.tracked.updatedToday === 2 && model.tracked.stale === 1, '추적 갱신/미확인 카운트');
   ok(model.coreAlerts[0].kind === 'price' && model.coreAlerts[0].kindLabel === '목표가 이하', '핵심 알림 정렬·라벨');
@@ -62,6 +63,25 @@ const path = require('node:path');
   ok(html.includes('https://letscart.pages.dev/my#watch') && html.includes('https://letscart.pages.dev/hotdeal'), '푸터 바로가기 링크');
   ok(html.includes('오늘의 핵심 알림') && html.includes('가격 변동 레이더') && html.includes('동종 타사 갈아타기') && html.includes('인기 핫딜') && html.includes('플랫폼별 수집 현황'), 'HTML 섹션 6종');
   ok(html.includes('11,041원') && html.includes('▼ 1,949원 (-15.0%)') && html.includes('3F6B00'), '가격·변동·포인트 색');
+
+  // ── 썸네일 병기: 핵심 카드 88px · 주기/유지/레이더 48px · 동종타사/핫딜 56px, 없으면 플레이스홀더
+  ok(model.coreAlerts[0].image === IMG, '핵심 알림 1 썸네일 URL');
+  ok(model.coreAlerts[1].image === null, '이미지 없는 핵심 알림은 null');
+  ok(model.radar.length === 1 && model.radar[0].image === IMG, '레이더 행 썸네일 URL');
+  ok(model.cycleSoon.every((x) => 'image' in x) && model.belowTarget.every((x) => 'image' in x), '주기·유지 행 image 필드');
+  ok(html.includes(`<img src="${IMG}" width="88" height="88" alt="테스트 돼지불고기 1kg"`), '핵심 카드 88px 썸네일 img');
+  ok(html.includes('border-radius:10px;object-fit:cover'), '핵심 카드 둥근 썸네일 스타일');
+  ok(html.includes(`<img src="${IMG}" width="48" height="48"`), '레이더 48px 썸네일 img');
+  ok(!/<img[^>]+alt="테스트 딸기 모찌 130g"/.test(html), '이미지 없는 카드는 깨진 img 없이 플레이스홀더');
+  ok(html.includes('>테스<') && html.includes('border:1px solid #E3E6DB'), '플레이스홀더 이니셜·중립 테두리');
+  ok(md.initials('[KF365] 한돈 고추장양념 돼지불고기 1kg (냉장)') === '한돈', '플레이스홀더 이니셜 추출');
+  ok(model.rivals.length > 0 && model.rivals.every((r) => /^https:\/\/pyw31337\.github\.io\/cart\/assets\/trending-media\//.test(r.image || '')), '동종타사 썸네일 절대 URL');
+  ok(model.hotdeals.length > 0 && model.hotdeals.every((d) => /^https?:\/\//.test(d.image || '')), '핫딜 썸네일 URL');
+  ok(html.includes('width="56" height="56"'), '동종타사·핫딜 56px 썸네일');
+  ok(text.includes('썸네일: ' + IMG), '플레인텍스트 핵심 알림 썸네일 URL');
+  const st = md.imageStats(model);
+  ok(st.coreAlerts.total === 2 && st.coreAlerts.withImage === 1 && st.total.placeholders === st.total.total - st.total.withImage && st.total.placeholders === 3, 'imageStats 집계(플레이스홀더 3)');
+  ok(md.digestSubject(model, { prefix: '[썸네일 적용] ' }).startsWith('[썸네일 적용] 렛츠카트 아침 리포트 12.22 (화) — '), '제목 접두어 옵션');
   ok(text.includes('렛츠카트 아침 장보기 리포트') && text.includes('■ 가격 변동 레이더') && text.includes('■ 플랫폼별 수집 현황'), '플레인텍스트 폴백 섹션');
   ok(bundle.emlRaw.includes('multipart/alternative') && bundle.emlRaw.includes('Content-Type: text/html; charset=UTF-8'), 'EML 멀티파트(텍스트+HTML)');
   ok(bundle.emlRaw.includes('\r\nFrom: pyw213@naver.com\r\n'), 'EML From 은 계정 주소만(naver-mail 규칙)');

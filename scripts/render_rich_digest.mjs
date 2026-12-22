@@ -8,13 +8,14 @@
 //   node scripts/render_rich_digest.mjs --date=2026-12-22 --out-dir=/tmp/digest
 //   node scripts/render_rich_digest.mjs --html-out=a.html --text-out=a.txt --eml-out=a.eml
 //   node scripts/render_rich_digest.mjs --kinds=price,restock,rival,surge,cycle --to=pyw213@naver.com
+//   node scripts/render_rich_digest.mjs --subject-prefix='[썸네일 적용] '   # 제목 앞에 붙여 구분
 //
-// 출력 JSON: { date, alerts, subject, files, model 요약 }
+// 출력 JSON: { date, alerts, subject, files, images, model 요약 }
 import fs from 'node:fs';
 import path from 'node:path';
 import {
   CART_ALERT_KINDS, loadAlertsForDate, collectDigestData, buildDigestModel,
-  renderDigestBundle,
+  renderDigestBundle, imageStats,
 } from './lib/mail-digest.mjs';
 import { kstDate } from './lib/d1.mjs';
 
@@ -41,7 +42,10 @@ async function main() {
   const alerts = await loadAlertsForDate(DATE, KINDS);
   const data = await collectDigestData({ today: DATE, alerts });
   const model = buildDigestModel(data);
-  const bundle = renderDigestBundle(model, { test: !!args.test, from: FROM, to: TO });
+  const bundle = renderDigestBundle(model, {
+    test: !!args.test, from: FROM, to: TO,
+    subjectPrefix: argStr('subject-prefix'), subjectSuffix: argStr('subject-suffix'),
+  });
 
   const files = {};
   if (args['html-out']) files.html = writeOut(argStr('html-out'), bundle.html);
@@ -55,6 +59,7 @@ async function main() {
     at: new Date().toISOString(), date: DATE, alerts: alerts.length,
     subject: bundle.subject,
     counts: model.counts, tracked: model.tracked,
+    images: imageStats(model),
     files, emlSha256: bundle.emlSha256,
   }, null, 1));
 }

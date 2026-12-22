@@ -14,6 +14,11 @@ import { query } from './d1.mjs';
 
 export const WATCH_URL = 'https://letscart.pages.dev/my#watch';
 export const HOTDEAL_URL = 'https://letscart.pages.dev/hotdeal';
+// 상품 썸네일은 렛츠카트 자체 공개 호스팅을 먼저 쓴다.
+//   · D1 product_media/media_assets → R2 공개 경로(/media/products/...) 가 1순위
+//   · 동종 타사(enuri)·핫딜 사진은 GitHub Pages 정적 경로(pyw31337.github.io/cart/assets/...)
+export const SITE_BASE = 'https://pyw31337.github.io/cart/';
+export const MEDIA_BASE = 'https://letscart.pages.dev/media/';
 export const CART_ALERT_KINDS = ['price', 'restock', 'rival', 'surge', 'cycle'];
 export const SENDABLE_KINDS = ['price', 'restock', 'rival'];
 
@@ -57,6 +62,13 @@ const num = (n) => Number(n).toLocaleString('ko-KR');
 const numOrNull = (n) => (n === null || n === undefined || n === '' || !isFinite(Number(n)) ? null : Number(n));
 const pctText = (p) => (p > 0 ? '+' : '') + (Math.round(p * 10) / 10).toFixed(1) + '%';
 const safeUrl = (u) => (/^https?:\/\//i.test(String(u || '')) ? String(u) : null);
+// 'assets/trending-media/x.webp' 처럼 사이트 루트 기준 상대 경로는 GitHub Pages 주소로 편다.
+const siteUrl = (u) => {
+  const s = String(u || '').trim();
+  if (!s) return null;
+  if (/^https?:\/\//i.test(s)) return s;
+  return SITE_BASE + s.replace(/^\/+/, '');
+};
 const safeJson = (s) => { try { return s ? JSON.parse(s) : {}; } catch (e) { return {}; } };
 
 const WEEKDAYS = ['일', '월', '화', '수', '목', '금', '토'];
@@ -166,6 +178,45 @@ function readJson(file, fallback) {
   try { return JSON.parse(fs.readFileSync(file, 'utf8')); } catch (e) { return fallback; }
 }
 
+/** 추적 상품 썸네일 맵: watch_id → 공개 이미지 URL(또는 null).
+ *  웹 /my(추적 화면)와 같은 출처(D1 product_media → media_assets.r2_key)를 쓴다.
+ *  · role 'primary' → 없으면 'market_thumb' 순서
+ *  · data/media_blocklist.json 의 blocked 상품(다나와 매칭이 틀려 사람이 막은 상품)은
+ *    다나와에서 온 primary(danawa/products)를 쓰지 않고, 판매처 실제 사진(market_thumb 또는
+ *    order_items·마켓 소스의 primary)만 쓴다. 없으면 null → 플레이스홀더. */
+export async function loadWatchImageMap(root) {
+  let rows = [];
+  try {
+    rows = await query(
+      `SELECT w.watch_id, w.product_id, pm.role, ma.r2_key, ma.source_market
+         FROM watch w
+         JOIN product_media pm ON pm.product_id = w.product_id
+         JOIN media_assets ma ON ma.media_id = pm.media_id
+        WHERE w.status <> 'deleted' AND ma.r2_key IS NOT NULL
+        ORDER BY w.watch_id, CASE pm.role WHEN 'primary' THEN 0 ELSE 1 END, pm.sort_order`);
+  } catch (e) { return {}; }
+  const blocked = new Set();
+  const list = readJson(path.join(root || path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..'), 'data/media_blocklist.json'), {});
+  (list && list.blocked ? list.blocked : []).forEach((id) => blocked.add(id));
+  const DANAWA_LIKE = new Set(['danawa', 'products']);
+  const by = {};
+  for (const r of rows) {
+    const e = by[r.watch_id] || (by[r.watch_id] = { blocked: blocked.has(r.product_id), primary: null, primaryDanawa: false, marketThumb: null, any: null });
+    const url = MEDIA_BASE + String(r.r2_key).replace(/^\/+/, '');
+    if (r.role === 'primary' && !e.primary) {
+      e.primary = url;
+      e.primaryDanawa = DANAWA_LIKE.has(String(r.source_market || ''));
+    } else if (r.role === 'market_thumb' && !e.marketThumb) e.marketThumb = url;
+    if (!e.any) e.any = url;
+  }
+  const out = {};
+  for (const [wid, e] of Object.entries(by)) {
+    if (e.blocked && e.primaryDanawa) out[wid] = e.marketThumb || null;
+    else out[wid] = e.primary || e.marketThumb || e.any || null;
+  }
+  return out;
+}
+
 export async function collectDigestData({ today, alerts, repoRoot, trackerPath } = {}) {
   const root = repoRoot || path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..');
   const tracker = readJson(trackerPath || '/workspace/coupang-price-tracker/data.json', []);
@@ -173,9 +224,10 @@ export async function collectDigestData({ today, alerts, repoRoot, trackerPath }
   const hotdeals = readJson(path.join(root, 'data/hotdeals/latest.json'), null);
   const list = alerts || await loadAlertsForDate(today);
   const obsByWatch = await loadObservationPairs(today);
+  const images = await loadWatchImageMap(root);
   return {
     today, alerts: list, tracker: Array.isArray(tracker) ? tracker : [],
-    renewal, hotdeals, obsByWatch, watchTotal: Array.isArray(tracker) ? tracker.length : null,
+    renewal, hotdeals, obsByWatch, images, watchTotal: Array.isArray(tracker) ? tracker.length : null,
   };
 }
 
@@ -227,6 +279,7 @@ export function pickRivals(rivalAlerts, limit = 4) {
       saveText: avg != null && price != null ? `${won(avg - price)} 절약` : '',
       unitText: [a.unitLabel, a.unitPrice != null ? `${num(a.unitPrice)}원` : null].filter(Boolean).join(' '),
       shop: a.shop || '', url: safeUrl(a.url || a.catalogUrl),
+      image: siteUrl(a.image),
     });
     if (out.length >= limit) break;
   }
@@ -255,7 +308,7 @@ export function pickHotdeals(deals, today, limit = 5) {
       return {
         id: d.id, title: d.title, price, priceText, market,
         sourceLabel: d.sourceLabel || '', groupLabel: group.label || '',
-        url: safeUrl(d.url), image: safeUrl(d.image) || null, beatPct, dealTag, score,
+        url: safeUrl(d.url), image: safeUrl(d.image) || safeUrl(en && en.image) || null, beatPct, dealTag, score,
       };
     })
     .filter(Boolean)
@@ -263,8 +316,9 @@ export function pickHotdeals(deals, today, limit = 5) {
   return linkable.slice(0, limit);
 }
 
-function coreAlertModel(a, { today, byId, obsByWatch }) {
+function coreAlertModel(a, { today, byId, obsByWatch, images }) {
   const meta = KIND_META[a.kind] || KIND_META.price;
+  const watcherImage = (wid, item) => safeUrl((images && images[wid]) || (item && item.image)) || null;
   const timeText = String(a.createdAt || '').slice(11, 16) || '오늘';
   const marketFromCode = (code) => MARKET_LABEL[code] || code || '';
 
@@ -279,7 +333,7 @@ function coreAlertModel(a, { today, byId, obsByWatch }) {
     const title = rivalName + (myName ? ` · ${myName} 동종` : '');
     return {
       id: a.id, kind: 'rival', kindLabel: meta.label, meta,
-      title, url: safeUrl(a.url || pl.url),
+      title, url: safeUrl(a.url || pl.url), image: siteUrl(pl.image || a.image || (pl.rivalId ? `assets/trending-media/${pl.rivalId}.webp` : null)),
       metaLine: ['동종 타사', pl.unitText, pl.unitPrice != null ? `${num(pl.unitPrice)}원` : ''].filter(Boolean).join(' · '),
       price, priceText: won(price), priceColor: '#2F6B00',
       changeText: belowPct != null ? `평균 대비 -${belowPct}%` : '평균가 이하',
@@ -385,6 +439,7 @@ function coreAlertModel(a, { today, byId, obsByWatch }) {
   return {
     id: a.id, kind: a.kind, kindLabel: meta.label, meta,
     title: a.label || item.title || a.watchId, url: safeUrl(a.url || item.url),
+    image: watcherImage(a.watchId, item),
     metaLine, price, priceText: won(price), priceColor,
     changeText, changeColor, changeSub,
     factLines: facts, reason, tags, timeText,
@@ -397,6 +452,8 @@ export function buildDigestModel(input) {
   const alerts = input.alerts || [];
   const tracker = input.tracker || [];
   const obsByWatch = input.obsByWatch || {};
+  const images = input.images || {};
+  const imageOf = (id, item) => safeUrl((images && images[id]) || (item && item.image)) || null;
   const byId = Object.fromEntries(tracker.map((x) => [x.id, x]));
 
   const counts = { price: 0, restock: 0, rival: 0, surge: 0, cycle: 0, total: alerts.length };
@@ -405,7 +462,7 @@ export function buildDigestModel(input) {
 
   const kindRank = { price: 0, restock: 1, rival: 2, surge: 3, cycle: 4 };
   const ordered = alerts.slice().sort((a, b) => (kindRank[a.kind] ?? 9) - (kindRank[b.kind] ?? 9) || String(a.createdAt || '').localeCompare(String(b.createdAt || '')));
-  const coreAlerts = ordered.map((a) => coreAlertModel(a, { today, byId, obsByWatch }));
+  const coreAlerts = ordered.map((a) => coreAlertModel(a, { today, byId, obsByWatch, images }));
 
   // 구매 주기 도래·임박 (경과 30일 이내 ~ 7일 내)
   const cycleSoon = [];
@@ -414,7 +471,7 @@ export function buildDigestModel(input) {
     const c = cycleInfo(x.nextDate, today);
     if (!c || c.daysTo < -30 || c.daysTo > 7) continue;
     cycleSoon.push({
-      id: x.id, title: x.title, url: safeUrl(x.url), marketLabel: platformName(x),
+      id: x.id, title: x.title, url: safeUrl(x.url), image: imageOf(x.id, x), marketLabel: platformName(x),
       priceText: won(x.livePrice), targetText: won(x.targetPrice),
       belowTarget: x.livePrice != null && x.targetPrice != null && x.livePrice <= x.targetPrice,
       dueText: c.text, state: c.state, daysTo: c.daysTo,
@@ -433,7 +490,7 @@ export function buildDigestModel(input) {
     .map((x) => {
       const gap = (Number(x.livePrice) - Number(x.targetPrice)) / Number(x.targetPrice) * 100;
       return {
-        id: x.id, title: x.title, url: safeUrl(x.url), marketLabel: platformName(x),
+        id: x.id, title: x.title, url: safeUrl(x.url), image: imageOf(x.id, x), marketLabel: platformName(x),
         priceText: won(x.livePrice), targetText: won(x.targetPrice), gapPct: gap,
         gapText: gap < -0.05 ? `목표 대비 ${pctText(gap)} (${won(Number(x.targetPrice) - Number(x.livePrice))} 저렴)` : gap < 0 ? `${won(Number(x.targetPrice) - Number(x.livePrice))} 저렴` : '목표가 도달',
       };
@@ -451,7 +508,7 @@ export function buildDigestModel(input) {
     const pct = (delta / o.prevPrice) * 100;
     const info = parseNote(item.note);
     radar.push({
-      id: wid, title: item.title, url: safeUrl(item.url), marketLabel: platformName(item),
+      id: wid, title: item.title, url: safeUrl(item.url), image: imageOf(wid, item), marketLabel: platformName(item),
       prevPrice: o.prevPrice, price: o.todayPrice,
       prevText: won(o.prevPrice), priceText: won(o.todayPrice),
       deltaText: `${delta < 0 ? '▼' : '▲'} ${num(Math.abs(delta))}원`, pctText: pctText(pct),
@@ -498,7 +555,7 @@ function buildPreheader(m) {
   return bits.join(' · ');
 }
 
-export function digestSubject(model, { test = false } = {}) {
+export function digestSubject(model, { test = false, prefix = '', suffix = '' } = {}) {
   const c = model.counts;
   let tail;
   if (c.total) {
@@ -512,7 +569,7 @@ export function digestSubject(model, { test = false } = {}) {
   } else {
     tail = `새 알림 없음 · 갱신 ${model.tracked.updatedToday}/${model.tracked.total}`;
   }
-  return `${test ? '[테스트] ' : ''}렛츠카트 아침 리포트 ${model.shortDateLabel} — ${tail}`;
+  return `${prefix}${test ? '[테스트] ' : ''}렛츠카트 아침 리포트 ${model.shortDateLabel} — ${tail}${suffix}`;
 }
 
 /* ------------------------------------------------------------ HTML */
@@ -533,6 +590,27 @@ function sectionHeader(title, sub) {
   </table>`;
 }
 
+/* ---- 상품 썸네일(메일 호환: <img width/height 속성 + 인라인 CSS, 없으면 중립 플레이스홀더) */
+// 플레이스홀더에 넣을 짧은 이니셜 — [브랜드]·(용량) 괄호를 빼고 첫 두 글자.
+export function initials(label) {
+  const s = String(label || '').replace(/\[[^\]]*\]|\([^)]*\)|【[^】]*】|<[^>]*>/g, ' ').trim();
+  const m = s.match(/[0-9A-Za-z가-힣]{1,2}/);
+  return m ? m[0] : '상품';
+}
+
+/** 썸네일 한 칸(<td>). image 가 없으면 깨진 <img> 대신 이니셜 플레이스홀더 상자. */
+function thumbTd(image, { size, alt, url = null, pad = '0 12px 0 0', border = '', valign = 'top' }) {
+  const r = size >= 80 ? 10 : 8;
+  const deco = `padding:${pad};vertical-align:${valign};${border ? `border-bottom:${border};` : ''}`;
+  if (image) {
+    const img = `<img src="${escapeHtml(image)}" width="${size}" height="${size}" alt="${escapeHtml(alt || '')}" style="display:block;width:${size}px;height:${size}px;border-radius:${r}px;object-fit:cover;border:1px solid #E3E6DB;background:#F1F3EC;">`;
+    const inner = url ? `<a href="${escapeHtml(url)}" style="text-decoration:none;display:block;">${img}</a>` : img;
+    return `<td width="${size}" style="${deco}width:${size}px;font-size:0;line-height:0;">${inner}</td>`;
+  }
+  const fs = size >= 80 ? 15 : 11;
+  return `<td width="${size}" style="${deco}width:${size}px;"><table role="presentation" width="${size}" cellpadding="0" cellspacing="0" border="0" style="width:${size}px;border-collapse:separate;border-spacing:0;"><tr><td width="${size}" height="${size}" align="center" valign="middle" style="width:${size}px;height:${size}px;border:1px solid #E3E6DB;border-radius:${r}px;background:#F1F3EC;color:#7C827A;font-size:${fs}px;font-weight:800;line-height:1.2;text-align:center;vertical-align:middle;">${escapeHtml(initials(alt))}</td></tr></table></td>`;
+}
+
 function coreAlertHtml(a) {
   const meta = a.meta || KIND_META.price;
   const url = a.url || WATCH_URL;
@@ -543,12 +621,19 @@ function coreAlertHtml(a) {
     <tr>
       <td width="5" style="width:5px;background:${meta.accent};border-radius:14px 0 0 14px;font-size:0;line-height:0;">&nbsp;</td>
       <td style="padding:14px 14px 14px 12px;vertical-align:top;">
-        <div style="font-size:0;line-height:0;">
-          <span style="display:inline-block;background:${meta.soft};color:${meta.text};font-size:11px;font-weight:800;padding:4px 8px;border-radius:999px;line-height:1.2;">${meta.emoji} ${escapeHtml(meta.label)}</span>
-          <span style="display:inline-block;font-size:11px;color:#7C827A;padding-left:6px;line-height:1.2;">오늘 ${escapeHtml(a.timeText)} 기준</span>
-        </div>
-        <div style="font-size:17px;line-height:1.35;font-weight:800;letter-spacing:-0.3px;margin:9px 0 3px;word-break:break-word;">${title}</div>
-        <div style="font-size:12px;color:#4A4F4A;line-height:1.5;">${escapeHtml(a.metaLine)}</div>
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;border-collapse:collapse;">
+          <tr>
+            ${thumbTd(a.image, { size: 88, alt: a.title, url: url, pad: '0 12px 0 0', valign: 'top' })}
+            <td style="vertical-align:top;">
+              <div style="font-size:0;line-height:0;">
+                <span style="display:inline-block;background:${meta.soft};color:${meta.text};font-size:11px;font-weight:800;padding:4px 8px;border-radius:999px;line-height:1.2;">${meta.emoji} ${escapeHtml(meta.label)}</span>
+                <span style="display:inline-block;font-size:11px;color:#7C827A;padding-left:6px;line-height:1.2;">오늘 ${escapeHtml(a.timeText)} 기준</span>
+              </div>
+              <div style="font-size:17px;line-height:1.35;font-weight:800;letter-spacing:-0.3px;margin:7px 0 3px;word-break:break-word;">${title}</div>
+              <div style="font-size:12px;color:#4A4F4A;line-height:1.5;">${escapeHtml(a.metaLine)}</div>
+            </td>
+          </tr>
+        </table>
         <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;margin:11px 0 0;border-collapse:collapse;">
           <tr>
             <td style="font-size:26px;font-weight:900;color:${a.priceColor};letter-spacing:-0.8px;line-height:1.1;white-space:nowrap;padding:0 8px 0 0;vertical-align:bottom;">${escapeHtml(a.priceText)}</td>
@@ -567,11 +652,12 @@ function coreAlertHtml(a) {
   </table>`;
 }
 
-function compactRow(left, right, url) {
+function compactRow(left, right, url, image) {
   const l = url
     ? `<a href="${escapeHtml(url)}" style="color:#111315;text-decoration:none;font-weight:700;">${escapeHtml(left)}</a>`
     : `<span style="color:#111315;font-weight:700;">${escapeHtml(left)}</span>`;
   return `<tr>
+    ${thumbTd(image, { size: 48, alt: left, url: url, pad: '7px 10px 7px 0', border: '1px solid #EEF0E8', valign: 'middle' })}
     <td style="padding:7px 0;border-bottom:1px solid #EEF0E8;font-size:12px;line-height:1.5;word-break:break-word;">
       <div>${l}</div>
       <div style="color:#4A4F4A;font-size:11px;margin-top:1px;line-height:1.5;">${right}</div>
@@ -637,11 +723,11 @@ export function renderHtml(model) {
     const dueColor = x.state === 'overdue' ? '#B3261E' : (x.state === 'soon' || x.state === 'today' ? '#B36B00' : '#4A4F4A');
     return compactRow(x.title,
       `<span style="color:${dueColor};font-weight:700;">${escapeHtml(x.dueText)}</span> · ${escapeHtml(x.priceText)}${x.belowTarget ? ' <span style="color:#2F6B00;font-weight:700;">목표 이하</span>' : ''}`,
-      x.url);
+      x.url, x.image);
   }).join('');
   const belowRows = m.belowTarget.map((x) => compactRow(x.title,
     `${escapeHtml(x.priceText)} <span style="color:#7C827A;">/ 목표 ${escapeHtml(x.targetText)}</span> <span style="color:#2F6B00;font-weight:700;">${escapeHtml(x.gapText)}</span>`,
-    x.url)).join('');
+    x.url, x.image)).join('');
 
   const summarySection = `
   <tr><td style="padding:0 22px 4px;background:#FFFFFF;">
@@ -657,6 +743,7 @@ export function renderHtml(model) {
     const color = r.dir === 'down' ? '#2F6B00' : '#D7263D';
     const cause = r.cause ? `<div style="font-size:11px;color:#7C827A;line-height:1.45;">${escapeHtml(r.cause)}</div>` : '';
     return `<tr>
+      ${thumbTd(r.image, { size: 48, alt: r.title, url: r.url, pad: '8px 10px 8px 0', border: '1px solid #EEF0E8', valign: 'top' })}
       <td style="padding:8px 8px 8px 0;border-bottom:1px solid #EEF0E8;vertical-align:top;">
         ${r.url ? `<a href="${escapeHtml(r.url)}" style="font-size:13px;font-weight:700;color:#111315;text-decoration:none;line-height:1.4;">${escapeHtml(r.title)}</a>` : `<span style="font-size:13px;font-weight:700;color:#111315;">${escapeHtml(r.title)}</span>`}
         <div style="font-size:11px;color:#7C827A;margin-top:1px;">${escapeHtml(r.marketLabel)} · ${escapeHtml(r.prevLabel)} ${escapeHtml(r.prevText)} → 오늘 ${escapeHtml(r.priceText)}</div>
@@ -672,32 +759,38 @@ export function renderHtml(model) {
   </td></tr>`;
 
   // ── 동종 타사 갈아타기 + 핫딜
-  const rivalRows = m.rivals.map((r) => `<div style="padding:10px 0;border-bottom:1px solid #EEF0E8;">
-      <div style="font-size:11px;color:#7C827A;line-height:1.4;">내 반복구매 · ${escapeHtml(r.myName)}</div>
-      <div style="font-size:13px;font-weight:800;color:#111315;line-height:1.4;margin-top:2px;">
-        ${r.url ? `<a href="${escapeHtml(r.url)}" style="color:#111315;text-decoration:none;">${escapeHtml(r.rivalName)}</a>` : escapeHtml(r.rivalName)}
-      </div>
-      <div style="font-size:12px;color:#4A4F4A;line-height:1.55;margin-top:2px;">
-        <b style="color:#111315;">${escapeHtml(r.priceText)}</b> · 평균 ${escapeHtml(r.avgText)} 대비 <b style="color:#2F6B00;">${r.belowPct}% 저렴</b>${r.shop ? ` · ${escapeHtml(r.shop)}` : ''}${r.unitText ? ` · ${escapeHtml(r.unitText)}` : ''}
-      </div>
-    </div>`).join('');
+  const rivalRows = m.rivals.map((r) => `<tr>
+      ${thumbTd(r.image, { size: 56, alt: r.rivalName, url: r.url, pad: '10px 12px 10px 0', border: '1px solid #EEF0E8', valign: 'top' })}
+      <td style="padding:10px 0;border-bottom:1px solid #EEF0E8;vertical-align:top;">
+        <div style="font-size:11px;color:#7C827A;line-height:1.4;">내 반복구매 · ${escapeHtml(r.myName)}</div>
+        <div style="font-size:13px;font-weight:800;color:#111315;line-height:1.4;margin-top:2px;">
+          ${r.url ? `<a href="${escapeHtml(r.url)}" style="color:#111315;text-decoration:none;">${escapeHtml(r.rivalName)}</a>` : escapeHtml(r.rivalName)}
+        </div>
+        <div style="font-size:12px;color:#4A4F4A;line-height:1.55;margin-top:2px;">
+          <b style="color:#111315;">${escapeHtml(r.priceText)}</b> · 평균 ${escapeHtml(r.avgText)} 대비 <b style="color:#2F6B00;">${r.belowPct}% 저렴</b>${r.shop ? ` · ${escapeHtml(r.shop)}` : ''}${r.unitText ? ` · ${escapeHtml(r.unitText)}` : ''}
+        </div>
+      </td>
+    </tr>`).join('');
 
-  const hotRows = m.hotdeals.map((d, i) => `<div style="padding:10px 0;border-bottom:1px solid #EEF0E8;">
-      <div style="font-size:11px;color:#7C827A;line-height:1.4;">${i + 1}. ${escapeHtml(d.market)} · ${escapeHtml(d.groupLabel || d.sourceLabel)} · 출처 ${escapeHtml(d.sourceLabel)}</div>
-      <div style="font-size:13px;font-weight:800;color:#111315;line-height:1.4;margin-top:2px;word-break:break-word;">
-        <a href="${escapeHtml(d.url)}" style="color:#111315;text-decoration:none;">${escapeHtml(d.title)}</a>
-      </div>
-      <div style="font-size:12px;color:#4A4F4A;line-height:1.55;margin-top:2px;">
-        <b style="color:#111315;">${escapeHtml(d.priceText)}</b>${d.dealTag ? ` · <span style="color:#2F6B00;font-weight:700;">${escapeHtml(d.dealTag)}</span>` : ''}
-      </div>
-    </div>`).join('');
+  const hotRows = m.hotdeals.map((d, i) => `<tr>
+      ${thumbTd(d.image, { size: 56, alt: d.title, url: d.url, pad: '10px 12px 10px 0', border: '1px solid #EEF0E8', valign: 'top' })}
+      <td style="padding:10px 0;border-bottom:1px solid #EEF0E8;vertical-align:top;">
+        <div style="font-size:11px;color:#7C827A;line-height:1.4;">${i + 1}. ${escapeHtml(d.market)} · ${escapeHtml(d.groupLabel || d.sourceLabel)} · 출처 ${escapeHtml(d.sourceLabel)}</div>
+        <div style="font-size:13px;font-weight:800;color:#111315;line-height:1.4;margin-top:2px;word-break:break-word;">
+          <a href="${escapeHtml(d.url)}" style="color:#111315;text-decoration:none;">${escapeHtml(d.title)}</a>
+        </div>
+        <div style="font-size:12px;color:#4A4F4A;line-height:1.55;margin-top:2px;">
+          <b style="color:#111315;">${escapeHtml(d.priceText)}</b>${d.dealTag ? ` · <span style="color:#2F6B00;font-weight:700;">${escapeHtml(d.dealTag)}</span>` : ''}
+        </div>
+      </td>
+    </tr>`).join('');
 
   const dealsSection = `
   <tr><td style="padding:0 22px 4px;background:#FFFFFF;">
     ${sectionHeader('🔁 오늘의 동종 타사 갈아타기', m.renewalDate ? `비교 ${shortDate(m.renewalDate)} 기준` : '평균가 대비 3% 이상 저렴')}
-    ${m.rivals.length ? rivalRows : `<div style="margin-top:8px;font-size:12px;color:#7C827A;">조건에 맞는 동종 타사 상품이 없습니다.</div>`}
+    ${m.rivals.length ? `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;border-collapse:collapse;margin-top:2px;">${rivalRows}</table>` : `<div style="margin-top:8px;font-size:12px;color:#7C827A;">조건에 맞는 동종 타사 상품이 없습니다.</div>`}
     ${sectionHeader('🔥 인기 핫딜 Top 5', m.hotdealDate ? `수집 ${shortDate(m.hotdealDate)} 기준` : '장보기·생활 품목만')}
-    ${m.hotdeals.length ? hotRows : `<div style="margin-top:8px;font-size:12px;color:#7C827A;">오늘 조건에 맞는 핫딜이 없습니다.</div>`}
+    ${m.hotdeals.length ? `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;border-collapse:collapse;margin-top:2px;">${hotRows}</table>` : `<div style="margin-top:8px;font-size:12px;color:#7C827A;">오늘 조건에 맞는 핫딜이 없습니다.</div>`}
   </td></tr>`;
 
   // ── 플랫폼 수집 현황
@@ -791,6 +884,7 @@ export function renderText(model) {
     if (a.reason) L.push(`  사유: ${a.reason}`);
     if (a.tags && a.tags.length) L.push(`  태그: ${a.tags.join(' / ')}`);
     if (a.url) L.push(`  ${a.url}`);
+    if (a.image) L.push(`  썸네일: ${a.image}`);
     L.push('');
   }
   L.push('■ 구매 주기 도래·임박');
@@ -866,8 +960,24 @@ export function sha256Hex(s) {
 }
 
 /* ------------------------------------------------------------ 한 번에 만들기 */
+export function imageStats(model) {
+  const sec = (list) => ({ withImage: list.filter((x) => x && x.image).length, total: list.length });
+  const parts = {
+    coreAlerts: sec(model.coreAlerts || []),
+    cycleSoon: sec(model.cycleSoon || []),
+    belowTarget: sec(model.belowTarget || []),
+    radar: sec(model.radar || []),
+    rivals: sec(model.rivals || []),
+    hotdeals: sec(model.hotdeals || []),
+  };
+  const total = Object.values(parts).reduce((s, p) => s + p.total, 0);
+  const withImage = Object.values(parts).reduce((s, p) => s + p.withImage, 0);
+  parts.total = { withImage, total, placeholders: total - withImage };
+  return parts;
+}
+
 export function renderDigestBundle(model, opts = {}) {
-  const subject = digestSubject(model, { test: !!opts.test });
+  const subject = digestSubject(model, { test: !!opts.test, prefix: opts.subjectPrefix || '', suffix: opts.subjectSuffix || '' });
   const text = renderText(model);
   const html = renderHtml(model);
   const from = opts.from || 'pyw213@naver.com';

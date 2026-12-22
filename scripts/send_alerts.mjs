@@ -31,7 +31,7 @@ import { query, run, getSetting, kstDate, kstNow } from './lib/d1.mjs';
 import { sendPush, publicKeyFromPrivate } from './lib/webpush.mjs';
 import { sendMail } from './lib/smtp.mjs';
 import {
-  loadAlertsForDate, collectDigestData, buildDigestModel, renderDigestBundle,
+  loadAlertsForDate, collectDigestData, buildDigestModel, renderDigestBundle, imageStats,
 } from './lib/mail-digest.mjs';
 
 const args = Object.fromEntries(process.argv.slice(2).map((a) => {
@@ -143,7 +143,10 @@ function writeFileAt(file, content) {
 async function buildDigest(alerts) {
   const data = await collectDigestData({ today: DATE, alerts });
   const model = buildDigestModel(data);
-  const bundle = renderDigestBundle(model, { test: TEST, from: FROM, to: TO });
+  const bundle = renderDigestBundle(model, {
+    test: TEST, from: FROM, to: TO,
+    subjectPrefix: argStr('subject-prefix'), subjectSuffix: argStr('subject-suffix'),
+  });
   return { model, ...bundle };
 }
 
@@ -192,7 +195,7 @@ async function deliverMail(alerts, digest) {
   if (args['eml-out']) files.eml = writeFileAt(argStr('eml-out'), digest.emlRaw);
   if (args['dump-mail']) writeAll(argStr('dump-mail'));
 
-  const base = { to: TO, from: FROM, subject: digest.subject, alerts: alerts.length, files: Object.keys(files).length ? files : undefined };
+  const base = { to: TO, from: FROM, subject: digest.subject, alerts: alerts.length, images: digest.model ? imageStats(digest.model) : undefined, files: Object.keys(files).length ? files : undefined };
 
   /* ---- (1) naver-mail 경로: NAVER_SMTP_USER/PASS 없이도 CLI 로 발송 ---- */
   if (VIA === 'naver-mail') {
