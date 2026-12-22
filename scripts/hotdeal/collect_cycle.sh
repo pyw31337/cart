@@ -2,7 +2,7 @@
 # 렛츠카트 핫딜 수집 한 바퀴 — 클라우드 예약작업/수동 실행용.
 #
 #   1) iMac 이 올린 한국 IP 수집분 가져오기 (없으면 건너뜀)
-#   2) 클라우드 소스(뽐뿌 RSS·클리앙·딜바다) + 퀘이사존 하베스트 수집
+#   2) 클라우드 소스(클리앙·딜바다·아카라이브) + 퀘이사존 하베스트 수집
 #   3) 가격 기준선·중고 시세 붙여 정적 JSON 내보내기
 #   4) 목표가·키워드 알림 판정(alert_event 기록)
 #   5) 멈춤 감시(2회 연속 실패·2시간 무성공)
@@ -15,14 +15,15 @@ export PATH="/workspace/.local/node/bin:$PATH"
 STAMP="$(date -u +'%Y-%m-%d %H:%M UTC')"
 
 python3 scripts/hotdeal/kr_import.py --repo /workspace/repos/macmini-workflow-handoff || true
-python3 scripts/hotdeal/run.py --sources ppomppu,ppomppu2,clien,dealbada,arca --limit 30 --export
+python3 scripts/prices/merge_offers.py || true
+python3 scripts/hotdeal/run.py --sources clien,dealbada,arca --limit 30 --export
 # 한국 IP 수집분이 3시간 안에 들어왔을 때만 합친다(아이맥이 꺼져 있으면 마지막 수집분을 그대로 둔다).
 if python3 - <<'PY'
 import json, sys, datetime
 sys.path.insert(0, 'scripts')
 from hotdeal import common as C
 ok = False
-for src in ('ruliweb', 'algumon', 'eomisae'):
+for src in ('ppomppu', 'ruliweb', 'eomisae'):
     d = C.read_json(f'data/hotdeals/kr/{src}.json', None)
     if not d or not d.get('collectedAt'):
         continue
@@ -34,7 +35,7 @@ for src in ('ruliweb', 'algumon', 'eomisae'):
 sys.exit(0 if ok else 1)
 PY
 then
-  python3 scripts/hotdeal/run.py --sources ruliweb,algumon,eomisae --limit 40 --export
+  python3 scripts/hotdeal/run.py --sources ppomppu,ppomppu2,ruliweb,eomisae --limit 40 --export
 fi
 python3 scripts/hotdeal/run.py --sources quasarzone --export || true
 python3 scripts/hotdeal/enrich.py --pending 20 --budget 70 || true
@@ -74,7 +75,7 @@ node scripts/hotdeal/d1_sync.mjs --write || true
 node scripts/hotdeal/alerts.mjs --write || true
 python3 scripts/hotdeal/watchdog.py --write || true
 
-git add data/hotdeals assets/hotdeal-media data/totals.json
+git add data/hotdeals assets/hotdeal-media data/totals.json data/offers
 if git diff --cached --quiet; then
   echo "변경 없음"
   exit 0

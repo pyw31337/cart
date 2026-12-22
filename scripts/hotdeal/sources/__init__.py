@@ -2,13 +2,13 @@
 
 | source | 실행 위치 | 허용 |
 |---|---|---|
-| ppomppu | 클라우드 | RSS 만 (`/zboard/` HTML 은 403 — 한국 IP 포함) |
-| ppomppu2 | 클라우드 | 휴대폰뽐뿌 RSS |
+| ppomppu | iMac(한국 IP) | RSS 만 (`/zboard/` HTML 은 403) — 클라우드 IP 는 빈 응답 |
+| ppomppu2 | iMac(한국 IP) | 휴대폰뽐뿌 RSS |
 | arca | 클라우드 | 핫딜 채널 목록 1페이지 (쿼리 금지) |
 | clien | 클라우드 | 알뜰구매 목록 1페이지 (쿼리 금지) |
 | dealbada | 클라우드 | 국내핫딜 목록 1~2페이지 |
 | ruliweb | iMac(한국 IP) | 게시판 목록·글 (`/search`·`*cate=` 금지) |
-| algumon | iMac(한국 IP) | 목록 페이지 (`/api`·`/session`·`/l/d/` 금지) |
+| algumon | (중단) | 사이트가 자동 접근을 차단 — 우회하지 않는다 |
 | eomisae | iMac(한국 IP) | 목록·글, 검색·카테고리 금지, 5초 간격 |
 | quasarzone | 브라우저(한국 exit) | 핫딜 게시판 (Cloudflare 확인은 브라우저가 통과) |
 
@@ -16,8 +16,11 @@
 """
 from __future__ import annotations
 
-CLOUD_SOURCES = ["ppomppu", "ppomppu2", "clien", "dealbada", "arca"]
-KR_SOURCES = ["ruliweb", "algumon", "eomisae"]
+CLOUD_SOURCES = ["clien", "dealbada", "arca"]
+# 뽐뿌 RSS 는 2026-12-11 부터 클라우드 IP 에 빈 응답을 준다. 집 iMac(한국 IP)에서는 정상(2026-12-22 실측)이라 KR 로 옮겼다.
+KR_SOURCES = ["ppomppu", "ppomppu2", "ruliweb", "eomisae"]
+# 알구몬은 자동 접근에 '접근 차단됨' 안내 페이지(403)를 돌려준다 — 우회하지 않고 수집에서 뺀다.
+DISABLED = {"algumon": "사이트가 자동 접근을 막는다(접근 차단 안내 페이지)"}
 BROWSER_SOURCES = ["quasarzone"]
 ALL_SOURCES = CLOUD_SOURCES + KR_SOURCES + BROWSER_SOURCES
 
