@@ -261,7 +261,7 @@ async function shopSearch(shop, q, state) {
   let html = '';
   if (!state.tab) { try { const r = await fetch(shop.url(q), { credentials: 'include' }); html = r.ok ? await r.text() : ''; } catch { html = ''; } }
   let list = html && !blocked(html) ? LetsBuy.parseSearch(shop.name, html) : [];
-  if (!list.length) { state.tab = true; if (state.tabs++ >= 25) { state.off = true; throw new Error('탭 한도'); } html = await viaTab(shop.url(q)); if (blocked(html)) { state.off = true; throw new Error('차단'); } list = LetsBuy.parseSearch(shop.name, html); }
+  if (!list.length) { state.off = true; throw new Error('조용한 요청 차단됨 — 브라우저 탭 열기 수집은 금지(2026-12-22)'); } // 쿠팡 등을 브라우저 탭으로 열어 읽는 폴백 제거
   return list;
 }
 
