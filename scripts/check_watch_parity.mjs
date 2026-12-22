@@ -8,10 +8,11 @@
 // data.json 은 읽기만 한다. exit 0 = 일치, 1 = 불일치, 2 = 관측 실패.
 import fs from 'node:fs';
 import { query, d1Ready, kstDate } from './lib/d1.mjs';
+import { trackerFile } from './lib/tracker-file.mjs';
 
 const FILE = process.argv.includes('--file')
   ? process.argv[process.argv.indexOf('--file') + 1]
-  : '/workspace/coupang-price-tracker/data.json';
+  : trackerFile();
 
 async function main() {
   if (!d1Ready()) { console.error('D1 토큰 없음'); process.exit(2); }

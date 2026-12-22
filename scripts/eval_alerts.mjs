@@ -28,6 +28,7 @@ function guardBudget(n) {
   }
 }
 import { evaluateAll, dedupeKey, kstDate as coreDate } from '../functions/_lib/watch-core.mjs';
+import { trackerFile } from './lib/tracker-file.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const args = Object.fromEntries(process.argv.slice(2).map((a) => {
@@ -37,7 +38,7 @@ const args = Object.fromEntries(process.argv.slice(2).map((a) => {
 const DO_WRITE = !!args.write && !args['dry-run'];
 const DO_SYNC = !!args.sync;
 const JSON_ONLY = !!args.json;
-const TRACKER = String(args.tracker || '/workspace/coupang-price-tracker/data.json');
+const TRACKER = String(args.tracker || trackerFile());
 const RIVAL_ALERTS = path.join(ROOT, 'data/renewal_alerts.json');
 
 /* 동종 타사 평균가 이하 알림 — `scripts/build_rebuy_intel.py` 가 만든 정적 JSON.

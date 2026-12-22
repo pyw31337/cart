@@ -11,6 +11,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { query } from './d1.mjs';
+import { trackerFile } from './tracker-file.mjs';
 
 export const WATCH_URL = 'https://pyw31337.github.io/cart/me/#watch';
 export const HOTDEAL_URL = 'https://letscart.pages.dev/hotdeal';
@@ -219,7 +220,7 @@ export async function loadWatchImageMap(root) {
 
 export async function collectDigestData({ today, alerts, repoRoot, trackerPath } = {}) {
   const root = repoRoot || path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..');
-  const tracker = readJson(trackerPath || '/workspace/coupang-price-tracker/data.json', null) || readJson(path.join(root, 'data.json'), []);
+  const tracker = readJson(trackerPath || (repoRoot ? path.join(root, 'data.json') : trackerFile()), []);
   const renewal = readJson(path.join(root, 'data/renewal_alerts.json'), null);
   const hotdeals = readJson(path.join(root, 'data/hotdeals/latest.json'), null);
   const list = alerts || await loadAlertsForDate(today);
