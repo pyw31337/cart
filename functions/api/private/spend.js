@@ -132,7 +132,7 @@ export async function onRequestGet(context) {
       const paid = num(l.paid_krw);
       if (avg > 0 && paid > 0) {
         lineN++;
-        if (paid < avg) cumulative += avg - paid;
+        cumulative += avg - paid; // 비싸게 산 금액도 빼는 순액
       }
     }
     // ③ 지금 살 수 있는 절약 잔여액 — 평균가 − 현재 최저가 (평균가가 최저가의 3배를 넘는 이상치는 뺀다)

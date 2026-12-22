@@ -95,7 +95,7 @@
       info.setAttribute("data-info",
         "2회 이상 구매한 생필품 " + C.num(s.rebuyProducts) + "개 중 " + C.num(s.withRivals) + "개를 같은 품목군·같은 단위의 " +
         "동종 타사 상품(에누리 인기 " + C.num(s.rivalMatched) + "개)과 단위가격으로 비교합니다. " +
-        "평균가 이하 " + C.num(s.myBelowAvg) + "개 · 동종 타사 평균가 이하 알림 " + C.num(s.rivalAlerts) + "개 · 후기 " + C.num(s.totalReviews) + "건. 기준 " + (r.snapshot || r.date || "") + ".");
+        "평균가 이하 " + C.num(s.myBelowAvg) + "개 · 동종 타사 평균가 이하 알림 " + C.num(s.rivalAlerts) + "개 · 동종 포함 후기 " + C.num(s.totalReviews) + "건. 가격 기준 " + ((r.products || []).reduce(function(a, p){ return p.priceDate && p.priceDate > a ? p.priceDate : a; }, "") || r.date || "") + " · 수집 " + (r.snapshot || r.date || "") + ".");
     }
     var infoA = $("infoAlerts");
     if (infoA) infoA.setAttribute("data-info", "내 구매 평균가보다 지금 최저가가 낮은 상품 " + C.num(s.myBelowAvg) + "개. 합계 " + C.won(s.belowAvgSaving) + "을 지금 아낄 수 있습니다. 가격은 다나와 최저가(수집 시점) 기준.");
@@ -274,12 +274,12 @@
       "</div>" +
       '<p class="rn-note">주문 원장 ' + C.num(o.count || 0) + "건 · " + C.won(o.amount || 0) + " (기준 " + esc(o.first || "—") + " ~ " + esc(o.last || "—") + ") · " +
         "가계부 온라인 쇼핑 지출 " + C.num(lg.rows || 0) + "건 · " + C.won(lg.amount || 0) + " (기준 " + esc(lg.last || "—") + ") · " +
-        "누적 절약액은 내 구매 평균가보다 싸게 산 금액의 실제 결제가 합입니다.</p>";
+        "누적 절약액은 평균가보다 싸게 산 금액에서 비싸게 산 금액을 뺀 순액입니다.</p>";
     var info = $("infoSpend");
     if (info) {
       info.setAttribute("data-info",
         "D1 주문 원장(마켓별 주문 결제)과 가계부 쇼핑 지출을 합쳐 봅니다. 반복구매 비중은 2회 이상 구매한 생필품의 주문 라인 결제액 비율, " +
-        "누적 절약액은 평균가보다 싸게 산 금액의 합, 현재 절약 잔여액은 평균가−최저가의 합입니다. 생성 " + C.kstTime(d.generatedAt) + ".");
+        "누적 절약액은 평균가보다 싸게 산 금액에서 비싸게 산 금액을 뺀 순액, 현재 절약 잔여액은 평균가−최저가의 합입니다. 생성 " + C.kstTime(d.generatedAt) + ".");
     }
   }
   function loadSpend(user) {
