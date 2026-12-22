@@ -64,6 +64,7 @@ const path = require('node:path');
   ok(html.includes('11,041원') && html.includes('▼ 1,949원 (-15.0%)') && html.includes('3F6B00'), '가격·변동·포인트 색');
   ok(text.includes('렛츠카트 아침 장보기 리포트') && text.includes('■ 가격 변동 레이더') && text.includes('■ 플랫폼별 수집 현황'), '플레인텍스트 폴백 섹션');
   ok(bundle.emlRaw.includes('multipart/alternative') && bundle.emlRaw.includes('Content-Type: text/html; charset=UTF-8'), 'EML 멀티파트(텍스트+HTML)');
+  ok(bundle.emlRaw.includes('\r\nFrom: pyw213@naver.com\r\n'), 'EML From 은 계정 주소만(naver-mail 규칙)');
   const b64part = bundle.emlRaw.split('Content-Type: text/html; charset=UTF-8')[1].split('\r\n\r\n')[1].split('\r\n--')[0].replace(/\r\n/g, '');
   ok(Buffer.from(b64part, 'base64').toString('utf8') === html, 'EML HTML 파트 디코딩 일치');
   ok(/^[0-9a-f]{64}$/.test(bundle.emlSha256) && /^<[^>]+>$/.test(bundle.emlMessageId), 'EML sha256·Message-ID');

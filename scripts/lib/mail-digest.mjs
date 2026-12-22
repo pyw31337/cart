@@ -844,7 +844,8 @@ export function buildDigestEml({ from = 'pyw213@naver.com', fromName = '렛츠�
   const mid = messageId || `<${Date.now()}.${crypto.randomBytes(6).toString('hex')}@${domain}>`;
   const head = [
     `Date: ${rfc2822(date || new Date())}`,
-    `From: ${encWord(fromName)} <${from}>`,
+    // naver-mail send 는 From 이 연결 계정 주소와 정확히 같아야 한다(표시 이름을 붙이면 거부됨).
+    `From: ${from}`,
     `To: <${to}>`,
     `Subject: ${encWord(subject)}`,
     `Message-ID: ${mid}`,
