@@ -19,7 +19,7 @@ from . import normalize as N
 
 SOURCE_TRUST = {
     "ppomppu": 1.0, "ppomppu2": 0.95, "ruliweb": 0.9, "clien": 0.85, "quasarzone": 0.85,
-    "algumon": 0.7, "dealbada": 0.7, "eomisae": 0.75,
+    "algumon": 0.7, "dealbada": 0.7, "eomisae": 0.75, "arca": 0.8,
 }
 JACCARD_MIN = 0.62
 

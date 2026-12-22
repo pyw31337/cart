@@ -4,6 +4,7 @@
 |---|---|---|
 | ppomppu | 클라우드 | RSS 만 (`/zboard/` HTML 은 403 — 한국 IP 포함) |
 | ppomppu2 | 클라우드 | 휴대폰뽐뿌 RSS |
+| arca | 클라우드 | 핫딜 채널 목록 1페이지 (쿼리 금지) |
 | clien | 클라우드 | 알뜰구매 목록 1페이지 (쿼리 금지) |
 | dealbada | 클라우드 | 국내핫딜 목록 1~2페이지 |
 | ruliweb | iMac(한국 IP) | 게시판 목록·글 (`/search`·`*cate=` 금지) |
@@ -15,7 +16,7 @@
 """
 from __future__ import annotations
 
-CLOUD_SOURCES = ["ppomppu", "ppomppu2", "clien", "dealbada"]
+CLOUD_SOURCES = ["ppomppu", "ppomppu2", "clien", "dealbada", "arca"]
 KR_SOURCES = ["ruliweb", "algumon", "eomisae"]
 BROWSER_SOURCES = ["quasarzone"]
 ALL_SOURCES = CLOUD_SOURCES + KR_SOURCES + BROWSER_SOURCES
@@ -24,6 +25,7 @@ SOURCE_LABEL = {
     "ppomppu": "뽐뿌",
     "ppomppu2": "뽐뿌(휴대폰)",
     "clien": "클리앙",
+    "arca": "아카라이브",
     "dealbada": "딜바다",
     "ruliweb": "루리웹",
     "algumon": "알구몬",
@@ -42,6 +44,9 @@ def load(source: str):
         return m
     if source == "clien":
         from . import clien_board as m
+        return m
+    if source == "arca":
+        from . import arca as m
         return m
     if source == "dealbada":
         from . import dealbada as m
