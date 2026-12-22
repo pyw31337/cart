@@ -89,7 +89,7 @@ const products = ps.map((p) => {
     spec: p.spec || '', spec_table: (p.specTable || []).filter((r) => r.v),
     rating: p.rating ?? null, reviews: p.reviews ?? null, price: p.price ?? t?.livePrice ?? null, offers: p.offers ?? null,
     price_url: p.danawaUrl || null, platforms, main_platform: platforms[0]?.code || null,
-    purchases, purchase_count: t?.count || purchases.length || 0, last_purchase: purchases.at(-1)?.date || t?.lastDate || null,
+    purchases: [], purchase_count: t?.count || purchases.length || 0, last_purchase: null,
     price_history: priceHistory,
     rebuy: rb || tr || t ? { cycle_days: rb?.cycle ?? tr?.cycleDays ?? t?.cycleDays ?? null, next: rb?.next ?? tr?.nextDate ?? t?.nextDate ?? null,
       target: rb?.target ?? tr?.targetPrice ?? t?.targetPrice ?? null, min: rb?.min ?? tr?.minPrice ?? t?.minPrice ?? null, max: rb?.max ?? tr?.maxPrice ?? t?.maxPrice ?? null,
@@ -103,7 +103,7 @@ for (const t of tracker) {
   products.push({ id: t.id, ids: [t.id], name: t.title, brand: '', group: t.category || '', category: t.category || '', img: null, img_source: null,
     spec: '', spec_table: [], rating: null, reviews: null, price: t.livePrice ?? null, offers: null, price_url: null,
     platforms: [{ code: c, label: (catalog.markets || []).find((x) => x.code === c)?.name || c, url: t.url, price: t.livePrice, date: t.liveDate }], main_platform: c,
-    purchases: (t.history || []).map((h) => ({ date: String(h.date).slice(0, 10), price: h.price, ...(h.note ? { note: h.note } : {}) })), purchase_count: t.count || 0, last_purchase: t.lastDate || null,
+    purchases: [], purchase_count: t.count || 0, last_purchase: null,
     price_history: t.livePrice && t.liveDate ? [{ date: String(t.liveDate).slice(0, 10), price: t.livePrice, source: 'live' }] : [], rebuy: { cycle_days: t.cycleDays, next: t.nextDate, target: t.targetPrice, min: t.minPrice, max: t.maxPrice, avg: t.avgPrice, unit: t.unitLabel, note: null } });
 }
 const lateThumbs = await thumbsFor(products.filter((p) => !p.img).map((p) => p.name));
