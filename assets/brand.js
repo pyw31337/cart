@@ -1,106 +1,56 @@
-/* 렛츠카트 — 외부 플랫폼 심볼 배지 (LDS v5 §8, 공용 풀 SSOT)
- *
- * 이름만 텍스트로 두면 어느 마켓인지 한눈에 안 들어온다. 공용 풀(lets)의
- * 16px 심볼을 이름 앞에 붙이고, 풀이 아직 배포되지 않았거나 실패하면
- * 저장소 안의 로컬 파일(assets/logos/*.webp)로 폴백한다.
- *
- *   LCBrand.symbol('coupang')      → <img class="lc-brand__mark" …>
- *   LCBrand.badge('쿠팡')          → <span class="lc-brand"><img>쿠팡</span>
- */
-(function () {
+/* 렛츠카트 브랜드관 — assets/brand.js
+   상품마다 '보여줄 브랜드'를 정한다. 수집기의 brand 칸은 제조사·판매사(아모레퍼시픽, LG생활건강, LF …)인 경우가 많고
+   비어 있거나 [불명] 인 것도 있어서, 쇼핑몰의 브랜드관처럼 묶으려면 상품명의 브랜드(설화수·헤라·닥스 …)를 써야 한다.
+
+   brandOf(item, index)  → 브랜드 이름(없으면 "")
+   buildIndex(items)     → 이름 첫 단어가 몇 번 나오는지 센 표. 한 번만 나오는 단어는 브랜드로 믿지 않는다.
+*/
+(function (root) {
   "use strict";
-  var SHARED = "https://pyw31337.github.io/lets/assets/shared/brands/";
-  /* 로컬 폴백은 이 파일 옆 logos/ — GitHub Pages 의 /cart/ 처럼 하위 경로에서도 맞는다. */
-  var LOCAL = (function () {
-    var src = (document.currentScript && document.currentScript.src) || "";
-    return src ? src.replace(/[^/]*$/, "") + "logos/" : "/assets/logos/";
-  })();
-  var MAP = {
-    coupang: { k: "coupang", local: "coupang.webp" },
-    kurly: { k: "kurly", local: "kurly.webp" },
-    gmarket: { k: "gmarket", local: "gmarket.webp" },
-    naver: { k: "naver", local: "naver.webp" },
-    naverpay: { k: "naver", local: "npay.webp" },
-    npay: { k: "npay", local: "npay.webp" },
-    "11st": { k: "11st", local: "11st.webp" },
-    lotteon: { k: "lotteon", local: "lotteon.webp" },
-    ohou: { k: "ohou", local: "ohou.webp" },
-    ssg: { k: "ssg", local: "ssg.webp" },
-    auction: { k: "auction", local: "auction.webp" },
-    megamart: { k: "megamart", local: "megamart.webp" },
-    baemin: { k: "baemin", local: "baemin.webp" },
-    danawa: { k: "danawa", local: "danawa.webp" },
-    enuri: { k: "enuri", local: "enuri.webp" },
-    aliexpress: { k: "ali" }, ali: { k: "ali" }, amazon: { k: "amazon" },
-    ppomppu: { k: "ppomppu" }, clien: { k: "clien" }, ruliweb: { k: "ruliweb" },
-    quasarzone: { k: "quasarzone" }, bunjang: { k: "bunjang" }, joongna: { k: "joongna" },
-    dilbada: { k: "dilbada" }, algumon: { k: "algumon" }, eomisae: { k: "eomisae" }
-  };
-  var ALIAS = {
-    "쿠팡": "coupang", "컬리": "kurly", "마켓컬리": "kurly", "지마켓": "gmarket", "g마켓": "gmarket",
-    "네이버": "naver", "네이버쇼핑": "naver", "네이버페이": "naverpay", "11번가": "11st",
-    "롯데온": "lotteon", "오늘의집": "ohou", "ssg닷컴": "ssg", "SSG": "ssg", "옥션": "auction",
-    "메가마트": "megamart", "배달의민족": "baemin", "다나와": "danawa", "에누리": "enuri",
-    "알리익스프레스": "aliexpress", "아마존": "amazon", "뽐뿌": "ppomppu", "클리앙": "clien",
-    "루리웹": "ruliweb", "퀘이사존": "quasarzone", "번개장터": "bunjang", "중고나라": "joongna",
-    "딜바다": "dilbada", "알구몬": "algumon", "어미새": "eomisae"
-  };
 
-  function key(v) {
-    if (!v) return null;
-    var s = String(v).trim();
-    if (ALIAS[s]) return ALIAS[s];
-    var lower = s.toLowerCase().replace(/[\s_-]/g, "");
-    if (MAP[lower]) return lower;
-    for (var k in MAP) if (MAP[k].k === lower) return k;
-    return null;
+  /* 제조사·판매사 — 이 이름이 brand 칸에 있으면 상품명 첫 단어(하위 브랜드)를 우선한다 */
+  var PARENTS = {
+    "아모레퍼시픽": 1, "LG생활건강": 1, "애경": 1, "유니레버": 1, "LF": 1, "엠에이치앤코": 1, "이랜드": 1, "이랜드리테일": 1,
+    "신성통상": 1, "CJ제일제당": 1, "대상": 1, "롯데웰푸드": 1, "롯데칠성음료": 1, "코카콜라음료": 1, "한국P&G": 1, "P&G": 1,
+    "삼성물산": 1, "한섬": 1, "코오롱인더스트리": 1, "F&F": 1, "아이패밀리에스씨": 1, "현대백화점": 1, "신세계인터내셔날": 1,
+  };
+  /* 상품명 첫 단어로 쓰면 안 되는 말(브랜드가 아니라 수식어·산지·상태) */
+  var GENERIC = /^(국내산|국산|수입산|무항생제|친환경|유기농|어린이|아동|키즈|간편|제주|당도선별|고당도|프리미엄|신선|신선집중|햇|생|냉동|냉장|특가|초특가|공식|정품|병행|남자|여자|남성|여성|남녀공용|공용|대용량|오리지널|오리지날|new|best|set|\d.*|\[.*|\(.*|.*[+\/].*)$/i;
+  var JUNK = { "[불명]": 1, "불명": 1, "기타": 1, "없음": 1, "-": 1 };
+
+  function clean(s) { return String(s == null ? "" : s).replace(/\s+/g, " ").trim(); }
+  function firstWord(name) {
+    var n = clean(name).replace(/^(\[[^\]]*\]|\([^)]*\)|【[^】]*】)\s*/g, "");
+    n = n.replace(/^(\[[^\]]*\]|\([^)]*\))\s*/g, "");
+    var w = n.split(" ")[0] || "";
+    return w.replace(/^[\[(]+|[\])]+$/g, "");
   }
+  function key(s) { return clean(s).toLowerCase(); }
 
-  function esc(s) {
-    return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) {
-      return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c];
+  function buildIndex(items) {
+    var count = {};
+    (items || []).forEach(function (it) {
+      var w = firstWord(it && it.name);
+      if (w && !GENERIC.test(w)) count[key(w)] = (count[key(w)] || 0) + 1;
     });
+    return count;
   }
 
-  /* 공용 풀에 심볼 파일이 없는 브랜드 — 요청해 404 를 남기지 않고 모노그램 타일로 그린다. */
-  var NO_SYMBOL = { dilbada: 1 };
-
-  function symbol(v, size, cls) {
-    var k = key(v);
-    var px = size || 16;
-    if (!k || NO_SYMBOL[k]) return letter(v, px, cls);
-    var m = MAP[k];
-    var src = SHARED + m.k + "/symbol.png";
-    var fb = m.local ? LOCAL + m.local : "";
-    var style = "width:" + px + "px;height:" + px + "px;border-radius:" + (px >= 18 ? 5 : 4) + "px;object-fit:contain;flex:none";
-    return '<img class="lc-brand__mark ' + (cls || "") + '" src="' + src + '" alt="" width="' + px + '" height="' + px +
-      '" loading="lazy" decoding="async" style="' + style + '"' +
-      (fb ? ' onerror="this.onerror=null;this.src=\'' + fb + '\'"' : ' onerror="this.style.display=\'none\'"') + ">";
+  function brandOf(item, index) {
+    index = index || {};
+    var field = clean(item && item.brand);
+    if (JUNK[field]) field = "";
+    var w = firstWord(item && item.name);
+    var wordOk = w && w.length >= 2 && !GENERIC.test(w) && (index[key(w)] || 0) >= 2;
+    if (field) {
+      /* 제조사·판매사가 brand 칸에 있으면, 이름 첫 단어가 따로 있는 하위 브랜드일 때 그것을 쓴다 */
+      if (PARENTS[field] && wordOk && key(w) !== key(field)) return w;
+      return field;
+    }
+    return wordOk ? w : "";
   }
 
-  /* 심볼 자산이 없는 쇼핑몰·언론사 — 이름 첫 글자 모노그램 타일. 텍스트만 두지 않기 위한
-     최소한의 심볼이다(로고를 지어내지 않는다). */
-  function letter(v, px, cls) {
-    var name = String(v == null ? "" : v).trim();
-    if (!name) return "";
-    var ch = name.replace(/[^0-9A-Za-z가-힣]/, "").charAt(0) || "?";
-    var fs = Math.round(px * 0.58);
-    var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="' + px + '" height="' + px + '" viewBox="0 0 ' + px + " " + px + '">' +
-      '<rect width="' + px + '" height="' + px + '" rx="' + (px >= 18 ? 5 : 4) + '" fill="#E9ECE1"/>' +
-      '<text x="50%" y="52%" dominant-baseline="middle" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,Pretendard,sans-serif" ' +
-      'font-size="' + fs + '" font-weight="800" fill="#4B5147">' + esc(ch) + "</text></svg>";
-    var style = "width:" + px + "px;height:" + px + "px;border-radius:" + (px >= 18 ? 5 : 4) + "px;flex:none";
-    return '<img class="lc-brand__mark lc-brand__mark--mono ' + (cls || "") + '" src="data:image/svg+xml;charset=utf-8,' +
-      encodeURIComponent(svg) + '" alt="" width="' + px + '" height="' + px + '" style="' + style + '">';
-  }
-
-  function badge(v, opts) {
-    var o = opts || {};
-    var px = o.size || 16;
-    var name = o.name || v;
-    return '<span class="lc-brand"' + (o.className ? ' ' + o.className : "") + ">" + symbol(v, px) +
-      '<span class="lc-brand__name">' + esc(name) + "</span></span>";
-  }
-
-  window.LCBrand = { symbol: symbol, badge: badge, key: key, SHARED: SHARED, letter: letter };
-})();
+  var api = { brandOf: brandOf, buildIndex: buildIndex, firstWord: firstWord, PARENTS: PARENTS };
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+  else root.CartBrand = api;
+})(typeof self !== "undefined" ? self : this);

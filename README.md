@@ -248,6 +248,7 @@ python3 scripts/collect_trending.py --categories 16          # 오늘 증분(카
 python3 scripts/collect_trending.py --limit 2000              # 누적 상한(기본 2000)까지 모으기
 python3 scripts/collect_trending.py --categories 58 --new-limit 700   # 첫 대량 수집(하루 1회)
 python3 scripts/collect_trending.py --new-limit 0 --json      # 새 상품 없이 오늘 값만 갱신
+python3 scripts/collect_trending.py --price-refresh 150          # 순위에 안 나온 상품의 가격을 카탈로그 페이지에서 직접 읽어 오늘 점을 찍는다(기본 150, 0=끔)
 python3 scripts/collect_trending.py --verify                  # 저장된 정적 데이터 자체 검사
 python3 scripts/collect_trending.py --reindex                 # 분류 코드만 다시 계산(네트워크 없음)
 python3 scripts/collect_trending.py --groups-only             # 품목군 랭킹(data/groups.json)만 다시 생성
