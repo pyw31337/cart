@@ -22,7 +22,9 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add data/catalog.json data/limery.json
-          if git diff --cached --quiet; then echo '변경 없음'; else git commit -m '공개 파일 개인 구매 이력 행 제거' && git push; fi
+          if git diff --cached --quiet; then echo '변경 없음'; exit 0; fi
+          git commit -m '공개 파일 개인 구매 이력 행 제거'
+          for n in 1 2 3 4 5; do git push && break; git pull --rebase origin main; sleep $((n*5)); done
   check:
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
