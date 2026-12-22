@@ -223,7 +223,7 @@
     var T = C.TAXO;
     if (T && it._p) {
       var s = T.split(it._p);
-      return T.label1(s.l1) + " › " + T.label2(it._p);
+      return T.label1(s.l1) + " › " + T.label2(it._p) + (it._b && it._b !== "기타 브랜드" ? " › " + it._b : "");
     }
     return grp ? grp.label : "상품";
   }

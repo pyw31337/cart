@@ -600,6 +600,26 @@ def update_series(old: dict, items: list[dict], date: str) -> dict:
     return series
 
 
+def pick_price_refresh(items: list[dict], series: dict, date: str, n: int, skip: set[str]) -> list[dict]:
+    """오늘 순위에 안 나온 상품 중 가격 기록이 가장 오래됐거나 적은 순으로 n개를 고른다.
+
+    예전에는 가격 점이 '그날 에누리 순위 목록에 나온 상품'에만 찍혀서, 순위에 드나드는 상품은
+    2주에 점 두 개뿐인 일이 흔했다. 순위와 상관없이 카탈로그 페이지에서 가격을 직접 읽어 매일 점을 찍는다.
+    """
+    cands = []
+    for it in items:
+        iid = it.get("id") or ""
+        if not iid.startswith("enuri-") or iid in skip:
+            continue
+        pts = (series.get(iid) or {}).get("points") or []
+        last = pts[-1][0] if pts else ""
+        if last == date:
+            continue
+        cands.append((last, len(pts), iid, it))
+    cands.sort(key=lambda c: (c[0], c[1], c[2]))
+    return [c[3] for c in cands[:max(0, n)]]
+
+
 def trend_stats(points: list) -> dict:
     prices = [p[1] for p in points if p[1]]
     if not prices:
@@ -890,6 +910,8 @@ def main(argv=None) -> int:
     ap.add_argument("--min-reviews", type=int, default=1, help="최소 리뷰 수(기본 1)")
     ap.add_argument("--delay", type=float, default=1.0, help="요청 간 최소 간격(초, 기본 1.0)")
     ap.add_argument("--date", default=None, help="기준 날짜(YYYY-MM-DD, 기본 오늘 KST)")
+    ap.add_argument("--price-refresh", type=int, default=150,
+                    help="순위에 안 나온 상품의 가격을 카탈로그 페이지에서 직접 읽어 오늘 점을 찍을 개수(기본 150, 0=끔)")
     ap.add_argument("--no-media", action="store_true", help="사진 내려받기 생략")
     ap.add_argument("--refresh-media", action="store_true", help="사진을 원본 URL 이 같아도 다시 만든다")
     ap.add_argument("--fresh", action="store_true", help="오늘 모은 것을 무시하고 처음부터 다시 받는다")
@@ -1073,6 +1095,33 @@ def main(argv=None) -> int:
     items.sort(key=order_key)
 
     series = update_series(old_series, list(seen_today.values()), date)
+
+    # 순위에 안 나온 상품도 오래된 순으로 가격을 직접 읽어 오늘 점을 찍는다(가격추이가 듬성듬성하지 않게).
+    price_ok = price_fail = 0
+    if args.price_refresh > 0:
+        picks = pick_price_refresh(items, series, date, args.price_refresh, set(seen_today))
+        log(f"  가격 직접 갱신 {len(picks)}개(순위 밖·기록이 오래된 순)")
+        touched = []
+        for it in picks:
+            model = str(it["id"]).split("enuri-", 1)[1]
+            try:
+                cat = fetch_catalog(model)
+            except Exception as e:  # noqa: BLE001
+                price_fail += 1
+                log(f"  ! 가격 갱신 실패 {model}: {e}")
+                time.sleep(args.delay)
+                continue
+            price = (cat or {}).get("price")
+            if price and price >= 500:
+                it["price"] = price
+                touched.append(it)
+                price_ok += 1
+            else:
+                price_fail += 1
+            time.sleep(args.delay)
+        if touched:
+            series = update_series({"series": series}, touched, date)
+        log(f"  가격 직접 갱신: 성공 {price_ok} · 실패 {price_fail}")
 
     cats: dict[str, dict] = {}
     shops: dict[str, dict] = {}
