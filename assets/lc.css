@@ -166,7 +166,7 @@ a:hover { text-decoration: underline; text-underline-offset: 2px; }
   background: var(--c-lime-weak); border-radius: var(--lds-r-sm, 6px); padding: 2px var(--lds-sp-1, 4px); letter-spacing: 0; }
 @media (min-width: 768px) { .hg-steps li { font-size: var(--lds-fs-lg, 17px); } }
 .hg-cta { display: flex; flex-wrap: wrap; gap: var(--lds-sp-2, 8px); margin-top: var(--lds-sp-6, 24px); }
-.btn-lg { height: 50px; padding: 0 var(--lds-sp-6, 24px); font-size: var(--lds-fs-body, 15px); border-radius: var(--r-md); }
+.btn-lg { height: var(--lds-btn-h, 40px); padding: 0 var(--lds-sp-6, 24px); font-size: var(--lds-fs-body, 15px); border-radius: var(--r-md); }
 .hg-facts { display: flex; flex-wrap: wrap; gap: var(--lds-sp-1, 4px) var(--lds-sp-4, 16px); margin-top: var(--lds-sp-4, 16px); color: var(--c-text-3); font-size: var(--lds-fs-caption, 12px); font-weight: 600; }
 .hg-facts b { color: var(--c-text); font-weight: 800; font-variant-numeric: tabular-nums; }
 

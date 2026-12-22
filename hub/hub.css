@@ -453,7 +453,7 @@ body.hub {
 .dr-tr + .dr-tr { border-top: 1px solid var(--c-border); }
 .dr-tr b { font-weight: 800; font-variant-numeric: tabular-nums; }
 .dr-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.dr-actions .btn { min-height: 46px; }
+.dr-actions .btn { min-height: var(--lds-btn-h, 40px); }
 .dr-actions .wide { grid-column: 1 / -1; }
 
 /* ------------------------------------------------------------- 검색 팔레트 */
@@ -628,13 +628,13 @@ body.hub {
 .hub-tab { height: 44px; }
 .hub-who { width: 44px; height: 44px; }
 .tabbar button { min-height: 60px; }
-.btn-sm { height: auto; min-height: 44px; padding: 0 14px; }
-.chip { height: 44px; }
-.seg button { height: 44px; }
-.subnav button { height: 44px; }
-.wk-actions button { height: 44px; }
-.wk-range button { height: 44px; }
-.wk-hactions .btn { min-height: 44px; }
+.btn-sm { height: auto; min-height: var(--lds-btn-h, 40px); padding: 0 14px; }
+.chip { height: var(--lds-btn-h, 40px); }
+.seg button { height: var(--lds-btn-h, 40px); }
+.subnav button { height: var(--lds-btn-h, 40px); }
+.wk-actions button { height: var(--lds-btn-h, 40px); }
+.wk-range button { height: var(--lds-btn-h, 40px); }
+.wk-hactions .btn { min-height: var(--lds-btn-h, 40px); }
 .dr-close { width: 44px; height: 44px; }
 .search { height: 46px; }
 .search input { min-height: 44px; }
