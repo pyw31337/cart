@@ -3,10 +3,10 @@
  "service_id": "cart",
  "service_name": "렛츠카트",
  "repo": "pyw31337/cart",
- "generated_at": "2026-12-21T15:14:36+00:00",
+ "generated_at": "2026-12-22T00:33:18+00:00",
  "build": {
-  "id": "bf5ef5d1e3b4",
-  "built_at": "2026-12-21T15:14:36+00:00"
+  "id": "9b4192c75de0",
+  "built_at": "2026-12-22T00:33:18+00:00"
  },
  "overall": {
   "level": "ok",
@@ -50,10 +50,10 @@
    "label": "공개 카탈로그(상품)",
    "paths": "data/catalog.json",
    "files": 1,
-   "bytes": 1055886,
+   "bytes": 1052701,
    "records": 452,
-   "last_at": "2026-12-20T11:21:59+09:00",
-   "age_hours": 36.9,
+   "last_at": "2026-12-22T09:15:14+09:00",
+   "age_hours": 0.3,
    "cadence_hours": 72,
    "stale": null,
    "error": null,
@@ -66,8 +66,8 @@
    "files": 1,
    "bytes": 236251,
    "records": 20,
-   "last_at": "2026-12-12T00:04:23Z",
-   "age_hours": 231.2,
+   "last_at": "2026-12-13T08:35:23+09:00",
+   "age_hours": 217.0,
    "cadence_hours": 168,
    "stale": null,
    "error": null,
@@ -78,10 +78,10 @@
    "label": "라임리 연동 피드",
    "paths": "data/limery.json",
    "files": 1,
-   "bytes": 405911,
+   "bytes": 406609,
    "records": 452,
-   "last_at": "2026-12-21T06:20:10Z",
-   "age_hours": 8.9,
+   "last_at": "2026-12-22T00:15:42Z",
+   "age_hours": 0.3,
    "cadence_hours": 36,
    "stale": null,
    "error": null,
@@ -92,10 +92,10 @@
    "label": "가격 트래커(data.json)",
    "paths": "data.json",
    "files": 1,
-   "bytes": 63823,
+   "bytes": 64444,
    "records": 39,
-   "last_at": "2026-12-21T09:08:39+09:00",
-   "age_hours": 15.1,
+   "last_at": "2026-12-22T09:15:14+09:00",
+   "age_hours": 0.3,
    "cadence_hours": 36,
    "stale": null,
    "error": null,
@@ -109,7 +109,7 @@
    "bytes": 830,
    "records": null,
    "last_at": "2026-12-21T09:27:05+09:00",
-   "age_hours": 14.8,
+   "age_hours": 24.1,
    "cadence_hours": 72,
    "stale": null,
    "error": null,
@@ -127,7 +127,7 @@
    "id": "catalog-fresh",
    "label": "공개 카탈로그(상품) — 갱신 주기 72시간",
    "ok": true,
-   "detail": "마지막 커밋 37시간 전"
+   "detail": "마지막 커밋 0시간 전"
   },
   {
    "id": "rivals",
@@ -139,7 +139,7 @@
    "id": "rivals-fresh",
    "label": "라이벌 가격 비교(다나와) — 갱신 주기 168시간",
    "ok": true,
-   "detail": "마지막 커밋 231시간 전"
+   "detail": "마지막 커밋 217시간 전"
   },
   {
    "id": "limery-feed",
@@ -151,7 +151,7 @@
    "id": "limery-feed-fresh",
    "label": "라임리 연동 피드 — 갱신 주기 36시간",
    "ok": true,
-   "detail": "마지막 커밋 9시간 전"
+   "detail": "마지막 커밋 0시간 전"
   },
   {
    "id": "tracker",
@@ -163,7 +163,7 @@
    "id": "tracker-fresh",
    "label": "가격 트래커(data.json) — 갱신 주기 36시간",
    "ok": true,
-   "detail": "마지막 커밋 15시간 전"
+   "detail": "마지막 커밋 0시간 전"
   },
   {
    "id": "d1-baseline",
@@ -175,7 +175,7 @@
    "id": "d1-baseline-fresh",
    "label": "D1 원격 행 수 기준선 — 갱신 주기 72시간",
    "ok": true,
-   "detail": "마지막 커밋 15시간 전"
+   "detail": "마지막 커밋 24시간 전"
   },
   {
    "id": "obs",
@@ -207,7 +207,7 @@
    }
   },
   "last_success_at": "2026-12-20T21:53:34.826422+00:00",
-  "age_hours": 17.4,
+  "age_hours": 26.7,
   "observed_at": "2026-12-20T21:53:34.826422+00:00",
   "run_id": "cart-20261220T215334Z",
   "counts": {
@@ -221,13 +221,13 @@
  "workflow_filter": "observability|ledger|limery|Limery",
  "issues": [],
  "storage": {
-  "bytes": 81085525,
+  "bytes": 85506181,
   "limit_bytes": 1000000000,
   "breakdown": {
-   "카탈로그·피드(JSON)": 10393269,
-   "가격 시계열": 166621,
-   "화면·확장": 714272,
-   "기타": 69811363
+   "카탈로그·피드(JSON)": 10387248,
+   "가격 시계열": 167829,
+   "화면·확장": 715860,
+   "기타": 74235244
   }
  },
  "links": {
