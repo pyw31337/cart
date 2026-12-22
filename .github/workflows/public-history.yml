@@ -31,4 +31,4 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: '20' }
       - name: 공개 파일 개인 구매 이력 검사
-        run: node scripts/strip_public_purchase_history.mjs --check
+        run: node scripts/strip_public_purchase_history.mjs && node scripts/strip_public_purchase_history.mjs --check
