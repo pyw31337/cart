@@ -1,0 +1,43 @@
+name: alerts
+# 평균가 이하(rival)·목표가(price)·재입고(restock) 알림 판정 후 실제 발송.
+# 필요한 저장소 시크릿: CF_D1_TOKEN, NAVER_SMTP_USER, NAVER_SMTP_PASS (값은 로그에 남기지 않음)
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'true면 발송 없이 판정만'
+        type: boolean
+        default: true
+  schedule:
+    - cron: '20 0 * * *' # 09:20 KST
+permissions:
+  contents: read
+concurrency:
+  group: cart-alerts
+  cancel-in-progress: false
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    env:
+      CF_D1_TOKEN: ${{ secrets.CF_D1_TOKEN }}
+      NAVER_SMTP_USER: ${{ secrets.NAVER_SMTP_USER }}
+      NAVER_SMTP_PASS: ${{ secrets.NAVER_SMTP_PASS }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '20' }
+      - name: 시크릿 존재 확인(이름만)
+        run: |
+          missing=''
+          [ -z "$CF_D1_TOKEN" ] && missing="$missing CF_D1_TOKEN"
+          [ -z "$NAVER_SMTP_USER" ] && missing="$missing NAVER_SMTP_USER"
+          [ -z "$NAVER_SMTP_PASS" ] && missing="$missing NAVER_SMTP_PASS"
+          if [ -n "$missing" ]; then echo "::error::저장소 시크릿 누락:$missing"; exit 1; fi
+      - name: 알림 판정(평균가 이하 rival 포함)
+        run: node scripts/eval_alerts.mjs
+      - name: 알림 발송
+        if: github.event_name == 'schedule' || inputs.dry_run == false
+        run: node scripts/send_alerts.mjs --send --kinds=price,restock,rival
+      - name: 발송 미리보기(dry-run)
+        if: github.event_name == 'workflow_dispatch' && inputs.dry_run
+        run: node scripts/send_alerts.mjs --kinds=price,restock,rival
