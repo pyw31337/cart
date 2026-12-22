@@ -204,7 +204,7 @@ function buildPlatforms(tracker, today) {
     if (p.stale === 0) note = `오늘 ${p.today}종 실측`;
     else if (p.today === 0) note = `최근 확인 ${shortDate(p.latest)}${daysAgo != null ? ` (${daysAgo}일 전)` : ''}`;
     else note = `오늘 ${p.today}종 · ${p.stale}종 ${staleDates.map(([d, n]) => `${shortDate(d)}(${n})`).join(' ')}`;
-    return { ...p, staleDates, daysAgo, latestShort: shortDate(p.latest), note };
+    return { ...p, staleDates, daysAgo, latestShort: shortDate(p.latest), staleLatest: staleDates.length ? staleDates[0][0] : null, note };
   });
 }
 
@@ -435,7 +435,7 @@ export function buildDigestModel(input) {
       return {
         id: x.id, title: x.title, url: safeUrl(x.url), marketLabel: platformName(x),
         priceText: won(x.livePrice), targetText: won(x.targetPrice), gapPct: gap,
-        gapText: gap < 0 ? `목표 대비 ${pctText(gap)} (${won(Number(x.targetPrice) - Number(x.livePrice))} 저렴)` : '목표가 도달',
+        gapText: gap < -0.05 ? `목표 대비 ${pctText(gap)} (${won(Number(x.targetPrice) - Number(x.livePrice))} 저렴)` : gap < 0 ? `${won(Number(x.targetPrice) - Number(x.livePrice))} 저렴` : '목표가 도달',
       };
     })
     .sort((a, b) => a.gapPct - b.gapPct);
@@ -768,7 +768,7 @@ export function renderHtml(model) {
 
 function stalePlatformNote(platforms) {
   const stale = platforms.filter((p) => p.stale > 0);
-  return stale.map((p) => `${p.label} ${p.total}종 중 ${p.stale}종은 ${p.latestShort} 이후 실측 갱신이 없어 직전값을 유지 중입니다.`).join(' ');
+  return stale.map((p) => `${p.label} ${p.total}종 중 ${p.stale}종은 ${shortDate(p.staleLatest || p.latest)} 이후 실측 갱신이 없어 직전값을 유지 중입니다.`).join(' ');
 }
 
 /* ------------------------------------------------------------ 플레인텍스트 */
