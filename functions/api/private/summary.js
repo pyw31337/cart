@@ -2,17 +2,7 @@
 import { requireUser } from '../../_lib/auth.js';
 import { json, fail } from '../../_lib/http.js';
 import { classifyRow } from '../../_lib/rebuy-filter.js';
-
-// 동종 타사 평균가 이하 알림 — 정적 JSON(data/renewal_alerts.json)에서 읽는다(개인 주문 행 없음).
-// ASSETS 바인딩이 없는 테스트·로컬 환경에서는 null 로 조용히 넘긴다.
-async function loadRivalDoc(request, env) {
-  try {
-    if (!env || !env.ASSETS || typeof env.ASSETS.fetch !== 'function') return null;
-    const res = await env.ASSETS.fetch(new URL('/data/renewal_alerts.json', request.url));
-    if (!res || !res.ok) return null;
-    return await res.json();
-  } catch (e) { return null; }
-}
+import { loadRivalDoc, verifiedBelowAvg } from '../../_lib/below-avg.js';
 
 const MARKETS = {
   coupang: ['쿠팡', '#E52528'], kurly: ['컬리', '#6B21A8'], gmarket: ['지마켓', '#0B8A4B'],
@@ -56,7 +46,7 @@ export async function onRequestGet(context) {
                          a.last_bought, a.next_expected, a.avg_price_krw, a.min_price_krw, a.max_price_krw,
                          a.target_price_krw, a.alert_state,
                          p.canonical_name,
-                         s.low_price_krw, s.rating, s.review_count
+                         s.low_price_krw, s.rating, s.review_count, s.collected_at
                   FROM rebuy_alerts a
                   LEFT JOIN products p ON p.product_id = a.match_product_id
                   LEFT JOIN danawa_specs s ON s.product_id = a.match_product_id
@@ -107,6 +97,8 @@ export async function onRequestGet(context) {
 
     const today = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
     const dayOf = (iso) => Math.round((new Date(iso + 'T00:00:00Z') - new Date(today + 'T00:00:00Z')) / 86400000);
+    const rivalDoc = await loadRivalDoc(request, env);
+    const verified = verifiedBelowAvg(rivalDoc);
     const due = [];
     const savings = []; const flagged = [];
     let overdue = 0;
@@ -121,13 +113,21 @@ export async function onRequestGet(context) {
         label: a.canonical_name || a.product_id,
         media: a.match_product_id ? (mMap[a.match_product_id] || null) : null,
         low_price_krw: a.low_price_krw,
+        price_date: a.low_price_krw ? String(a.collected_at || '').slice(0, 10) || null : null,
       });
+      /* 확인된 목록(가격 기준일·용량을 맞춘 값)에 있으면 그 값으로 보여 준다. */
+      const hit = verified ? verified.get(a.match_product_id || a.product_id) : null;
+      if (hit) Object.assign(row, { low_price_krw: hit.price, price_date: hit.priceDate, avg_price_krw: hit.avg });
       if (d !== null && d >= -30 && d <= 21) due.push(row);
       else if (d !== null) overdue++;
       /* 시세 대조 가드: 평균 구매가가 최저가(low_price_krw) 3배 초과 시 절감액에서 제외하고 flagged로 낸다. 기록 자체는 지우지 않는다. */
       const danawaLow = a.low_price_krw; row.priceFlagged = !!(danawaLow && a.avg_price_krw && a.avg_price_krw > 3 * danawaLow);
       /* 절감액 = 내 평균 구매가 − 다나와 현재 최저가(과거 내 최저 구매가 min_price_krw 가 아니다 — rebuy.js 와 같은 기준). */
-      if (row.priceFlagged) { flagged.push(row); } else if (danawaLow && a.avg_price_krw && a.avg_price_krw > danawaLow) {
+      if (hit) {
+        row.saving = hit.saving;
+        row.saving_pct = hit.pct;
+        savings.push(row);
+      } else if (row.priceFlagged) { flagged.push(row); } else if (!verified && danawaLow && a.avg_price_krw && a.avg_price_krw > danawaLow) {
         row.saving = a.avg_price_krw - danawaLow;
         row.saving_pct = Math.round((1000 * row.saving) / a.avg_price_krw) / 10;
         savings.push(row);
@@ -137,7 +137,6 @@ export async function onRequestGet(context) {
     savings.sort((a, b) => b.saving - a.saving);
 
     const orderTotal = lo.reduce((s, r) => s + (r.total || 0), 0);
-    const rivalDoc = await loadRivalDoc(request, env);
     return json({
       ok: true,
       identity: identity.email,

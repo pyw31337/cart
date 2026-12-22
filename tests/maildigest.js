@@ -60,7 +60,7 @@ const path = require('node:path');
   const html = bundle.html, text = bundle.text;
   ok(html.startsWith('<!DOCTYPE html>') && html.includes('lang="ko"'), 'HTML 문서 시작');
   ok(!/<(script|link|iframe)\b/i.test(html), 'HTML 에 script·외부 link·iframe 없음');
-  ok(html.includes('https://letscart.pages.dev/my#watch') && html.includes('https://letscart.pages.dev/hotdeal'), '푸터 바로가기 링크');
+  ok(html.includes('https://pyw31337.github.io/cart/me/#watch') && html.includes('https://letscart.pages.dev/hotdeal'), '푸터 바로가기 링크');
   ok(html.includes('오늘의 핵심 알림') && html.includes('가격 변동 레이더') && html.includes('동종 타사 갈아타기') && html.includes('인기 핫딜') && html.includes('플랫폼별 수집 현황'), 'HTML 섹션 6종');
   ok(html.includes('11,041원') && html.includes('▼ 1,949원 (-15.0%)') && html.includes('3F6B00'), '가격·변동·포인트 색');
 

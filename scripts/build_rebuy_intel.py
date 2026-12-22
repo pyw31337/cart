@@ -2,23 +2,26 @@
 """렛츠카트 전면 리뉴얼 — 반복구매 상품 × 동종 타사 매칭·평균가 알림·절감액 계산 (2026-12-20)
 
 무엇을 하는가
-  1) `data/catalog.json` 의 반복구매 상품(2회 이상 구매한 생필품, 252개)마다 같은 품목군
-     (`data/groups.json` 56개) · 같은 단위(100g/100ml/1개/1롤/100매)의 동종 타사 상품을
-     `data/trending.json`(에누리 인기 1,665개)에서 찾아 `catalog.json` 의 `rivals` 를 채운다.
+  1) `data/catalog.json` 의 반복구매 상품(2회 이상 구매한 생필품)마다 **품종이 같고**
+     (`lib/product_kind.py`: 식빵↔식빵, 감귤↔감귤) 단위가 같은(100g/100ml/1개/1롤/100매) 타사 상품을
+     `data/trending.json`(에누리 인기)에서 찾아 `catalog.json` 의 `rivals` 를 채운다.
   2) 동종 타사 상품의 평균가(`data/trending_series.json` 가격 시계열 평균)보다 지금 가격이
      낮아졌으면 `belowAvg` 알림으로 표시하고 `data/renewal_alerts.json` 에 모은다.
   3) 내 구매 평균 단위가격(구매 라인 실측, `rebuy.unitAvg`)보다 동종 타사가 싸면
-     "갈아타면 아끼는 돈"(1회·월·연 예상)을 계산한다.
+     "갈아타면 아끼는 돈"을 계산한다. 월·연 합계에는 지금도 사고 있는 상품만 넣는다.
   4) 홈 화면이 가볍게 읽을 `data/renewal.json`(반복구매 상품 252개 요약 + 동종 타사 + 알림)을 만든다.
      상세 후기·스펙은 `data/trending_details.json` 에서 상세 시트가 열 때만 읽는다.
 
 정직성 규칙
-  · 값이 없으면 비운다 — 용량을 알 수 없거나 같은 단위로 비교할 수 없는 상품은 rivals 를 비우고,
-    단위가격 절감액은 계산하지 않는다(억지 추정 금지).
+  · 값이 없으면 비운다 — 품종이나 용량을 알 수 없으면 비교하지 않는다(억지 추정 금지).
+    같은 품목군이어도 품종이 다르면(식빵↔시리얼, 포도↔사과) 후보에도 올리지 않는다.
   · 동종 타사 평균가는 실제 수집 시계열(보통 4~60일) 평균이다. 관측이 1일뿐이면 평균=현재가라
     belowAvg 는 false 가 된다.
+  · '내 평균가 이하'는 최근 PRICE_FRESH_DAYS 일 안에 확인한 가격만, 묶음 크기를 맞춰 단위가격으로 견준다.
+    기준일이 없거나 오래된 가격, 묶음이 2배 넘게 다른 가격은 알림에서 뺀다.
   · 절약액은 "내가 실제로 낸 평균 단위가격 − 타사 단위가격"에 "한 번 살 때 사는 양(중앙값)"을 곱한 값이다.
-    주기가 2~400일 범위일 때만 월·연 예상으로 환산한다.
+    평소 사는 양의 5배가 넘는 대용량은 비교하지 않는다. 주기 2~400일 · 3회 이상 구매 · 예정일을 LAPSED_DAYS 일 넘기지 않은 상품만 월·연으로 환산한다.
+  · 구매일·결제가는 공개 파일에 쓰지 않는다. history 는 시세 관측(data/prices/series.json)만 담는다.
   · D1 쓰기 0 — 정적 JSON 만 쓴다.
 
 사용: python3 scripts/build_rebuy_intel.py [--dry]
@@ -38,14 +41,24 @@ CATALOG = DATA / "catalog.json"
 TRENDING = DATA / "trending.json"
 DETAILS = DATA / "trending_details.json"
 SERIES = DATA / "trending_series.json"
+PRICES = DATA / "prices" / "series.json"
 GROUPS = DATA / "groups.json"
 OUT_RENEWAL = DATA / "renewal.json"
 OUT_ALERTS = DATA / "renewal_alerts.json"
 
 sys.path.insert(0, str(ROOT / "scripts" / "lib"))
 from item_groups import classify, GROUP_BY_SLUG, norm  # noqa: E402
+from product_kind import kind_of  # noqa: E402
 
 DRY = "--dry" in sys.argv
+KST = dt.timezone(dt.timedelta(hours=9))
+PRICE_FRESH_DAYS = 14     # 이보다 오래된 가격은 '지금 가격'이라 부르지 않는다
+LAPSED_DAYS = 60          # 다음 구매 예정일을 이만큼 넘겼으면 더는 안 사는 상품으로 본다
+MIN_BUYS = 3              # 2회 구매로 구한 주기는 우연일 수 있어 월 환산에 쓰지 않는다
+MIN_BELOW_PCT = 1.0       # 반올림 차이(10원)는 '싸졌다'고 하지 않는다
+AVG_OUTLIER = 1.8         # 내 평균 단위가가 지금 시세의 이 배를 넘으면 수량이 빠진 기록(2개 값이 1개로)으로 본다
+BULK_MAX = 5              # 한 번 사는 양의 5배까지만 — 무 600g 대신 10kg 은 대안이 아니다
+PACK_RATIO = 2.0          # 묶음 크기가 이보다 다르면 같은 물건 가격으로 견주지 않는다
 
 
 # ------------------------------------------------------------------ 단위 파서
@@ -129,12 +142,6 @@ GEN = {"오리지널", "클래식", "프리미엄", "스탠다드", "라이트",
        "한정", "최신", "정통", "옛날", "고급", "특대", "특대형", "대형", "소형", "미니", "중형", "점보",
        "패밀리", "가정용", "업소용", "1등급", "1++등급", "100%", "외", "포함", "구성"}
 SIZE_TOK = re.compile(r"\d+(?:\.\d+)?\s*(?:kg|g|mg|ml|l|개|입|팩|봉|병|캔|정|매|롤|p|x|cm|mm|m)(?![a-z])", re.I)
-# 품목군 중 이름만으로 '같은 종류'라고 하기 넓은 군 — 이름에 겹치는 단어가 없으면 가격대가 비슷할 때만(0.65~1.55배) 붙인다.
-BROAD = {"beauty", "fashion", "digital", "frozen-meal", "bedding", "sports", "home-goods", "hobby",
-         "kitchen-appliance", "supplement", "auto", "ticket", "pet", "etc", "cleaning", "stationery",
-         "baby", "kitchenware"}
-
-
 def tokens(text: str, brand: str = "") -> set[str]:
     t = SIZE_TOK.sub(" ", norm(text or ""))
     b = norm(brand or "")
@@ -171,6 +178,39 @@ def _median(a):
     return s[m] if len(s) % 2 else (s[m - 1] + s[m]) / 2
 
 
+def days_since(day, as_of: dt.date):
+    try:
+        return (as_of - dt.date.fromisoformat(str(day)[:10])).days
+    except ValueError:
+        return None
+
+
+def is_current(rb: dict, as_of: dt.date) -> bool:
+    """지금도 사고 있는 상품인가 — 월·연 절약액 합계에 넣을 자격."""
+    cycle = rb.get("cycle")
+    late = days_since(rb.get("next"), as_of) if rb.get("next") else None
+    return bool(cycle and 2 <= cycle <= 400 and (rb.get("count") or 0) >= MIN_BUYS
+                and late is not None and late <= LAPSED_DAYS)
+
+
+def current_price(p: dict, obs: dict) -> dict:
+    """지금 가격 — 직접 확인한 판매가(tracker)와 다나와 최저가 중 더 최근 것. 날짜를 함께 돌려준다."""
+    out = []
+    live = sorted((r for r in obs.get("o") or [] if r[3] == "tracker"), key=lambda r: r[0])
+    if live and live[-1][2] != 0:                       # 마지막 확인 때 품절이면 쓰지 않는다
+        out.append({"price": live[-1][1], "date": live[-1][0], "source": "tracker",
+                    "unit": unit_of(p.get("name")), "history": live})
+    price = p.get("price")
+    if isinstance(price, (int, float)) and price > 0:
+        day = next((h.get("date") for h in reversed(p.get("history") or []) if h.get("source") == "danawa"), None)
+        out.append({"price": price, "date": day, "source": "danawa",
+                    "unit": unit_of(p.get("danawaName")) or unit_of(p.get("name")), "history": obs.get("d") or []})
+    if not out:
+        return {"price": None, "date": None, "source": None, "unit": unit_of(p.get("name")),
+                "history": obs.get("d") or []}
+    return max(out, key=lambda x: x["date"] or "")
+
+
 def read_json(path: Path, default):
     try:
         return json.loads(path.read_text("utf-8"))
@@ -183,11 +223,13 @@ def main() -> int:
     trending = read_json(TRENDING, {})
     details = read_json(DETAILS, {}).get("items") or {}
     series = (read_json(SERIES, {}) or {}).get("series") or {}
+    prices_doc = (read_json(PRICES, {}) or {}).get("products") or {}
     groups_doc = read_json(GROUPS, {})
     products = catalog.get("products") or []
     tr_items = trending.get("items") or []
     date = trending.get("date") or dt.date.today().isoformat()
-    now = dt.datetime.now().astimezone().isoformat(timespec="seconds")
+    as_of = dt.datetime.now(KST).date()
+    now = dt.datetime.now(KST).isoformat(timespec="seconds")
 
     # 품목군 slug — groups.json(오늘 재생성)이 정본. 없으면 분류기로 계산한다.
     slug_by_cat: dict[str, str] = {}
@@ -195,25 +237,20 @@ def main() -> int:
         for it in g.get("items") or []:
             if it.get("src") == "catalog":
                 slug_by_cat[it.get("id")] = g.get("slug")
-    by_slug_trending: dict[str, list[dict]] = {}
-    for g in groups_doc.get("groups") or []:
-        for it in g.get("items") or []:
-            if it.get("src") == "trending":
-                by_slug_trending.setdefault(g.get("slug"), []).append(it)
-
     # 에누리 인기 상품을 단위별 후보로 준비
-    cands_by_slug: dict[str, list[dict]] = {}
-    tr_by_id = {}
+    cands_by_kind: dict[str, list[dict]] = {}
     for it in tr_items:
-        tr_by_id[it["id"]] = it
+        kind = kind_of(it.get("title"))
+        if not kind:
+            continue
+        seen_ago = days_since(it.get("lastSeen") or date, as_of)
+        if seen_ago is None or seen_ago > PRICE_FRESH_DAYS:
+            continue
         u = unit_of(it.get("title"))
         if not u:
             continue
         price = it.get("price")
         if not isinstance(price, (int, float)) or price <= 0:
-            continue
-        slug = it.get("groupSlug") or next((g.get("slug") for g in groups_doc.get("groups") or [] if it["id"] in {x.get("id") for x in g.get("items") or []}), None)
-        if not slug:
             continue
         rec = (series.get(it["id"]) or {}).get("points") or []
         prices = [p[1] for p in rec if isinstance(p, list) and len(p) == 2 and isinstance(p[1], (int, float)) and p[1] > 0]
@@ -223,8 +260,8 @@ def main() -> int:
         up = unit_price(price, u)
         if not up:
             continue
-        cands_by_slug.setdefault(slug, []).append({
-            "id": it["id"], "name": it.get("title") or "", "brand": it.get("brand") or "",
+        cands_by_kind.setdefault(kind, []).append({
+            "kind": kind, "id": it["id"], "name": it.get("title") or "", "brand": it.get("brand") or "",
             "price": int(price), "unit": u, "unitPrice": up,
             "avg": int(avg), "low": int(low), "high": int(high), "avgN": len(prices),
             "rating": it.get("rating"), "reviews": it.get("reviewCount") or 0,
@@ -264,64 +301,52 @@ def main() -> int:
             continue
         slug = classify_slug(p)
         meta = GROUP_BY_SLUG.get(slug) or {"slug": "etc", "label": "확인 필요", "emoji": "❓"}
-        # 지금 다나와 최저가가 어떤 묶음인지 — unit 은 그 묶음의 용량이어야 한다
-        cur_name = p.get("danawaName") or p.get("name")
-        cur_unit = unit_of(cur_name) if p.get("price") else None
-        if not cur_unit:
-            cur_unit = unit_of(p.get("name"))
+        # 지금 가격이 어떤 묶음의 값인지 — unit 은 그 묶음의 용량이어야 한다
+        cur = current_price(p, prices_doc.get(p["id"]) or {})
+        cur_unit = cur["unit"]
         # 내 구매 실측 단위가격이 최우선
         my_kind = rb.get("unitKind") or (cur_unit or {}).get("kind")
         my_unit_avg = rb.get("unitAvg")
         my_per = (100 if my_kind in ("g", "ml", "sheet") else 1) if my_unit_avg else (cur_unit or {}).get("per")
-        price = p.get("price") if isinstance(p.get("price"), (int, float)) else None
+        price = cur["price"]
+        price_age = days_since(cur["date"], as_of) if cur["date"] else None
+        price_fresh = price_age is not None and price_age <= PRICE_FRESH_DAYS
         cur_up = unit_price(price, cur_unit) if price and cur_unit else None
-        baseline = my_unit_avg if my_unit_avg else cur_up
+        flagged = bool(my_unit_avg and cur_up and cur_unit["kind"] == my_kind and my_unit_avg > AVG_OUTLIER * cur_up)
+        baseline = my_unit_avg if my_unit_avg and not flagged else cur_up
         unit_label = rb.get("unitLabel") or (cur_unit or {}).get("label")
 
-        # ---- 내 평균가 알림 (지금 최저가 < 내 구매 평균가)
-        flagged = bool(price and rb.get("avg") and rb.get("avg") > 3 * price)
-        below = bool(price and rb.get("avg") and not flagged and price < rb["avg"])
-        saving = int(rb["avg"] - price) if below else 0
-        save_pct = round(saving / rb["avg"] * 1000) / 10 if below and rb.get("avg") else 0
+        # ---- 내 평균가 알림 — 최근 확인한 가격을, 같은 용량으로 맞춰서 견준다
+        avg_ref = None                                   # 지금 묶음과 같은 양을 내 평균 단위가격으로 샀을 때 값
+        if my_unit_avg and cur_up and cur_unit["kind"] == my_kind and rb.get("unitsPerBuy"):
+            pack = cur_unit["qty"] / rb["unitsPerBuy"]
+            if 1 / PACK_RATIO <= pack <= PACK_RATIO:
+                avg_ref = round(my_unit_avg * cur_unit["qty"] / my_per)
+        below = bool(price_fresh and avg_ref and not flagged
+                     and (avg_ref - price) / avg_ref * 100 >= MIN_BELOW_PCT)
+        saving = int(avg_ref - price) if below else 0
+        save_pct = round(saving / avg_ref * 1000) / 10 if below else 0
         p["belowAvg"] = {"saving": saving, "pct": save_pct} if below else None
         p["priceNow"] = price
-        p["priceDate"] = next((h.get("date") for h in reversed(p.get("history") or []) if h.get("source") == "danawa"), None)
+        p["priceDate"] = cur["date"]
 
         # ---- 동종 타사 매칭
         rivals = []
         if my_kind and baseline:
             tok_mine = tokens(p.get("name") or "", p.get("brand") or "")
             scored = []
-            fill = []
-            for c in cands_by_slug.get(slug, []):
+            for c in cands_by_kind.get(kind_of(p.get("name")) or "", []):
                 if c["unit"]["kind"] != my_kind:
                     continue
-                if c["price"] <= 0:
-                    continue
                 ratio = c["unitPrice"] / baseline
-                if ratio < 0.25 or ratio > 4.0:
+                if ratio < 0.25 or ratio > 4.0:          # 같은 품종인데 4배 차이면 용량 표기 오류로 본다
                     continue
-                shared = shared_count(tok_mine, c["tok"])
-                if shared:
-                    scored.append((shared, -(c.get("reviews") or 0), c))
-                elif slug not in BROAD or (0.65 <= ratio <= 1.55):
-                    fill.append(c)
-            scored.sort(key=lambda x: (-x[0], x[1], x[2]["unitPrice"]))
-            picked = []
-            for sh, _, c in scored:
-                if c["id"] in {x[0]["id"] for x in picked}:
+                if rb.get("unitsPerBuy") and c["unit"]["qty"] > BULK_MAX * rb["unitsPerBuy"]:
                     continue
-                picked.append((c, sh))
-                if len(picked) >= 5:
-                    break
-            if len(picked) < 3:
-                fill.sort(key=lambda x: x["unitPrice"])
-                for c in fill:
-                    if c["id"] in {x[0]["id"] for x in picked}:
-                        continue
-                    picked.append((c, 0))
-                    if len(picked) >= 5:
-                        break
+                scored.append((c, shared_count(tok_mine, c["tok"])))
+            # 싼 순으로 5개 — 품종이 같으니 단위가격이 곧 비교 기준이다
+            scored.sort(key=lambda x: (x[0]["unitPrice"], -(x[0].get("reviews") or 0)))
+            picked = scored[:5]
             for c, sh in picked:
                 # 평균가 대비: 시계열 평균이 현재가보다 높으면(가격 내림) 알림
                 avg = c["avg"]
@@ -337,10 +362,8 @@ def main() -> int:
                     "rating": c["rating"], "reviews": c["reviews"],
                     "image": c["image"], "url": c["url"], "catalogUrl": c["catalogUrl"],
                     "shop": c["shop"], "lastSeen": c["lastSeen"],
-                    "match": sh,
+                    "match": sh, "kind": c["kind"],
                 })
-        # 같은 이름 단어가 겹치는 상품을 먼저(관련도 순), 그다음 가격 순.
-        rivals.sort(key=lambda r: (-(r.get("match") or 0), r["unitPrice"], -(r.get("reviews") or 0)))
         p["rivals"] = rivals if rivals else None
         p["unit"] = cur_unit
         p["unitPrice"] = cur_up
@@ -351,15 +374,14 @@ def main() -> int:
 
         # ---- 갈아타기 절약액 (내 평균 단위가격 vs 가장 싼 동종 타사)
         rival_best = None
-        if rivals and my_unit_avg and rb.get("unitsPerBuy"):
-            rel = [r for r in rivals if (r.get("match") or 0) > 0] or rivals
-            best = min(rel, key=lambda r: (r["unitPrice"], -(r.get("reviews") or 0)))
+        if rivals and my_unit_avg and not flagged and rb.get("unitsPerBuy"):
+            best = min(rivals, key=lambda r: (r["unitPrice"], -(r.get("reviews") or 0)))
             unit_gap = my_unit_avg - best["unitPrice"]
             if unit_gap > 0:
                 ref_qty = rb["unitsPerBuy"] or (cur_unit or {}).get("qty") or 0
                 per_buy = round(unit_gap * ref_qty / (my_per or 1))
                 cycle = rb.get("cycle")
-                cycle_ok = bool(cycle and 2 <= cycle <= 400)
+                cycle_ok = is_current(rb, as_of)
                 monthly = round(per_buy * 30.44 / cycle) if cycle_ok else None
                 yearly = round(per_buy * 365.25 / cycle) if cycle_ok else None
                 rival_best = {
@@ -382,7 +404,8 @@ def main() -> int:
             "id": p["id"], "name": p["name"], "brand": p.get("brand") or "",
             "image": (media_base + p["media"]) if p.get("media") and not str(p.get("media")).startswith("http") else (p.get("media") or None),
             "group": meta.get("label"), "groupSlug": meta.get("slug"), "groupEmoji": meta.get("emoji"),
-            "price": price, "priceDate": p.get("priceDate"), "currencyPrice": cur_up,
+            "price": price, "priceDate": cur["date"], "priceSource": cur["source"], "priceFresh": price_fresh, "avgRef": avg_ref,
+            "kind": kind_of(p.get("name")), "current": is_current(rb, as_of), "currencyPrice": cur_up,
             "unit": cur_unit,
             "unitKind": my_kind, "unitLabel": unit_label, "unitAvg": my_unit_avg,
             "unitsPerBuy": rb.get("unitsPerBuy"),
@@ -390,7 +413,7 @@ def main() -> int:
             "spec": (p.get("spec") or "")[:220] or None,
             "rebuy": {k: rb.get(k) for k in ("avg", "min", "max", "count", "cycle", "next", "target", "state", "market", "days")},
             "belowAvg": below, "saving": saving, "savePct": save_pct, "priceFlagged": flagged,
-            "history": [[h.get("date"), h.get("price")] for h in (p.get("history") or []) if h.get("date") and h.get("price")][-30:],
+            "history": [[r[0], r[1]] for r in cur["history"]][-30:],
             "rivals": [
                 {k: r[k] for k in ("id", "name", "brand", "price", "unitPrice", "unitLabel", "unitText", "belowAvg", "rating", "reviews")}
                 for r in rivals[:3]
@@ -406,7 +429,7 @@ def main() -> int:
             my_alerts.append({
                 "id": p["id"], "name": p["name"],
                 "image": (media_base + p["media"]) if p.get("media") and not str(p.get("media")).startswith("http") else (p.get("media") or None),
-                "price": price, "avg": rb["avg"], "saving": saving, "pct": save_pct,
+                "price": price, "priceDate": cur["date"], "avg": avg_ref, "saving": saving, "pct": save_pct,
                 "count": rb.get("count"), "cycle": rb.get("cycle"), "next": rb.get("next"),
                 "unitPrice": cur_up, "unitLabel": unit_label,
                 "rating": p.get("rating"), "reviews": p.get("reviews"),
@@ -452,17 +475,22 @@ def main() -> int:
 
     monthly_sum = sum((e.get("rivalBest") or {}).get("monthly") or 0 for e in renewal_products)
     yearly_sum = sum((e.get("rivalBest") or {}).get("yearly") or 0 for e in renewal_products)
-    per_buy_sum = sum((e.get("rivalBest") or {}).get("perBuy") or 0 for e in renewal_products)
+    # 지금도 사고 있는 상품만 — 더는 안 사는 상품의 차액까지 더하면 있지도 않은 절약이 된다
+    saving_now = [e for e in renewal_products if e["current"] and e.get("rivalBest")]
+    per_buy_sum = sum(e["rivalBest"]["perBuy"] for e in saving_now)
 
     payload = {
         "ok": True,
         "generatedAt": now,
         "date": date,
+        "asOf": as_of.isoformat(),
+        "priceFreshDays": PRICE_FRESH_DAYS,
         "snapshot": trending.get("snapshot") or "",
         "source": {
             "rebuy": "data/catalog.json (D1 letscart orders·rebuy_alerts — 2회 이상 구매 생필품)",
             "rivals": "data/trending.json · data/groups.json (에누리 쇼핑베스트·카테고리 인기)",
             "series": "data/trending_series.json (일별 가격)",
+            "prices": "data/prices/series.json (시세 관측 — 구매 이력 없음)",
             "details": "data/trending_details.json (후기·스펙 — 상세 시트에서 지연 로드)",
         },
         "stats": {
@@ -477,6 +505,8 @@ def main() -> int:
             "rebuyValue": per_buy_sum,
             "monthlySavePotential": monthly_sum,
             "yearlySavePotential": yearly_sum,
+            "savingProducts": len(saving_now),
+            "currentProducts": sum(1 for e in renewal_products if e["current"]),
             "belowAvgSaving": sum(x["saving"] for x in my_alerts),
         },
         "groups": [
@@ -491,7 +521,7 @@ def main() -> int:
         "rivalAlerts": rival_alerts_top,
     }
     out_alerts = {
-        "ok": True, "generatedAt": now, "date": date,
+        "ok": True, "generatedAt": now, "date": date, "asOf": as_of.isoformat(),
         "stats": payload["stats"],
         "myAlerts": my_alerts[:60],
         "rivalAlerts": rival_alerts_top,

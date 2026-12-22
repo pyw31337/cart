@@ -1,15 +1,16 @@
-// /api/private/push — 렛츠카트 PWA 웹 푸시 구독 등록·해제 (Cloudflare Access 필수)
+// /api/private/push — 렛츠카트 PWA 웹 푸시 구독 등록·해제 (본인만: 통합 로그인 또는 Cloudflare Access)
+// 정본 화면(/cart/me/)은 /tracker/api/me/push 로 부른다.
 //
 // GET    → { enabled, publicKey, count, devices:[{device, host, created_at, last_sent_at}] }
 // POST   → { subscription:{endpoint, keys:{p256dh, auth}}, device }
 // DELETE → { endpoint } 또는 { all:true }
 //
 // 원칙
-//   · 구독은 Access 뒤에서만 등록된다(미들웨어가 먼저 막는다).
+//   · 구독은 본인 확인(requireUser) 뒤에서만 등록된다.
 //   · VAPID **공개키**만 브라우저에 준다. 개인키는 D1 app_setting.vapid_private_key 또는
 //     Pages 환경변수에 있고 이 함수는 읽지 않는다(발송은 scripts/send_push.mjs).
 //   · endpoint 전체 URL 은 저장만 하고 화면에는 host 만 보여 준다.
-import { requireAccess } from '../../_lib/access.js';
+import { requireUser } from '../../_lib/auth.js';
 import { json, fail } from '../../_lib/http.js';
 
 async function ensureTable(db) {
@@ -48,7 +49,7 @@ function validSubscription(s) {
 export async function onRequestGet(context) {
   const { request, env } = context;
   try {
-    await requireAccess(request, env);
+    await requireUser(request, env);
     const db = env.DB;
     if (!db) return fail(new Error('D1 binding missing'));
     await ensureTable(db);
@@ -73,7 +74,7 @@ export async function onRequestGet(context) {
 export async function onRequestPost(context) {
   const { request, env } = context;
   try {
-    await requireAccess(request, env);
+    await requireUser(request, env);
     const db = env.DB;
     await ensureTable(db);
     const key = await publicKey(env);
@@ -101,7 +102,7 @@ export async function onRequestPost(context) {
 export async function onRequestDelete(context) {
   const { request, env } = context;
   try {
-    await requireAccess(request, env);
+    await requireUser(request, env);
     const db = env.DB;
     await ensureTable(db);
     let body = {};

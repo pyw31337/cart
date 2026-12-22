@@ -8,7 +8,7 @@
  * 경로는 모두 이 워커의 위치(scope) 기준 상대경로다 — 루트 "/sw.js" 로 등록하면
  * 다른 서비스까지 덮는 사고가 난다(2026-12-17 수정).
  */
-const VERSION = 'lc-v4-6';
+const VERSION = 'lc-v4-7';
 const SHELL = `${VERSION}-shell`;
 const RUNTIME = `${VERSION}-rt`;
 const API = `${VERSION}-api`;
@@ -142,19 +142,21 @@ self.addEventListener('push', (event) => {
     badge: icon,
     tag: data.tag || 'letscart-alert',
     renotify: false,
-    data: { url: data.url || './#watch', ...(data.data || {}) },
+    data: { url: data.url || './me/#watch', ...(data.data || {}) },
   };
   event.waitUntil(self.registration.showNotification(title, options));
 });
 
 self.addEventListener('notificationclick', (event) => {
   event.notification.close();
-  const target = (event.notification.data && event.notification.data.url) || './#watch';
+  const target = (event.notification.data && event.notification.data.url) || './me/#watch';
   const abs = new URL(target, self.location.href).toString();
   event.waitUntil((async () => {
+    // 판매처 링크는 새 창으로, 우리 화면은 이미 열린 렛츠카트 창으로 — 같은 출처의 다른 렛츠 서비스 창은 건드리지 않는다.
+    if (!abs.startsWith(ROOT)) { await self.clients.openWindow(abs); return; }
     const all = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
     for (const c of all) {
-      if (c.url.startsWith(self.location.origin)) {
+      if (c.url.startsWith(ROOT)) {
         await c.focus();
         if ('navigate' in c) { try { await c.navigate(abs); } catch (e) { /* ignore */ } }
         return;

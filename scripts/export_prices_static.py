@@ -20,8 +20,9 @@
 무엇을 내보내나
   · 대상: 공개 카탈로그 상품(`products.visibility='public'`)만. 개인 상품(구매 이력에서 만든
     `visibility='private'`)의 시계열은 공개 저장소에 올리지 않는다 — 그 경로는 D1 이 계속 맡는다.
-  · 내용: 상품별 관측(오퍼·날짜·가격·재고·출처), 다나와 추이, 구매 마커.
-    이미 `data/limery.json` 이 공개로 내보내는 정보(가격·구매일)와 같은 범위다.
+  · 내용: 상품별 시세 관측(오퍼·날짜·가격·재고·출처)과 다나와 추이만.
+    구매 마커와 '구매일 결제가'에서 옮겨 온 관측은 **내보내지 않는다**(2026-12-22) — 이 파일은
+    누구나 읽을 수 있다. 로그인 화면의 구매 마커는 `/api/private/prices` 가 D1 에서 읽는다.
   · 형식: 배열 압축형 — 파일 하나로 300여 상품. 화면은 상품 하나만 그리므로
     서버(Worker)가 이 파일에서 해당 상품만 골라 시계열을 만든다(같은 `buildSeries` 사용).
 
@@ -54,6 +55,15 @@ ACCOUNT = os.environ.get('CLOUDFLARE_ACCOUNT_ID', '219da05ef86405073e2fa53d350a7
 DB_ID = os.environ.get('D1_DATABASE_ID', 'f84b8de7-3592-48fd-9fe3-56b4b346370b')
 BASE = f'https://api.cloudflare.com/client/v4/accounts/{ACCOUNT}/d1/database/{DB_ID}'
 PAGE = 500
+
+# 공개해도 되는 시세 관측(scripts/strip_public_purchase_history.mjs 와 같은 규칙).
+# 마켓 이름이 출처인 관측(coupang·kurly…)과 실시간 확인 전의 tracker 행은 주문에서 옮긴 구매일 결제가다.
+MARKET_SOURCES = {'danawa', 'danawa_trend', 'enuri'}
+TRACKER_LIVE_SINCE = '2026-11-30'
+
+
+def is_public_observation(day: str, source: str | None) -> bool:
+    return source in MARKET_SOURCES or (source == 'tracker' and str(day)[:10] >= TRACKER_LIVE_SINCE)
 
 
 def now_iso() -> str:
@@ -136,7 +146,7 @@ def build_from_d1() -> dict:
         'o.product_id, o.observed_at, o.source, o.price_krw, o.offer_id')
     for r in obs_rows:
         pid = r['product_id']
-        if not pid or not r['price_krw']:
+        if not pid or not r['price_krw'] or not is_public_observation(r['observed_at'], r['source']):
             continue
         slot = products.setdefault(pid, {'o': [], 'd': [], 'b': []})
         slot['o'].append([str(r['observed_at'])[:10], int(r['price_krw']),
@@ -148,8 +158,8 @@ def build_from_d1() -> dict:
             'source': 'd1'}
 
 
-def build_danawa_and_buys(src: dict) -> dict:
-    """다나와 추이(d)와 구매 마커(b)를 채운다. src 는 build_from_d1 결과."""
+def build_danawa(src: dict) -> dict:
+    """다나와 추이(d)를 채운다. src 는 build_from_d1 결과."""
     products = src['products']
     danawa_n = 0
     for r in d1_all(
@@ -163,21 +173,7 @@ def build_danawa_and_buys(src: dict) -> dict:
             [str(r['observed_at'])[:10], int(r['price_krw'])])
         danawa_n += 1
 
-    buy_n = 0
-    for r in d1_all(
-            """SELECT l.product_id, p.ordered_at, l.paid_krw, l.qty
-                 FROM purchase_line l JOIN purchase p ON p.purchase_id = l.purchase_id
-                 JOIN products pr ON pr.product_id = l.product_id
-                WHERE pr.visibility = 'public' AND l.paid_krw > 0""",
-            'l.product_id, p.ordered_at, l.paid_krw'):
-        if not r['product_id'] or r['product_id'] not in src['public']:
-            continue
-        products.setdefault(r['product_id'], {'o': [], 'd': [], 'b': []})['b'].append(
-            [str(r['ordered_at'])[:10], int(r['paid_krw']), int(r['qty'] or 1)])
-        buy_n += 1
-
     src['danawa'] = danawa_n
-    src['buys'] = buy_n
     return src
 
 
@@ -196,7 +192,7 @@ def build_from_local() -> dict:
                     WHERE p.visibility = 'public'
                     ORDER BY o.observed_at ASC, o.rowid ASC"""):
             pid = r['product_id']
-            if not pid or not r['price_krw']:
+            if not pid or not r['price_krw'] or not is_public_observation(r['observed_at'], r['source']):
                 continue
             slot = products.setdefault(pid, {'o': [], 'd': [], 'b': []})
             slot['o'].append([str(r['observed_at'])[:10], int(r['price_krw']),
@@ -214,22 +210,10 @@ def build_from_local() -> dict:
             products.setdefault(r['product_id'], {'o': [], 'd': [], 'b': []})['d'].append(
                 [str(r['observed_at'])[:10], int(r['price_krw'])])
             danawa_n += 1
-        buy_n = 0
-        for r in conn.execute(
-                """SELECT l.product_id, p.ordered_at, l.paid_krw, l.qty
-                     FROM purchase_line l JOIN purchase p ON p.purchase_id = l.purchase_id
-                     JOIN products pr ON pr.product_id = l.product_id
-                    WHERE pr.visibility = 'public' AND l.paid_krw > 0
-                    ORDER BY p.ordered_at ASC"""):
-            if not r['product_id'] or r['product_id'] not in public:
-                continue
-            products.setdefault(r['product_id'], {'o': [], 'd': [], 'b': []})['b'].append(
-                [str(r['ordered_at'])[:10], int(r['paid_krw']), int(r['qty'] or 1)])
-            buy_n += 1
     finally:
         conn.close()
     return {'public': public, 'products': products, 'obs': obs_n,
-            'danawa': danawa_n, 'buys': buy_n, 'source': 'local-db'}
+            'danawa': danawa_n, 'source': 'local-db'}
 
 
 # ---------------------------------------------------------------- 문서
@@ -244,9 +228,9 @@ def assemble(src: dict) -> dict:
     content_hash = hashlib.sha1(payload.encode('utf-8')).hexdigest()[:16]
     return {'schema': SCHEMA, 'generatedAt': now_iso(), 'contentHash': content_hash,
             'source': src['source'],
-            'note': '공개 카탈로그 상품의 가격 시계열. 개인 상품(private)은 담지 않는다.',
+            'note': '공개 카탈로그 상품의 시세 관측. 개인 구매 이력은 담지 않는다.',
             'counts': {'products': len(products), 'observations': src.get('obs', 0),
-                       'danawa': src.get('danawa', 0), 'purchases': src.get('buys', 0)},
+                       'danawa': src.get('danawa', 0), 'purchases': 0},
             'maxObserved': max_obs,
             'products': products}
 
@@ -274,7 +258,7 @@ def main(argv=None) -> int:
     error = None
     if args.source in ('auto', 'd1'):
         try:
-            src = build_danawa_and_buys(build_from_d1())
+            src = build_danawa(build_from_d1())
         except Exception as e:                  # noqa: BLE001
             error = str(e)
             if args.source == 'd1':

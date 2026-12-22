@@ -1,7 +1,7 @@
 // tests/staticseries.js — 가격 시계열 정적 JSON 우선(하이브리드) 계약 테스트.
 //
 // 확인하는 것
-//   1. 정적 JSON(`/data/prices/series.json`)이 있으면 D1 을 훑지 않고 같은 시계열을 만든다(origin=static-json).
+//   1. 정적 JSON(`/data/prices/series.json`)이 있으면 다나와 추이를 거기서 읽고, 관측·구매는 D1 에서 읽어 같은 시계열을 만든다(origin=static-json).
 //   2. 정적 JSON 이 없거나(개인 상품) 낡았으면(3일 초과) 예전처럼 D1 로 물러난다(origin=d1) — 무중단.
 //   3. 응답 모양(ok·today·days·meta·target·series·sources)은 예전과 같다.
 //   4. 정적 문서는 공개 상품만 담는다(개인 상품 키가 없어야 한다) — 파이썬 내보내기 계약.
@@ -101,13 +101,10 @@ function staticDoc(generatedAt) {
     note: 'test',
     products: {
       '곰곰-우유': {
-        // 내보내기는 다나와 관측도 '오퍼 관측'에 함께 담는다(D1 경로와 같은 결과를 만들기 위해).
-        o: [[D_DANAWA, 3980, 1, 'danawa', 'coupang:i:1'],
-          [D_OLD, 3900, 1, 'coupang', 'coupang:i:1'],
-          [D_RECENT, 3800, 1, 'coupang', 'coupang:i:1'],
-          [TODAY, 3690, 1, 'coupang', 'coupang:i:1']],
+        // 공개 파일에는 시세 관측만 있다 — 구매일 결제가(coupang)와 구매 마커(b)는 D1 에만 있다.
+        o: [[D_DANAWA, 3980, 1, 'danawa', 'coupang:i:1']],
         d: [[D_DANAWA, 3980]],
-        b: [[D_BUY, 3690, 1]],
+        b: [],
       },
     },
   };
@@ -135,7 +132,7 @@ function assetsWith(doc) {
   ok(r.status === 200 && body.ok, '정적 경로 200');
   ok(body.sources.origin === 'static-json', '정적 JSON 을 먼저 읽는다(origin=static-json)');
   ok(body.series.points.length === 4 && body.series.stats.count === 4, '정적 경로 시계열 4점(다나와 포함)');
-  ok(body.series.purchases.length === 1, '정적 경로 구매 마커 1건');
+  ok(body.series.purchases.length === 1, '정적 파일에 구매가 없어도 로그인 화면에는 D1 구매 마커가 나온다');
   ok(body.series.target === 3650, '목표가는 실시간(D1 watch)에서 온다');
   ok(body.meta && body.meta.name === '곰곰 우유' && body.meta.marketName === '쿠팡', '메타는 D1 실시간');
   ok(body.sources.observations === 4 && body.sources.danawa === 1, 'sources 카운트 유지');
