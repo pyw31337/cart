@@ -1,12 +1,12 @@
 {
- "generatedAt": "2026-12-22T06:42:13+09:00",
+ "generatedAt": "2026-12-22T10:42:00+09:00",
  "models": [
   {
    "model": "iphone13",
    "label": "아이폰 13",
-   "sample": 7,
-   "median": 320000,
-   "lowSample": true,
+   "sample": 9,
+   "median": 310000,
+   "lowSample": false,
    "newRef": 1090000,
    "sanity": null,
    "headlineVariant": null,
@@ -14,7 +14,7 @@
     "joongna": {
      "label": "중고나라",
      "fetched": 50,
-     "kept": 1,
+     "kept": 3,
      "droppedBelowFloor": 1,
      "status": 200,
      "error": null
@@ -36,13 +36,13 @@
      "error": null
     }
    },
-   "observedAt": "2026-12-22T06:42:15+09:00"
+   "observedAt": "2026-12-22T10:42:03+09:00"
   },
   {
    "model": "iphone13-mini",
    "label": "아이폰 13 미니",
    "sample": 82,
-   "median": 259000,
+   "median": 256000,
    "lowSample": false,
    "newRef": 950000,
    "sanity": null,
@@ -52,7 +52,7 @@
      "label": "중고나라",
      "fetched": 50,
      "kept": 30,
-     "droppedBelowFloor": 0,
+     "droppedBelowFloor": 1,
      "status": 200,
      "error": null
     },
@@ -73,12 +73,12 @@
      "error": null
     }
    },
-   "observedAt": "2026-12-22T06:42:17+09:00"
+   "observedAt": "2026-12-22T10:42:05+09:00"
   },
   {
    "model": "iphone15",
    "label": "아이폰 15",
-   "sample": 23,
+   "sample": 20,
    "median": 530000,
    "lowSample": false,
    "newRef": 1250000,
@@ -88,7 +88,7 @@
     "joongna": {
      "label": "중고나라",
      "fetched": 50,
-     "kept": 6,
+     "kept": 3,
      "droppedBelowFloor": 3,
      "status": 200,
      "error": null
@@ -110,13 +110,13 @@
      "error": null
     }
    },
-   "observedAt": "2026-12-22T06:42:19+09:00"
+   "observedAt": "2026-12-22T10:42:06+09:00"
   },
   {
    "model": "galaxy-s23",
    "label": "갤럭시 S23",
-   "sample": 63,
-   "median": 330000,
+   "sample": 64,
+   "median": 340000,
    "lowSample": false,
    "newRef": 1155000,
    "sanity": null,
@@ -125,7 +125,7 @@
     "joongna": {
      "label": "중고나라",
      "fetched": 50,
-     "kept": 26,
+     "kept": 27,
      "droppedBelowFloor": 0,
      "status": 200,
      "error": null
@@ -147,12 +147,12 @@
      "error": null
     }
    },
-   "observedAt": "2026-12-22T06:42:21+09:00"
+   "observedAt": "2026-12-22T10:42:08+09:00"
   },
   {
    "model": "switch",
    "label": "닌텐도 스위치",
-   "sample": 41,
+   "sample": 36,
    "median": 290000,
    "lowSample": false,
    "newRef": 410000,
@@ -162,8 +162,8 @@
     "joongna": {
      "label": "중고나라",
      "fetched": 50,
-     "kept": 10,
-     "droppedBelowFloor": 13,
+     "kept": 5,
+     "droppedBelowFloor": 30,
      "status": 200,
      "error": null
     },
@@ -184,7 +184,7 @@
      "error": null
     }
    },
-   "observedAt": "2026-12-22T06:42:23+09:00"
+   "observedAt": "2026-12-22T10:42:10+09:00"
   },
   {
    "model": "airfryer",
@@ -221,7 +221,7 @@
      "error": null
     }
    },
-   "observedAt": "2026-12-22T06:42:25+09:00"
+   "observedAt": "2026-12-22T10:42:11+09:00"
   },
   {
    "model": "dyson-v8",
@@ -258,7 +258,7 @@
      "error": null
     }
    },
-   "observedAt": "2026-12-22T06:42:27+09:00"
+   "observedAt": "2026-12-22T10:42:12+09:00"
   },
   {
    "model": "macbook-air-m1",
@@ -295,7 +295,7 @@
      "error": null
     }
    },
-   "observedAt": "2026-12-22T06:42:29+09:00"
+   "observedAt": "2026-12-22T10:42:14+09:00"
   }
  ],
  "platforms": [

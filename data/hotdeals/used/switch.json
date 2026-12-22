@@ -5101,11 +5101,11 @@
   },
   "2026-12-22": {
    "all": {
-    "n": 12,
+    "n": 14,
     "median": 290000,
-    "p25": 200000,
+    "p25": 192500,
     "p75": 400000,
-    "min": 150000,
+    "min": 130000,
     "max": 700000,
     "lowSample": false,
     "shown": true,
@@ -5117,52 +5117,52 @@
    "sanity": null,
    "variants": {
     "기본": {
-     "n": 12,
+     "n": 14,
      "median": 290000,
-     "p25": 200000,
+     "p25": 192500,
      "p75": 400000,
-     "min": 150000,
+     "min": 130000,
      "max": 700000,
      "lowSample": false,
      "shown": true,
      "newRef": 410000,
      "refRatio": 0.7073
     },
-    "라이트": {
-     "n": 9,
-     "median": 159000,
-     "p25": 120000,
-     "p75": 200000,
-     "min": 99000,
-     "max": 210000,
-     "lowSample": false,
-     "shown": true,
-     "newRef": 279800,
-     "refRatio": 0.5683
-    },
     "2세대": {
-     "n": 14,
-     "median": 605000,
-     "p25": 487500,
-     "p75": 675000,
-     "min": 400000,
+     "n": 10,
+     "median": 635000,
+     "p25": 500000,
+     "p75": 690000,
+     "min": 450000,
      "max": 700000,
      "lowSample": false,
      "shown": true,
      "newRef": 758000,
-     "refRatio": 0.7982
+     "refRatio": 0.8377
     },
     "oled": {
-     "n": 5,
-     "median": 235000,
-     "p25": 176000,
-     "p75": 265000,
+     "n": 4,
+     "median": 224000,
+     "p25": 157500,
+     "p75": 276250,
      "min": 139000,
      "max": 290000,
      "lowSample": true,
      "shown": false,
      "newRef": 465000,
-     "refRatio": 0.5054
+     "refRatio": 0.4817
+    },
+    "라이트": {
+     "n": 7,
+     "median": 159000,
+     "p25": 120000,
+     "p75": 200000,
+     "min": 99000,
+     "max": 210000,
+     "lowSample": true,
+     "shown": false,
+     "newRef": 279800,
+     "refRatio": 0.5683
     },
     "256gb+라이트": {
      "n": 1,
@@ -5178,11 +5178,22 @@
     }
    },
    "platforms": {
-    "joongna": 420000,
+    "joongna": 300000,
     "hellomarket": 300000,
     "bunjang": 157000
    },
    "representative": [
+    {
+     "platform": "joongna",
+     "id": "234592908",
+     "title": "닌텐도 스위치 산나비 디럭스 에디션 미개봉",
+     "price": 300000,
+     "variant": "기본",
+     "postedAt": "2026-12-22T09:49:14+09:00",
+     "region": "서울특별시 강북구",
+     "url": "https://web.joongna.com/product/234592908",
+     "image": "https://img2.joongna.com/media/original/2026/12/04/1796369362042Pa3_eg6nQ.jpg?impolicy=thumb&size=150"
+    },
     {
      "platform": "hellomarket",
      "id": "183730545",
@@ -5217,6 +5228,17 @@
      "image": "https://ccimg.hellomarket.com/images/2025/item/10/30/22/2622770_6195268_1.jpg?size=s4"
     },
     {
+     "platform": "joongna",
+     "id": "234609851",
+     "title": "닌텐도 스위치 유니콘 오버로드 모나크 에디션 미개봉",
+     "price": 250000,
+     "variant": "기본",
+     "postedAt": "2026-12-22T09:45:29+09:00",
+     "region": "서울특별시 강북구",
+     "url": "https://web.joongna.com/product/234609851",
+     "image": "https://img2.joongna.com/media/original/2026/12/05/1796438299091oDk_dOuin.jpg?impolicy=thumb&size=150"
+    },
+    {
      "platform": "hellomarket",
      "id": "183909118",
      "title": "닌텐도 스위치",
@@ -5226,28 +5248,6 @@
      "region": null,
      "url": "https://www.hellomarket.com/item/183909118",
      "image": "https://ccimg.hellomarket.com/images/2026/item/02/10/11/5100501_6223147_1.jpg?size=s4"
-    },
-    {
-     "platform": "joongna",
-     "id": "235046781",
-     "title": "닌텐도 스위치 + 젤다 야숨 + 모동숲",
-     "price": 200000,
-     "variant": "기본",
-     "postedAt": "2026-12-22T06:35:49+09:00",
-     "region": "충청남도 천안시",
-     "url": "https://web.joongna.com/product/235046781",
-     "image": "https://img2.joongna.com/media/original/2026/12/22/1797888948559H0y_5KbeL.jpg?impolicy=thumb&size=150"
-    },
-    {
-     "platform": "hellomarket",
-     "id": "182948950",
-     "title": "닌텐도 스위치",
-     "price": 200000,
-     "variant": "기본",
-     "postedAt": "2025-07-31T22:26:07+09:00",
-     "region": null,
-     "url": "https://www.hellomarket.com/item/182948950",
-     "image": "https://ccimg.hellomarket.com/images/2025/item/07/31/19/2707776_6092395_1.jpg?size=s4"
     }
    ],
    "auditSample": [
@@ -5258,22 +5258,6 @@
      "price": 197000,
      "variant": "256gb+라이트",
      "url": "https://m.bunjang.co.kr/products/455980273?imp_id=01M9BGXEZ60YC1JG870KNWA0EJ&content_position=21"
-    },
-    {
-     "platform": "joongna",
-     "id": "234942942",
-     "title": "닌텐도 스위치2 일본판 급쳐",
-     "price": 400000,
-     "variant": "2세대",
-     "url": "https://web.joongna.com/product/234942942"
-    },
-    {
-     "platform": "joongna",
-     "id": "235045059",
-     "title": "닌텐도 스위치 2",
-     "price": 440000,
-     "variant": "2세대",
-     "url": "https://web.joongna.com/product/235045059"
     },
     {
      "platform": "hellomarket",
@@ -5301,19 +5285,11 @@
     },
     {
      "platform": "joongna",
-     "id": "234144618",
-     "title": "닌텐도 스위치2 안전결제가능 풀박스 상태최상",
-     "price": 580000,
+     "id": "234803423",
+     "title": "닌텐도 스위치2 1회사용 새제품 팝니다. 카이헨 가능",
+     "price": 610000,
      "variant": "2세대",
-     "url": "https://web.joongna.com/product/234144618"
-    },
-    {
-     "platform": "joongna",
-     "id": "235010018",
-     "title": "닌텐도 스위치2 풀박스",
-     "price": 600000,
-     "variant": "2세대",
-     "url": "https://web.joongna.com/product/235010018"
+     "url": "https://web.joongna.com/product/234803423"
     },
     {
      "platform": "hellomarket",
@@ -5322,14 +5298,6 @@
      "price": 610000,
      "variant": "2세대",
      "url": "https://www.hellomarket.com/item/183224274"
-    },
-    {
-     "platform": "joongna",
-     "id": "235046581",
-     "title": "닌텐도 스위치 2 풀세트",
-     "price": 650000,
-     "variant": "2세대",
-     "url": "https://web.joongna.com/product/235046581"
     },
     {
      "platform": "hellomarket",
@@ -5341,11 +5309,11 @@
     },
     {
      "platform": "joongna",
-     "id": "235046408",
-     "title": "닌텐도 스위치 2 미개봉",
+     "id": "234929445",
+     "title": "닌텐도 스위치2 미개봉 새상품(국내 매장판)",
      "price": 670000,
      "variant": "2세대",
-     "url": "https://web.joongna.com/product/235046408"
+     "url": "https://web.joongna.com/product/234929445"
     },
     {
      "platform": "bunjang",
@@ -5396,20 +5364,20 @@
      "url": "https://www.hellomarket.com/item/183003356"
     },
     {
-     "platform": "joongna",
-     "id": "234888349",
-     "title": "닌텐도 스위치 OLED 화이트 풀박스 상태최상",
-     "price": 240000,
-     "variant": "oled",
-     "url": "https://web.joongna.com/product/234888349"
-    },
-    {
      "platform": "hellomarket",
      "id": "185474317",
      "title": "닌텐도 스위치 OLED 화이트 주번기기없어요",
      "price": 290000,
      "variant": "oled",
      "url": "https://www.hellomarket.com/item/185474317"
+    },
+    {
+     "platform": "joongna",
+     "id": "230383341",
+     "title": "닌텐도 스위치 게임 팝니다.",
+     "price": 130000,
+     "variant": "기본",
+     "url": "https://web.joongna.com/product/230383341"
     },
     {
      "platform": "hellomarket",
@@ -5428,20 +5396,20 @@
      "url": "https://m.bunjang.co.kr/products/458219609?imp_id=01M9BGXEZ60YC1JG870KNWA0ET&content_position=30"
     },
     {
-     "platform": "joongna",
-     "id": "235046781",
-     "title": "닌텐도 스위치 + 젤다 야숨 + 모동숲",
-     "price": 200000,
-     "variant": "기본",
-     "url": "https://web.joongna.com/product/235046781"
-    },
-    {
      "platform": "hellomarket",
      "id": "182948950",
      "title": "닌텐도 스위치",
      "price": 200000,
      "variant": "기본",
      "url": "https://www.hellomarket.com/item/182948950"
+    },
+    {
+     "platform": "joongna",
+     "id": "234609851",
+     "title": "닌텐도 스위치 유니콘 오버로드 모나크 에디션 미개봉",
+     "price": 250000,
+     "variant": "기본",
+     "url": "https://web.joongna.com/product/234609851"
     },
     {
      "platform": "hellomarket",
@@ -5458,6 +5426,14 @@
      "price": 280000,
      "variant": "기본",
      "url": "https://www.hellomarket.com/item/183394928"
+    },
+    {
+     "platform": "joongna",
+     "id": "234592908",
+     "title": "닌텐도 스위치 산나비 디럭스 에디션 미개봉",
+     "price": 300000,
+     "variant": "기본",
+     "url": "https://web.joongna.com/product/234592908"
     },
     {
      "platform": "hellomarket",
@@ -5516,14 +5492,6 @@
      "url": "https://m.bunjang.co.kr/products/458796824?imp_id=01M9BGXEZ60YC1JG870KNWA0F4&content_position=42"
     },
     {
-     "platform": "joongna",
-     "id": "234621919",
-     "title": "닌텐도스위치라이트",
-     "price": 120000,
-     "variant": "라이트",
-     "url": "https://web.joongna.com/product/234621919"
-    },
-    {
      "platform": "bunjang",
      "id": "458271541",
      "title": "[상태 S급]닌텐도 스위치 라이트 내장칩 포함 (+파우치)",
@@ -5546,14 +5514,6 @@
      "price": 159000,
      "variant": "라이트",
      "url": "https://m.bunjang.co.kr/products/452676504?imp_id=01M9BGXEZ60YC1JG870KNWA0F2&content_position=39"
-    },
-    {
-     "platform": "joongna",
-     "id": "232955359",
-     "title": "닌텐도 스위치 라이트 64 ㅋㅍ",
-     "price": 200000,
-     "variant": "라이트",
-     "url": "https://web.joongna.com/product/232955359"
     },
     {
      "platform": "hellomarket",
@@ -5581,12 +5541,12 @@
     }
    ],
    "auditSampleMeta": {
-    "kept": 41,
-    "saved": 41,
+    "kept": 36,
+    "saved": 36,
     "method": "전체 60건 이하 전수"
    }
   }
  },
- "updatedAt": "2026-12-22T06:42:23+09:00",
+ "updatedAt": "2026-12-22T10:42:10+09:00",
  "label": "닌텐도 스위치"
 }
