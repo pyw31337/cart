@@ -323,7 +323,7 @@
     var tCat = makeTrigger("lc-mf-trigger");
     bar.appendChild(tPlat);
     bar.appendChild(tCat);
-    toolbar.appendChild(bar);
+    toolbar.insertBefore(bar, toolbar.firstChild); /* 필터 행을 검색 행 위로 */
 
     function isActive(el) { return el.classList.contains("is-active"); }
 
