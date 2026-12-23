@@ -1,68 +1,68 @@
 {
  "ok": true,
  "schema": "letscart.hotdeals.v1",
- "generatedAt": "2026-12-23T18:35:16+09:00",
+ "generatedAt": "2026-12-23T19:05:47+09:00",
  "date": "2026-12-23",
  "sources": {
   "ppomppu": {
    "source": "ppomppu",
    "label": "뽐뿌",
-   "lastRun": "2026-12-23T18:35:08+09:00",
+   "lastRun": "2026-12-23T19:05:31+09:00",
    "status": 200,
    "count": 15,
    "error": null,
-   "lastSuccess": "2026-12-23T18:35:08+09:00",
+   "lastSuccess": "2026-12-23T19:05:31+09:00",
    "fails": 0
   },
   "ppomppu2": {
    "source": "ppomppu2",
    "label": "뽐뿌(휴대폰)",
-   "lastRun": "2026-12-23T18:35:08+09:00",
+   "lastRun": "2026-12-23T19:05:31+09:00",
    "status": 200,
    "count": 15,
    "error": null,
-   "lastSuccess": "2026-12-23T18:35:08+09:00",
+   "lastSuccess": "2026-12-23T19:05:31+09:00",
    "fails": 0
   },
   "clien": {
    "source": "clien",
    "label": "클리앙",
-   "lastRun": "2026-12-23T18:35:04+09:00",
+   "lastRun": "2026-12-23T19:05:25+09:00",
    "status": 200,
    "count": 12,
    "error": null,
-   "lastSuccess": "2026-12-23T18:35:04+09:00",
+   "lastSuccess": "2026-12-23T19:05:25+09:00",
    "fails": 0
   },
   "dealbada": {
    "source": "dealbada",
    "label": "딜바다",
-   "lastRun": "2026-12-23T18:35:05+09:00",
+   "lastRun": "2026-12-23T19:05:28+09:00",
    "status": 200,
    "count": 14,
    "error": null,
-   "lastSuccess": "2026-12-23T18:35:05+09:00",
+   "lastSuccess": "2026-12-23T19:05:28+09:00",
    "fails": 0
   },
   "quasarzone": {
    "source": "quasarzone",
    "label": "퀘이사존",
-   "lastRun": "2026-12-23T18:35:09+09:00",
+   "lastRun": "2026-12-23T19:05:32+09:00",
    "status": 200,
    "count": 19,
    "error": null,
-   "lastSuccess": "2026-12-23T18:35:09+09:00",
+   "lastSuccess": "2026-12-23T19:05:32+09:00",
    "fails": 0
   },
   "ruliweb": {
    "source": "ruliweb",
    "label": "루리웹",
-   "lastRun": "2026-12-23T18:35:08+09:00",
+   "lastRun": "2026-12-23T19:05:31+09:00",
    "status": 200,
    "count": 32,
    "error": null,
    "fails": 0,
-   "lastSuccess": "2026-12-23T18:35:08+09:00"
+   "lastSuccess": "2026-12-23T19:05:31+09:00"
   },
   "algumon": {
    "source": "algumon",
@@ -77,44 +77,44 @@
   "eomisae": {
    "source": "eomisae",
    "label": "어미새",
-   "lastRun": "2026-12-23T18:35:08+09:00",
+   "lastRun": "2026-12-23T19:05:31+09:00",
    "status": 200,
    "count": 35,
    "error": null,
    "fails": 0,
-   "lastSuccess": "2026-12-23T18:35:08+09:00"
+   "lastSuccess": "2026-12-23T19:05:31+09:00"
   },
   "arca": {
    "source": "arca",
    "label": "아카라이브",
-   "lastRun": "2026-12-23T18:35:05+09:00",
+   "lastRun": "2026-12-23T19:05:28+09:00",
    "status": 200,
    "count": 26,
    "error": null,
-   "lastSuccess": "2026-12-23T18:35:05+09:00",
+   "lastSuccess": "2026-12-23T19:05:28+09:00",
    "fails": 0
   }
  },
  "stats": {
-  "classified": 308,
-  "coverage": 0.77,
+  "classified": 306,
+  "coverage": 0.765,
   "groups": {
-   "etc": 92,
-   "fashion": 45,
+   "etc": 94,
+   "fashion": 41,
+   "frozen-meal": 26,
    "digital": 26,
-   "frozen-meal": 25,
    "meat": 22,
-   "beauty": 17,
-   "soda": 14,
+   "beauty": 18,
+   "soda": 15,
    "game-sw": 10,
    "vegetable": 10,
-   "gift-card": 10,
+   "gift-card": 9,
    "supplement": 8,
+   "fruit": 8,
    "sauce": 8,
-   "fruit": 7,
-   "kitchenware": 7,
    "dessert": 7,
    "kitchen-appliance": 6,
+   "kitchenware": 6,
    "shampoo": 6,
    "detergent": 5,
    "snack": 5,
@@ -148,12 +148,28 @@
   },
   "unclassified": [
    {
+    "id": "db91ca0fd5e10",
+    "title": "탑텐 파자마 2.3만, 유아용 9천"
+   },
+   {
+    "id": "d82d92f4f13a9",
+    "title": "바이엔슈테판 4종 500cc 3병단위 (픽업/매장)"
+   },
+   {
     "id": "d0dacc42ad7e8",
     "title": "GU × 엔지니어드 가먼츠 2WAY 토트백 / 18,8..."
    },
    {
     "id": "dc251c9e9ee09",
     "title": "지이크 이태리 수입 원단 남성4종"
+   },
+   {
+    "id": "d6e7c42ee023c",
+    "title": "겨울왕국 자일리톨 아이스 스톤 40g 3개"
+   },
+   {
+    "id": "d86644aa4e39c",
+    "title": "리퍼브 기획전 (다양/4,000원)"
    },
    {
     "id": "dfd9c605a0cd8",
@@ -330,26 +346,514 @@
    {
     "id": "df6a1fb6f9157",
     "title": "뚜레쥬르 홀리데이 스트로베리 퀸"
-   },
-   {
-    "id": "d07665fcd2d32",
-    "title": "통영 활 홍가리비 5kg 24일 도착"
-   },
-   {
-    "id": "d3a681acb5efc",
-    "title": "ACG 울프 라이컨 크루"
-   },
-   {
-    "id": "d02c8f9a8992c",
-    "title": "튠 LVC 할인"
-   },
-   {
-    "id": "d6910ec48bf4a",
-    "title": "COS 세일 상품 추가"
    }
   ]
  },
  "deals": [
+  {
+   "id": "db91ca0fd5e10",
+   "signature": "b91ca0fd5e10c49ef494",
+   "sigs": [
+    "b91ca0fd5e10c49ef494"
+   ],
+   "market": "etc",
+   "marketLabel": "기타",
+   "marketFrom": null,
+   "title": "탑텐 파자마 2.3만, 유아용 9천",
+   "titleRaw": "탑텐 파자마 2.3만, 유아용 9천",
+   "price": 23000,
+   "listPrice": null,
+   "shipping": null,
+   "url": "https://eomisae.co.kr/217333283",
+   "source": "eomisae",
+   "sourceLabel": "어미새",
+   "sources": [
+    {
+     "source": "eomisae",
+     "label": "어미새",
+     "url": "https://eomisae.co.kr/217333283",
+     "postedAt": null,
+     "price": 23000
+    }
+   ],
+   "postedAt": null,
+   "firstSeen": "2026-12-23T19:05:31+09:00",
+   "author": null,
+   "board": "핫딜",
+   "categoryHint": null,
+   "body": "",
+   "image": null,
+   "tokens": [
+    "2",
+    "3만",
+    "9천",
+    "유아용",
+    "탑텐",
+    "파자마"
+   ],
+   "qty": [],
+   "variant": [],
+   "pkey": "txt:1d04d5b0a0127456",
+   "primary": true,
+   "lastSeen": "2026-12-23T19:05:31+09:00",
+   "obs": [
+    {
+     "t": "2026-12-23T19:05:31+09:00",
+     "p": 23000
+    }
+   ],
+   "group": {
+    "slug": "etc",
+    "label": "확인 필요",
+    "emoji": "❓",
+    "score": 0
+   },
+   "imageKind": null,
+   "enuri": {
+    "miss": true,
+    "keyword": "탑텐 파자마"
+   },
+   "baseline": {
+    "label": null,
+    "days": 0,
+    "low": 23000,
+    "current": 23000,
+    "hist": [
+     {
+      "t": "2026-12-23T19:05:31+09:00",
+      "p": 23000
+     }
+    ]
+   }
+  },
+  {
+   "id": "dc10efea9bb3d",
+   "signature": "c10efea9bb3d08236dc1",
+   "sigs": [
+    "c10efea9bb3d08236dc1"
+   ],
+   "market": "etc",
+   "marketLabel": "기타",
+   "marketFrom": null,
+   "title": "얌얌프로띵 단백질 쉐이크 40g 4종 택...",
+   "titleRaw": "[7포] 얌얌프로띵 단백질 쉐이크 40g 4종 택...",
+   "price": null,
+   "listPrice": null,
+   "shipping": null,
+   "url": "https://eomisae.co.kr/217334756",
+   "source": "eomisae",
+   "sourceLabel": "어미새",
+   "sources": [
+    {
+     "source": "eomisae",
+     "label": "어미새",
+     "url": "https://eomisae.co.kr/217334756",
+     "postedAt": null,
+     "price": null
+    }
+   ],
+   "postedAt": null,
+   "firstSeen": "2026-12-23T19:05:31+09:00",
+   "author": null,
+   "board": "핫딜",
+   "categoryHint": null,
+   "body": "",
+   "image": null,
+   "tokens": [
+    "40g",
+    "4종",
+    "단백질",
+    "쉐이크",
+    "얌얌프로띵"
+   ],
+   "qty": [
+    "40g",
+    "7포"
+   ],
+   "variant": [],
+   "pkey": "txt:b06a3863bd8ee07a",
+   "primary": true,
+   "lastSeen": "2026-12-23T19:05:31+09:00",
+   "obs": [
+    {
+     "t": "2026-12-23T19:05:31+09:00",
+     "p": null
+    }
+   ],
+   "group": {
+    "slug": "supplement",
+    "label": "건강식품·영양제",
+    "emoji": "💊",
+    "score": 5.0
+   },
+   "imageKind": null,
+   "enuri": {
+    "miss": true,
+    "keyword": "얌얌프로띵 단백질"
+   },
+   "baseline": {
+    "label": null,
+    "days": 0
+   },
+   "spec": {
+    "total": 40.0,
+    "dim": "g",
+    "totalText": "40g"
+   }
+  },
+  {
+   "id": "d77f4e25bc1d2",
+   "signature": "77f4e25bc1d239983589",
+   "sigs": [
+    "77f4e25bc1d239983589"
+   ],
+   "market": "coupang",
+   "marketLabel": "쿠팡",
+   "marketFrom": "prefix",
+   "title": "환타 파인애플, 350ml, 24개",
+   "titleRaw": "[쿠팡] 환타 파인애플, 350ml, 24개 (13,060원/무료)",
+   "price": 13060,
+   "listPrice": null,
+   "shipping": 0,
+   "url": "https://arca.live/b/hotdeal/193129009",
+   "source": "arca",
+   "sourceLabel": "아카라이브",
+   "sources": [
+    {
+     "source": "arca",
+     "label": "아카라이브",
+     "url": "https://arca.live/b/hotdeal/193129009",
+     "postedAt": "2026-12-23T18:57:11+09:00",
+     "price": 13060
+    }
+   ],
+   "postedAt": "2026-12-23T18:57:11+09:00",
+   "firstSeen": "2026-12-23T19:05:28+09:00",
+   "author": null,
+   "board": "핫딜",
+   "categoryHint": "식품/건강",
+   "body": "",
+   "image": "https://pyw31337.github.io/cart/assets/hotdeal-media/d77f4e25bc1d2.webp",
+   "tokens": [
+    "24개",
+    "350ml",
+    "파인애플",
+    "환타"
+   ],
+   "qty": [
+    "24개",
+    "350ml"
+   ],
+   "variant": [],
+   "pkey": "txt:60f23e6308655672",
+   "primary": true,
+   "lastSeen": "2026-12-23T19:05:28+09:00",
+   "obs": [
+    {
+     "t": "2026-12-23T19:05:28+09:00",
+     "p": 13060
+    }
+   ],
+   "group": {
+    "slug": "fruit",
+    "label": "과일",
+    "emoji": "🍎",
+    "score": 6.0
+   },
+   "imageKind": "source",
+   "imageAlt": "환타 파인애플, 350ml, 24개",
+   "enuri": {
+    "miss": true,
+    "keyword": "환타 파인애플,"
+   },
+   "baseline": {
+    "label": null,
+    "days": 0,
+    "low": 13060,
+    "current": 13060,
+    "hist": [
+     {
+      "t": "2026-12-23T19:05:28+09:00",
+      "p": 13060
+     }
+    ]
+   },
+   "spec": {
+    "total": 8400.0,
+    "dim": "ml",
+    "totalText": "8.4L",
+    "unitPrice": 155,
+    "per": 100,
+    "unitLabel": "ml",
+    "unitText": "100ml당 155원"
+   },
+   "unitPrice": 155,
+   "unitText": "100ml당 155원"
+  },
+  {
+   "id": "d82d92f4f13a9",
+   "signature": "82d92f4f13a981dea7d0",
+   "sigs": [
+    "82d92f4f13a981dea7d0"
+   ],
+   "market": "etc",
+   "marketLabel": "기타",
+   "marketFrom": null,
+   "title": "바이엔슈테판 4종 500cc 3병단위 (픽업/매장)",
+   "titleRaw": "[GS더프레시] 바이엔슈테판 4종 500cc 3병단위 (픽업/매장) (9,900원/무료)",
+   "price": 9900,
+   "listPrice": null,
+   "shipping": 0,
+   "url": "https://arca.live/b/hotdeal/193128554",
+   "source": "arca",
+   "sourceLabel": "아카라이브",
+   "sources": [
+    {
+     "source": "arca",
+     "label": "아카라이브",
+     "url": "https://arca.live/b/hotdeal/193128554",
+     "postedAt": "2026-12-23T18:52:43+09:00",
+     "price": 9900
+    }
+   ],
+   "postedAt": "2026-12-23T18:52:43+09:00",
+   "firstSeen": "2026-12-23T19:05:28+09:00",
+   "author": null,
+   "board": "핫딜",
+   "categoryHint": "식품/건강",
+   "body": "",
+   "image": "https://pyw31337.github.io/cart/assets/hotdeal-media/d82d92f4f13a9.webp",
+   "tokens": [
+    "3병단위",
+    "4종",
+    "500cc",
+    "매장",
+    "바이엔슈테판",
+    "픽업"
+   ],
+   "qty": [
+    "3병"
+   ],
+   "variant": [],
+   "pkey": "txt:37600b027a8ad450",
+   "primary": true,
+   "lastSeen": "2026-12-23T19:05:28+09:00",
+   "obs": [
+    {
+     "t": "2026-12-23T19:05:28+09:00",
+     "p": 9900
+    }
+   ],
+   "group": {
+    "slug": "etc",
+    "label": "확인 필요",
+    "emoji": "❓",
+    "score": 0
+   },
+   "imageKind": "source",
+   "imageAlt": "바이엔슈테판 4종 500cc 3병단위 (픽업/매장)",
+   "enuri": {
+    "miss": true,
+    "keyword": "바이엔슈테판 4종"
+   },
+   "baseline": {
+    "label": null,
+    "days": 0,
+    "low": 9900,
+    "current": 9900,
+    "hist": [
+     {
+      "t": "2026-12-23T19:05:28+09:00",
+      "p": 9900
+     }
+    ]
+   }
+  },
+  {
+   "id": "de8f5a96bb722",
+   "signature": "e8f5a96bb72221ef5c81",
+   "sigs": [
+    "e8f5a96bb72221ef5c81"
+   ],
+   "market": "ohou",
+   "marketLabel": "오늘의집",
+   "marketFrom": "prefix",
+   "title": "폰타나 수프 액상&지함 4+4 골라담기 크림파스타소스 430g 1병 증정",
+   "titleRaw": "[오늘의집] 폰타나 수프 액상&지함 4+4 골라담기 크림파스타소스 430g 1병 증정 (13,515원/무료)",
+   "price": 13515,
+   "listPrice": null,
+   "shipping": 0,
+   "url": "https://arca.live/b/hotdeal/193126711",
+   "source": "arca",
+   "sourceLabel": "아카라이브",
+   "sources": [
+    {
+     "source": "arca",
+     "label": "아카라이브",
+     "url": "https://arca.live/b/hotdeal/193126711",
+     "postedAt": "2026-12-23T18:36:25+09:00",
+     "price": 13515
+    }
+   ],
+   "postedAt": "2026-12-23T18:36:25+09:00",
+   "firstSeen": "2026-12-23T19:05:28+09:00",
+   "author": null,
+   "board": "핫딜",
+   "categoryHint": "식품/건강",
+   "body": "",
+   "image": "https://pyw31337.github.io/cart/assets/hotdeal-media/de8f5a96bb722.webp",
+   "tokens": [
+    "1병",
+    "4+4",
+    "430g",
+    "골라담기",
+    "수프",
+    "액상",
+    "지함",
+    "크림파스타소스",
+    "폰타나"
+   ],
+   "qty": [
+    "1병",
+    "4+4",
+    "430g"
+   ],
+   "variant": [],
+   "pkey": "txt:9a1697e289de04c5",
+   "primary": true,
+   "lastSeen": "2026-12-23T19:05:28+09:00",
+   "obs": [
+    {
+     "t": "2026-12-23T19:05:28+09:00",
+     "p": 13515
+    }
+   ],
+   "group": {
+    "slug": "beauty",
+    "label": "뷰티·화장품",
+    "emoji": "💄",
+    "score": 4.0
+   },
+   "imageKind": "source",
+   "imageAlt": "폰타나 수프 액상&지함 4+4 골라담기 크림파스타소스 430g 1병 증정",
+   "enuri": {
+    "miss": true,
+    "keyword": "폰타나 수프"
+   },
+   "baseline": {
+    "label": null,
+    "days": 0,
+    "low": 13515,
+    "current": 13515,
+    "hist": [
+     {
+      "t": "2026-12-23T19:05:28+09:00",
+      "p": 13515
+     }
+    ]
+   },
+   "spec": {
+    "total": 430.0,
+    "dim": "g",
+    "totalText": "430g",
+    "unitPrice": 3143,
+    "per": 100,
+    "unitLabel": "g",
+    "unitText": "100g당 3,143원"
+   },
+   "unitPrice": 3143,
+   "unitText": "100g당 3,143원"
+  },
+  {
+   "id": "da8f644e9d492",
+   "signature": "a8f644e9d4927bf74b1b",
+   "sigs": [
+    "a8f644e9d4927bf74b1b"
+   ],
+   "market": "coupang",
+   "marketLabel": "쿠팡",
+   "marketFrom": "prefix",
+   "title": "모리나가 소금카라멜 시오카라멜 83g X 3개, 83g, 3개",
+   "titleRaw": "[쿠팡] 모리나가 소금카라멜 시오카라멜 83g X 3개, 83g, 3개 (5,100원/무료)",
+   "price": 5100,
+   "listPrice": null,
+   "shipping": 0,
+   "url": "https://arca.live/b/hotdeal/193126694",
+   "source": "arca",
+   "sourceLabel": "아카라이브",
+   "sources": [
+    {
+     "source": "arca",
+     "label": "아카라이브",
+     "url": "https://arca.live/b/hotdeal/193126694",
+     "postedAt": "2026-12-23T18:36:15+09:00",
+     "price": 5100
+    }
+   ],
+   "postedAt": "2026-12-23T18:36:15+09:00",
+   "firstSeen": "2026-12-23T19:05:28+09:00",
+   "author": null,
+   "board": "핫딜",
+   "categoryHint": "식품/건강",
+   "body": "",
+   "image": "https://pyw31337.github.io/cart/assets/hotdeal-media/da8f644e9d492.webp",
+   "tokens": [
+    "3개",
+    "83g",
+    "모리나가",
+    "소금카라멜",
+    "시오카라멜"
+   ],
+   "qty": [
+    "3개",
+    "83g"
+   ],
+   "variant": [],
+   "pkey": "txt:305b2d2a7d9cb92a",
+   "primary": true,
+   "lastSeen": "2026-12-23T19:05:28+09:00",
+   "obs": [
+    {
+     "t": "2026-12-23T19:05:28+09:00",
+     "p": 5100
+    }
+   ],
+   "group": {
+    "slug": "sauce",
+    "label": "조미료·소스",
+    "emoji": "🧂",
+    "score": 4.0
+   },
+   "imageKind": "source",
+   "imageAlt": "모리나가 소금카라멜 시오카라멜 83g X 3개, 83g, 3개",
+   "enuri": {
+    "miss": true,
+    "keyword": "모리나가 소금카라멜"
+   },
+   "baseline": {
+    "label": null,
+    "days": 0,
+    "low": 5100,
+    "current": 5100,
+    "hist": [
+     {
+      "t": "2026-12-23T19:05:28+09:00",
+      "p": 5100
+     }
+    ]
+   },
+   "spec": {
+    "total": 249.0,
+    "dim": "g",
+    "totalText": "249g",
+    "unitPrice": 2048,
+    "per": 100,
+    "unitLabel": "g",
+    "unitText": "100g당 2,048원"
+   },
+   "unitPrice": 2048,
+   "unitText": "100g당 2,048원"
+  },
   {
    "id": "d6ac8e6676b2c",
    "signature": "6ac8e6676b2cc7075914",
@@ -382,7 +886,7 @@
    "board": "핫딜/예판",
    "categoryHint": null,
    "body": "",
-   "image": null,
+   "image": "https://pyw31337.github.io/cart/assets/hotdeal-media/d6ac8e6676b2c.webp",
    "tokens": [
     "144",
     "150",
@@ -397,7 +901,7 @@
    "variant": [],
    "pkey": "txt:9b4a117f0abf8a95",
    "primary": true,
-   "lastSeen": "2026-12-23T18:35:08+09:00",
+   "lastSeen": "2026-12-23T19:05:31+09:00",
    "obs": [
     {
      "t": "2026-12-23T18:35:08+09:00",
@@ -410,7 +914,7 @@
     "emoji": "📺",
     "score": 5.0
    },
-   "imageKind": null,
+   "imageKind": "page",
    "enuri": {
     "miss": true,
     "keyword": "MSI PRO"
@@ -418,7 +922,9 @@
    "baseline": {
     "label": null,
     "days": 0
-   }
+   },
+   "imageAlt": "MSI PRO MP275PG E14 144 모니터(150,410...",
+   "lastPrice": null
   },
   {
    "id": "d0dacc42ad7e8",
@@ -466,7 +972,7 @@
    "variant": [],
    "pkey": "txt:efd278c4503e7cdc",
    "primary": true,
-   "lastSeen": "2026-12-23T18:35:08+09:00",
+   "lastSeen": "2026-12-23T19:05:31+09:00",
    "obs": [
     {
      "t": "2026-12-23T18:35:08+09:00",
@@ -487,7 +993,8 @@
    "baseline": {
     "label": null,
     "days": 0
-   }
+   },
+   "lastPrice": null
   },
   {
    "id": "d76acdc0adaed",
@@ -533,7 +1040,7 @@
    "variant": [],
    "pkey": "txt:b18e36ba9dcc8485",
    "primary": true,
-   "lastSeen": "2026-12-23T18:35:08+09:00",
+   "lastSeen": "2026-12-23T19:05:31+09:00",
    "obs": [
     {
      "t": "2026-12-23T18:35:08+09:00",
@@ -554,7 +1061,172 @@
    "baseline": {
     "label": null,
     "days": 0
+   },
+   "lastPrice": null
+  },
+  {
+   "id": "d3cad6a9e4a14",
+   "signature": "3cad6a9e4a1486472ff4",
+   "sigs": [
+    "3cad6a9e4a1486472ff4"
+   ],
+   "market": "lotteon",
+   "marketLabel": "롯데온",
+   "marketFrom": "prefix",
+   "title": "스파오 릴랙스핏 셔츠",
+   "titleRaw": "[롯데온] 스파오 릴랙스핏 셔츠 (13,060원/무료)",
+   "price": 13060,
+   "listPrice": null,
+   "shipping": 0,
+   "url": "https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=758562",
+   "source": "ppomppu",
+   "sourceLabel": "뽐뿌",
+   "sources": [
+    {
+     "source": "ppomppu",
+     "label": "뽐뿌",
+     "url": "https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=758562",
+     "postedAt": "2026-12-23T18:28:09+09:00",
+     "price": 13060
+    }
+   ],
+   "postedAt": "2026-12-23T18:28:09+09:00",
+   "firstSeen": "2026-12-23T19:05:31+09:00",
+   "author": "시저크라운",
+   "board": "핫딜",
+   "categoryHint": null,
+   "body": "기본 셔츠 만원대 입니다색상 다양한데 전체적으로 깔끔하네요",
+   "image": null,
+   "tokens": [
+    "릴랙스핏",
+    "셔츠",
+    "스파오"
+   ],
+   "qty": [],
+   "variant": [],
+   "pkey": "txt:8ea741c41ef2b2a6",
+   "primary": true,
+   "lastSeen": "2026-12-23T19:05:31+09:00",
+   "obs": [
+    {
+     "t": "2026-12-23T19:05:31+09:00",
+     "p": 13060
+    }
+   ],
+   "group": {
+    "slug": "fashion",
+    "label": "패션·의류",
+    "emoji": "👕",
+    "score": 4.0
+   },
+   "imageKind": null,
+   "enuri": {
+    "miss": true,
+    "keyword": "스파오 릴랙스핏"
+   },
+   "baseline": {
+    "label": null,
+    "days": 0,
+    "low": 13060,
+    "current": 13060,
+    "hist": [
+     {
+      "t": "2026-12-23T19:05:31+09:00",
+      "p": 13060
+     }
+    ]
    }
+  },
+  {
+   "id": "d8654b995b48f",
+   "signature": "8654b995b48f84f2c5f9",
+   "sigs": [
+    "8654b995b48f84f2c5f9"
+   ],
+   "market": "11st",
+   "marketLabel": "11번가",
+   "marketFrom": "prefix",
+   "title": "코카콜라 제로, 190ml, 30개 + 스프라이트 제로, 190ml, 30개",
+   "titleRaw": "[11번가] 코카콜라 제로, 190ml, 30개 + 스프라이트 제로, 190ml, 30개 (20,790원 티멤/무료)",
+   "price": 20790,
+   "listPrice": null,
+   "shipping": 0,
+   "url": "https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=758561",
+   "source": "ppomppu",
+   "sourceLabel": "뽐뿌",
+   "sources": [
+    {
+     "source": "ppomppu",
+     "label": "뽐뿌",
+     "url": "https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=758561",
+     "postedAt": "2026-12-23T18:23:59+09:00",
+     "price": 20790
+    }
+   ],
+   "postedAt": "2026-12-23T18:23:59+09:00",
+   "firstSeen": "2026-12-23T19:05:31+09:00",
+   "author": "도라징63",
+   "board": "핫딜",
+   "categoryHint": null,
+   "body": "한개에 346원 나와요티멤할인도 받아야합니다",
+   "image": "https://pyw31337.github.io/cart/assets/hotdeal-media/d8654b995b48f.webp",
+   "tokens": [
+    "190ml",
+    "30개",
+    "스프라이트",
+    "제로",
+    "코카콜라"
+   ],
+   "qty": [
+    "190ml",
+    "30개"
+   ],
+   "variant": [],
+   "pkey": "txt:ef63048ad8632301",
+   "primary": true,
+   "lastSeen": "2026-12-23T19:05:31+09:00",
+   "obs": [
+    {
+     "t": "2026-12-23T19:05:31+09:00",
+     "p": 20790
+    }
+   ],
+   "group": {
+    "slug": "soda",
+    "label": "탄산·음료",
+    "emoji": "🥤",
+    "score": 8.0
+   },
+   "imageKind": "deal",
+   "imageAlt": "코카콜라 제로, 190ml, 30개",
+   "imageVia": "d2c43c9ae7e7d",
+   "enuri": {
+    "miss": true,
+    "keyword": "코카콜라 제로,"
+   },
+   "baseline": {
+    "label": null,
+    "days": 0,
+    "low": 20790,
+    "current": 20790,
+    "hist": [
+     {
+      "t": "2026-12-23T19:05:31+09:00",
+      "p": 20790
+     }
+    ]
+   },
+   "spec": {
+    "total": 5700.0,
+    "dim": "ml",
+    "totalText": "5.7L",
+    "unitPrice": 365,
+    "per": 100,
+    "unitLabel": "ml",
+    "unitText": "100ml당 365원"
+   },
+   "unitPrice": 365,
+   "unitText": "100ml당 365원"
   },
   {
    "id": "dc251c9e9ee09",
@@ -600,7 +1272,7 @@
    "variant": [],
    "pkey": "txt:5e66debf5e9c1d53",
    "primary": true,
-   "lastSeen": "2026-12-23T18:35:05+09:00",
+   "lastSeen": "2026-12-23T19:05:28+09:00",
    "obs": [
     {
      "t": "2026-12-23T18:35:05+09:00",
@@ -628,6 +1300,256 @@
      {
       "t": "2026-12-23T18:35:05+09:00",
       "p": 145070
+     }
+    ]
+   },
+   "lastPrice": 145070
+  },
+  {
+   "id": "d6e7c42ee023c",
+   "signature": "6e7c42ee023c13212ceb",
+   "sigs": [
+    "6e7c42ee023c13212ceb"
+   ],
+   "market": "kakao",
+   "marketLabel": "카카오",
+   "marketFrom": "prefix",
+   "title": "겨울왕국 자일리톨 아이스 스톤 40g 3개",
+   "titleRaw": "[카카오] 겨울왕국 자일리톨 아이스 스톤 40g 3개 (9,500원/무료)",
+   "price": 9500,
+   "listPrice": null,
+   "shipping": 0,
+   "url": "https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=758560",
+   "source": "ppomppu",
+   "sourceLabel": "뽐뿌",
+   "sources": [
+    {
+     "source": "ppomppu",
+     "label": "뽐뿌",
+     "url": "https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=758560",
+     "postedAt": "2026-12-23T18:16:23+09:00",
+     "price": 9500
+    }
+   ],
+   "postedAt": "2026-12-23T18:16:23+09:00",
+   "firstSeen": "2026-12-23T19:05:31+09:00",
+   "author": "kjj074869",
+   "board": "핫딜",
+   "categoryHint": null,
+   "body": "총 3개 구성입니다무설탕이에요쿠폰적용하면 9,500원 나옵니다",
+   "image": null,
+   "tokens": [
+    "3개",
+    "40g",
+    "겨울왕국",
+    "스톤",
+    "아이스",
+    "자일리톨"
+   ],
+   "qty": [
+    "3개",
+    "40g"
+   ],
+   "variant": [],
+   "pkey": "txt:50622929b16643d3",
+   "primary": true,
+   "lastSeen": "2026-12-23T19:05:31+09:00",
+   "obs": [
+    {
+     "t": "2026-12-23T19:05:31+09:00",
+     "p": 9500
+    }
+   ],
+   "group": {
+    "slug": "etc",
+    "label": "확인 필요",
+    "emoji": "❓",
+    "score": 0
+   },
+   "imageKind": null,
+   "enuri": {
+    "miss": true,
+    "keyword": "겨울왕국 자일리톨"
+   },
+   "baseline": {
+    "label": null,
+    "days": 0,
+    "low": 9500,
+    "current": 9500,
+    "hist": [
+     {
+      "t": "2026-12-23T19:05:31+09:00",
+      "p": 9500
+     }
+    ]
+   },
+   "spec": {
+    "total": 120.0,
+    "dim": "g",
+    "totalText": "120g"
+   }
+  },
+  {
+   "id": "d0dc92a8fd1ee",
+   "signature": "0dc92a8fd1ee8d5de526",
+   "sigs": [
+    "0dc92a8fd1ee8d5de526"
+   ],
+   "market": "lotteon",
+   "marketLabel": "롯데온",
+   "marketFrom": "prefix",
+   "title": "한돈한우 육즙가득 직화 함박스테이크 1kg",
+   "titleRaw": "[롯데온] 한돈한우 육즙가득 직화 함박스테이크 1kg (125g*8개) (8,940원/무료)",
+   "price": 8940,
+   "listPrice": null,
+   "shipping": 0,
+   "url": "https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=758559",
+   "source": "ppomppu",
+   "sourceLabel": "뽐뿌",
+   "sources": [
+    {
+     "source": "ppomppu",
+     "label": "뽐뿌",
+     "url": "https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=758559",
+     "postedAt": "2026-12-23T18:11:18+09:00",
+     "price": 8940
+    }
+   ],
+   "postedAt": "2026-12-23T18:11:18+09:00",
+   "firstSeen": "2026-12-23T19:05:31+09:00",
+   "author": "이지베",
+   "board": "핫딜",
+   "categoryHint": null,
+   "body": "1kg 8천원대 입니다지마켓에서 후기 8천개 넘는데 여기가 더 싸네요",
+   "image": null,
+   "tokens": [
+    "1kg",
+    "육즙가득",
+    "직화",
+    "한돈한우",
+    "함박스테이크"
+   ],
+   "qty": [
+    "125g",
+    "1kg",
+    "8개"
+   ],
+   "variant": [],
+   "pkey": "txt:662a29102fb6556a",
+   "primary": true,
+   "lastSeen": "2026-12-23T19:05:31+09:00",
+   "obs": [
+    {
+     "t": "2026-12-23T19:05:31+09:00",
+     "p": 8940
+    }
+   ],
+   "group": {
+    "slug": "frozen-meal",
+    "label": "냉동·간편조리",
+    "emoji": "🥟",
+    "score": 99
+   },
+   "imageKind": null,
+   "enuri": {
+    "miss": true,
+    "keyword": "한돈한우 육즙가득"
+   },
+   "baseline": {
+    "label": null,
+    "days": 0,
+    "low": 8940,
+    "current": 8940,
+    "hist": [
+     {
+      "t": "2026-12-23T19:05:31+09:00",
+      "p": 8940
+     }
+    ]
+   },
+   "spec": {
+    "total": 1000.0,
+    "dim": "g",
+    "totalText": "1kg",
+    "unitPrice": 894,
+    "per": 100,
+    "unitLabel": "g",
+    "unitText": "100g당 894원"
+   },
+   "unitPrice": 894,
+   "unitText": "100g당 894원"
+  },
+  {
+   "id": "d86644aa4e39c",
+   "signature": "86644aa4e39c26ebded6",
+   "sigs": [
+    "86644aa4e39c26ebded6"
+   ],
+   "market": "etc",
+   "marketLabel": "기타",
+   "marketFrom": null,
+   "title": "리퍼브 기획전 (다양/4,000원)",
+   "titleRaw": "[ IYSO ] 리퍼브 기획전 (다양/4,000원)",
+   "price": 4000,
+   "listPrice": null,
+   "shipping": null,
+   "url": "https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=758558",
+   "source": "ppomppu",
+   "sourceLabel": "뽐뿌",
+   "sources": [
+    {
+     "source": "ppomppu",
+     "label": "뽐뿌",
+     "url": "https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=758558",
+     "postedAt": "2026-12-23T18:10:59+09:00",
+     "price": 4000
+    }
+   ],
+   "postedAt": "2026-12-23T18:10:59+09:00",
+   "firstSeen": "2026-12-23T19:05:31+09:00",
+   "author": "머머가다",
+   "board": "핫딜",
+   "categoryHint": null,
+   "body": "이소(IYSO) 리퍼브 행사 제품입니다.UKKA WOOD 브라운 컬러인데 스웨이드 질감에 안쪽 퍼 디테일까지 있어서 겨울에 신기 괜찮아 보이네요기존 판매가 168,000원에서 60...",
+   "image": null,
+   "tokens": [
+    "000원",
+    "4",
+    "기획전",
+    "다양",
+    "리퍼브"
+   ],
+   "qty": [],
+   "variant": [],
+   "pkey": "txt:05643dad8cf68fd5",
+   "primary": true,
+   "lastSeen": "2026-12-23T19:05:31+09:00",
+   "obs": [
+    {
+     "t": "2026-12-23T19:05:31+09:00",
+     "p": 4000
+    }
+   ],
+   "group": {
+    "slug": "etc",
+    "label": "확인 필요",
+    "emoji": "❓",
+    "score": 0
+   },
+   "imageKind": null,
+   "enuri": {
+    "miss": true,
+    "keyword": "리퍼브 기획전"
+   },
+   "baseline": {
+    "label": null,
+    "days": 0,
+    "low": 4000,
+    "current": 4000,
+    "hist": [
+     {
+      "t": "2026-12-23T19:05:31+09:00",
+      "p": 4000
      }
     ]
    }
@@ -675,7 +1597,7 @@
    "variant": [],
    "pkey": "txt:e33522c8c25f5ea6",
    "primary": true,
-   "lastSeen": "2026-12-23T18:35:08+09:00",
+   "lastSeen": "2026-12-23T19:05:31+09:00",
    "obs": [
     {
      "t": "2026-12-23T18:05:58+09:00",
@@ -754,7 +1676,7 @@
    "variant": [],
    "pkey": "txt:b79ccc43ff6c4af6",
    "primary": true,
-   "lastSeen": "2026-12-23T18:35:08+09:00",
+   "lastSeen": "2026-12-23T19:05:31+09:00",
    "obs": [
     {
      "t": "2026-12-23T18:05:58+09:00",
@@ -831,7 +1753,7 @@
    "variant": [],
    "pkey": "txt:8b7300161e62417b",
    "primary": true,
-   "lastSeen": "2026-12-23T18:35:08+09:00",
+   "lastSeen": "2026-12-23T19:05:31+09:00",
    "obs": [
     {
      "t": "2026-12-23T18:05:58+09:00",
@@ -913,7 +1835,7 @@
    "variant": [],
    "pkey": "txt:7c8a0b70d4ced8d9",
    "primary": true,
-   "lastSeen": "2026-12-23T18:35:08+09:00",
+   "lastSeen": "2026-12-23T19:05:31+09:00",
    "obs": [
     {
      "t": "2026-12-23T18:05:58+09:00",
@@ -987,7 +1909,7 @@
    "variant": [],
    "pkey": "txt:eeb154b1b5526c8a",
    "primary": true,
-   "lastSeen": "2026-12-23T18:35:08+09:00",
+   "lastSeen": "2026-12-23T19:05:31+09:00",
    "obs": [
     {
      "t": "2026-12-23T18:05:58+09:00",
@@ -1058,7 +1980,7 @@
    "variant": [],
    "pkey": "txt:f1c923cc68776563",
    "primary": true,
-   "lastSeen": "2026-12-23T18:35:08+09:00",
+   "lastSeen": "2026-12-23T19:05:31+09:00",
    "obs": [
     {
      "t": "2026-12-23T18:05:58+09:00",
@@ -1127,7 +2049,7 @@
    "variant": [],
    "pkey": "txt:17c6edb89553a43a",
    "primary": true,
-   "lastSeen": "2026-12-23T18:35:08+09:00",
+   "lastSeen": "2026-12-23T19:05:31+09:00",
    "obs": [
     {
      "t": "2026-12-23T18:05:58+09:00",
@@ -1196,7 +2118,7 @@
    "variant": [],
    "pkey": "txt:9f7ac0ce4d34c3ef",
    "primary": true,
-   "lastSeen": "2026-12-23T18:35:05+09:00",
+   "lastSeen": "2026-12-23T19:05:28+09:00",
    "obs": [
     {
      "t": "2026-12-23T18:05:53+09:00",
@@ -1275,7 +2197,7 @@
    "variant": [],
    "pkey": "txt:59f9d2ced9d326b3",
    "primary": true,
-   "lastSeen": "2026-12-23T18:35:08+09:00",
+   "lastSeen": "2026-12-23T19:05:31+09:00",
    "obs": [
     {
      "t": "2026-12-23T18:35:08+09:00",
@@ -1315,7 +2237,8 @@
     "unitText": "100매당 779원"
    },
    "unitPrice": 779,
-   "unitText": "100매당 779원"
+   "unitText": "100매당 779원",
+   "lastPrice": 15580
   },
   {
    "id": "df159c27d88bd",
@@ -1362,7 +2285,7 @@
    "variant": [],
    "pkey": "url:feedbfa67fb9af67",
    "primary": true,
-   "lastSeen": "2026-12-23T18:35:08+09:00",
+   "lastSeen": "2026-12-23T19:05:31+09:00",
    "obs": [
     {
      "t": "2026-12-23T18:35:08+09:00",
@@ -1396,7 +2319,8 @@
     "total": 2000.0,
     "dim": "ml",
     "totalText": "2L"
-   }
+   },
+   "lastPrice": 9700
   },
   {
    "id": "da2fd349929b1",
@@ -1443,7 +2367,7 @@
    "variant": [],
    "pkey": "txt:ac54cfe1d141fa2a",
    "primary": true,
-   "lastSeen": "2026-12-23T18:35:08+09:00",
+   "lastSeen": "2026-12-23T19:05:31+09:00",
    "obs": [
     {
      "t": "2026-12-23T18:35:08+09:00",
@@ -1472,7 +2396,8 @@
       "p": 138100
      }
     ]
-   }
+   },
+   "lastPrice": 138100
   },
   {
    "id": "d4ad08230b9f5",
@@ -1521,7 +2446,7 @@
    "variant": [],
    "pkey": "txt:73d2373538c96806",
    "primary": true,
-   "lastSeen": "2026-12-23T18:35:08+09:00",
+   "lastSeen": "2026-12-23T19:05:31+09:00",
    "obs": [
     {
      "t": "2026-12-23T18:35:08+09:00",
@@ -1561,7 +2486,8 @@
     "unitText": "봉당 678원"
    },
    "unitPrice": 678,
-   "unitText": "봉당 678원"
+   "unitText": "봉당 678원",
+   "lastPrice": 13570
   },
   {
    "id": "d4b5bff212a19",
@@ -1609,7 +2535,7 @@
    "variant": [],
    "pkey": "txt:35b2512f5d45fa2a",
    "primary": true,
-   "lastSeen": "2026-12-23T18:35:08+09:00",
+   "lastSeen": "2026-12-23T19:05:31+09:00",
    "obs": [
     {
      "t": "2026-12-23T18:35:08+09:00",
@@ -1638,7 +2564,8 @@
       "p": 1126600
      }
     ]
-   }
+   },
+   "lastPrice": 1126600
   },
   {
    "id": "d8e3deec1ffd6",
@@ -1684,7 +2611,7 @@
    "variant": [],
    "pkey": "txt:ed1de69c36a6125d",
    "primary": true,
-   "lastSeen": "2026-12-23T18:35:08+09:00",
+   "lastSeen": "2026-12-23T19:05:31+09:00",
    "obs": [
     {
      "t": "2026-12-23T18:35:08+09:00",
@@ -1718,7 +2645,8 @@
     "total": 24.0,
     "dim": "개",
     "totalText": "24개"
-   }
+   },
+   "lastPrice": 19460
   },
   {
    "id": "d8b19a2656139",
@@ -1766,7 +2694,7 @@
    "variant": [],
    "pkey": "txt:afe6f980e817e945",
    "primary": true,
-   "lastSeen": "2026-12-23T18:35:08+09:00",
+   "lastSeen": "2026-12-23T19:05:31+09:00",
    "obs": [
     {
      "t": "2026-12-23T18:35:08+09:00",
@@ -1806,7 +2734,8 @@
     "unitText": "100g당 801원"
    },
    "unitPrice": 801,
-   "unitText": "100g당 801원"
+   "unitText": "100g당 801원",
+   "lastPrice": 8010
   },
   {
    "id": "d6595b91c6896",
@@ -1862,7 +2791,7 @@
    "variant": [],
    "pkey": "txt:a6b8f032f031f342",
    "primary": true,
-   "lastSeen": "2026-12-23T18:35:08+09:00",
+   "lastSeen": "2026-12-23T19:05:31+09:00",
    "obs": [
     {
      "t": "2026-12-23T18:35:08+09:00",
@@ -1896,7 +2825,8 @@
     "total": 72.0,
     "dim": "g",
     "totalText": "72g"
-   }
+   },
+   "lastPrice": 10900
   },
   {
    "id": "d8024776706e3",
@@ -1942,7 +2872,7 @@
    "variant": [],
    "pkey": "txt:678f45741fa09182",
    "primary": true,
-   "lastSeen": "2026-12-23T18:35:08+09:00",
+   "lastSeen": "2026-12-23T19:05:31+09:00",
    "obs": [
     {
      "t": "2026-12-23T17:34:54+09:00",
@@ -2014,7 +2944,7 @@
    "variant": [],
    "pkey": "txt:426000499bee4e66",
    "primary": true,
-   "lastSeen": "2026-12-23T18:35:08+09:00",
+   "lastSeen": "2026-12-23T19:05:31+09:00",
    "obs": [
     {
      "t": "2026-12-23T17:34:54+09:00",
@@ -2082,7 +3012,7 @@
    "variant": [],
    "pkey": "txt:58f42d9deee49579",
    "primary": true,
-   "lastSeen": "2026-12-23T18:35:08+09:00",
+   "lastSeen": "2026-12-23T19:05:31+09:00",
    "obs": [
     {
      "t": "2026-12-23T17:34:54+09:00",
@@ -2153,7 +3083,7 @@
    "variant": [],
    "pkey": "txt:6b03343eeb3aa2df",
    "primary": true,
-   "lastSeen": "2026-12-23T18:35:08+09:00",
+   "lastSeen": "2026-12-23T19:05:31+09:00",
    "obs": [
     {
      "t": "2026-12-23T17:34:54+09:00",
@@ -2224,7 +3154,7 @@
    "variant": [],
    "pkey": "txt:ece69968619cb683",
    "primary": true,
-   "lastSeen": "2026-12-23T18:35:08+09:00",
+   "lastSeen": "2026-12-23T19:05:31+09:00",
    "obs": [
     {
      "t": "2026-12-23T17:34:54+09:00",
@@ -2296,7 +3226,7 @@
    "variant": [],
    "pkey": "txt:73e2a55f6d695089",
    "primary": true,
-   "lastSeen": "2026-12-23T18:35:08+09:00",
+   "lastSeen": "2026-12-23T19:05:31+09:00",
    "obs": [
     {
      "t": "2026-12-23T17:34:54+09:00",
@@ -2371,7 +3301,7 @@
    "variant": [],
    "pkey": "txt:8573641de4326c82",
    "primary": true,
-   "lastSeen": "2026-12-23T18:35:08+09:00",
+   "lastSeen": "2026-12-23T19:05:31+09:00",
    "obs": [
     {
      "t": "2026-12-23T17:34:54+09:00",
@@ -2444,7 +3374,7 @@
    "variant": [],
    "pkey": "url:1b6768275f7358f7",
    "primary": true,
-   "lastSeen": "2026-12-23T18:35:08+09:00",
+   "lastSeen": "2026-12-23T19:05:31+09:00",
    "obs": [
     {
      "t": "2026-12-23T18:05:58+09:00",
@@ -2538,7 +3468,7 @@
    "variant": [],
    "pkey": "txt:515f254923e18504",
    "primary": true,
-   "lastSeen": "2026-12-23T18:35:08+09:00",
+   "lastSeen": "2026-12-23T19:05:31+09:00",
    "obs": [
     {
      "t": "2026-12-23T18:05:58+09:00",
@@ -2716,7 +3646,7 @@
    "variant": [],
    "pkey": "txt:8966adadb4eecdba",
    "primary": true,
-   "lastSeen": "2026-12-23T18:35:05+09:00",
+   "lastSeen": "2026-12-23T19:05:28+09:00",
    "obs": [
     {
      "t": "2026-12-23T17:34:51+09:00",
@@ -3061,7 +3991,7 @@
    "variant": [],
    "pkey": "txt:bfebbd06c6ea1e12",
    "primary": true,
-   "lastSeen": "2026-12-23T18:35:05+09:00",
+   "lastSeen": "2026-12-23T19:05:28+09:00",
    "obs": [
     {
      "t": "2026-12-23T17:34:51+09:00",
@@ -3661,7 +4591,7 @@
    ],
    "pkey": "txt:87fe2cd4b91b021d",
    "primary": true,
-   "lastSeen": "2026-12-23T18:35:05+09:00",
+   "lastSeen": "2026-12-23T19:05:28+09:00",
    "obs": [
     {
      "t": "2026-12-23T17:34:51+09:00",
@@ -3738,7 +4668,7 @@
    "variant": [],
    "pkey": "txt:c7c6ee4f6132fe85",
    "primary": true,
-   "lastSeen": "2026-12-23T18:35:08+09:00",
+   "lastSeen": "2026-12-23T19:05:31+09:00",
    "obs": [
     {
      "t": "2026-12-23T17:05:07+09:00",
@@ -4022,7 +4952,7 @@
    "variant": [],
    "pkey": "txt:bee093830634e38c",
    "primary": true,
-   "lastSeen": "2026-12-23T18:35:08+09:00",
+   "lastSeen": "2026-12-23T19:05:31+09:00",
    "obs": [
     {
      "t": "2026-12-23T17:05:07+09:00",
@@ -4095,7 +5025,7 @@
    "variant": [],
    "pkey": "txt:5e2d47f6ff21b0af",
    "primary": true,
-   "lastSeen": "2026-12-23T18:35:08+09:00",
+   "lastSeen": "2026-12-23T19:05:31+09:00",
    "obs": [
     {
      "t": "2026-12-23T17:05:07+09:00",
@@ -4510,7 +5440,7 @@
    "variant": [],
    "pkey": "txt:60dc816220b2af41",
    "primary": true,
-   "lastSeen": "2026-12-23T18:35:05+09:00",
+   "lastSeen": "2026-12-23T19:05:28+09:00",
    "obs": [
     {
      "t": "2026-12-23T17:05:04+09:00",
@@ -4764,7 +5694,7 @@
    "variant": [],
    "pkey": "txt:8f7c129995314e0c",
    "primary": true,
-   "lastSeen": "2026-12-23T18:35:08+09:00",
+   "lastSeen": "2026-12-23T19:05:31+09:00",
    "obs": [
     {
      "t": "2026-12-23T17:34:54+09:00",
@@ -5096,7 +6026,7 @@
    "variant": [],
    "pkey": "txt:4cc27f191f234652",
    "primary": true,
-   "lastSeen": "2026-12-23T18:35:05+09:00",
+   "lastSeen": "2026-12-23T19:05:28+09:00",
    "obs": [
     {
      "t": "2026-12-23T17:05:04+09:00",
@@ -5345,7 +6275,7 @@
    "variant": [],
    "pkey": "txt:77ebea8d9f4a33ae",
    "primary": true,
-   "lastSeen": "2026-12-23T18:35:08+09:00",
+   "lastSeen": "2026-12-23T19:05:31+09:00",
    "obs": [
     {
      "t": "2026-12-23T16:35:54+09:00",
@@ -5415,7 +6345,7 @@
    "variant": [],
    "pkey": "txt:89a8d27ccf2efa6a",
    "primary": true,
-   "lastSeen": "2026-12-23T18:35:08+09:00",
+   "lastSeen": "2026-12-23T19:05:31+09:00",
    "obs": [
     {
      "t": "2026-12-23T16:35:54+09:00",
@@ -5757,7 +6687,7 @@
    "variant": [],
    "pkey": "txt:151840ac68bdd84b",
    "primary": true,
-   "lastSeen": "2026-12-23T18:35:08+09:00",
+   "lastSeen": "2026-12-23T19:05:31+09:00",
    "obs": [
     {
      "t": "2026-12-23T16:35:54+09:00",
@@ -5830,7 +6760,7 @@
    "variant": [],
    "pkey": "txt:4c2de5bed8df3bc9",
    "primary": true,
-   "lastSeen": "2026-12-23T18:35:08+09:00",
+   "lastSeen": "2026-12-23T19:05:31+09:00",
    "obs": [
     {
      "t": "2026-12-23T16:35:54+09:00",
@@ -5907,7 +6837,7 @@
    "variant": [],
    "pkey": "txt:0d6bdd52c0fc20ab",
    "primary": true,
-   "lastSeen": "2026-12-23T18:35:05+09:00",
+   "lastSeen": "2026-12-23T19:05:28+09:00",
    "obs": [
     {
      "t": "2026-12-23T16:35:50+09:00",
@@ -6332,7 +7262,7 @@
    "variant": [],
    "pkey": "txt:664ab3379a1b1f99",
    "primary": true,
-   "lastSeen": "2026-12-23T18:35:05+09:00",
+   "lastSeen": "2026-12-23T19:05:28+09:00",
    "obs": [
     {
      "t": "2026-12-23T16:35:50+09:00",
@@ -6492,7 +7422,7 @@
    "variant": [],
    "pkey": "txt:5c42e1213b4ccd87",
    "primary": true,
-   "lastSeen": "2026-12-23T18:35:05+09:00",
+   "lastSeen": "2026-12-23T19:05:28+09:00",
    "obs": [
     {
      "t": "2026-12-23T16:35:50+09:00",
@@ -6657,7 +7587,7 @@
    "variant": [],
    "pkey": "txt:edf76227513ccf0d",
    "primary": true,
-   "lastSeen": "2026-12-23T18:35:05+09:00",
+   "lastSeen": "2026-12-23T19:05:28+09:00",
    "obs": [
     {
      "t": "2026-12-23T16:35:50+09:00",
@@ -6906,7 +7836,7 @@
    "variant": [],
    "pkey": "txt:341213229619769b",
    "primary": true,
-   "lastSeen": "2026-12-23T18:35:05+09:00",
+   "lastSeen": "2026-12-23T19:05:28+09:00",
    "obs": [
     {
      "t": "2026-12-23T16:35:50+09:00",
@@ -7073,7 +8003,7 @@
    "variant": [],
    "pkey": "txt:34246a8943175de3",
    "primary": true,
-   "lastSeen": "2026-12-23T18:35:08+09:00",
+   "lastSeen": "2026-12-23T19:05:31+09:00",
    "obs": [
     {
      "t": "2026-12-23T16:04:56+09:00",
@@ -7251,7 +8181,7 @@
    "variant": [],
    "pkey": "txt:16327dc3d372aeab",
    "primary": true,
-   "lastSeen": "2026-12-23T18:35:08+09:00",
+   "lastSeen": "2026-12-23T19:05:31+09:00",
    "obs": [
     {
      "t": "2026-12-23T16:04:56+09:00",
@@ -7477,7 +8407,7 @@
    "variant": [],
    "pkey": "txt:e03cc13468dba3fe",
    "primary": true,
-   "lastSeen": "2026-12-23T18:35:08+09:00",
+   "lastSeen": "2026-12-23T19:05:31+09:00",
    "obs": [
     {
      "t": "2026-12-23T16:04:56+09:00",
@@ -7640,7 +8570,7 @@
    "variant": [],
    "pkey": "txt:3e1305ed001cfcb5",
    "primary": true,
-   "lastSeen": "2026-12-23T18:35:05+09:00",
+   "lastSeen": "2026-12-23T19:05:28+09:00",
    "obs": [
     {
      "t": "2026-12-23T16:04:53+09:00",
@@ -7725,7 +8655,7 @@
    "variant": [],
    "pkey": "txt:4392d2104481132c",
    "primary": true,
-   "lastSeen": "2026-12-23T18:35:05+09:00",
+   "lastSeen": "2026-12-23T19:05:28+09:00",
    "obs": [
     {
      "t": "2026-12-23T16:04:53+09:00",
@@ -7850,10 +8780,10 @@
    "sourceLabel": "아카라이브",
    "sources": [
     {
-     "source": "ppomppu",
-     "label": "뽐뿌",
-     "url": "https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=758543",
-     "postedAt": "2026-12-23T17:15:49+09:00",
+     "source": "arca",
+     "label": "아카라이브",
+     "url": "https://arca.live/b/hotdeal/193111391",
+     "postedAt": "2026-12-23T15:55:00+09:00",
      "price": 15900
     }
    ],
@@ -7876,7 +8806,7 @@
    "variant": [],
    "pkey": "txt:c8647781b5c855b9",
    "primary": true,
-   "lastSeen": "2026-12-23T18:35:08+09:00",
+   "lastSeen": "2026-12-23T19:05:28+09:00",
    "obs": [
     {
      "t": "2026-12-23T16:04:53+09:00",
@@ -8128,7 +9058,7 @@
    "variant": [],
    "pkey": "txt:aac119a6b574fbc6",
    "primary": true,
-   "lastSeen": "2026-12-23T18:35:05+09:00",
+   "lastSeen": "2026-12-23T19:05:28+09:00",
    "obs": [
     {
      "t": "2026-12-23T16:04:53+09:00",
@@ -8220,7 +9150,7 @@
    "variant": [],
    "pkey": "txt:bbba824b5cf4bbe9",
    "primary": true,
-   "lastSeen": "2026-12-23T18:35:05+09:00",
+   "lastSeen": "2026-12-23T19:05:28+09:00",
    "obs": [
     {
      "t": "2026-12-23T16:04:53+09:00",
@@ -8696,7 +9626,7 @@
    "variant": [],
    "pkey": "txt:c196eacb8ce898df",
    "primary": true,
-   "lastSeen": "2026-12-23T18:35:08+09:00",
+   "lastSeen": "2026-12-23T19:05:31+09:00",
    "obs": [
     {
      "t": "2026-12-23T15:36:12+09:00",
@@ -8769,7 +9699,7 @@
    "variant": [],
    "pkey": "txt:0505280595e649b4",
    "primary": true,
-   "lastSeen": "2026-12-23T18:35:08+09:00",
+   "lastSeen": "2026-12-23T19:05:31+09:00",
    "obs": [
     {
      "t": "2026-12-23T15:36:12+09:00",
@@ -9515,7 +10445,7 @@
    "variant": [],
    "pkey": "txt:59ea22fed3afc87a",
    "primary": true,
-   "lastSeen": "2026-12-23T18:35:05+09:00",
+   "lastSeen": "2026-12-23T19:05:28+09:00",
    "obs": [
     {
      "t": "2026-12-23T15:36:08+09:00",
@@ -9676,7 +10606,7 @@
    "variant": [],
    "pkey": "txt:1016cc0d36f0d462",
    "primary": true,
-   "lastSeen": "2026-12-23T18:35:08+09:00",
+   "lastSeen": "2026-12-23T19:05:31+09:00",
    "obs": [
     {
      "t": "2026-12-23T15:04:38+09:00",
@@ -10134,82 +11064,6 @@
    "lastPrice": null
   },
   {
-   "id": "deb271249af16",
-   "signature": "eb271249af16dfb08a2c",
-   "sigs": [
-    "eb271249af16dfb08a2c"
-   ],
-   "market": "etc",
-   "marketLabel": "기타",
-   "marketFrom": null,
-   "title": "모리나가 소금카라멜 시오카라멜 83g X 3개 ...",
-   "titleRaw": "모리나가 소금카라멜 시오카라멜 83g X 3개 ...",
-   "price": null,
-   "listPrice": null,
-   "shipping": null,
-   "url": "https://eomisae.co.kr/217302732",
-   "source": "eomisae",
-   "sourceLabel": "어미새",
-   "sources": [
-    {
-     "source": "eomisae",
-     "label": "어미새",
-     "url": "https://eomisae.co.kr/217302732",
-     "postedAt": null,
-     "price": null
-    }
-   ],
-   "postedAt": null,
-   "firstSeen": "2026-12-23T15:04:38+09:00",
-   "author": null,
-   "board": "핫딜",
-   "categoryHint": null,
-   "body": "",
-   "image": "https://pyw31337.github.io/cart/assets/hotdeal-media/deb271249af16.webp",
-   "tokens": [
-    "3개",
-    "83g",
-    "모리나가",
-    "소금카라멜",
-    "시오카라멜"
-   ],
-   "qty": [
-    "3개",
-    "83g"
-   ],
-   "variant": [],
-   "pkey": "txt:305b2d2a7d9cb92a",
-   "primary": true,
-   "lastSeen": "2026-12-23T15:04:38+09:00",
-   "obs": [
-    {
-     "t": "2026-12-23T15:04:38+09:00",
-     "p": null
-    }
-   ],
-   "group": {
-    "slug": "sauce",
-    "label": "조미료·소스",
-    "emoji": "🧂",
-    "score": 4.0
-   },
-   "imageKind": "page",
-   "enuri": {
-    "miss": true,
-    "keyword": "모리나가 소금카라멜"
-   },
-   "baseline": {
-    "label": null,
-    "days": 0
-   },
-   "spec": {
-    "total": 249.0,
-    "dim": "g",
-    "totalText": "249g"
-   },
-   "imageAlt": "모리나가 소금카라멜 시오카라멜 83g X 3개 ..."
-  },
-  {
    "id": "dcdbaea9a3144",
    "signature": "cdbaea9a31441cb8fa7d",
    "sigs": [
@@ -10326,7 +11180,7 @@
    "variant": [],
    "pkey": "txt:04d86c175af2a589",
    "primary": true,
-   "lastSeen": "2026-12-23T18:35:05+09:00",
+   "lastSeen": "2026-12-23T19:05:28+09:00",
    "obs": [
     {
      "t": "2026-12-23T15:36:08+09:00",
@@ -10405,7 +11259,7 @@
    "variant": [],
    "pkey": "txt:e5ec301c1622e973",
    "primary": true,
-   "lastSeen": "2026-12-23T18:35:05+09:00",
+   "lastSeen": "2026-12-23T19:05:28+09:00",
    "obs": [
     {
      "t": "2026-12-23T15:36:08+09:00",
@@ -10639,7 +11493,7 @@
    "variant": [],
    "pkey": "txt:fc2305b8e3bfc691",
    "primary": true,
-   "lastSeen": "2026-12-23T18:35:05+09:00",
+   "lastSeen": "2026-12-23T19:05:28+09:00",
    "obs": [
     {
      "t": "2026-12-23T15:36:08+09:00",
@@ -10730,7 +11584,7 @@
    "variant": [],
    "pkey": "txt:1bc80cf83beb537b",
    "primary": true,
-   "lastSeen": "2026-12-23T18:35:05+09:00",
+   "lastSeen": "2026-12-23T19:05:28+09:00",
    "obs": [
     {
      "t": "2026-12-23T15:36:08+09:00",
@@ -11248,7 +12102,7 @@
    "variant": [],
    "pkey": "txt:a2b54e990903a178",
    "primary": true,
-   "lastSeen": "2026-12-23T18:35:08+09:00",
+   "lastSeen": "2026-12-23T19:05:31+09:00",
    "obs": [
     {
      "t": "2026-12-23T14:34:38+09:00",
@@ -11317,7 +12171,7 @@
    "variant": [],
    "pkey": "txt:2a4dba83546dd8fc",
    "primary": true,
-   "lastSeen": "2026-12-23T18:35:05+09:00",
+   "lastSeen": "2026-12-23T19:05:28+09:00",
    "obs": [
     {
      "t": "2026-12-23T14:34:37+09:00",
@@ -11658,7 +12512,7 @@
    "variant": [],
    "pkey": "txt:76a8dddd1b04abfe",
    "primary": true,
-   "lastSeen": "2026-12-23T18:35:05+09:00",
+   "lastSeen": "2026-12-23T19:05:28+09:00",
    "obs": [
     {
      "t": "2026-12-23T15:36:08+09:00",
@@ -12444,7 +13298,7 @@
    "variant": [],
    "pkey": "txt:ce8404e52823357a",
    "primary": true,
-   "lastSeen": "2026-12-23T18:35:05+09:00",
+   "lastSeen": "2026-12-23T19:05:28+09:00",
    "obs": [
     {
      "t": "2026-12-23T14:09:50+09:00",
@@ -12536,7 +13390,7 @@
    "variant": [],
    "pkey": "txt:3c314622b753fba2",
    "primary": true,
-   "lastSeen": "2026-12-23T18:35:05+09:00",
+   "lastSeen": "2026-12-23T19:05:28+09:00",
    "obs": [
     {
      "t": "2026-12-23T14:09:50+09:00",
@@ -12628,7 +13482,7 @@
    "variant": [],
    "pkey": "txt:8c575d5bbdaeb19d",
    "primary": true,
-   "lastSeen": "2026-12-23T18:35:05+09:00",
+   "lastSeen": "2026-12-23T19:05:28+09:00",
    "obs": [
     {
      "t": "2026-12-23T15:36:08+09:00",
@@ -12874,7 +13728,7 @@
    "variant": [],
    "pkey": "txt:2a7125d4d32f92b0",
    "primary": true,
-   "lastSeen": "2026-12-23T18:35:05+09:00",
+   "lastSeen": "2026-12-23T19:05:28+09:00",
    "obs": [
     {
      "t": "2026-12-23T14:09:50+09:00",
@@ -13614,7 +14468,7 @@
    "variant": [],
    "pkey": "txt:10edd620f1f9cbe1",
    "primary": true,
-   "lastSeen": "2026-12-23T18:35:05+09:00",
+   "lastSeen": "2026-12-23T19:05:28+09:00",
    "obs": [
     {
      "t": "2026-12-23T14:09:50+09:00",
@@ -14676,7 +15530,7 @@
    "variant": [],
    "pkey": "txt:16bfe42eb6d8f1b8",
    "primary": true,
-   "lastSeen": "2026-12-23T18:35:05+09:00",
+   "lastSeen": "2026-12-23T19:05:28+09:00",
    "obs": [
     {
      "t": "2026-12-23T13:34:21+09:00",
@@ -14822,7 +15676,7 @@
    "board": "핫딜",
    "categoryHint": null,
    "body": "",
-   "image": null,
+   "image": "https://pyw31337.github.io/cart/assets/hotdeal-media/dbf4fd49fb85c.webp",
    "tokens": [
     "1",
     "9만",
@@ -14848,7 +15702,7 @@
     "emoji": "👕",
     "score": 6
    },
-   "imageKind": null,
+   "imageKind": "page",
    "enuri": {
     "miss": true,
     "keyword": "GU 지유"
@@ -14865,7 +15719,8 @@
      }
     ]
    },
-   "lastPrice": 19000
+   "lastPrice": 19000,
+   "imageAlt": "GU 지유 나일론 보스턴백 1.9만"
   },
   {
    "id": "d717b147e4ace",
@@ -14913,7 +15768,7 @@
    "variant": [],
    "pkey": "txt:4577fe43e2c6ffde",
    "primary": true,
-   "lastSeen": "2026-12-23T18:35:08+09:00",
+   "lastSeen": "2026-12-23T19:05:31+09:00",
    "obs": [
     {
      "t": "2026-12-23T13:04:47+09:00",
@@ -15134,7 +15989,7 @@
    "variant": [],
    "pkey": "txt:5181df637176d1b1",
    "primary": true,
-   "lastSeen": "2026-12-23T14:34:38+09:00",
+   "lastSeen": "2026-12-23T19:05:31+09:00",
    "obs": [
     {
      "t": "2026-12-23T13:04:47+09:00",
@@ -15191,7 +16046,7 @@
    "board": "핫딜",
    "categoryHint": null,
    "body": "",
-   "image": null,
+   "image": "https://pyw31337.github.io/cart/assets/hotdeal-media/d6910ec48bf4a.webp",
    "tokens": [
     "cos",
     "상품",
@@ -15214,7 +16069,7 @@
     "emoji": "❓",
     "score": 0
    },
-   "imageKind": null,
+   "imageKind": "page",
    "enuri": {
     "miss": true,
     "keyword": "COS 세일"
@@ -15223,7 +16078,8 @@
     "label": null,
     "days": 0
    },
-   "lastPrice": null
+   "lastPrice": null,
+   "imageAlt": "COS 세일 상품 추가"
   },
   {
    "id": "dc888734bdaf9",
@@ -15999,7 +16855,7 @@
    "variant": [],
    "pkey": "txt:1881ad854db5904e",
    "primary": true,
-   "lastSeen": "2026-12-23T18:35:08+09:00",
+   "lastSeen": "2026-12-23T19:05:31+09:00",
    "obs": [
     {
      "t": "2026-12-23T12:34:54+09:00",
@@ -16079,7 +16935,7 @@
    "variant": [],
    "pkey": "txt:45d13cb885b5fc25",
    "primary": true,
-   "lastSeen": "2026-12-23T18:35:08+09:00",
+   "lastSeen": "2026-12-23T19:05:31+09:00",
    "obs": [
     {
      "t": "2026-12-23T12:34:54+09:00",
@@ -16171,7 +17027,7 @@
    "variant": [],
    "pkey": "txt:d24f34914cabb0e8",
    "primary": true,
-   "lastSeen": "2026-12-23T18:35:08+09:00",
+   "lastSeen": "2026-12-23T19:05:31+09:00",
    "obs": [
     {
      "t": "2026-12-23T12:34:54+09:00",
@@ -16306,7 +17162,7 @@
    "variant": [],
    "pkey": "txt:662d5206b8ddd504",
    "primary": true,
-   "lastSeen": "2026-12-23T18:35:08+09:00",
+   "lastSeen": "2026-12-23T19:05:31+09:00",
    "obs": [
     {
      "t": "2026-12-23T12:34:54+09:00",
@@ -17077,7 +17933,7 @@
    "variant": [],
    "pkey": "txt:49f9edd0964b788f",
    "primary": true,
-   "lastSeen": "2026-12-23T18:35:05+09:00",
+   "lastSeen": "2026-12-23T19:05:28+09:00",
    "obs": [
     {
      "t": "2026-12-23T12:34:52+09:00",
@@ -17246,7 +18102,7 @@
    "variant": [],
    "pkey": "txt:714fde8c64546922",
    "primary": true,
-   "lastSeen": "2026-12-23T18:35:08+09:00",
+   "lastSeen": "2026-12-23T19:05:31+09:00",
    "obs": [
     {
      "t": "2026-12-23T12:05:58+09:00",
@@ -19139,7 +19995,7 @@
    "variant": [],
    "pkey": "txt:ab9e35a7a1179545",
    "primary": true,
-   "lastSeen": "2026-12-23T18:35:05+09:00",
+   "lastSeen": "2026-12-23T19:05:28+09:00",
    "obs": [
     {
      "t": "2026-12-23T12:34:52+09:00",
@@ -21533,13 +22389,13 @@
     "model": "airfryer",
     "label": "에어프라이어",
     "median": 40000,
-    "sample": 121,
+    "sample": 120,
     "lowSample": false,
     "platforms": {
      "joongna": {
       "label": "중고나라",
       "fetched": 50,
-      "kept": 50,
+      "kept": 49,
       "droppedBelowFloor": 0,
       "status": 200,
       "error": null
@@ -22124,7 +22980,7 @@
    "variant": [],
    "pkey": "txt:6a88b10b1a65880a",
    "primary": true,
-   "lastSeen": "2026-12-23T18:35:05+09:00",
+   "lastSeen": "2026-12-23T19:05:28+09:00",
    "obs": [
     {
      "t": "2026-12-23T11:05:05+09:00",
@@ -22202,7 +23058,7 @@
    "variant": [],
    "pkey": "txt:b9457d71ed45a6f3",
    "primary": true,
-   "lastSeen": "2026-12-23T18:35:05+09:00",
+   "lastSeen": "2026-12-23T19:05:28+09:00",
    "obs": [
     {
      "t": "2026-12-23T11:05:05+09:00",
@@ -22356,7 +23212,7 @@
    "variant": [],
    "pkey": "txt:8a002025ee5fa78f",
    "primary": true,
-   "lastSeen": "2026-12-23T18:35:05+09:00",
+   "lastSeen": "2026-12-23T19:05:28+09:00",
    "obs": [
     {
      "t": "2026-12-23T11:05:05+09:00",
@@ -24536,7 +25392,7 @@
    "variant": [],
    "pkey": "txt:b70fe203f0a4f1e0",
    "primary": true,
-   "lastSeen": "2026-12-23T18:35:05+09:00",
+   "lastSeen": "2026-12-23T19:05:28+09:00",
    "obs": [
     {
      "t": "2026-12-23T10:05:06+09:00",
@@ -25528,7 +26384,7 @@
    "variant": [],
    "pkey": "txt:d57f365838ccbb6b",
    "primary": true,
-   "lastSeen": "2026-12-23T18:35:08+09:00",
+   "lastSeen": "2026-12-23T19:05:31+09:00",
    "obs": [
     {
      "t": "2026-12-23T09:34:34+09:00",
@@ -25714,7 +26570,7 @@
    "variant": [],
    "pkey": "txt:334fc5ce14149c53",
    "primary": true,
-   "lastSeen": "2026-12-23T18:35:05+09:00",
+   "lastSeen": "2026-12-23T19:05:28+09:00",
    "obs": [
     {
      "t": "2026-12-23T09:34:32+09:00",
@@ -26554,7 +27410,7 @@
    "variant": [],
    "pkey": "txt:701b46a081a8f6bf",
    "primary": true,
-   "lastSeen": "2026-12-23T18:35:09+09:00",
+   "lastSeen": "2026-12-23T19:05:32+09:00",
    "obs": [
     {
      "t": "2026-12-23T18:35:09+09:00",
@@ -26595,7 +27451,8 @@
     "unitText": "개당 364원"
    },
    "unitPrice": 364,
-   "unitText": "개당 364원"
+   "unitText": "개당 364원",
+   "lastPrice": 11660
   },
   {
    "id": "da80f69f7c60d",
@@ -26641,7 +27498,7 @@
    "variant": [],
    "pkey": "txt:785f91c01a23934a",
    "primary": true,
-   "lastSeen": "2026-12-23T18:35:08+09:00",
+   "lastSeen": "2026-12-23T19:05:31+09:00",
    "obs": [
     {
      "t": "2026-12-23T09:05:13+09:00",
@@ -26707,7 +27564,7 @@
    "variant": [],
    "pkey": "txt:92c548919acdcf1f",
    "primary": true,
-   "lastSeen": "2026-12-23T18:35:08+09:00",
+   "lastSeen": "2026-12-23T19:05:31+09:00",
    "obs": [
     {
      "t": "2026-12-23T09:05:13+09:00",
@@ -27594,7 +28451,7 @@
    "variant": [],
    "pkey": "txt:4399e9d6942dca63",
    "primary": true,
-   "lastSeen": "2026-12-23T18:35:08+09:00",
+   "lastSeen": "2026-12-23T19:05:31+09:00",
    "obs": [
     {
      "t": "2026-12-23T08:34:49+09:00",
@@ -27668,7 +28525,7 @@
    "variant": [],
    "pkey": "txt:e56ce96a11c05f27",
    "primary": true,
-   "lastSeen": "2026-12-23T18:35:08+09:00",
+   "lastSeen": "2026-12-23T19:05:31+09:00",
    "obs": [
     {
      "t": "2026-12-23T08:34:49+09:00",
@@ -28259,7 +29116,7 @@
    "variant": [],
    "pkey": "txt:bcaaa81797084789",
    "primary": true,
-   "lastSeen": "2026-12-23T18:35:09+09:00",
+   "lastSeen": "2026-12-23T19:05:32+09:00",
    "obs": [
     {
      "t": "2026-12-23T18:35:09+09:00",
@@ -28289,7 +29146,8 @@
       "p": 135040
      }
     ]
-   }
+   },
+   "lastPrice": 135040
   },
   {
    "id": "d02928077c0b4",
@@ -28412,7 +29270,7 @@
    "variant": [],
    "pkey": "txt:2837eed3812d7093",
    "primary": true,
-   "lastSeen": "2026-12-23T18:35:09+09:00",
+   "lastSeen": "2026-12-23T19:05:32+09:00",
    "obs": [
     {
      "t": "2026-12-23T18:35:09+09:00",
@@ -28442,7 +29300,8 @@
       "p": 7500
      }
     ]
-   }
+   },
+   "lastPrice": 7500
   },
   {
    "id": "daa060db3dab0",
@@ -28565,7 +29424,7 @@
    "variant": [],
    "pkey": "txt:13ef858acf94b2cc",
    "primary": true,
-   "lastSeen": "2026-12-23T18:35:09+09:00",
+   "lastSeen": "2026-12-23T19:05:32+09:00",
    "obs": [
     {
      "t": "2026-12-23T18:35:09+09:00",
@@ -28595,7 +29454,8 @@
       "p": 9816
      }
     ]
-   }
+   },
+   "lastPrice": 9816
   },
   {
    "id": "d288e0b931ab5",
@@ -28899,7 +29759,7 @@
    "variant": [],
    "pkey": "txt:43d2e2dff3fcb549",
    "primary": true,
-   "lastSeen": "2026-12-23T18:35:09+09:00",
+   "lastSeen": "2026-12-23T19:05:32+09:00",
    "obs": [
     {
      "t": "2026-12-23T17:34:55+09:00",
@@ -28990,7 +29850,7 @@
    "variant": [],
    "pkey": "txt:d32ab098083360d8",
    "primary": true,
-   "lastSeen": "2026-12-23T18:35:09+09:00",
+   "lastSeen": "2026-12-23T19:05:32+09:00",
    "obs": [
     {
      "t": "2026-12-23T17:34:55+09:00",
@@ -29095,7 +29955,10 @@
    },
    "imageKind": "source",
    "imageAlt": "Fanxiang S880 M.2 SSD 1TB & 2TB_TLC HBM지원",
-   "enuri": null,
+   "enuri": {
+    "miss": true,
+    "keyword": "Fanxiang S880"
+   },
    "baseline": {
     "label": null,
     "days": 0,
@@ -29236,7 +30099,7 @@
    "variant": [],
    "pkey": "txt:146e04595ee5a98d",
    "primary": true,
-   "lastSeen": "2026-12-23T18:35:08+09:00",
+   "lastSeen": "2026-12-23T19:05:31+09:00",
    "obs": [
     {
      "t": "2026-12-23T07:35:13+09:00",
@@ -29497,7 +30360,7 @@
    "variant": [],
    "pkey": "txt:d0fdc78e888a8c4f",
    "primary": true,
-   "lastSeen": "2026-12-23T18:35:09+09:00",
+   "lastSeen": "2026-12-23T19:05:32+09:00",
    "obs": [
     {
      "t": "2026-12-23T16:04:57+09:00",
@@ -29650,7 +30513,7 @@
    "variant": [],
    "pkey": "txt:1791bd304da5b0ce",
    "primary": true,
-   "lastSeen": "2026-12-23T18:35:09+09:00",
+   "lastSeen": "2026-12-23T19:05:32+09:00",
    "obs": [
     {
      "t": "2026-12-23T16:04:57+09:00",
@@ -29730,7 +30593,7 @@
    "variant": [],
    "pkey": "txt:aac119a6b574fbc6",
    "primary": true,
-   "lastSeen": "2026-12-23T18:35:09+09:00",
+   "lastSeen": "2026-12-23T19:05:32+09:00",
    "obs": [
     {
      "t": "2026-12-23T16:04:57+09:00",
@@ -29817,7 +30680,7 @@
    "variant": [],
    "pkey": "txt:61bb0fec668fae03",
    "primary": true,
-   "lastSeen": "2026-12-23T18:35:09+09:00",
+   "lastSeen": "2026-12-23T19:05:32+09:00",
    "obs": [
     {
      "t": "2026-12-23T16:04:57+09:00",
@@ -29897,7 +30760,7 @@
    "variant": [],
    "pkey": "txt:0e02498f48f8a820",
    "primary": true,
-   "lastSeen": "2026-12-23T18:35:09+09:00",
+   "lastSeen": "2026-12-23T19:05:32+09:00",
    "obs": [
     {
      "t": "2026-12-23T16:04:57+09:00",
@@ -29973,7 +30836,7 @@
    "variant": [],
    "pkey": "txt:d1bcf92658ac7c49",
    "primary": true,
-   "lastSeen": "2026-12-23T18:35:09+09:00",
+   "lastSeen": "2026-12-23T19:05:32+09:00",
    "obs": [
     {
      "t": "2026-12-23T16:04:57+09:00",
@@ -30055,7 +30918,7 @@
    "variant": [],
    "pkey": "txt:fe03fa2b604072a6",
    "primary": true,
-   "lastSeen": "2026-12-23T18:35:09+09:00",
+   "lastSeen": "2026-12-23T19:05:32+09:00",
    "obs": [
     {
      "t": "2026-12-23T15:04:39+09:00",
@@ -30705,7 +31568,7 @@
    "variant": [],
    "pkey": "txt:d308483e518c3874",
    "primary": true,
-   "lastSeen": "2026-12-23T18:35:08+09:00",
+   "lastSeen": "2026-12-23T19:05:31+09:00",
    "obs": [
     {
      "t": "2026-12-23T04:05:10+09:00",
@@ -31060,7 +31923,7 @@
    "variant": [],
    "pkey": "txt:0ded7be3515fe3d3",
    "primary": true,
-   "lastSeen": "2026-12-23T18:35:08+09:00",
+   "lastSeen": "2026-12-23T19:05:31+09:00",
    "obs": [
     {
      "t": "2026-12-23T04:05:10+09:00",
@@ -31319,7 +32182,7 @@
    "variant": [],
    "pkey": "txt:acf645ede5d76be7",
    "primary": true,
-   "lastSeen": "2026-12-23T18:35:08+09:00",
+   "lastSeen": "2026-12-23T19:05:31+09:00",
    "obs": [
     {
      "t": "2026-12-23T04:05:10+09:00",
@@ -31394,7 +32257,7 @@
    "variant": [],
    "pkey": "txt:0af73ca4e95770da",
    "primary": true,
-   "lastSeen": "2026-12-23T18:35:08+09:00",
+   "lastSeen": "2026-12-23T19:05:31+09:00",
    "obs": [
     {
      "t": "2026-12-23T04:05:10+09:00",
@@ -31468,7 +32331,7 @@
    "variant": [],
    "pkey": "txt:39900d6fd0cf43aa",
    "primary": true,
-   "lastSeen": "2026-12-23T18:35:08+09:00",
+   "lastSeen": "2026-12-23T19:05:31+09:00",
    "obs": [
     {
      "t": "2026-12-23T04:05:10+09:00",
@@ -31540,7 +32403,7 @@
    "variant": [],
    "pkey": "txt:32d4978621dc4e80",
    "primary": true,
-   "lastSeen": "2026-12-23T18:35:08+09:00",
+   "lastSeen": "2026-12-23T19:05:31+09:00",
    "obs": [
     {
      "t": "2026-12-23T04:05:10+09:00",
@@ -31608,7 +32471,7 @@
    "variant": [],
    "pkey": "txt:5127dbb05f198d9d",
    "primary": true,
-   "lastSeen": "2026-12-23T18:35:08+09:00",
+   "lastSeen": "2026-12-23T19:05:31+09:00",
    "obs": [
     {
      "t": "2026-12-23T04:05:10+09:00",
@@ -31746,7 +32609,7 @@
    "variant": [],
    "pkey": "txt:73933a456f332fd1",
    "primary": true,
-   "lastSeen": "2026-12-23T18:35:08+09:00",
+   "lastSeen": "2026-12-23T19:05:31+09:00",
    "obs": [
     {
      "t": "2026-12-23T04:05:10+09:00",
@@ -31814,7 +32677,7 @@
    "variant": [],
    "pkey": "txt:0599118d815aeaf1",
    "primary": true,
-   "lastSeen": "2026-12-23T18:35:08+09:00",
+   "lastSeen": "2026-12-23T19:05:31+09:00",
    "obs": [
     {
      "t": "2026-12-23T04:05:10+09:00",
@@ -31909,709 +32772,16 @@
    },
    "lastPrice": null,
    "imageAlt": "유그린 200W GaN 충전기 8 in 1"
-  },
-  {
-   "id": "dcc4245cb74dd",
-   "signature": "cc4245cb74dddfa254fc",
-   "sigs": [
-    "cc4245cb74dddfa254fc"
-   ],
-   "market": "etc",
-   "marketLabel": "기타",
-   "marketFrom": null,
-   "title": "나우푸드 마그네슘 글리시네이트 180정 x 2...",
-   "titleRaw": "나우푸드 마그네슘 글리시네이트 180정 x 2...",
-   "price": null,
-   "listPrice": null,
-   "shipping": null,
-   "url": "https://eomisae.co.kr/217176570",
-   "source": "eomisae",
-   "sourceLabel": "어미새",
-   "sources": [
-    {
-     "source": "eomisae",
-     "label": "어미새",
-     "url": "https://eomisae.co.kr/217176570",
-     "postedAt": null,
-     "price": null
-    }
-   ],
-   "postedAt": null,
-   "firstSeen": "2026-12-23T04:05:10+09:00",
-   "author": null,
-   "board": "핫딜",
-   "categoryHint": null,
-   "body": "",
-   "image": "https://pyw31337.github.io/cart/assets/hotdeal-media/dcc4245cb74dd.webp",
-   "tokens": [
-    "180정",
-    "2",
-    "글리시네이트",
-    "나우푸드",
-    "마그네슘"
-   ],
-   "qty": [],
-   "variant": [],
-   "pkey": "txt:2a64ea46ec6a151a",
-   "primary": true,
-   "lastSeen": "2026-12-23T13:04:47+09:00",
-   "obs": [
-    {
-     "t": "2026-12-23T04:05:10+09:00",
-     "p": null
-    }
-   ],
-   "group": {
-    "slug": "supplement",
-    "label": "건강식품·영양제",
-    "emoji": "💊",
-    "score": 6.0
-   },
-   "imageKind": "page",
-   "enuri": {
-    "miss": true,
-    "keyword": "나우푸드 마그네슘"
-   },
-   "baseline": {
-    "label": null,
-    "days": 0
-   },
-   "lastPrice": null,
-   "imageAlt": "나우푸드 마그네슘 글리시네이트 180정 x 2..."
-  },
-  {
-   "id": "d67aa9da43925",
-   "signature": "67aa9da439254707d739",
-   "sigs": [
-    "67aa9da439254707d739"
-   ],
-   "market": "etc",
-   "marketLabel": "기타",
-   "marketFrom": null,
-   "title": "(리퍼X)논파킹 스웨이드 타비 부츠 2.9(배송...",
-   "titleRaw": "(리퍼X)논파킹 스웨이드 타비 부츠 2.9(배송...",
-   "price": null,
-   "listPrice": null,
-   "shipping": null,
-   "url": "https://eomisae.co.kr/217180045",
-   "source": "eomisae",
-   "sourceLabel": "어미새",
-   "sources": [
-    {
-     "source": "eomisae",
-     "label": "어미새",
-     "url": "https://eomisae.co.kr/217180045",
-     "postedAt": null,
-     "price": null
-    }
-   ],
-   "postedAt": null,
-   "firstSeen": "2026-12-23T04:05:10+09:00",
-   "author": null,
-   "board": "핫딜",
-   "categoryHint": null,
-   "body": "",
-   "image": "https://pyw31337.github.io/cart/assets/hotdeal-media/d67aa9da43925.webp",
-   "tokens": [
-    "2",
-    "9",
-    "논파킹",
-    "리퍼x",
-    "부츠",
-    "스웨이드",
-    "타비"
-   ],
-   "qty": [],
-   "variant": [],
-   "pkey": "txt:65cee6b6e105a409",
-   "primary": true,
-   "lastSeen": "2026-12-23T12:34:54+09:00",
-   "obs": [
-    {
-     "t": "2026-12-23T04:05:10+09:00",
-     "p": null
-    }
-   ],
-   "group": {
-    "slug": "fashion",
-    "label": "패션·의류",
-    "emoji": "👕",
-    "score": 4.0
-   },
-   "imageKind": "page",
-   "enuri": {
-    "miss": true,
-    "keyword": "논파킹 스웨이드"
-   },
-   "baseline": {
-    "label": null,
-    "days": 0
-   },
-   "lastPrice": null,
-   "imageAlt": "(리퍼X)논파킹 스웨이드 타비 부츠 2.9(배송..."
-  },
-  {
-   "id": "db7d74dbd3797",
-   "signature": "b7d74dbd3797967b9615",
-   "sigs": [
-    "b7d74dbd3797967b9615"
-   ],
-   "market": "etc",
-   "marketLabel": "기타",
-   "marketFrom": null,
-   "title": "몽벨 수페리어 다운 파카 21.8",
-   "titleRaw": "몽벨 수페리어 다운 파카 21.8",
-   "price": null,
-   "listPrice": null,
-   "shipping": null,
-   "url": "https://eomisae.co.kr/217195028",
-   "source": "eomisae",
-   "sourceLabel": "어미새",
-   "sources": [
-    {
-     "source": "eomisae",
-     "label": "어미새",
-     "url": "https://eomisae.co.kr/217195028",
-     "postedAt": null,
-     "price": null
-    }
-   ],
-   "postedAt": null,
-   "firstSeen": "2026-12-23T04:05:10+09:00",
-   "author": null,
-   "board": "핫딜",
-   "categoryHint": null,
-   "body": "",
-   "image": "https://pyw31337.github.io/cart/assets/hotdeal-media/db7d74dbd3797.webp",
-   "tokens": [
-    "21",
-    "8",
-    "다운",
-    "몽벨",
-    "수페리어",
-    "파카"
-   ],
-   "qty": [],
-   "variant": [],
-   "pkey": "txt:ec694250a98c6ec4",
-   "primary": true,
-   "lastSeen": "2026-12-23T12:05:58+09:00",
-   "obs": [
-    {
-     "t": "2026-12-23T04:05:10+09:00",
-     "p": null
-    }
-   ],
-   "group": {
-    "slug": "fashion",
-    "label": "패션·의류",
-    "emoji": "👕",
-    "score": 4.0
-   },
-   "imageKind": "page",
-   "enuri": {
-    "miss": true,
-    "keyword": "몽벨 수페리어"
-   },
-   "baseline": {
-    "label": null,
-    "days": 0
-   },
-   "lastPrice": null,
-   "imageAlt": "몽벨 수페리어 다운 파카 21.8"
-  },
-  {
-   "id": "dd2ab542ffb46",
-   "signature": "d2ab542ffb466df41793",
-   "sigs": [
-    "d2ab542ffb466df41793"
-   ],
-   "market": "naver",
-   "marketLabel": "네이버",
-   "marketFrom": "title:네이버",
-   "title": "/22 네이버포인트",
-   "titleRaw": "/22 네이버포인트",
-   "price": null,
-   "listPrice": null,
-   "shipping": null,
-   "url": "https://eomisae.co.kr/217074261",
-   "source": "eomisae",
-   "sourceLabel": "어미새",
-   "sources": [
-    {
-     "source": "eomisae",
-     "label": "어미새",
-     "url": "https://eomisae.co.kr/217074261",
-     "postedAt": null,
-     "price": null
-    }
-   ],
-   "postedAt": null,
-   "firstSeen": "2026-12-23T04:05:10+09:00",
-   "author": null,
-   "board": "핫딜",
-   "categoryHint": null,
-   "body": "",
-   "image": "https://pyw31337.github.io/cart/assets/hotdeal-media/dd2ab542ffb46.webp",
-   "tokens": [
-    "22",
-    "네이버포인트"
-   ],
-   "qty": [],
-   "variant": [],
-   "pkey": "txt:7fede3a797d00b90",
-   "primary": true,
-   "lastSeen": "2026-12-23T07:35:13+09:00",
-   "obs": [
-    {
-     "t": "2026-12-23T04:05:10+09:00",
-     "p": null
-    }
-   ],
-   "group": {
-    "slug": "gift-card",
-    "label": "상품권·쿠폰",
-    "emoji": "🎟️",
-    "score": 5
-   },
-   "imageKind": "page",
-   "enuri": {
-    "miss": true,
-    "keyword": "/22 네이버포인트"
-   },
-   "baseline": {
-    "label": null,
-    "days": 0
-   },
-   "lastPrice": null,
-   "imageAlt": "/22 네이버포인트"
-  },
-  {
-   "id": "d7b851549aae4",
-   "signature": "7b851549aae4342c3dff",
-   "sigs": [
-    "7b851549aae4342c3dff"
-   ],
-   "market": "etc",
-   "marketLabel": "기타",
-   "marketFrom": null,
-   "title": "IYSO 리퍼브 행사 곡괭",
-   "titleRaw": "IYSO 리퍼브 행사 곡괭 (2발부터 6발스)",
-   "price": null,
-   "listPrice": null,
-   "shipping": null,
-   "url": "https://eomisae.co.kr/217168338",
-   "source": "eomisae",
-   "sourceLabel": "어미새",
-   "sources": [
-    {
-     "source": "eomisae",
-     "label": "어미새",
-     "url": "https://eomisae.co.kr/217168338",
-     "postedAt": null,
-     "price": null
-    }
-   ],
-   "postedAt": null,
-   "firstSeen": "2026-12-23T04:05:10+09:00",
-   "author": null,
-   "board": "핫딜",
-   "categoryHint": null,
-   "body": "",
-   "image": "https://pyw31337.github.io/cart/assets/hotdeal-media/d7b851549aae4.webp",
-   "tokens": [
-    "iyso",
-    "곡괭",
-    "리퍼브",
-    "행사"
-   ],
-   "qty": [],
-   "variant": [],
-   "pkey": "txt:e468a9c65a75c230",
-   "primary": true,
-   "lastSeen": "2026-12-23T05:07:58+09:00",
-   "obs": [
-    {
-     "t": "2026-12-23T04:05:10+09:00",
-     "p": null
-    }
-   ],
-   "group": {
-    "slug": "etc",
-    "label": "확인 필요",
-    "emoji": "❓",
-    "score": 0
-   },
-   "imageKind": "page",
-   "enuri": {
-    "miss": true,
-    "keyword": "IYSO 리퍼브"
-   },
-   "baseline": {
-    "label": null,
-    "days": 0
-   },
-   "lastPrice": null,
-   "imageAlt": "IYSO 리퍼브 행사 곡괭"
-  },
-  {
-   "id": "d3d2142c3fc97",
-   "signature": "3d2142c3fc97967313fb",
-   "sigs": [
-    "3d2142c3fc97967313fb"
-   ],
-   "market": "etc",
-   "marketLabel": "기타",
-   "marketFrom": null,
-   "title": "시리즈 숏 후드 다운 점퍼 48%",
-   "titleRaw": "시리즈 숏 후드 다운 점퍼 48%",
-   "price": null,
-   "listPrice": null,
-   "shipping": null,
-   "url": "https://eomisae.co.kr/217237764",
-   "source": "eomisae",
-   "sourceLabel": "어미새",
-   "sources": [
-    {
-     "source": "eomisae",
-     "label": "어미새",
-     "url": "https://eomisae.co.kr/217237764",
-     "postedAt": null,
-     "price": null
-    }
-   ],
-   "postedAt": null,
-   "firstSeen": "2026-12-23T04:05:10+09:00",
-   "author": null,
-   "board": "핫딜",
-   "categoryHint": null,
-   "body": "",
-   "image": "https://pyw31337.github.io/cart/assets/hotdeal-media/d3d2142c3fc97.webp",
-   "tokens": [
-    "48",
-    "다운",
-    "시리즈",
-    "점퍼",
-    "후드"
-   ],
-   "qty": [],
-   "variant": [],
-   "pkey": "txt:20e14a3a2428cc03",
-   "primary": true,
-   "lastSeen": "2026-12-23T11:05:06+09:00",
-   "obs": [
-    {
-     "t": "2026-12-23T04:05:10+09:00",
-     "p": null
-    }
-   ],
-   "group": {
-    "slug": "fashion",
-    "label": "패션·의류",
-    "emoji": "👕",
-    "score": 12.0
-   },
-   "imageKind": "page",
-   "enuri": {
-    "miss": true,
-    "keyword": "시리즈 숏"
-   },
-   "baseline": {
-    "label": null,
-    "days": 0
-   },
-   "lastPrice": null,
-   "imageAlt": "시리즈 숏 후드 다운 점퍼 48%"
-  },
-  {
-   "id": "d5e01b2d139ef",
-   "signature": "5e01b2d139ef43097388",
-   "sigs": [
-    "5e01b2d139ef43097388"
-   ],
-   "market": "etc",
-   "marketLabel": "기타",
-   "marketFrom": null,
-   "title": "챔피온 인터락 후드 1.8 (셋업하의도 1.8)",
-   "titleRaw": "챔피온 인터락 후드 1.8 (셋업하의도 1.8)",
-   "price": null,
-   "listPrice": null,
-   "shipping": null,
-   "url": "https://eomisae.co.kr/217235444",
-   "source": "eomisae",
-   "sourceLabel": "어미새",
-   "sources": [
-    {
-     "source": "eomisae",
-     "label": "어미새",
-     "url": "https://eomisae.co.kr/217235444",
-     "postedAt": null,
-     "price": null
-    }
-   ],
-   "postedAt": null,
-   "firstSeen": "2026-12-23T04:05:10+09:00",
-   "author": null,
-   "board": "핫딜",
-   "categoryHint": null,
-   "body": "",
-   "image": "https://pyw31337.github.io/cart/assets/hotdeal-media/d5e01b2d139ef.webp",
-   "tokens": [
-    "1",
-    "8",
-    "셋업하의도",
-    "인터락",
-    "챔피온",
-    "후드"
-   ],
-   "qty": [],
-   "variant": [],
-   "pkey": "txt:af1ec8559b4e34f0",
-   "primary": true,
-   "lastSeen": "2026-12-23T18:35:08+09:00",
-   "obs": [
-    {
-     "t": "2026-12-23T04:05:10+09:00",
-     "p": null
-    }
-   ],
-   "group": {
-    "slug": "fashion",
-    "label": "패션·의류",
-    "emoji": "👕",
-    "score": 4.0
-   },
-   "imageKind": "page",
-   "enuri": {
-    "miss": true,
-    "keyword": "챔피온 인터락"
-   },
-   "baseline": {
-    "label": null,
-    "days": 0
-   },
-   "lastPrice": null,
-   "imageAlt": "챔피온 인터락 후드 1.8 (셋업하의도 1.8)"
-  },
-  {
-   "id": "ddc8a0d97653d",
-   "signature": "dc8a0d97653d5e7fde08",
-   "sigs": [
-    "dc8a0d97653d5e7fde08"
-   ],
-   "market": "etc",
-   "marketLabel": "기타",
-   "marketFrom": null,
-   "title": "시에라 신규입고 액티브자켓 블랙 $60 리바...",
-   "titleRaw": "시에라 신규입고 액티브자켓 블랙 $60 리바...",
-   "price": null,
-   "listPrice": null,
-   "shipping": null,
-   "url": "https://eomisae.co.kr/217235496",
-   "source": "eomisae",
-   "sourceLabel": "어미새",
-   "sources": [
-    {
-     "source": "eomisae",
-     "label": "어미새",
-     "url": "https://eomisae.co.kr/217235496",
-     "postedAt": null,
-     "price": null
-    }
-   ],
-   "postedAt": null,
-   "firstSeen": "2026-12-23T04:05:10+09:00",
-   "author": null,
-   "board": "핫딜",
-   "categoryHint": null,
-   "body": "",
-   "image": "https://pyw31337.github.io/cart/assets/hotdeal-media/ddc8a0d97653d.webp",
-   "tokens": [
-    "60",
-    "리바",
-    "블랙",
-    "시에라",
-    "신규입고",
-    "액티브자켓"
-   ],
-   "qty": [],
-   "variant": [],
-   "pkey": "txt:296a810a2d6ec54e",
-   "primary": true,
-   "lastSeen": "2026-12-23T10:05:14+09:00",
-   "obs": [
-    {
-     "t": "2026-12-23T04:05:10+09:00",
-     "p": null
-    }
-   ],
-   "group": {
-    "slug": "fashion",
-    "label": "패션·의류",
-    "emoji": "👕",
-    "score": 4.0
-   },
-   "imageKind": "page",
-   "enuri": {
-    "miss": true,
-    "keyword": "시에라 신규입고"
-   },
-   "baseline": {
-    "label": null,
-    "days": 0
-   },
-   "lastPrice": null,
-   "imageAlt": "시에라 신규입고 액티브자켓 블랙 $60 리바..."
-  },
-  {
-   "id": "d4f366e672fd5",
-   "signature": "4f366e672fd5686f10f3",
-   "sigs": [
-    "4f366e672fd5686f10f3"
-   ],
-   "market": "etc",
-   "marketLabel": "기타",
-   "marketFrom": null,
-   "title": "독일 Cos 트룰로 오버사이즈 플랩백 블랙 리...",
-   "titleRaw": "독일 Cos 트룰로 오버사이즈 플랩백 블랙 리...",
-   "price": null,
-   "listPrice": null,
-   "shipping": null,
-   "url": "https://eomisae.co.kr/217234912",
-   "source": "eomisae",
-   "sourceLabel": "어미새",
-   "sources": [
-    {
-     "source": "eomisae",
-     "label": "어미새",
-     "url": "https://eomisae.co.kr/217234912",
-     "postedAt": null,
-     "price": null
-    }
-   ],
-   "postedAt": null,
-   "firstSeen": "2026-12-23T04:05:10+09:00",
-   "author": null,
-   "board": "핫딜",
-   "categoryHint": null,
-   "body": "",
-   "image": "https://pyw31337.github.io/cart/assets/hotdeal-media/d4f366e672fd5.webp",
-   "tokens": [
-    "cos",
-    "독일",
-    "블랙",
-    "오버사이즈",
-    "트룰로",
-    "플랩백"
-   ],
-   "qty": [],
-   "variant": [],
-   "pkey": "txt:e94dc99833102053",
-   "primary": true,
-   "lastSeen": "2026-12-23T09:34:34+09:00",
-   "obs": [
-    {
-     "t": "2026-12-23T04:05:10+09:00",
-     "p": null
-    }
-   ],
-   "group": {
-    "slug": "kitchenware",
-    "label": "주방·식기",
-    "emoji": "🍴",
-    "score": 3.0
-   },
-   "imageKind": "page",
-   "enuri": {
-    "miss": true,
-    "keyword": "독일 Cos"
-   },
-   "baseline": {
-    "label": null,
-    "days": 0
-   },
-   "lastPrice": null,
-   "imageAlt": "독일 Cos 트룰로 오버사이즈 플랩백 블랙 리..."
-  },
-  {
-   "id": "d7a5ff233dc38",
-   "signature": "7a5ff233dc385ec500cf",
-   "sigs": [
-    "7a5ff233dc385ec500cf"
-   ],
-   "market": "etc",
-   "marketLabel": "기타",
-   "marketFrom": null,
-   "title": "호카 본디7 트리플 블랙 / ₩126,600",
-   "titleRaw": "호카 본디7 트리플 블랙 / ₩126,600",
-   "price": null,
-   "listPrice": null,
-   "shipping": null,
-   "url": "https://eomisae.co.kr/217227301",
-   "source": "eomisae",
-   "sourceLabel": "어미새",
-   "sources": [
-    {
-     "source": "eomisae",
-     "label": "어미새",
-     "url": "https://eomisae.co.kr/217227301",
-     "postedAt": null,
-     "price": null
-    }
-   ],
-   "postedAt": null,
-   "firstSeen": "2026-12-23T04:05:10+09:00",
-   "author": null,
-   "board": "핫딜",
-   "categoryHint": null,
-   "body": "",
-   "image": "https://pyw31337.github.io/cart/assets/hotdeal-media/d7a5ff233dc38.webp",
-   "tokens": [
-    "126",
-    "600",
-    "본디7",
-    "블랙",
-    "트리플",
-    "호카"
-   ],
-   "qty": [],
-   "variant": [],
-   "pkey": "txt:4a3dbbbcd8d57441",
-   "primary": true,
-   "lastSeen": "2026-12-23T09:34:34+09:00",
-   "obs": [
-    {
-     "t": "2026-12-23T04:05:10+09:00",
-     "p": null
-    }
-   ],
-   "group": {
-    "slug": "etc",
-    "label": "확인 필요",
-    "emoji": "❓",
-    "score": 0
-   },
-   "imageKind": "page",
-   "enuri": {
-    "miss": true,
-    "keyword": "호카 본디7"
-   },
-   "baseline": {
-    "label": null,
-    "days": 0
-   },
-   "lastPrice": null,
-   "imageAlt": "호카 본디7 트리플 블랙 / ₩126,600"
   }
  ],
  "totals": {
   "deals": 400,
   "multiSource": 3,
-  "withImage": 223,
-  "withUnitPrice": 133,
+  "withImage": 220,
+  "withUnitPrice": 138,
   "imageKinds": {
-   "none": 177,
-   "cached": 210,
+   "none": 180,
+   "cached": 207,
    "keep": 13
   }
  }
