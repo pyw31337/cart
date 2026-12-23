@@ -1,9 +1,45 @@
 {
  "ok": true,
  "schema": "letscart.hotdeal.detail.v1",
- "generatedAt": "2026-12-24T05:36:17+09:00",
- "feedGeneratedAt": "2026-12-24T05:35:41+09:00",
+ "generatedAt": "2026-12-24T06:06:07+09:00",
+ "feedGeneratedAt": "2026-12-24T06:05:19+09:00",
  "products": {
+  "enuri-143709392": {
+   "n": "(주)라이프키친 명장 김치찌개 김치찜 250g [10개]",
+   "p": 21990,
+   "i": "https://pyw31337.github.io/cart/assets/trending-media/enuri-143709392.webp",
+   "u": "https://mobile.enuri.com/catalog/143709392",
+   "s": "G마켓",
+   "r": 4.7,
+   "v": 13634
+  },
+  "enuri-128750784": {
+   "n": "CJ제일제당 비비고 왕교자 1.05kg x 2개 + 김치 왕교자 1.05kg x 1개 [1개]",
+   "p": 23900,
+   "i": "https://pyw31337.github.io/cart/assets/trending-media/enuri-128750784.webp",
+   "u": "https://mobile.enuri.com/catalog/128750784",
+   "s": "G마켓",
+   "r": 4.8,
+   "v": 9010
+  },
+  "enuri-102566288": {
+   "n": "이마트 피코크 정통 꿔바로우 500g [4개]",
+   "p": 21080,
+   "i": "https://pyw31337.github.io/cart/assets/trending-media/enuri-102566288.webp",
+   "u": "https://mobile.enuri.com/catalog/102566288",
+   "s": "G마켓",
+   "r": 4.9,
+   "v": 15229
+  },
+  "enuri-142020738": {
+   "n": "대건명가 엄마가 보낸 돼지국밥 630g [5개]",
+   "p": 21570,
+   "i": "https://pyw31337.github.io/cart/assets/trending-media/enuri-142020738.webp",
+   "u": "https://mobile.enuri.com/catalog/142020738",
+   "s": "G마켓",
+   "r": 4.8,
+   "v": 12759
+  },
   "enuri-148138256": {
    "n": "리벤스 빨간맛 사선컷팅 테이프크리너 3종세트 [본품+거치대+리필1롤]",
    "p": 5900,
@@ -75,42 +111,6 @@
    "s": "현대Hmall",
    "r": 4.9,
    "v": 15
-  },
-  "enuri-143709392": {
-   "n": "(주)라이프키친 명장 김치찌개 김치찜 250g [10개]",
-   "p": 21990,
-   "i": "https://pyw31337.github.io/cart/assets/trending-media/enuri-143709392.webp",
-   "u": "https://mobile.enuri.com/catalog/143709392",
-   "s": "G마켓",
-   "r": 4.7,
-   "v": 13634
-  },
-  "enuri-128750784": {
-   "n": "CJ제일제당 비비고 왕교자 1.05kg x 2개 + 김치 왕교자 1.05kg x 1개 [1개]",
-   "p": 23900,
-   "i": "https://pyw31337.github.io/cart/assets/trending-media/enuri-128750784.webp",
-   "u": "https://mobile.enuri.com/catalog/128750784",
-   "s": "G마켓",
-   "r": 4.8,
-   "v": 9010
-  },
-  "enuri-102566288": {
-   "n": "이마트 피코크 정통 꿔바로우 500g [4개]",
-   "p": 21080,
-   "i": "https://pyw31337.github.io/cart/assets/trending-media/enuri-102566288.webp",
-   "u": "https://mobile.enuri.com/catalog/102566288",
-   "s": "G마켓",
-   "r": 4.9,
-   "v": 15229
-  },
-  "enuri-142020738": {
-   "n": "대건명가 엄마가 보낸 돼지국밥 630g [5개]",
-   "p": 21570,
-   "i": "https://pyw31337.github.io/cart/assets/trending-media/enuri-142020738.webp",
-   "u": "https://mobile.enuri.com/catalog/142020738",
-   "s": "G마켓",
-   "r": 4.8,
-   "v": 12759
   },
   "enuri-78256297": {
    "n": "이마트 피코크 떡갈비 450g [4개]",
@@ -1248,8 +1248,38 @@
   }
  },
  "items": {
-  "d2b756e756901": {
+  "d54e455d1fdac": {
    "gallery": [],
+   "specs": [
+    [
+     "용량·중량",
+     "2.02kg"
+    ],
+    [
+     "단위가격",
+     "100g당 590원"
+    ]
+   ],
+   "match": null,
+   "reviews": null,
+   "series": null,
+   "similar": [
+    "enuri-143709392",
+    "enuri-128750784",
+    "enuri-102566288",
+    "enuri-142020738"
+   ]
+  },
+  "d2b756e756901": {
+   "gallery": [
+    {
+     "src": "https://pyw31337.github.io/cart/assets/hotdeal-media/lg/d2b756e756901.webp",
+     "small": "https://pyw31337.github.io/cart/assets/hotdeal-media/d2b756e756901.webp",
+     "kind": "page",
+     "caption": "원문 페이지에서 가져온 사진입니다",
+     "alt": "GS25 버드와이저 740ml 15캔"
+    }
+   ],
    "specs": [
     [
      "용량·중량",
@@ -5227,12 +5257,12 @@
   }
  },
  "stats": {
-  "deals": 149,
+  "deals": 150,
   "matched": 8,
   "reviews": 7,
   "series": 2,
-  "photos": 134,
-  "specs": 43,
+  "photos": 135,
+  "specs": 44,
   "enuriScraped": 6,
   "reviewItems": 25
  }
