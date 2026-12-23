@@ -48,6 +48,14 @@
     lastTrigger = null;
   }
 
+  function formatCount(raw) {
+    if (raw === null || raw === undefined) return "";
+    var s = String(raw).trim();
+    if (!s) return "";
+    if (/^\d+$/.test(s)) return Number(s).toLocaleString("ko-KR");
+    return s;
+  }
+
   function openSheet(title, options, triggerBtn) {
     ensureSheet();
     lastTrigger = triggerBtn || null;
@@ -66,10 +74,11 @@
 
       var right = document.createElement("span");
       right.className = "lc-mf-opt-right";
-      if (opt.count) {
+      var formattedCnt = formatCount(opt.count);
+      if (formattedCnt !== "") {
         var cnt = document.createElement("span");
         cnt.className = "lc-mf-cnt";
-        cnt.textContent = opt.count;
+        cnt.textContent = formattedCnt;
         right.appendChild(cnt);
       }
       if (opt.selected) {
@@ -98,10 +107,13 @@
   function parseButtonText(btn) {
     var cntEl = btn.querySelector(".cnt, .n, .platform-count, .hd-cnt");
     var count = cntEl ? cntEl.textContent.trim() : "";
+    if (count === "" && btn.hasAttribute("data-count")) {
+      count = btn.getAttribute("data-count") || "";
+    }
     var clone = btn.cloneNode(true);
     var c2 = clone.querySelector(".cnt, .n, .platform-count, .hd-cnt");
     if (c2) c2.remove();
-    var label = clone.textContent.replace(/s+/g, " ").trim();
+    var label = clone.textContent.replace(/\s+/g, " ").trim();
     return { label: label, count: count };
   }
 
@@ -269,7 +281,40 @@
     var pBox = document.getElementById("platformTabs");
     var toolbar = document.querySelector(".toolbar");
     var cBox = document.getElementById("chipsScroll");
+    var searchWrap = toolbar ? toolbar.querySelector(".search-wrap") : null;
+    var searchInput = document.getElementById("searchInput");
+    var headerActions = document.querySelector(".header-actions");
+    var addBtn = document.getElementById("btnOpenAdd");
     if (!platformBar || !pBox || !toolbar || !cBox) return;
+
+    var searchRow = null;
+    var desktopPlaceholder = searchInput ? searchInput.getAttribute("placeholder") || "" : "";
+    if (searchWrap) {
+      searchRow = document.createElement("div");
+      searchRow.className = "lc-mf-search-row";
+      toolbar.insertBefore(searchRow, searchWrap);
+      searchRow.appendChild(searchWrap);
+    }
+
+    var mq = window.matchMedia ? window.matchMedia("(max-width: 767px)") : null;
+    function syncResponsiveAddBtn() {
+      var isMobile = mq ? mq.matches : window.innerWidth <= 767;
+      if (addBtn && searchRow && headerActions) {
+        if (isMobile) {
+          if (addBtn.parentNode !== searchRow) searchRow.appendChild(addBtn);
+        } else {
+          if (addBtn.parentNode !== headerActions) headerActions.appendChild(addBtn);
+        }
+      }
+      if (searchInput) {
+        searchInput.setAttribute("placeholder", isMobile ? "상품·플랫폼 검색" : desktopPlaceholder);
+      }
+    }
+    syncResponsiveAddBtn();
+    if (mq) {
+      if (mq.addEventListener) mq.addEventListener("change", syncResponsiveAddBtn);
+      else if (mq.addListener) mq.addListener(syncResponsiveAddBtn);
+    }
 
     var bar = document.createElement("div");
     bar.className = "lc-mf-bar";
@@ -303,7 +348,7 @@
 
     var mo = new MutationObserver(sync);
     mo.observe(pBox, { childList: true, subtree: true, attributes: true, attributeFilter: ["class", "aria-selected"] });
-    mo.observe(cBox, { childList: true, subtree: true, attributes: true, attributeFilter: ["class"] });
+    mo.observe(cBox, { childList: true, subtree: true, attributes: true, attributeFilter: ["class", "data-count"] });
     sync();
   }
 

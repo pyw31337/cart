@@ -120,9 +120,9 @@
   }
   function paintL1() {
     var box = $("l1");
-    var html = '<button type="button" class="chip2" data-l1="" aria-pressed="' + (!S.l1) + '">전체</button>';
+    var html = '<button type="button" class="chip2" data-l1="" data-count="' + S.items.length + '" aria-pressed="' + (!S.l1) + '">전체</button>';
     html += C.L1.filter(function (l) { return countOfL1(l.code) > 0; }).map(function (l) {
-      return '<button type="button" class="chip2" data-l1="' + l.code + '" aria-pressed="' + (S.l1 === l.code) + '">' +
+      return '<button type="button" class="chip2" data-l1="' + l.code + '" data-count="' + countOfL1(l.code) + '" aria-pressed="' + (S.l1 === l.code) + '">' +
         esc(l.label) + "</button>";
     }).join("");
     box.innerHTML = html;
@@ -154,7 +154,8 @@
     if (!S.l1) { row.hidden = true; return; }
     row.hidden = false;
     /* 소분류는 한 줄 가로 스크롤 — 390px에서 여러 줄로 접히지 않게(§23) */
-    var html = '<button type="button" class="chip2" data-group="" aria-pressed="' + (!S.group) + '">' + esc(C.l1Label(S.l1)) + " 전체</button>";
+    var l2Total = list.reduce(function (s, g) { return s + (g.items || []).length; }, 0);
+    var html = '<button type="button" class="chip2" data-group="" data-count="' + l2Total + '" aria-pressed="' + (!S.group) + '">' + esc(C.l1Label(S.l1)) + " 전체</button>";
     html += list.map(function (g) {
       return '<button type="button" class="chip2" data-group="' + esc(g.slug) + '" aria-pressed="' + (S.group === g.slug) + '">' + esc(g.label) + ' <span class="cnt">' + (g.items || []).length + "</span></button>";
     }).join("");
@@ -248,6 +249,51 @@
     });
     return arr;
   }
+  function buildPriceTrend(it) {
+    var raw = Array.isArray(it.points) ? it.points : [];
+    var pts = [];
+    for (var i = 0; i < raw.length; i++) {
+      var p = raw[i];
+      if (Array.isArray(p) && p.length >= 2) {
+        var v = Number(p[1]);
+        if (v > 0 && isFinite(v)) pts.push(v);
+      }
+    }
+    if (pts.length < 2) return "";
+    var last = pts[pts.length - 1];
+    var prev = pts[pts.length - 2];
+    var diff = last - prev;
+    if (diff !== 0 && prev > 0) {
+      var pct = Math.abs((diff / prev) * 100);
+      var isDown = diff < 0;
+      var arrow = isDown ? "▼" : "▲";
+      var label = pct >= 0.1
+        ? (arrow + " " + pct.toFixed(pct >= 10 ? 0 : 1) + "%")
+        : (arrow + " " + C.num(Math.abs(diff)) + "원");
+      var tip = "전일 대비 " + (diff > 0 ? "+" : "-") + C.num(Math.abs(diff)) + "원 (" + (diff > 0 ? "+" : "-") + pct.toFixed(1) + "%)";
+      return '<span class="pr-delta ' + (isDown ? "is-down" : "is-up") + '" title="' + esc(tip) + '">' + esc(label) + "</span>";
+    }
+    var series = pts.slice(-12);
+    var min = series[0], max = series[0];
+    for (var j = 1; j < series.length; j++) {
+      if (series[j] < min) min = series[j];
+      if (series[j] > max) max = series[j];
+    }
+    var span = max - min;
+    var w = 44, h = 16, padX = 2, padY = 3;
+    var coords = series.map(function (v, idx) {
+      var x = padX + (series.length > 1 ? (idx / (series.length - 1)) * (w - padX * 2) : (w - padX * 2) / 2);
+      var y = span === 0 ? (h / 2) : (h - padY - ((v - min) / span) * (h - padY * 2));
+      return x.toFixed(1) + "," + y.toFixed(1);
+    });
+    var lastCoord = coords[coords.length - 1].split(",");
+    var tipSpark = "최근 " + series.length + "회 가격 추이 (최저 " + C.won(min) + " · 최고 " + C.won(max) + ")";
+    return '<span class="pr-spark" title="' + esc(tipSpark) + '" aria-label="' + esc(tipSpark) + '">' +
+      '<svg width="44" height="16" viewBox="0 0 44 16" fill="none" aria-hidden="true">' +
+      '<polyline points="' + coords.join(" ") + '" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />' +
+      '<circle cx="' + lastCoord[0] + '" cy="' + lastCoord[1] + '" r="2" fill="currentColor" />' +
+      "</svg></span>";
+  }
   function tile(it) {
     var g = it._g, rb = S.rebuy[it.id];
     var badges = "";
@@ -262,8 +308,9 @@
       '<span class="grp">' + esc(g.label) + "</span></span>" +
       '<span class="nm">' + esc(it.name) + "</span>" +
       (badges ? '<span class="rn-meta">' + badges + "</span>" : "") +
-      '<span class="pr"><b>' + C.won(it.price) + "</b>" +
-      (it.reviews ? "<span>리뷰 " + C.num(it.reviews) + "</span>" : "") + "</span></button>";
+      '<span class="pr"><b class="pr-val">' + C.won(it.price) + "</b>" +
+      buildPriceTrend(it) + "</span>" +
+      (it.reviews ? '<span class="pr-rev">리뷰 ' + C.num(it.reviews) + "</span>" : "") + "</button>";
   }
   function render() {
     var list = sorted(pick());

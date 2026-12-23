@@ -267,7 +267,7 @@
     }
     var sEl = $('#hdSources');
     if (sEl) {
-      sEl.innerHTML = '<button type="button" class="hd-chip" data-source="all" aria-pressed="' + (S.source === 'all') + '">출처 전체</button>' +
+      sEl.innerHTML = '<button type="button" class="hd-chip" data-source="all" data-count="' + S.deals.length + '" aria-pressed="' + (S.source === 'all') + '">출처 전체</button>' +
         sources().map(function (s) {
           var mk = window.LCBrand ? window.LCBrand.symbol(s.label, 15, 'hd-chip-mark') : '';
           return '<button type="button" class="hd-chip hd-chip--src" data-source="' + esc(s.label) + '" aria-pressed="' + (S.source === s.label) + '">' + mk + esc(s.label) + ' <span class="n">' + s.n + '</span></button>';

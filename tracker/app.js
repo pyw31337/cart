@@ -41,6 +41,30 @@
     });
   }
 
+
+  let thumbByUrl = {};
+  let thumbByNorm = {};
+
+  function normThumbTitle(s) {
+    return String(s || '')
+      .toLowerCase()
+      .replace(/\([^)]*\)/g, ' ')
+      .replace(/\[[^\]]*\]/g, ' ')
+      .replace(/\d+(?:\.\d+)?\s*(?:ml|l|g|kg|ea|개|입|봉|팩|캔|병|구|정|포|장|매|can|p|회)/gi, ' ')
+      .replace(/[^a-z0-9가-힣]+/g, ' ')
+      .trim();
+  }
+
+  function resolveThumbUrl(p) {
+    if (p.image) return p.image.indexOf('http') === 0 ? p.image : ('../' + p.image.replace(/^\.?\//, ''));
+    if (p.url && thumbByUrl[p.url]) return thumbByUrl[p.url];
+    const nk = normThumbTitle(p.title);
+    if (nk && thumbByNorm[nk]) return thumbByNorm[nk];
+    return '';
+  }
+
+  const THUMB_PH_SVG = '<span class="product-thumb-ph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg></span>';
+
   function fmt(n) {
     if (n === null || n === undefined || isNaN(Number(n))) return '-';
     return Number(n).toLocaleString('ko-KR') + '원';
@@ -315,15 +339,29 @@
   }
 
   function renderChips(all) {
+    const scoped = activePlatform === '전체'
+      ? all
+      : all.filter(function (p) { return platformLabel(p) === activePlatform; });
     const present = {};
     all.forEach(function (p) { if (p.category) present[p.category] = true; });
     const cats = CATEGORY_ORDER.filter(function (c) { return present[c]; });
     Object.keys(present).forEach(function (c) {
       if (cats.indexOf(c) === -1) cats.push(c);
     });
+    const counts = {
+      '전체': scoped.length,
+      '최저가 적기': scoped.filter(function (p) { return getStatus(p).key === 'buy'; }).length,
+      '재구매 임박': scoped.filter(isDueSoon).length,
+      '교차구매': scoped.filter(function (p) { return !!(p.crossPlatforms && p.crossPlatforms.length > 1); }).length,
+      '내가 추가한 상품': scoped.filter(function (p) { return !!p.custom; }).length
+    };
+    cats.forEach(function (c) {
+      counts[c] = scoped.filter(function (p) { return p.category === c; }).length;
+    });
     const filters = ['전체', '최저가 적기', '재구매 임박', '교차구매', '내가 추가한 상품'].concat(cats);
     document.getElementById('chipsScroll').innerHTML = filters.map(function (f) {
-      return '<button type="button" class="chip ' + (activeFilter === f ? 'is-active' : '') + '" data-filter="' + esc(f) + '">' + esc(f) + '</button>';
+      const cnt = counts[f] !== undefined ? counts[f] : 0;
+      return '<button type="button" class="chip ' + (activeFilter === f ? 'is-active' : '') + '" data-filter="' + esc(f) + '" data-count="' + cnt + '">' + esc(f) + '</button>';
     }).join('');
   }
 
@@ -419,8 +457,19 @@
         (isCross ? '<span class="badge badge-cross">교차구매</span>' : '') +
         dueBadge +
         '  </div>' +
-        '  <h2 class="product-title">' + esc(p.title) + '</h2>' +
-        '  <div class="product-meta">' + esc(p.unitLabel) + (p.cycleDays ? ' · 평균 ' + p.cycleDays + '일 주기 (' + p.count + '회 구매)' : (p.count ? ' · ' + p.count + '회 구매' : '')) + '</div>' +
+        '  <div class="product-head">' +
+        (function () {
+          const thumb = resolveThumbUrl(p);
+          if (thumb) {
+            return '<div class="product-thumb"><img src="' + esc(thumb) + '" alt="" loading="lazy" decoding="async" onerror="this.parentNode.classList.add(\'is-ph\');this.parentNode.innerHTML=\'' + THUMB_PH_SVG.replace(/'/g, "\\'") + '\'"></div>';
+          }
+          return '<div class="product-thumb is-ph">' + THUMB_PH_SVG + '</div>';
+        })() +
+        '    <div class="product-head-body">' +
+        '      <h2 class="product-title">' + esc(p.title) + '</h2>' +
+        '      <div class="product-meta">' + esc(p.unitLabel) + (p.cycleDays ? ' · 평균 ' + p.cycleDays + '일 주기 (' + p.count + '회 구매)' : (p.count ? ' · ' + p.count + '회 구매' : '')) + '</div>' +
+        '    </div>' +
+        '  </div>' +
         (p.crossNote ? '  <p class="cross-note"><span class="cross-note-label">' + (isCross ? '타 플랫폼' : '참고') + '</span>' + esc(fmtNote(p.crossNote)) + '</p>' : '') +
         '  <div class="price-block">' +
         '    <span class="price-current tnum">' + (shown ? esc(fmt(shown)) : '확인 전') + '</span>' +
@@ -856,6 +905,23 @@
     m.bindPull(de, { content: content, threshold: 64, onRefresh: function () { location.reload(); } });
   });
   render();
+
+  fetch('../data/groups.json')
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (g) {
+      if (!g || !Array.isArray(g.groups)) return;
+      g.groups.forEach(function (grp) {
+        (grp.items || []).forEach(function (it) {
+          if (!it || !it.image) return;
+          const img = it.image.indexOf('http') === 0 ? it.image : ('../' + it.image.replace(/^\.?\//, ''));
+          if (it.url && !thumbByUrl[it.url]) thumbByUrl[it.url] = img;
+          const nk = normThumbTitle(it.name);
+          if (nk && !thumbByNorm[nk]) thumbByNorm[nk] = img;
+        });
+      });
+      render();
+    })
+    .catch(function () {});
 
   fetch('../data.json')
     .then(function (r) { return r.ok ? r.json() : null; })
