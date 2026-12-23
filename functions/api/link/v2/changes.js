@@ -12,24 +12,23 @@ import { requireAccess } from '../../../_lib/access.js';
 import { fail } from '../../../_lib/http.js';
 import {
   requireLinkAuth, stateDoc, linkJson, int, productRow, watchRow, priceRow,
-  redactPurchase, redactPurchaseLine, fetchLines, cycleRow, MAX_ROWS,
+  redactPurchase, redactPurchaseLine, fetchLines, cycleRow, PRODUCT_SELECT, MAX_ROWS,
   fetchProducts, fetchWatches, fetchObservations, fetchCycles, fetchPurchases,
 } from '../../../_lib/link.js';
 
 async function purchasesPage(db, limit) {
   const res = await db.prepare(
-    `SELECT p.purchase_id, p.market_code, p.ordered_at, p.paid_total_krw, p.line_count, p.status, p.source,
+    `SELECT p.purchase_id, p.market_code, mk.name AS market_name, p.ordered_at, p.paid_total_krw, p.line_count, p.status, p.source,
             (SELECT l.payment_method FROM ledger_matches m JOIN ledger_shopping l ON l.entry_id = m.entry_id
               WHERE m.order_id = p.purchase_id LIMIT 1) AS payment_method
-       FROM purchase p ORDER BY p.ordered_at DESC, p.purchase_id DESC LIMIT ?`).bind(limit).all();
+       FROM purchase p LEFT JOIN markets mk ON mk.market_code = p.market_code ORDER BY p.ordered_at DESC, p.purchase_id DESC LIMIT ?`).bind(limit).all();
   return res.results || [];
 }
 
 async function fullResponse(env, state, limit, u) {
   const db = env.DB;
   const [prod, watch, obs, cyc] = await db.batch([
-    db.prepare(`SELECT product_id, canonical_name, brand, category_path, unit_label, unit_qty, unit_base,
-                       unit_json, visibility FROM products ORDER BY product_id LIMIT ?`).bind(limit),
+    db.prepare(`${PRODUCT_SELECT} ORDER BY p.product_id LIMIT ?`).bind(limit),
     db.prepare('SELECT watch_id, product_id, offer_id, target_krw, restock_only, status, notify FROM watch LIMIT ?')
       .bind(limit),
     db.prepare(`SELECT offer_id, product_id, source, price_krw, unit_price_krw, in_stock, observed_at

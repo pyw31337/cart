@@ -43,7 +43,8 @@ const LINES = [
 const PRODS = [
   { product_id: '서울우유-1급a우유', canonical_name: '서울우유 1급A우유, 2300ml, 1개', brand: '서울우유',
     category_path: '식품 > 유제품', unit_label: '2.3L', unit_qty: 2300, unit_base: 'ml',
-    unit_json: JSON.stringify({ qty: 2.3, unit: 'l', pack: 1, base: 'ml', base_qty: 2300 }), visibility: 'public' },
+    unit_json: JSON.stringify({ qty: 2.3, unit: 'l', pack: 1, base: 'ml', base_qty: 2300 }), visibility: 'public',
+    media_r2_key: 'products/ab/ab1234567890cdef.webp', main_market: 'coupang', offer_url: 'https://www.coupang.com/vp/products/1' },
 ];
 const STATE = { revision: 7, base_rev: 5, generated_at: '2026-11-30T06:10:00+09:00', checksum: 'sha256:abc123',
   counts_json: JSON.stringify({ products: 1822, purchase: 3702, purchase_line: 4148 }) };
@@ -131,6 +132,10 @@ function fakeDB() {
   ok(/^[0-9a-f]{12}$/.test(p0.purchase_uid), 'purchase_uid 12자 해시');
   ok(p0.purchase_uid !== cdoc.upserts.purchases[1].purchase_uid, '사건이 다르면 uid 도 다르다');
   ok(['card', 'point', 'pay', 'bank', 'other'].includes(p0.method_kind), '결제수단은 종류만');
+  ok(p0.market_name === '쿠팡', '구매에 플랫폼 한글명(market_name) 전달');
+  ok(cdoc.upserts.products[0].img === 'https://letscart.pages.dev/media/products/ab/ab1234567890cdef.webp', '상품 썸네일(img) 전달');
+  ok(cdoc.upserts.products[0].main_platform === 'coupang' && cdoc.upserts.products[0].cart_url.includes('pyw31337.github.io/cart'), '상품 플랫폼·카트 링크 전달');
+  ok(link.resolveProductImg({ market_thumb_url: 'https://ssl.pstatic.net/static/pay/z/static/img/online_payment_merchant_default.png' }) === null, '기본 플레이스홀더 썸네일은 제외');
   ok(p0.lines.length === 1 && p0.lines[0].unit_json.base === 'ml', '라인 단위 규격 전달');
   ok(!('paid_total_krw' in p0.lines[0]) || p0.lines[0].paid_krw === 7580, '라인 금액 정수');
   ok(cdoc.upserts.cycles.length === 1 && cdoc.upserts.cycles[0].median_cycle_days === 8,

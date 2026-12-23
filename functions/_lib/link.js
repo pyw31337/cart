@@ -13,6 +13,51 @@ import { HttpError } from './http.js';
 const SCHEMA = 'letscart.link.v2';
 const MAX_ROWS = 2000;
 
+const MEDIA_BASE = 'https://letscart.pages.dev/media/';
+const PLACEHOLDER_IMG = /online_payment_merchant_default|AliExpress_Logo|noimage|no_image|default_thumb/i;
+
+export const MARKET_LABELS = {
+  coupang: '쿠팡', baemin: '배달의민족', kurly: '컬리', gmarket: '지마켓',
+  auction: '옥션', '11st': '11번가', ssg: 'SSG닷컴', lotteon: '롯데온',
+  naver: '네이버쇼핑', naverpay: '네이버페이', naverstore: '네이버스토어',
+  megamart: '메가마트몰', ohou: '오늘의집', aliexpress: '알리익스프레스',
+  temu: '테무', payco: 'PAYCO', emart: '이마트몰', homeplus: '홈플러스몰',
+  yes24: '예스24', agoda: '아고다', yanolja: '야놀자', yeogi: '여기어때',
+  camfit: '캠핏', catchtable: '캐치테이블', netflix: '넷플릭스',
+  lottecinema: '롯데시네마', interpark: '인터파크', tmon: '티몬',
+  wemakeprice: '위메프', gsshop: 'GS SHOP', amazon: '아마존',
+  malltail: '몰테일', klook: '클룩', lotte_hs: '롯데홈쇼핑',
+  hotels: '호텔스닷컴', nhnlink: '티켓링크', foresttrip: '숲나들e',
+  trip_com: '트립닷컴', bunjang: '번개장터', rethinkmall: '리씽크몰',
+};
+
+export const PRODUCT_SELECT = `SELECT p.product_id, p.canonical_name, p.brand, p.category_path, p.unit_label, p.unit_qty,
+       p.unit_base, p.unit_json, p.visibility, p.image_url, p.thumbnail_url, p.market_thumb_url,
+       (SELECT ma.r2_key FROM product_media pm JOIN media_assets ma ON ma.media_id = pm.media_id
+         WHERE pm.product_id = p.product_id AND ma.r2_key IS NOT NULL AND ma.r2_key != ''
+         ORDER BY pm.sort_order LIMIT 1) AS media_r2_key,
+       (SELECT o.market_code FROM offer o WHERE o.product_id = p.product_id
+         ORDER BY o.last_seen DESC LIMIT 1) AS main_market,
+       (SELECT o.url FROM offer o WHERE o.product_id = p.product_id AND o.url IS NOT NULL AND o.url != ''
+         ORDER BY o.last_seen DESC LIMIT 1) AS offer_url
+  FROM products p`;
+
+export function resolveProductImg(row) {
+  if (!row) return null;
+  if (row.media_r2_key && String(row.media_r2_key).trim()) {
+    return MEDIA_BASE + String(row.media_r2_key).trim().replace(/^\/+/, '');
+  }
+  for (const cand of [row.thumbnail_url, row.image_url, row.market_thumb_url]) {
+    const s = String(cand || '').trim();
+    if (!s) continue;
+    if (/^https?:\/\//i.test(s) && !PLACEHOLDER_IMG.test(s)) return s;
+    const m = s.match(/^letscart\/assets\/(products\/.+)$/);
+    if (m) return MEDIA_BASE + m[1];
+  }
+  return null;
+}
+
+
 async function sha256hex(s) {
   const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s));
   return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('');
@@ -104,6 +149,7 @@ export async function redactPurchase(row, env) {
   return {
     purchase_uid: await purchaseUid(row.purchase_id, env),
     market: row.market_code,
+    market_name: MARKET_LABELS[row.market_code] || row.market_name || row.market_code || null,
     ordered_at: row.ordered_at,
     paid_total_krw: row.paid_total_krw === null || row.paid_total_krw === undefined ? null : Number(row.paid_total_krw),
     line_count: row.line_count === null || row.line_count === undefined ? null : Number(row.line_count),
@@ -138,6 +184,10 @@ export function productRow(row) {
     unit_base: row.unit_base || null,
     unit_json: row.unit_json ? JSON.parse(row.unit_json) : null,
     visibility: row.visibility || null,
+    img: resolveProductImg(row),
+    main_platform: row.main_market || null,
+    offer_url: row.offer_url || null,
+    cart_url: row.product_id ? `https://pyw31337.github.io/cart/catalog/?q=${encodeURIComponent(row.canonical_name || row.product_id)}` : null,
   };
 }
 
@@ -212,8 +262,7 @@ async function byIds(db, sqlHead, ids, chunkSize = 90) {
 }
 
 export async function fetchProducts(db, ids) {
-  return byIds(db, `SELECT product_id, canonical_name, brand, category_path, unit_label, unit_qty,
-                           unit_base, unit_json, visibility FROM products WHERE product_id`, ids);
+  return byIds(db, `${PRODUCT_SELECT} WHERE p.product_id`, ids);
 }
 
 export async function fetchWatches(db, ids) {
@@ -234,9 +283,9 @@ export async function fetchCycles(db, ids) {
 }
 
 export async function fetchPurchases(db, ids, env) {
-  const rows = await byIds(db, `SELECT p.purchase_id, p.market_code, p.ordered_at, p.paid_total_krw, p.line_count,
+  const rows = await byIds(db, `SELECT p.purchase_id, p.market_code, m.name AS market_name, p.ordered_at, p.paid_total_krw, p.line_count,
                                        p.status, p.source
-                                  FROM purchase p WHERE p.purchase_id`, ids);
+                                  FROM purchase p LEFT JOIN markets m ON m.market_code = p.market_code WHERE p.purchase_id`, ids);
   const lines = await fetchLines(db, rows.map((r) => r.purchase_id));
   const by = {};
   lines.forEach((l) => { (by[l.purchase_id] = by[l.purchase_id] || []).push(redactPurchaseLine(l)); });
