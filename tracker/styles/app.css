@@ -216,7 +216,8 @@ input:focus-visible {
   vertical-align: middle;
   color: var(--color-text-tertiary);
   background: transparent;
-  border: 1px solid var(--color-border-strong);
+  border: 0; /* 글리프 ⓘ 자체의 원 하나만 남긴다 (이중 테두리 제거) */
+  aspect-ratio: 1 / 1;
   font-size: var(--lds-fs-caption, 12px);
   line-height: 1;
   cursor: pointer;

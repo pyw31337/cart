@@ -514,3 +514,25 @@ body[data-page="catalog"] .toolrow .dd-btn {
     border-radius: 12px;
   }
 }
+
+/* 2026-12-23 트래커 모바일: 필터 2단(플랫폼 | 상태·카테고리)을 검색 행 위에 배치, 4개 컨트롤 모두 40px */
+@media (max-width: 767px) {
+  body[data-page="tracker"] #lcMfTrackerBar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 6px;
+  }
+
+  body[data-page="tracker"] #lcMfTrackerBar .lc-mf-trigger {
+    width: 100%;
+    min-width: 0;
+  }
+}
+
+@media (max-width: 359px) {
+  body[data-page="tracker"] #lcMfTrackerBar .lc-mf-trigger {
+    padding: 0 8px;
+    gap: 4px;
+    font-size: 12px;
+  }
+}
