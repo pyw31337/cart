@@ -1,9 +1,45 @@
 {
  "ok": true,
  "schema": "letscart.hotdeal.detail.v1",
- "generatedAt": "2026-12-24T07:34:46+09:00",
- "feedGeneratedAt": "2026-12-24T07:34:25+09:00",
+ "generatedAt": "2026-12-24T08:04:48+09:00",
+ "feedGeneratedAt": "2026-12-24T08:04:26+09:00",
  "products": {
+  "enuri-148138256": {
+   "n": "리벤스 빨간맛 사선컷팅 테이프크리너 3종세트 [본품+거치대+리필1롤]",
+   "p": 5900,
+   "i": "https://pyw31337.github.io/cart/assets/trending-media/enuri-148138256.webp",
+   "u": "https://mobile.enuri.com/catalog/148138256",
+   "s": "11번가",
+   "r": 4.8,
+   "v": 269
+  },
+  "enuri-101581028": {
+   "n": "슈베스 입는 오버나이트 특대형 5개 [1팩(5개)]",
+   "p": 4510,
+   "i": "https://pyw31337.github.io/cart/assets/trending-media/enuri-101581028.webp",
+   "u": "https://mobile.enuri.com/catalog/101581028",
+   "s": "현대Hmall",
+   "r": 4.8,
+   "v": 3234
+  },
+  "enuri-11373455": {
+   "n": "코콤 KDP-502A/502D + DS-2N",
+   "p": 24490,
+   "i": "https://pyw31337.github.io/cart/assets/trending-media/enuri-11373455.webp",
+   "u": "https://mobile.enuri.com/catalog/11373455",
+   "s": "에누리",
+   "r": 4.7,
+   "v": 85
+  },
+  "enuri-901018": {
+   "n": "코멕스 네오박스 50 (5L) [1개]",
+   "p": 6070,
+   "i": "https://pyw31337.github.io/cart/assets/trending-media/enuri-901018.webp",
+   "u": "https://mobile.enuri.com/catalog/901018",
+   "s": "에누리",
+   "r": 4.7,
+   "v": 35
+  },
   "enuri-1015442": {
    "n": "오뚜기 참깨라면 용기 110g [12개]",
    "p": 10160,
@@ -75,42 +111,6 @@
    "s": "G마켓",
    "r": 4.8,
    "v": 12759
-  },
-  "enuri-148138256": {
-   "n": "리벤스 빨간맛 사선컷팅 테이프크리너 3종세트 [본품+거치대+리필1롤]",
-   "p": 5900,
-   "i": "https://pyw31337.github.io/cart/assets/trending-media/enuri-148138256.webp",
-   "u": "https://mobile.enuri.com/catalog/148138256",
-   "s": "11번가",
-   "r": 4.8,
-   "v": 269
-  },
-  "enuri-101581028": {
-   "n": "슈베스 입는 오버나이트 특대형 5개 [1팩(5개)]",
-   "p": 4510,
-   "i": "https://pyw31337.github.io/cart/assets/trending-media/enuri-101581028.webp",
-   "u": "https://mobile.enuri.com/catalog/101581028",
-   "s": "현대Hmall",
-   "r": 4.8,
-   "v": 3234
-  },
-  "enuri-11373455": {
-   "n": "코콤 KDP-502A/502D + DS-2N",
-   "p": 24490,
-   "i": "https://pyw31337.github.io/cart/assets/trending-media/enuri-11373455.webp",
-   "u": "https://mobile.enuri.com/catalog/11373455",
-   "s": "에누리",
-   "r": 4.7,
-   "v": 85
-  },
-  "enuri-901018": {
-   "n": "코멕스 네오박스 50 (5L) [1개]",
-   "p": 6070,
-   "i": "https://pyw31337.github.io/cart/assets/trending-media/enuri-901018.webp",
-   "u": "https://mobile.enuri.com/catalog/901018",
-   "s": "에누리",
-   "r": 4.7,
-   "v": 35
   },
   "enuri-147347544": {
    "n": "Lapiaf 헤링본 팬츠 3종 2264749",
@@ -1284,8 +1284,34 @@
   }
  },
  "items": {
-  "d3aca8561ff4f": {
+  "d6dae832f56c0": {
    "gallery": [],
+   "specs": [
+    [
+     "용량·중량",
+     "11.1L"
+    ]
+   ],
+   "match": null,
+   "reviews": null,
+   "series": null,
+   "similar": [
+    "enuri-148138256",
+    "enuri-101581028",
+    "enuri-11373455",
+    "enuri-901018"
+   ]
+  },
+  "d3aca8561ff4f": {
+   "gallery": [
+    {
+     "src": "https://pyw31337.github.io/cart/assets/hotdeal-media/lg/d3aca8561ff4f.webp",
+     "small": "https://pyw31337.github.io/cart/assets/hotdeal-media/d3aca8561ff4f.webp",
+     "kind": "page",
+     "caption": "원문 페이지에서 가져온 사진입니다",
+     "alt": "신라면+안성탕면+너구리 5봉+사천짜파게티 4봉 (14,980원..."
+    }
+   ],
    "specs": [
     [
      "구성·수량",
@@ -5323,11 +5349,11 @@
   }
  },
  "stats": {
-  "deals": 151,
+  "deals": 152,
   "matched": 8,
   "reviews": 7,
   "series": 2,
-  "photos": 136,
+  "photos": 137,
   "specs": 45,
   "enuriScraped": 6,
   "reviewItems": 25
