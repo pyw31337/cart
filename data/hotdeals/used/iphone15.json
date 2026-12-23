@@ -4064,11 +4064,11 @@
   },
   "2026-12-23": {
    "all": {
-    "n": 16,
+    "n": 14,
     "median": 530000,
-    "p25": 492500,
-    "p75": 572500,
-    "min": 450000,
+    "p25": 497500,
+    "p75": 582500,
+    "min": 490000,
     "max": 620000,
     "lowSample": false,
     "shown": true,
@@ -4079,72 +4079,49 @@
    "headlineVariant": null,
    "sanity": null,
    "variants": {
-    "기본": {
-     "n": 3,
-     "median": 530000,
-     "p25": 530000,
-     "p75": 1650000,
-     "min": 530000,
-     "max": 1650000,
-     "lowSample": true,
-     "shown": false,
-     "newRef": 1250000,
-     "refRatio": 0.424
-    },
     "256gb": {
-     "n": 6,
-     "median": 585000,
-     "p25": 525000,
-     "p75": 612500,
-     "min": 450000,
+     "n": 5,
+     "median": 590000,
+     "p25": 565000,
+     "p75": 615000,
+     "min": 550000,
      "max": 620000,
      "lowSample": true,
      "shown": false,
      "newRef": 1250000,
-     "refRatio": 0.468
+     "refRatio": 0.472
     },
     "128gb": {
-     "n": 11,
-     "median": 490000,
-     "p25": 330000,
+     "n": 8,
+     "median": 500000,
+     "p25": 490000,
      "p75": 530000,
-     "min": 200000,
+     "min": 490000,
      "max": 530000,
      "lowSample": false,
      "shown": true,
      "newRef": 1250000,
-     "refRatio": 0.392
+     "refRatio": 0.4
     },
-    "512gb": {
+    "기본": {
      "n": 1,
-     "median": 900000,
-     "p25": 900000,
-     "p75": 900000,
-     "min": 900000,
-     "max": 900000,
+     "median": 530000,
+     "p25": 530000,
+     "p75": 530000,
+     "min": 530000,
+     "max": 530000,
      "lowSample": true,
      "shown": false,
      "newRef": 1250000,
-     "refRatio": 0.72
+     "refRatio": 0.424
     }
    },
    "platforms": {
-    "joongna": 390000,
+    "joongna": null,
     "hellomarket": 530000,
     "bunjang": 530000
    },
    "representative": [
-    {
-     "platform": "joongna",
-     "id": "235066209",
-     "title": "[S급] 아이폰 15 PRO 블랙티타늄 128",
-     "price": 530000,
-     "variant": "기본",
-     "postedAt": "2026-12-22T21:13:38+09:00",
-     "region": null,
-     "url": "https://web.joongna.com/product/235066209",
-     "image": "https://img2.joongna.com/media/original/2026/12/22/1797941617701wDW_7jRgx.jpg?impolicy=thumb&size=150"
-    },
     {
      "platform": "hellomarket",
      "id": "185434015",
@@ -4199,33 +4176,20 @@
      "region": null,
      "url": "https://www.hellomarket.com/item/185497092",
      "image": "https://ccimg.hellomarket.com/images/2026/item/12/18/16/0512522_5884056_1.jpg?size=s4"
+    },
+    {
+     "platform": "hellomarket",
+     "id": "185434011",
+     "title": "아이폰15 128기가 옐로우 / 1211",
+     "price": 500000,
+     "variant": "128gb",
+     "postedAt": "2026-12-22T19:30:01+09:00",
+     "region": null,
+     "url": "https://www.hellomarket.com/item/185434011",
+     "image": "https://ccimg.hellomarket.com/images/2026/item/12/12/16/5938653_5884056_1.jpg?size=s4"
     }
    ],
    "auditSample": [
-    {
-     "platform": "joongna",
-     "id": "235063244",
-     "title": "아이폰15 128GB",
-     "price": 200000,
-     "variant": "128gb",
-     "url": "https://web.joongna.com/product/235063244"
-    },
-    {
-     "platform": "joongna",
-     "id": "235067653",
-     "title": "아이폰 15 128GB",
-     "price": 250000,
-     "variant": "128gb",
-     "url": "https://web.joongna.com/product/235067653"
-    },
-    {
-     "platform": "joongna",
-     "id": "235065213",
-     "title": "아이폰 15 블루 128기가",
-     "price": 330000,
-     "variant": "128gb",
-     "url": "https://web.joongna.com/product/235065213"
-    },
     {
      "platform": "hellomarket",
      "id": "185404888",
@@ -4291,14 +4255,6 @@
      "url": "https://m.bunjang.co.kr/products/458870130?imp_id=01M9SSHA21BBC7ENHXEWV62RWZ&content_position=55"
     },
     {
-     "platform": "joongna",
-     "id": "235069118",
-     "title": "애플 아이폰 15 블랙 256GB",
-     "price": 450000,
-     "variant": "256gb",
-     "url": "https://web.joongna.com/product/235069118"
-    },
-    {
      "platform": "hellomarket",
      "id": "185497092",
      "title": "아이폰15 256기가 블랙 / 1217",
@@ -4347,45 +4303,21 @@
      "url": "https://m.bunjang.co.kr/products/440192512?imp_id=01M9SSHA21BBC7ENHXEWV62RWK&content_position=38"
     },
     {
-     "platform": "joongna",
-     "id": "234923100",
-     "title": "아이폰 15 Pro Max 512GB 블랙 티타늄",
-     "price": 900000,
-     "variant": "512gb",
-     "url": "https://web.joongna.com/product/234923100"
-    },
-    {
-     "platform": "joongna",
-     "id": "235066209",
-     "title": "[S급] 아이폰 15 PRO 블랙티타늄 128",
-     "price": 530000,
-     "variant": "기본",
-     "url": "https://web.joongna.com/product/235066209"
-    },
-    {
      "platform": "bunjang",
      "id": "460682220",
      "title": "A급 아이폰15 256 풀박스 판매",
      "price": 530000,
      "variant": "기본",
      "url": "https://m.bunjang.co.kr/products/460682220?imp_id=01M9SSHA21BBC7ENHXEWV62RW8&ref_source=care&content_position=24"
-    },
-    {
-     "platform": "joongna",
-     "id": "233921332",
-     "title": "다모아캠 아이폰 15 pro",
-     "price": 1650000,
-     "variant": "기본",
-     "url": "https://web.joongna.com/product/233921332"
     }
    ],
    "auditSampleMeta": {
-    "kept": 22,
-    "saved": 22,
+    "kept": 15,
+    "saved": 15,
     "method": "전체 60건 이하 전수"
    }
   }
  },
- "updatedAt": "2026-12-23T06:42:21+09:00",
+ "updatedAt": "2026-12-23T10:42:10+09:00",
  "label": "아이폰 15"
 }
