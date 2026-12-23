@@ -6,7 +6,7 @@ import { requireAccess } from '../../../_lib/access.js';
 import { fail, HttpError } from '../../../_lib/http.js';
 import {
   requireLinkAuth, stateDoc, linkJson, int, productRow, watchRow, priceRow, cycleRow,
-  redactPurchase, redactPurchaseLine, fetchLines, MAX_ROWS,
+  redactPurchase, redactPurchaseLine, fetchLines, PRODUCT_SELECT, MAX_ROWS,
 } from '../../../_lib/link.js';
 
 const SECTIONS = ['products', 'purchases', 'prices', 'watches', 'cycles'];
@@ -29,8 +29,7 @@ export async function onRequestGet(context) {
     if (section === 'products') {
       const [cnt, res] = await db.batch([
         db.prepare('SELECT COUNT(*) AS n FROM products'),
-        db.prepare(`SELECT product_id, canonical_name, brand, category_path, unit_label, unit_qty, unit_base,
-                           unit_json, visibility FROM products ORDER BY product_id LIMIT ? OFFSET ?`)
+        db.prepare(`${PRODUCT_SELECT} ORDER BY p.product_id LIMIT ? OFFSET ?`)
           .bind(limit, offset),
       ]);
       total = (cnt.results && cnt.results[0]) ? Number(cnt.results[0].n) : null;
@@ -66,12 +65,12 @@ export async function onRequestGet(context) {
     } else {
       const [cnt, res] = await db.batch([
         db.prepare('SELECT COUNT(*) AS n FROM purchase'),
-        db.prepare(`SELECT p.purchase_id, p.market_code, p.ordered_at, p.paid_total_krw, p.line_count, p.status,
+        db.prepare(`SELECT p.purchase_id, p.market_code, mk.name AS market_name, p.ordered_at, p.paid_total_krw, p.line_count, p.status,
                            p.source,
                            (SELECT l.payment_method FROM ledger_matches m
                              JOIN ledger_shopping l ON l.entry_id = m.entry_id
                             WHERE m.order_id = p.purchase_id LIMIT 1) AS payment_method
-                      FROM purchase p ORDER BY p.ordered_at DESC, p.purchase_id DESC LIMIT ? OFFSET ?`)
+                      FROM purchase p LEFT JOIN markets mk ON mk.market_code = p.market_code ORDER BY p.ordered_at DESC, p.purchase_id DESC LIMIT ? OFFSET ?`)
           .bind(limit, offset),
       ]);
       total = (cnt.results && cnt.results[0]) ? Number(cnt.results[0].n) : null;
