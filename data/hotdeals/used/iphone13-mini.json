@@ -7174,8 +7174,635 @@
     "saved": 60,
     "method": "변형 비례 배분(최소 4건) 후 가격순 등간격 추출, 최대 60건"
    }
+  },
+  "2026-12-24": {
+   "all": {
+    "n": 72,
+    "median": 259000,
+    "p25": 218250,
+    "p75": 300000,
+    "min": 130000,
+    "max": 439000,
+    "lowSample": false,
+    "shown": true,
+    "newRef": 950000,
+    "refRatio": 0.2726
+   },
+   "newRef": 950000,
+   "headlineVariant": null,
+   "sanity": null,
+   "variants": {
+    "기본": {
+     "n": 39,
+     "median": 275000,
+     "p25": 249000,
+     "p75": 325000,
+     "min": 130000,
+     "max": 565000,
+     "lowSample": false,
+     "shown": true,
+     "newRef": 950000,
+     "refRatio": 0.2895
+    },
+    "256gb": {
+     "n": 6,
+     "median": 212500,
+     "p25": 184500,
+     "p75": 305000,
+     "min": 183000,
+     "max": 320000,
+     "lowSample": true,
+     "shown": false,
+     "newRef": 950000,
+     "refRatio": 0.2237
+    },
+    "128gb": {
+     "n": 32,
+     "median": 245000,
+     "p25": 199250,
+     "p75": 289000,
+     "min": 140000,
+     "max": 400000,
+     "lowSample": false,
+     "shown": true,
+     "newRef": 950000,
+     "refRatio": 0.2579
+    },
+    "512gb": {
+     "n": 1,
+     "median": 250000,
+     "p25": 250000,
+     "p75": 250000,
+     "min": 250000,
+     "max": 250000,
+     "lowSample": true,
+     "shown": false,
+     "newRef": 950000,
+     "refRatio": 0.2632
+    }
+   },
+   "platforms": {
+    "joongna": 275000,
+    "hellomarket": 280000,
+    "bunjang": 225000
+   },
+   "representative": [
+    {
+     "platform": "joongna",
+     "id": "234917575",
+     "title": "아이폰13미니 128 레드 S급",
+     "price": 259000,
+     "variant": "기본",
+     "postedAt": "2026-12-24T01:46:53+09:00",
+     "region": null,
+     "url": "https://web.joongna.com/product/234917575",
+     "image": "https://img2.joongna.com/media/original/2026/12/17/1797433303428aAt_ghVwJ.jpg?impolicy=thumb&size=150"
+    },
+    {
+     "platform": "joongna",
+     "id": "235097660",
+     "title": "아이폰13미니 256 스타라이트",
+     "price": 259000,
+     "variant": "기본",
+     "postedAt": "2026-12-24T01:44:33+09:00",
+     "region": null,
+     "url": "https://web.joongna.com/product/235097660",
+     "image": "https://img2.joongna.com/media/original/2026/12/24/179804427330066a_ClORZ.jpg?impolicy=thumb&size=150"
+    },
+    {
+     "platform": "joongna",
+     "id": "235048637",
+     "title": "아이폰13미니 256 스타라이트",
+     "price": 259000,
+     "variant": "기본",
+     "postedAt": "2026-12-23T22:55:27+09:00",
+     "region": null,
+     "url": "https://web.joongna.com/product/235048637",
+     "image": "https://img2.joongna.com/media/original/2026/12/22/1797899501172xgJ_weWtn.jpg?impolicy=thumb&size=150"
+    },
+    {
+     "platform": "hellomarket",
+     "id": "185530272",
+     "title": "AA급)무잔상 아이폰 13미니 128기가 그린 204",
+     "price": 260000,
+     "variant": "128gb",
+     "postedAt": "2026-12-23T22:52:54+09:00",
+     "region": null,
+     "url": "https://www.hellomarket.com/item/185530272",
+     "image": "https://ccimg.hellomarket.com/images/2026/item/12/21/17/5600157_4991183_1.jpg?size=s4"
+    },
+    {
+     "platform": "joongna",
+     "id": "235096504",
+     "title": "아이폰13미니 128 핑크 S급",
+     "price": 265000,
+     "variant": "기본",
+     "postedAt": "2026-12-24T00:00:56+09:00",
+     "region": null,
+     "url": "https://web.joongna.com/product/235096504",
+     "image": "https://img2.joongna.com/media/original/2026/12/24/1798038056583OsN_RrFOo.jpg?impolicy=thumb&size=150"
+    },
+    {
+     "platform": "joongna",
+     "id": "235095939",
+     "title": "아이폰13미니 128 핑크 S급",
+     "price": 265000,
+     "variant": "기본",
+     "postedAt": "2026-12-23T23:32:47+09:00",
+     "region": null,
+     "url": "https://web.joongna.com/product/235095939",
+     "image": "https://img2.joongna.com/media/original/2026/12/23/1798036367542sPB_tWlPt.jpg?impolicy=thumb&size=150"
+    }
+   ],
+   "auditSample": [
+    {
+     "platform": "hellomarket",
+     "id": "185037263",
+     "title": "아이폰 13미니 128GB 77%",
+     "price": 140000,
+     "variant": "128gb",
+     "url": "https://www.hellomarket.com/item/185037263"
+    },
+    {
+     "platform": "bunjang",
+     "id": "459053652",
+     "title": "아이폰 13미니 128기가 판매합니다!",
+     "price": 150000,
+     "variant": "128gb",
+     "url": "https://m.bunjang.co.kr/products/459053652?imp_id=01M9EH1RCYH9802J8TF5XYG5TK&ref_source=care&content_position=54"
+    },
+    {
+     "platform": "joongna",
+     "id": "235094005",
+     "title": "아이폰13 미니 128기가 판매합니다",
+     "price": 187000,
+     "variant": "128gb",
+     "url": "https://web.joongna.com/product/235094005"
+    },
+    {
+     "platform": "joongna",
+     "id": "235094599",
+     "title": "아이폰13 미니 128기가 팔아요",
+     "price": 189000,
+     "variant": "128gb",
+     "url": "https://web.joongna.com/product/235094599"
+    },
+    {
+     "platform": "bunjang",
+     "id": "458118545",
+     "title": "아이폰13미니 128기가 미드나이트",
+     "price": 195000,
+     "variant": "128gb",
+     "url": "https://m.bunjang.co.kr/products/458118545?imp_id=01M9EH1RCYH9802J8TF5XYG5TP&ref_source=care&content_position=59"
+    },
+    {
+     "platform": "bunjang",
+     "id": "458654682",
+     "title": "아이폰13미니 128GB 핑크 효율[100%]",
+     "price": 199000,
+     "variant": "128gb",
+     "url": "https://m.bunjang.co.kr/products/458654682?imp_id=01M9EH1RCYH9802J8TF5XYG5SZ&ref_source=care&content_position=27"
+    },
+    {
+     "platform": "bunjang",
+     "id": "458152177",
+     "title": "아이폰 13 미니 화이트 128 GB",
+     "price": 200000,
+     "variant": "128gb",
+     "url": "https://m.bunjang.co.kr/products/458152177?imp_id=01M9EH1RCYH9802J8TF5XYG5SR&content_position=17"
+    },
+    {
+     "platform": "bunjang",
+     "id": "459080361",
+     "title": "아이폰13미니 128기가",
+     "price": 214000,
+     "variant": "128gb",
+     "url": "https://m.bunjang.co.kr/products/459080361?imp_id=01M9EH1RCYH9802J8TF5XYG5TD&ref_source=care&content_position=45"
+    },
+    {
+     "platform": "hellomarket",
+     "id": "185217058",
+     "title": "아이폰13미니 128기가 블랙 / 1116",
+     "price": 225000,
+     "variant": "128gb",
+     "url": "https://www.hellomarket.com/item/185217058"
+    },
+    {
+     "platform": "hellomarket",
+     "id": "185152301",
+     "title": "아이폰13미니 128기가 화이트 (무잔상) / 1105",
+     "price": 235000,
+     "variant": "128gb",
+     "url": "https://www.hellomarket.com/item/185152301"
+    },
+    {
+     "platform": "bunjang",
+     "id": "459068820",
+     "title": "아이폰13미니 128기가 S급 풀박스",
+     "price": 240000,
+     "variant": "128gb",
+     "url": "https://m.bunjang.co.kr/products/459068820?imp_id=01M9EH1RCYH9802J8TF5XYG5TG&ref_source=care&content_position=50"
+    },
+    {
+     "platform": "hellomarket",
+     "id": "185475366",
+     "title": "아이폰13미니 128기가 화이트 / 1127",
+     "price": 245000,
+     "variant": "128gb",
+     "url": "https://www.hellomarket.com/item/185475366"
+    },
+    {
+     "platform": "hellomarket",
+     "id": "185243978",
+     "title": "아이폰13미니 128기가 핑크 (S급) / 1120",
+     "price": 245000,
+     "variant": "128gb",
+     "url": "https://www.hellomarket.com/item/185243978"
+    },
+    {
+     "platform": "hellomarket",
+     "id": "185530272",
+     "title": "AA급)무잔상 아이폰 13미니 128기가 그린 204",
+     "price": 260000,
+     "variant": "128gb",
+     "url": "https://www.hellomarket.com/item/185530272"
+    },
+    {
+     "platform": "hellomarket",
+     "id": "185061622",
+     "title": "아이폰13미니 스타라이트 128GB/73% Y2477",
+     "price": 268000,
+     "variant": "128gb",
+     "url": "https://www.hellomarket.com/item/185061622"
+    },
+    {
+     "platform": "hellomarket",
+     "id": "185199395",
+     "title": "아이폰13미니 미드나이트 128GB/84% Y2580",
+     "price": 289000,
+     "variant": "128gb",
+     "url": "https://www.hellomarket.com/item/185199395"
+    },
+    {
+     "platform": "hellomarket",
+     "id": "184005816",
+     "title": "아이폰13미니 스타라이트 128GB/64% Y1616",
+     "price": 289000,
+     "variant": "128gb",
+     "url": "https://www.hellomarket.com/item/184005816"
+    },
+    {
+     "platform": "hellomarket",
+     "id": "184005753",
+     "title": "아이폰13미니 스타라이트 128GB/67% Y1615",
+     "price": 289000,
+     "variant": "128gb",
+     "url": "https://www.hellomarket.com/item/184005753"
+    },
+    {
+     "platform": "hellomarket",
+     "id": "184022613",
+     "title": "아이폰13미니 핑크 128GB/76% Y1636",
+     "price": 300000,
+     "variant": "128gb",
+     "url": "https://www.hellomarket.com/item/184022613"
+    },
+    {
+     "platform": "hellomarket",
+     "id": "185190023",
+     "title": "아이폰 13 미니 128GB",
+     "price": 300000,
+     "variant": "128gb",
+     "url": "https://www.hellomarket.com/item/185190023"
+    },
+    {
+     "platform": "hellomarket",
+     "id": "183994047",
+     "title": "아이폰13미니 스타라이트 128GB/81% Y1570",
+     "price": 320000,
+     "variant": "128gb",
+     "url": "https://www.hellomarket.com/item/183994047"
+    },
+    {
+     "platform": "hellomarket",
+     "id": "185477851",
+     "title": "21.10.26) 애플 아이폰 13 미니 128GB 스타라이트",
+     "price": 330000,
+     "variant": "128gb",
+     "url": "https://www.hellomarket.com/item/185477851"
+    },
+    {
+     "platform": "joongna",
+     "id": "235046575",
+     "title": "아이폰13미니 128기가 스타라이트",
+     "price": 340000,
+     "variant": "128gb",
+     "url": "https://web.joongna.com/product/235046575"
+    },
+    {
+     "platform": "bunjang",
+     "id": "457504409",
+     "title": "애플 아이폰 13 미니 128G 미드나이트 애플케어플러스 가입",
+     "price": 460000,
+     "variant": "128gb",
+     "url": "https://m.bunjang.co.kr/products/457504409?imp_id=01M9EH1RCYH9802J8TF5XYG5T6&ref_source=care&content_position=35"
+    },
+    {
+     "platform": "hellomarket",
+     "id": "181962420",
+     "title": "아이폰 13미니128g",
+     "price": 480000,
+     "variant": "128gb",
+     "url": "https://www.hellomarket.com/item/181962420"
+    },
+    {
+     "platform": "bunjang",
+     "id": "459103946",
+     "title": "아이폰 13 미니 핑크 256GB",
+     "price": 183000,
+     "variant": "256gb",
+     "url": "https://m.bunjang.co.kr/products/459103946?imp_id=01M9EH1RCYH9802J8TF5XYG5T0&ref_source=care&content_position=28"
+    },
+    {
+     "platform": "bunjang",
+     "id": "458736788",
+     "title": "아이폰 13미니 핑크 256기가",
+     "price": 200000,
+     "variant": "256gb",
+     "url": "https://m.bunjang.co.kr/products/458736788?imp_id=01M9EH1RCYH9802J8TF5XYG5SX&ref_source=care&content_position=24"
+    },
+    {
+     "platform": "bunjang",
+     "id": "457502679",
+     "title": "애플 아이폰 13 미니 256기가",
+     "price": 225000,
+     "variant": "256gb",
+     "url": "https://m.bunjang.co.kr/products/457502679?imp_id=01M9EH1RCYH9802J8TF5XYG5T1&ref_source=care&content_position=29"
+    },
+    {
+     "platform": "bunjang",
+     "id": "458299916",
+     "title": "아이폰13미니 256g",
+     "price": 320000,
+     "variant": "256gb",
+     "url": "https://m.bunjang.co.kr/products/458299916?imp_id=01M9EH1RCYH9802J8TF5XYG5T8&ref_source=care&content_position=38"
+    },
+    {
+     "platform": "hellomarket",
+     "id": "185507469",
+     "title": "아이폰 미니13 512g 무음",
+     "price": 250000,
+     "variant": "512gb",
+     "url": "https://www.hellomarket.com/item/185507469"
+    },
+    {
+     "platform": "hellomarket",
+     "id": "183463185",
+     "title": "아이폰 13 미니",
+     "price": 130000,
+     "variant": "기본",
+     "url": "https://www.hellomarket.com/item/183463185"
+    },
+    {
+     "platform": "joongna",
+     "id": "235030428",
+     "title": "아이폰 13 미니",
+     "price": 180000,
+     "variant": "기본",
+     "url": "https://web.joongna.com/product/235030428"
+    },
+    {
+     "platform": "hellomarket",
+     "id": "185389741",
+     "title": "아이폰13미니 스타라이트 128/80% Y2666",
+     "price": 216000,
+     "variant": "기본",
+     "url": "https://www.hellomarket.com/item/185389741"
+    },
+    {
+     "platform": "bunjang",
+     "id": "458639437",
+     "title": "아이폰 13 mini 미니 레드",
+     "price": 230000,
+     "variant": "기본",
+     "url": "https://m.bunjang.co.kr/products/458639437?imp_id=01M9EH1RCYH9802J8TF5XYG5SF&ref_source=care&content_position=3"
+    },
+    {
+     "platform": "hellomarket",
+     "id": "183658048",
+     "title": "아이폰 13미니",
+     "price": 240000,
+     "variant": "기본",
+     "url": "https://www.hellomarket.com/item/183658048"
+    },
+    {
+     "platform": "joongna",
+     "id": "235045694",
+     "title": "아이폰13미니 256 스타라이트",
+     "price": 249000,
+     "variant": "기본",
+     "url": "https://web.joongna.com/product/235045694"
+    },
+    {
+     "platform": "joongna",
+     "id": "234919033",
+     "title": "아이폰13미니 128 레드 S급",
+     "price": 249000,
+     "variant": "기본",
+     "url": "https://web.joongna.com/product/234919033"
+    },
+    {
+     "platform": "joongna",
+     "id": "235035705",
+     "title": "아이폰13미니 256 스타라이트",
+     "price": 249000,
+     "variant": "기본",
+     "url": "https://web.joongna.com/product/235035705"
+    },
+    {
+     "platform": "bunjang",
+     "id": "456790581",
+     "title": "아이폰13미니",
+     "price": 250000,
+     "variant": "기본",
+     "url": "https://m.bunjang.co.kr/products/456790581?imp_id=01M9EH1RCYH9802J8TF5XYG5SG&content_position=5"
+    },
+    {
+     "platform": "joongna",
+     "id": "235097660",
+     "title": "아이폰13미니 256 스타라이트",
+     "price": 259000,
+     "variant": "기본",
+     "url": "https://web.joongna.com/product/235097660"
+    },
+    {
+     "platform": "joongna",
+     "id": "235048637",
+     "title": "아이폰13미니 256 스타라이트",
+     "price": 259000,
+     "variant": "기본",
+     "url": "https://web.joongna.com/product/235048637"
+    },
+    {
+     "platform": "joongna",
+     "id": "235095939",
+     "title": "아이폰13미니 128 핑크 S급",
+     "price": 265000,
+     "variant": "기본",
+     "url": "https://web.joongna.com/product/235095939"
+    },
+    {
+     "platform": "joongna",
+     "id": "235048729",
+     "title": "아이폰13미니 128 그린 SS급",
+     "price": 275000,
+     "variant": "기본",
+     "url": "https://web.joongna.com/product/235048729"
+    },
+    {
+     "platform": "joongna",
+     "id": "235021913",
+     "title": "아이폰13미니 128 그린 SS급",
+     "price": 275000,
+     "variant": "기본",
+     "url": "https://web.joongna.com/product/235021913"
+    },
+    {
+     "platform": "hellomarket",
+     "id": "185536642",
+     "title": "아이폰13미니",
+     "price": 275000,
+     "variant": "기본",
+     "url": "https://www.hellomarket.com/item/185536642"
+    },
+    {
+     "platform": "hellomarket",
+     "id": "181953244",
+     "title": "아이폰 13 미니 128",
+     "price": 280000,
+     "variant": "기본",
+     "url": "https://www.hellomarket.com/item/181953244"
+    },
+    {
+     "platform": "hellomarket",
+     "id": "184857482",
+     "title": "아이폰 13미니 핑크 128/100% Y2352",
+     "price": 300000,
+     "variant": "기본",
+     "url": "https://www.hellomarket.com/item/184857482"
+    },
+    {
+     "platform": "hellomarket",
+     "id": "182870912",
+     "title": "아이폰 13미니 핑크 (128)",
+     "price": 300000,
+     "variant": "기본",
+     "url": "https://www.hellomarket.com/item/182870912"
+    },
+    {
+     "platform": "joongna",
+     "id": "234919039",
+     "title": "아이폰13미니 128 핑크 SSS급",
+     "price": 309000,
+     "variant": "기본",
+     "url": "https://web.joongna.com/product/234919039"
+    },
+    {
+     "platform": "joongna",
+     "id": "234917589",
+     "title": "아이폰13미니 128 핑크 SSS급",
+     "price": 315000,
+     "variant": "기본",
+     "url": "https://web.joongna.com/product/234917589"
+    },
+    {
+     "platform": "joongna",
+     "id": "234915607",
+     "title": "아이폰13미니 128 핑크 SSS급",
+     "price": 315000,
+     "variant": "기본",
+     "url": "https://web.joongna.com/product/234915607"
+    },
+    {
+     "platform": "joongna",
+     "id": "234883427",
+     "title": "아이폰13미니 128 스타라이트 SSS급",
+     "price": 429000,
+     "variant": "기본",
+     "url": "https://web.joongna.com/product/234883427"
+    },
+    {
+     "platform": "joongna",
+     "id": "234891101",
+     "title": "아이폰13미니 128 스타라이트 SSS급",
+     "price": 435000,
+     "variant": "기본",
+     "url": "https://web.joongna.com/product/234891101"
+    },
+    {
+     "platform": "bunjang",
+     "id": "458254716",
+     "title": "아이폰13미니 128 미드나이트 신품급",
+     "price": 498000,
+     "variant": "기본",
+     "url": "https://m.bunjang.co.kr/products/458254716?imp_id=01M9EH1RCYH9802J8TF5XYG5TB&ref_source=care&content_position=43"
+    },
+    {
+     "platform": "joongna",
+     "id": "234780497",
+     "title": "(신품급) 아이폰13미니 128 미드나이트",
+     "price": 525000,
+     "variant": "기본",
+     "url": "https://web.joongna.com/product/234780497"
+    },
+    {
+     "platform": "joongna",
+     "id": "234895665",
+     "title": "(신품급) 아이폰13미니 128 미드나이트",
+     "price": 525000,
+     "variant": "기본",
+     "url": "https://web.joongna.com/product/234895665"
+    },
+    {
+     "platform": "bunjang",
+     "id": "458256132",
+     "title": "아이폰13미니 128 미드나이트 신품급",
+     "price": 529000,
+     "variant": "기본",
+     "url": "https://m.bunjang.co.kr/products/458256132?imp_id=01M9EH1RCYH9802J8TF5XYG5SM&ref_source=care&content_position=10"
+    },
+    {
+     "platform": "joongna",
+     "id": "234918188",
+     "title": "(신품급) 아이폰13미니 128 미드나이트",
+     "price": 565000,
+     "variant": "기본",
+     "url": "https://web.joongna.com/product/234918188"
+    },
+    {
+     "platform": "joongna",
+     "id": "234890960",
+     "title": "아이폰13미니 512 블루 신품급 무기스",
+     "price": 919000,
+     "variant": "기본",
+     "url": "https://web.joongna.com/product/234890960"
+    },
+    {
+     "platform": "joongna",
+     "id": "234997057",
+     "title": "아이폰13미니 512 블루 신품급",
+     "price": 925000,
+     "variant": "기본",
+     "url": "https://web.joongna.com/product/234997057"
+    }
+   ],
+   "auditSampleMeta": {
+    "kept": 83,
+    "saved": 60,
+    "method": "변형 비례 배분(최소 4건) 후 가격순 등간격 추출, 최대 60건"
+   }
   }
  },
- "updatedAt": "2026-12-23T18:42:32+09:00",
+ "updatedAt": "2026-12-24T06:44:33+09:00",
  "label": "아이폰 13 미니"
 }

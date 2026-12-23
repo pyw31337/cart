@@ -4424,8 +4424,363 @@
     "saved": 27,
     "method": "전체 60건 이하 전수"
    }
+  },
+  "2026-12-24": {
+   "all": {
+    "n": 21,
+    "median": 540000,
+    "p25": 525000,
+    "p75": 590000,
+    "min": 490000,
+    "max": 650000,
+    "lowSample": false,
+    "shown": true,
+    "newRef": 1250000,
+    "refRatio": 0.432
+   },
+   "newRef": 1250000,
+   "headlineVariant": null,
+   "sanity": null,
+   "variants": {
+    "128gb": {
+     "n": 12,
+     "median": 510000,
+     "p25": 385000,
+     "p75": 530000,
+     "min": 190000,
+     "max": 540000,
+     "lowSample": false,
+     "shown": true,
+     "newRef": 1250000,
+     "refRatio": 0.408
+    },
+    "기본": {
+     "n": 5,
+     "median": 590000,
+     "p25": 560000,
+     "p75": 625000,
+     "min": 530000,
+     "max": 650000,
+     "lowSample": true,
+     "shown": false,
+     "newRef": 1250000,
+     "refRatio": 0.472
+    },
+    "256gb": {
+     "n": 6,
+     "median": 590000,
+     "p25": 572500,
+     "p75": 652500,
+     "min": 550000,
+     "max": 750000,
+     "lowSample": true,
+     "shown": false,
+     "newRef": 1250000,
+     "refRatio": 0.472
+    },
+    "512gb": {
+     "n": 2,
+     "median": 575000,
+     "p25": 530000,
+     "p75": 620000,
+     "min": 530000,
+     "max": 620000,
+     "lowSample": true,
+     "shown": false,
+     "newRef": 1250000,
+     "refRatio": 0.46
+    }
+   },
+   "platforms": {
+    "joongna": 530000,
+    "hellomarket": 550000,
+    "bunjang": 530000
+   },
+   "representative": [
+    {
+     "platform": "hellomarket",
+     "id": "185442505",
+     "title": "(부산중고폰) 아이폰15 블랙 128기가 공기계 판매해요",
+     "price": 540000,
+     "variant": "128gb",
+     "postedAt": "2026-12-23T12:17:14+09:00",
+     "region": null,
+     "url": "https://www.hellomarket.com/item/185442505",
+     "image": "https://ccimg.hellomarket.com/images/2026/item/12/13/11/5243728_1792200_1.jpg?size=s4"
+    },
+    {
+     "platform": "joongna",
+     "id": "235080206",
+     "title": "아이폰15 512기가 블랙",
+     "price": 530000,
+     "variant": "512gb",
+     "postedAt": "2026-12-23T20:38:21+09:00",
+     "region": null,
+     "url": "https://web.joongna.com/product/235080206",
+     "image": "https://img2.joongna.com/media/original/2026/12/23/17980002868535AO_BrehS.jpg?impolicy=thumb&size=150"
+    },
+    {
+     "platform": "hellomarket",
+     "id": "185434015",
+     "title": "아이폰15 128기가 핑크 (S급) / 1211",
+     "price": 530000,
+     "variant": "128gb",
+     "postedAt": "2026-12-23T19:35:01+09:00",
+     "region": null,
+     "url": "https://www.hellomarket.com/item/185434015",
+     "image": "https://ccimg.hellomarket.com/images/2026/item/12/12/17/0003523_5884056_1.jpg?size=s4"
+    },
+    {
+     "platform": "hellomarket",
+     "id": "185497092",
+     "title": "아이폰15 256기가 블랙 / 1217",
+     "price": 550000,
+     "variant": "256gb",
+     "postedAt": "2026-12-23T16:50:00+09:00",
+     "region": null,
+     "url": "https://www.hellomarket.com/item/185497092",
+     "image": "https://ccimg.hellomarket.com/images/2026/item/12/18/16/0512522_5884056_1.jpg?size=s4"
+    },
+    {
+     "platform": "bunjang",
+     "id": "459892117",
+     "title": "아이폰15 128기가 핑크 (S급) /",
+     "price": 530000,
+     "variant": "128gb",
+     "postedAt": null,
+     "region": null,
+     "url": "https://m.bunjang.co.kr/products/459892117?imp_id=01M9SSHA21BBC7ENHXEWV62RVX&ref_source=care&content_position=8",
+     "image": "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+    },
+    {
+     "platform": "bunjang",
+     "id": "460682220",
+     "title": "A급 아이폰15 256 풀박스 판매",
+     "price": 530000,
+     "variant": "기본",
+     "postedAt": null,
+     "region": null,
+     "url": "https://m.bunjang.co.kr/products/460682220?imp_id=01M9SSHA21BBC7ENHXEWV62RW8&ref_source=care&content_position=24",
+     "image": "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+    }
+   ],
+   "auditSample": [
+    {
+     "platform": "joongna",
+     "id": "235092555",
+     "title": "아이폰 15 128GB",
+     "price": 190000,
+     "variant": "128gb",
+     "url": "https://web.joongna.com/product/235092555"
+    },
+    {
+     "platform": "joongna",
+     "id": "235095226",
+     "title": "아이폰 15 128기가 블루",
+     "price": 340000,
+     "variant": "128gb",
+     "url": "https://web.joongna.com/product/235095226"
+    },
+    {
+     "platform": "joongna",
+     "id": "235074778",
+     "title": "(급처)아이폰15 블랙 128기가, 35만",
+     "price": 350000,
+     "variant": "128gb",
+     "url": "https://web.joongna.com/product/235074778"
+    },
+    {
+     "platform": "bunjang",
+     "id": "458881808",
+     "title": "아이폰15 128기가 블랙 /",
+     "price": 490000,
+     "variant": "128gb",
+     "url": "https://m.bunjang.co.kr/products/458881808?imp_id=01M9SSHA21BBC7ENHXEWV62RVV&ref_source=care&content_position=5"
+    },
+    {
+     "platform": "hellomarket",
+     "id": "185434011",
+     "title": "아이폰15 128기가 옐로우 / 1211",
+     "price": 500000,
+     "variant": "128gb",
+     "url": "https://www.hellomarket.com/item/185434011"
+    },
+    {
+     "platform": "bunjang",
+     "id": "459890908",
+     "title": "아이폰15 128기가 옐로우 /",
+     "price": 500000,
+     "variant": "128gb",
+     "url": "https://m.bunjang.co.kr/products/459890908?imp_id=01M9SSHA21BBC7ENHXEWV62RVT&ref_source=care&content_position=3"
+    },
+    {
+     "platform": "hellomarket",
+     "id": "180173640",
+     "title": "아이폰15 128기가 무잔상  상태굿 ^^",
+     "price": 520000,
+     "variant": "128gb",
+     "url": "https://www.hellomarket.com/item/180173640"
+    },
+    {
+     "platform": "hellomarket",
+     "id": "185495778",
+     "title": "아이폰15 128기가 무잔상  상태굿 ^^",
+     "price": 520000,
+     "variant": "128gb",
+     "url": "https://www.hellomarket.com/item/185495778"
+    },
+    {
+     "platform": "hellomarket",
+     "id": "185434015",
+     "title": "아이폰15 128기가 핑크 (S급) / 1211",
+     "price": 530000,
+     "variant": "128gb",
+     "url": "https://www.hellomarket.com/item/185434015"
+    },
+    {
+     "platform": "bunjang",
+     "id": "459892117",
+     "title": "아이폰15 128기가 핑크 (S급) /",
+     "price": 530000,
+     "variant": "128gb",
+     "url": "https://m.bunjang.co.kr/products/459892117?imp_id=01M9SSHA21BBC7ENHXEWV62RVX&ref_source=care&content_position=8"
+    },
+    {
+     "platform": "bunjang",
+     "id": "458870130",
+     "title": "(AA급)무잔상 아이폰15 128기가 블루 부산",
+     "price": 530000,
+     "variant": "128gb",
+     "url": "https://m.bunjang.co.kr/products/458870130?imp_id=01M9SSHA21BBC7ENHXEWV62RWZ&content_position=55"
+    },
+    {
+     "platform": "hellomarket",
+     "id": "185442505",
+     "title": "(부산중고폰) 아이폰15 블랙 128기가 공기계 판매해요",
+     "price": 540000,
+     "variant": "128gb",
+     "url": "https://www.hellomarket.com/item/185442505"
+    },
+    {
+     "platform": "hellomarket",
+     "id": "185497092",
+     "title": "아이폰15 256기가 블랙 / 1217",
+     "price": 550000,
+     "variant": "256gb",
+     "url": "https://www.hellomarket.com/item/185497092"
+    },
+    {
+     "platform": "bunjang",
+     "id": "455770774",
+     "title": "아이폰15 256기가 블루 /",
+     "price": 580000,
+     "variant": "256gb",
+     "url": "https://m.bunjang.co.kr/products/455770774?imp_id=01M9SSHA21BBC7ENHXEWV62RVY&ref_source=care&content_position=9"
+    },
+    {
+     "platform": "hellomarket",
+     "id": "185538217",
+     "title": "아이폰15 256기가 블루 / 1221",
+     "price": 590000,
+     "variant": "256gb",
+     "url": "https://www.hellomarket.com/item/185538217"
+    },
+    {
+     "platform": "hellomarket",
+     "id": "185542170",
+     "title": "아이폰15 256기가 팝니다",
+     "price": 590000,
+     "variant": "256gb",
+     "url": "https://www.hellomarket.com/item/185542170"
+    },
+    {
+     "platform": "bunjang",
+     "id": "459479195",
+     "title": "아이폰15 옐로우색상 256기가 S급 팔아요^^",
+     "price": 620000,
+     "variant": "256gb",
+     "url": "https://m.bunjang.co.kr/products/459479195?imp_id=01M9SSHA21BBC7ENHXEWV62RWX&ref_source=care&content_position=53"
+    },
+    {
+     "platform": "joongna",
+     "id": "232908216",
+     "title": "아이폰 15 PRO MAX (256G)자급제 판매합니다",
+     "price": 750000,
+     "variant": "256gb",
+     "url": "https://web.joongna.com/product/232908216"
+    },
+    {
+     "platform": "bunjang",
+     "id": "440192512",
+     "title": "[미개봉] 아이폰 15 Pro 256G 블루티타늄 새제품 / 애플 공식 1년 보증 시작 사은품 데이터무상이전 (휴대폰나라)",
+     "price": 1280000,
+     "variant": "256gb",
+     "url": "https://m.bunjang.co.kr/products/440192512?imp_id=01M9SSHA21BBC7ENHXEWV62RWK&content_position=38"
+    },
+    {
+     "platform": "joongna",
+     "id": "235080206",
+     "title": "아이폰15 512기가 블랙",
+     "price": 530000,
+     "variant": "512gb",
+     "url": "https://web.joongna.com/product/235080206"
+    },
+    {
+     "platform": "hellomarket",
+     "id": "185398125",
+     "title": "아이폰15 512기가 핑크 / 1207",
+     "price": 620000,
+     "variant": "512gb",
+     "url": "https://www.hellomarket.com/item/185398125"
+    },
+    {
+     "platform": "bunjang",
+     "id": "460682220",
+     "title": "A급 아이폰15 256 풀박스 판매",
+     "price": 530000,
+     "variant": "기본",
+     "url": "https://m.bunjang.co.kr/products/460682220?imp_id=01M9SSHA21BBC7ENHXEWV62RW8&ref_source=care&content_position=24"
+    },
+    {
+     "platform": "hellomarket",
+     "id": "185405014",
+     "title": "아이폰15 판매합니다",
+     "price": 590000,
+     "variant": "기본",
+     "url": "https://www.hellomarket.com/item/185405014"
+    },
+    {
+     "platform": "hellomarket",
+     "id": "185542241",
+     "title": "아이폰15 블랙 팝니다",
+     "price": 590000,
+     "variant": "기본",
+     "url": "https://www.hellomarket.com/item/185542241"
+    },
+    {
+     "platform": "joongna",
+     "id": "234729137",
+     "title": "아이폰 15 pro max",
+     "price": 600000,
+     "variant": "기본",
+     "url": "https://web.joongna.com/product/234729137"
+    },
+    {
+     "platform": "joongna",
+     "id": "235093210",
+     "title": "아이폰 15",
+     "price": 650000,
+     "variant": "기본",
+     "url": "https://web.joongna.com/product/235093210"
+    }
+   ],
+   "auditSampleMeta": {
+    "kept": 26,
+    "saved": 26,
+    "method": "전체 60건 이하 전수"
+   }
   }
  },
- "updatedAt": "2026-12-23T18:42:34+09:00",
+ "updatedAt": "2026-12-24T06:44:35+09:00",
  "label": "아이폰 15"
 }

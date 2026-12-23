@@ -3256,8 +3256,187 @@
     "saved": 13,
     "method": "전체 60건 이하 전수"
    }
+  },
+  "2026-12-24": {
+   "all": {
+    "n": 7,
+    "median": 320000,
+    "p25": 290000,
+    "p75": 350000,
+    "min": 280000,
+    "max": 365000,
+    "lowSample": true,
+    "shown": false,
+    "newRef": 1090000,
+    "refRatio": 0.2936
+   },
+   "newRef": 1090000,
+   "headlineVariant": null,
+   "sanity": null,
+   "variants": {
+    "128gb": {
+     "n": 6,
+     "median": 315000,
+     "p25": 287500,
+     "p75": 346250,
+     "min": 280000,
+     "max": 365000,
+     "lowSample": true,
+     "shown": false,
+     "newRef": 1090000,
+     "refRatio": 0.289
+    },
+    "기본": {
+     "n": 1,
+     "median": 350000,
+     "p25": 350000,
+     "p75": 350000,
+     "min": 350000,
+     "max": 350000,
+     "lowSample": true,
+     "shown": false,
+     "newRef": 1090000,
+     "refRatio": 0.3211
+    }
+   },
+   "platforms": {
+    "joongna": 365000,
+    "hellomarket": 320000,
+    "bunjang": 280000
+   },
+   "representative": [
+    {
+     "platform": "hellomarket",
+     "id": "185475362",
+     "title": "아이폰13 128기가 화이트 / 1215",
+     "price": 320000,
+     "variant": "128gb",
+     "postedAt": "2026-12-23T18:00:00+09:00",
+     "region": null,
+     "url": "https://www.hellomarket.com/item/185475362",
+     "image": "https://ccimg.hellomarket.com/images/2026/item/12/16/16/4015386_5884056_1.jpg?size=s4"
+    },
+    {
+     "platform": "hellomarket",
+     "id": "185475357",
+     "title": "아이폰13 128기가 블랙 / 1214",
+     "price": 310000,
+     "variant": "128gb",
+     "postedAt": "2026-12-23T17:55:00+09:00",
+     "region": null,
+     "url": "https://www.hellomarket.com/item/185475357",
+     "image": "https://ccimg.hellomarket.com/images/2026/item/12/16/16/3951314_5884056_1.jpg?size=s4"
+    },
+    {
+     "platform": "hellomarket",
+     "id": "185462391",
+     "title": "아이폰13 128기가 화이트 / 1214",
+     "price": 340000,
+     "variant": "128gb",
+     "postedAt": "2026-12-23T16:20:00+09:00",
+     "region": null,
+     "url": "https://www.hellomarket.com/item/185462391",
+     "image": "https://ccimg.hellomarket.com/images/2026/item/12/15/15/0742615_5884056_1.jpg?size=s4"
+    },
+    {
+     "platform": "hellomarket",
+     "id": "185499100",
+     "title": "22.5.25) 애플 아이폰13 128GB 블랙 무선충전만 가능",
+     "price": 290000,
+     "variant": "128gb",
+     "postedAt": "2026-12-18T20:07:10+09:00",
+     "region": null,
+     "url": "https://www.hellomarket.com/item/185499100",
+     "image": "https://ccimg.hellomarket.com/images/2026/item/12/18/20/0710089_5477768_1.jpg?size=s4"
+    },
+    {
+     "platform": "hellomarket",
+     "id": "185231801",
+     "title": "애플 아이폰13",
+     "price": 350000,
+     "variant": "기본",
+     "postedAt": "2026-12-16T16:34:03+09:00",
+     "region": null,
+     "url": "https://www.hellomarket.com/item/185231801",
+     "image": "https://ccimg.hellomarket.com/images/2026/item/11/19/18/0238483_5477768_1.jpg?size=s4"
+    },
+    {
+     "platform": "bunjang",
+     "id": "458596899",
+     "title": "아이폰 13 128gb 미드나이트 판매",
+     "price": 280000,
+     "variant": "128gb",
+     "postedAt": null,
+     "region": null,
+     "url": "https://m.bunjang.co.kr/products/458596899?imp_id=01M9EH1FD2ZC5RYAYAP8W01PBJ&ref_source=care&content_position=45",
+     "image": "https://media.bunjang.co.kr/product/458596899_1_1796711607_w360.jpg?crop=0"
+    }
+   ],
+   "auditSample": [
+    {
+     "platform": "bunjang",
+     "id": "458596899",
+     "title": "아이폰 13 128gb 미드나이트 판매",
+     "price": 280000,
+     "variant": "128gb",
+     "url": "https://m.bunjang.co.kr/products/458596899?imp_id=01M9EH1FD2ZC5RYAYAP8W01PBJ&ref_source=care&content_position=45"
+    },
+    {
+     "platform": "hellomarket",
+     "id": "185499100",
+     "title": "22.5.25) 애플 아이폰13 128GB 블랙 무선충전만 가능",
+     "price": 290000,
+     "variant": "128gb",
+     "url": "https://www.hellomarket.com/item/185499100"
+    },
+    {
+     "platform": "hellomarket",
+     "id": "185475357",
+     "title": "아이폰13 128기가 블랙 / 1214",
+     "price": 310000,
+     "variant": "128gb",
+     "url": "https://www.hellomarket.com/item/185475357"
+    },
+    {
+     "platform": "hellomarket",
+     "id": "185475362",
+     "title": "아이폰13 128기가 화이트 / 1215",
+     "price": 320000,
+     "variant": "128gb",
+     "url": "https://www.hellomarket.com/item/185475362"
+    },
+    {
+     "platform": "hellomarket",
+     "id": "185462391",
+     "title": "아이폰13 128기가 화이트 / 1214",
+     "price": 340000,
+     "variant": "128gb",
+     "url": "https://www.hellomarket.com/item/185462391"
+    },
+    {
+     "platform": "joongna",
+     "id": "235017165",
+     "title": "아이폰13듀얼유심,128기가,스타라이트,카메라무음요금할인 가능.유심 넣으면 바로사용됩니다물리듀얼유심,카메라 무음배터",
+     "price": 365000,
+     "variant": "128gb",
+     "url": "https://web.joongna.com/product/235017165"
+    },
+    {
+     "platform": "hellomarket",
+     "id": "185231801",
+     "title": "애플 아이폰13",
+     "price": 350000,
+     "variant": "기본",
+     "url": "https://www.hellomarket.com/item/185231801"
+    }
+   ],
+   "auditSampleMeta": {
+    "kept": 7,
+    "saved": 7,
+    "method": "전체 60건 이하 전수"
+   }
   }
  },
- "updatedAt": "2026-12-23T18:42:31+09:00",
+ "updatedAt": "2026-12-24T06:44:31+09:00",
  "label": "아이폰 13"
 }
