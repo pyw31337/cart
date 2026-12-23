@@ -46,10 +46,16 @@
         var dayKey = pts.length ? pts[pts.length - 1].d : null;
         var day = dayKey ? days[dayKey] : null;
         var img = $("img-" + model);
-        if (img && day && day.representative && day.representative.length) {
-          var rep0 = day.representative[0];
-          img.innerHTML = '<img src="' + esc(rep0.image) + '" alt="" loading="lazy" referrerpolicy="no-referrer" data-lds-blur ' +
-            'style="width:100%;height:120px;object-fit:cover;border-radius:8px;display:block">';
+        if (img) {
+          if (day && day.representative && day.representative.length && day.representative[0].image) {
+            var rep0 = day.representative[0];
+            img.classList.remove("is-empty");
+            img.innerHTML = '<img src="' + esc(rep0.image) + '" alt="' + esc(model) + '" loading="lazy" referrerpolicy="no-referrer" data-lds-blur>';
+          } else {
+            var phEmoji = /iphone|galaxy|s23|s24|fold|flip/i.test(model) ? "📱" : /macbook|ipad|airpods|watch/i.test(model) ? "💻" : /dyson|다이슨/i.test(model) ? "🌀" : "🏷️";
+            img.classList.add("is-empty");
+            img.innerHTML = '<div class="uthumb-ph"><b aria-hidden="true">' + phEmoji + '</b><span>대표 이미지 수집 대기</span></div>';
+          }
         }
         var vr = $("variants-" + model);
         if (vr && day && day.variants) {

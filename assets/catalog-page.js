@@ -259,7 +259,8 @@
     return '<button type="button" class="ptile" data-item="' + esc(it.id) + '" data-group="' + esc(g.slug) + '">' +
       '<span class="pic">' +
       (it.image ? '<img src="' + esc(C.media(it.image)) + '" alt="" loading="lazy" decoding="async" data-lds-blur>' : (LC.icon ? LC.icon("box") : "")) +
-      '<span class="grp">' + esc(g.label) + "</span></span>" +
+      "</span>" +
+      '<span class="grp">' + esc(g.label) + "</span>" +
       '<span class="nm">' + esc(it.name) + "</span>" +
       (badges ? '<span class="rn-meta">' + badges + "</span>" : "") +
       '<span class="pr"><b>' + C.won(it.price) + "</b>" +

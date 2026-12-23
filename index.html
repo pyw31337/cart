@@ -19,8 +19,8 @@
 <link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-common.css?v=20261220a">
 <script defer src="https://pyw31337.github.io/lets/sdk/lds-motion.js?v=5.9.0"></script>
 <link rel="stylesheet" href="assets/lc.css?v=20261222s" />
-<link rel="stylesheet" href="assets/cart.css?v=20261220a" />
-<link rel="stylesheet" href="assets/renewal.css?v=20261222s" />
+<link rel="stylesheet" href="assets/cart.css?v=20261223a" />
+<link rel="stylesheet" href="assets/renewal.css?v=20261223a" />
 <!-- brand:brand-2026-12-07 -->
 <link rel="icon" href="./favicon.ico?v=20261208" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png?v=20261208">
@@ -89,6 +89,7 @@
       <div class="rn-card" aria-hidden="true"><div class="rn-shot lds-skeleton lds-skeleton--img"></div><span class="lds-skeleton lds-skeleton--title"></span><span class="lds-skeleton lds-skeleton--text"></span><span class="lds-skeleton lds-skeleton--text" style="width:54%"></span></div>
       <div class="rn-card" aria-hidden="true"><div class="rn-shot lds-skeleton lds-skeleton--img"></div><span class="lds-skeleton lds-skeleton--title"></span><span class="lds-skeleton lds-skeleton--text"></span><span class="lds-skeleton lds-skeleton--text" style="width:70%"></span></div>
     </div>
+    <div id="alertNearBox" hidden></div>
   </section>
 
   <section id="compare" aria-labelledby="compareHead">
@@ -97,6 +98,9 @@
       <button type="button" class="lds-info" id="infoCompare" data-info="같은 품종(식빵은 식빵끼리)·같은 단위(100g·100ml·1개)의 동종 타사 상품과 단위가격을 비교합니다. 절약액은 내 평균 단위가격과 타사 단위가격 차이에 한 번 사는 양을 곱하고, 요즘도 사는 상품만 구매 주기로 월·연을 환산합니다."></button></span>
       <a class="more" href="catalog/">카탈로그 →</a>
     </div>
+    <div id="compareBanner"></div>
+    <div id="compareToolbar"></div>
+    <div id="switchBar" hidden></div>
     <div class="rn-grid" id="compareGrid" aria-busy="true">
       <div class="rn-card rn-vs" aria-hidden="true"><span class="lds-skeleton lds-skeleton--text" style="width:46%"></span><div class="rn-shot lds-skeleton lds-skeleton--block"></div><span class="lds-skeleton lds-skeleton--text"></span></div>
       <div class="rn-card rn-vs" aria-hidden="true"><span class="lds-skeleton lds-skeleton--text" style="width:52%"></span><div class="rn-shot lds-skeleton lds-skeleton--block"></div><span class="lds-skeleton lds-skeleton--text"></span></div>
@@ -123,6 +127,16 @@
     </div>
     <div id="spendBox" aria-busy="true">
       <div class="rn-spend-demo" aria-hidden="true"><span class="lds-skeleton lds-skeleton--title" style="display:block;width:38%"></span><div class="rn-shot lds-skeleton lds-skeleton--block" style="margin-top:10px"></div></div>
+    </div>
+  </section>
+
+  <section id="analytics" aria-labelledby="analyticsHead">
+    <div class="sec-head">
+      <h2 id="analyticsHead">데이터 인사이트 · 단위가격·주기 분석</h2>
+      <button type="button" class="lds-info" id="infoAnalytics" data-info="반복구매 252종, 카탈로그 452종, 단위가격 정규화·크로스체크 데이터에서 추출한 카테고리별 최저 단위가격 리더·구매 주기 분포·재구매 예정 품목 분석입니다."></button>
+    </div>
+    <div id="analyticsBox" aria-busy="true">
+      <div class="rn-cols"><div class="rn-panel" aria-hidden="true"><span class="lds-skeleton lds-skeleton--title" style="display:block;width:48%"></span><span class="lds-skeleton lds-skeleton--text" style="display:block;margin-top:10px"></span></div></div>
     </div>
   </section>
 
@@ -184,7 +198,7 @@
 <script src="https://pyw31337.github.io/lets/js/lds-info.js?v=20261211d" defer></script>
 <script src="assets/cart.js?v=20261220a"></script>
 <script src="assets/taxonomy.js?v=20261218e"></script>
-<script src="assets/product-detail.js?v=20261222c"></script>
-<script src="assets/home.js?v=20261222a"></script>
+<script src="assets/product-detail.js?v=20261223a"></script>
+<script src="assets/home.js?v=20261223a"></script>
 </body>
 </html>

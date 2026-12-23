@@ -179,7 +179,22 @@
     return '<i class="pd-stars" aria-label="별점 ' + n.toFixed(1) + '">' + "★★★★★".slice(0, f) + '<u>' + "★★★★★".slice(f) + "</u></i>";
   }
 
-  /* ---------------------------------------------------------------- 동종 타사 비교 (2026-12-20) */
+  /* ---------------------------------------------------------------- 동종 타사 비교 (2026-12-23 개선) */
+  function cleanBrand(b) {
+    var s = String(b || '').trim();
+    if (!s || /^[?불명]?$/i.test(s) || s === '기타 브랜드' || s === '알수없음') return '';
+    return s;
+  }
+  function formatRefBasis(p, b) {
+    if (p && p.unit && p.unit.text) return p.unit.text + ' 1회 구매 기준';
+    var rl = String((b && b.refLabel) || '').replace(/당$/, '').trim();
+    var rq = b && b.refQty;
+    if (rq && rl) {
+      if (/^100(g|ml)$/i.test(rl)) return C.num(rq) + rl.slice(3) + ' 1회 구매 기준';
+      return C.num(rq) + rl + ' 1회 구매 기준';
+    }
+    return '1회 구매량 기준';
+  }
   function rivalPane(p) {
     if (!p) return '<div class="pd-empty"><span class="lds-skeleton lds-skeleton--text" aria-hidden="true"></span></div>';
     var rivals = p.rivals || [];
@@ -188,25 +203,29 @@
         (p.rebuy ? '<p class="pd-note">비교는 품종(식빵은 식빵끼리)과 용량이 확인된 상품만 합니다. 내 구매 평균가 ' + C.won(p.rebuy.avg) + ' · ' + C.num(p.rebuy.count) + '회.</p>' : '');
     }
     var b = p.rivalBest;
+    var kindChip = p.kind ? '<div class="pd-tags" style="margin-bottom:8px"><span>매칭 품목 <b>' + esc(p.kind) + '</b></span>' +
+      (p.unit && p.unit.text ? '<span>비교 기준 <b>' + esc(p.unit.text) + '</b></span>' : '') + '</div>' : '';
     var sum = '';
     if (b) {
       sum = '<div class="rn-rival-sum">' +
         '<div class="s"><span>내 평균 단위가격</span><b>' + (p.rebuy && p.rebuy.unitAvg != null ? C.won(p.rebuy.unitAvg) : '—') + '</b><span>' + esc(p.rebuy && p.rebuy.unitLabel || '') + '</span></div>' +
-        '<div class="s"><span>가장 싼 동종 타사</span><b>' + C.won(b.unitPrice) + '</b><span>' + esc(b.unitLabel || '') + ' · ' + esc(String(b.name || '').slice(0, 24)) + '</span></div>' +
-        '<div class="s"><span>갈아타면 1회</span><b class="save">' + C.won(b.perBuy) + '</b><span>' + (b.savePct || 0) + '%↓ · ' + C.num(b.refQty) + ' ' + esc(b.refLabel || '') + ' 기준</span></div>' +
-        '<div class="s"><span>월·연 예상</span><b class="save">' + (b.monthly != null ? C.won(b.monthly) + ' / ' + C.won(b.yearly) : '환산 안 함') + '</b><span>' + (b.cycle ? '구매 주기 ' + Math.round(b.cycle) + '일' : '3회 이상, 요즘도 사는 상품만 환산') + '</span></div>' +
+        '<div class="s"><span>가장 싼 동종 타사</span><b class="save">' + C.won(b.unitPrice) + '</b><span>' + esc(b.unitLabel || '') + ' · ' + esc(String(b.name || '').slice(0, 24)) + '</span></div>' +
+        '<div class="s"><span>갈아타면 1회</span><b class="save">' + C.won(b.perBuy) + '</b><span>' + (b.savePct || 0) + '%↓ · ' + esc(formatRefBasis(p, b)) + '</span></div>' +
+        '<div class="s"><span>월·연 예상</span><b class="save">' + (b.monthly != null ? C.won(b.monthly) + ' / ' + C.won(b.yearly) : '1회 기준') + '</b><span>' + (b.cycle ? '구매 주기 ' + Math.round(b.cycle) + '일' : '비정기 구매 · 최근 3회 이상 시 환산') + '</span></div>' +
         '</div>';
     }
     var rows = rivals.map(function (r) {
       var below = r.belowAvg ? ' <span class="below">평균 ' + Math.abs(r.vsAvgPct || 0) + '%↓</span>' : '';
+      var br = cleanBrand(r.brand);
+      var metaParts = [br, r.rating ? '★ ' + Number(r.rating).toFixed(1) : '', r.reviews ? '후기 ' + C.num(r.reviews) + '건' : '', r.unitText || ''].filter(Boolean);
       return '<li><span class="shot">' + (r.image ? '<img src="' + esc(C.media(r.image)) + '" alt="" loading="lazy" decoding="async" data-lds-blur>' : (LC.icon ? LC.icon('box', 'icon-sm') : '')) + '</span>' +
         '<div><div class="nm">' + esc(r.name) + '</div>' +
-        '<div class="sub">' + esc(r.brand || '') + (r.brand ? ' · ' : '') + (r.rating ? '★ ' + Number(r.rating).toFixed(1) + ' · ' : '') + '후기 ' + C.num(r.reviews) + '건 · ' + esc(r.unitText || '') + '</div></div>' +
-        '<div class="pr">' + C.won(r.price) + '<small>' + esc(r.unitLabel || '') + ' ' + C.won(r.unitPrice) + below + '</small>' +
+        '<div class="sub">' + esc(metaParts.join(' · ')) + '</div></div>' +
+        '<div class="pr"><b>' + esc(r.unitLabel || '') + ' ' + C.won(r.unitPrice) + '</b><small>판매가 ' + C.won(r.price) + below + '</small>' +
         (r.url ? '<a class="btn btn-ghost pd-go" href="' + esc(r.url) + '" target="_blank" rel="noopener sponsored">보러 가기</a>' : '') + '</div></li>';
     }).join('');
     var best = rivals.filter(function (r) { return r.belowAvg; }).length;
-    return sum + '<ul class="rn-rivals">' + rows + '</ul>' +
+    return kindChip + sum + '<ul class="rn-rivals">' + rows + '</ul>' +
       '<p class="pd-note">같은 품종·같은 단위의 동종 타사 상품입니다. 단위가격 = 판매가 ÷ 용량(수량). ' +
       (best ? '이 중 ' + best + '개는 자기 시계열 평균가보다 지금 싸졌습니다.' : '평균가는 각 상품의 수집 시계열 평균입니다.') + '</p>';
   }
