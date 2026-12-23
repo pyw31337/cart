@@ -204,11 +204,16 @@ input:focus-visible {
 /* (i) 정보 마크 — hover/click/touch 모두 열고, 바깥 클릭·Esc으로 닫는다 (tracker/app.js bindInfoTips 참고) */
 .info {
   position: relative;
-  width: 16px;
-  height: 16px;
+  width: 20px;
+  height: 20px;
+  min-width: 20px;
+  min-height: 20px;
+  padding: 0;
   border-radius: 50%;
-  display: inline-grid;
-  place-items: center;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  vertical-align: middle;
   color: var(--color-text-tertiary);
   background: transparent;
   border: 1px solid var(--color-border-strong);
