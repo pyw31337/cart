@@ -536,3 +536,64 @@ body[data-page="catalog"] .toolrow .dd-btn {
     font-size: 12px;
   }
 }
+
+/* ================================================================
+   공통 검색 버튼 + 목록 상단 헤더 (전체 건수 좌측 · 정렬 우측)
+   ================================================================ */
+.lc-search-btn {
+  flex: 0 0 auto;
+  height: 40px;
+  min-height: 40px;
+  box-sizing: border-box;
+  padding: 0 14px;
+  border-radius: 12px;
+  border: 1px solid var(--c-ink-surface, var(--color-text-primary, #191f28));
+  background: var(--c-ink-surface, var(--color-text-primary, #191f28));
+  color: #ffffff;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lc-list-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 12px 0 8px;
+  min-height: 36px;
+}
+
+.lc-list-head .count-line {
+  margin: 0 !important;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.lc-list-head .dd {
+  flex: 0 0 auto;
+}
+
+body[data-page="catalog"] .lc-list-head .dd-btn {
+  height: 36px;
+  min-height: 36px;
+  box-sizing: border-box;
+  padding: 0 10px;
+  gap: 4px;
+  font-size: 12.5px;
+  white-space: nowrap;
+}
+
+body[data-page="hotdeal"] .hd-controls {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+}

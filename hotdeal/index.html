@@ -17,7 +17,7 @@
   <link rel="stylesheet" href="https://pyw31337.github.io/lets/css/lds-info.css" />
 <link rel="stylesheet" href="../assets/hotdeal.css?v=20261220a" />
 <link rel="stylesheet" href="../assets/cart.css?v=20261220a" />
-<link rel="stylesheet" href="../assets/mobile-filter.css?v=20261223c" />
+<link rel="stylesheet" href="../assets/mobile-filter.css?v=20261223d" />
 <link rel="icon" href="../favicon.ico?v=20261208" sizes="any">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg?v=20261208">
 <meta property="og:title" content="렛츠카트 · 핫딜">
@@ -57,23 +57,28 @@
       </dl>
     </section>
 
-    <section class="hd-controls" aria-label="핫딜 필터">
+    <section class="hd-filters" aria-label="품목군·출처 필터">
+      <div class="hd-chiprow" id="hdGroups" role="group" aria-label="품목군"></div>
+      <div class="hd-chiprow hd-chiprow--src" id="hdSources" role="group" aria-label="출처"></div>
+    </section>
+
+    <section class="hd-controls" aria-label="핫딜 검색">
       <div class="hd-search">
         <span data-icon="search" aria-hidden="true"></span>
         <input id="hdQ" type="search" inputmode="search" autocomplete="off" placeholder="상품·브랜드·마켓 검색" aria-label="핫딜 검색" />
         <button type="button" class="hd-clear" id="hdQClear" aria-label="검색어 지우기"><span data-icon="close" aria-hidden="true"></span></button>
       </div>
+      <button type="button" class="lc-search-btn" id="hdQBtn">검색</button>
+    </section>
+
+    <div class="lc-list-head hd-list-head">
+      <span class="hd-count" id="hdCount">불러오는 중…</span>
       <div class="hd-sorts" role="group" aria-label="정렬">
         <button type="button" class="hd-chip" data-sort="new" aria-pressed="true">최신</button>
         <button type="button" class="hd-chip" data-sort="price-asc" aria-pressed="false">낮은 가격</button>
         <button type="button" class="hd-chip" data-sort="discount" aria-pressed="false">할인율</button>
       </div>
-    </section>
-
-    <section class="hd-filters" aria-label="품목군·출처 필터">
-      <div class="hd-chiprow" id="hdGroups" role="group" aria-label="품목군"></div>
-      <div class="hd-chiprow hd-chiprow--src" id="hdSources" role="group" aria-label="출처"></div>
-    </section>
+    </div>
 
     <section class="hd-feed" id="feed" aria-live="polite" aria-busy="true">
       <div class="hd-skel lds-skeleton"></div><div class="hd-skel lds-skeleton"></div><div class="hd-skel lds-skeleton"></div>
@@ -145,7 +150,7 @@
 <script src="../assets/brand.js?v=20261217b"></script>
 <script src="https://pyw31337.github.io/lets/js/lds-info.js?v=20261211d" defer></script>
 <script src="../assets/cart.js?v=20261220a"></script>
-  <script src="../assets/mobile-filter.js?v=20261223c"></script>
+  <script src="../assets/mobile-filter.js?v=20261223d"></script>
   <script src="../assets/hotdeal.js?v=20261223b"></script>
 </body>
 </html>
