@@ -120,9 +120,9 @@
   }
   function paintL1() {
     var box = $("l1");
-    var html = '<button type="button" class="chip2" data-l1="" aria-pressed="' + (!S.l1) + '">전체</button>';
+    var html = '<button type="button" class="chip2" data-l1="" data-count="' + S.items.length + '" aria-pressed="' + (!S.l1) + '">전체</button>';
     html += C.L1.filter(function (l) { return countOfL1(l.code) > 0; }).map(function (l) {
-      return '<button type="button" class="chip2" data-l1="' + l.code + '" aria-pressed="' + (S.l1 === l.code) + '">' +
+      return '<button type="button" class="chip2" data-l1="' + l.code + '" data-count="' + countOfL1(l.code) + '" aria-pressed="' + (S.l1 === l.code) + '">' +
         esc(l.label) + "</button>";
     }).join("");
     box.innerHTML = html;
@@ -154,7 +154,7 @@
     if (!S.l1) { row.hidden = true; return; }
     row.hidden = false;
     /* 소분류는 한 줄 가로 스크롤 — 390px에서 여러 줄로 접히지 않게(§23) */
-    var html = '<button type="button" class="chip2" data-group="" aria-pressed="' + (!S.group) + '">' + esc(C.l1Label(S.l1)) + " 전체</button>";
+    var html = '<button type="button" class="chip2" data-group="" data-count="' + countOfL1(S.l1) + '" aria-pressed="' + (!S.group) + '">' + esc(C.l1Label(S.l1)) + " 전체</button>";
     html += list.map(function (g) {
       return '<button type="button" class="chip2" data-group="' + esc(g.slug) + '" aria-pressed="' + (S.group === g.slug) + '">' + esc(g.label) + ' <span class="cnt">' + (g.items || []).length + "</span></button>";
     }).join("");

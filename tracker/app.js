@@ -322,8 +322,16 @@
       if (cats.indexOf(c) === -1) cats.push(c);
     });
     const filters = ['전체', '최저가 적기', '재구매 임박', '교차구매', '내가 추가한 상품'].concat(cats);
+    const filterCount = function (f) {
+      if (f === '전체') return all.length;
+      if (f === '최저가 적기') return all.filter(function (p) { return getStatus(p).key === 'buy'; }).length;
+      if (f === '재구매 임박') return all.filter(function (p) { return isDueSoon(p); }).length;
+      if (f === '교차구매') return all.filter(function (p) { return !!(p.crossPlatforms && p.crossPlatforms.length > 1); }).length;
+      if (f === '내가 추가한 상품') return all.filter(function (p) { return !!p.custom; }).length;
+      return all.filter(function (p) { return p.category === f; }).length;
+    };
     document.getElementById('chipsScroll').innerHTML = filters.map(function (f) {
-      return '<button type="button" class="chip ' + (activeFilter === f ? 'is-active' : '') + '" data-filter="' + esc(f) + '">' + esc(f) + '</button>';
+      return '<button type="button" class="chip ' + (activeFilter === f ? 'is-active' : '') + '" data-filter="' + esc(f) + '" data-count="' + filterCount(f) + '">' + esc(f) + '</button>';
     }).join('');
   }
 

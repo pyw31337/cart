@@ -97,11 +97,12 @@
 
   function parseButtonText(btn) {
     var cntEl = btn.querySelector(".cnt, .n, .platform-count, .hd-cnt");
-    var count = cntEl ? cntEl.textContent.trim() : "";
+    var rawCount = cntEl ? cntEl.textContent.trim() : (btn.getAttribute("data-count") || "").trim();
+    var count = /^\d+$/.test(rawCount) ? Number(rawCount).toLocaleString("ko-KR") : rawCount;
     var clone = btn.cloneNode(true);
     var c2 = clone.querySelector(".cnt, .n, .platform-count, .hd-cnt");
     if (c2) c2.remove();
-    var label = clone.textContent.replace(/s+/g, " ").trim();
+    var label = clone.textContent.replace(/\s+/g, " ").trim();
     return { label: label, count: count };
   }
 
