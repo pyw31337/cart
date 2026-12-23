@@ -335,7 +335,19 @@ body[data-page="catalog"] .toolrow .dd-btn {
     margin-top: 4px;
   }
 
-  body[data-page="hotdeal"] .hd-controls {
+  /* 2026-12-23 목록 제목 옆 정렬 버튼은 카탈로그와 같이 36px (필터·검색창은 40px 유지). 누르는 영역은 위아래로 4px 넓힌다 */
+body[data-page="hotdeal"] .lc-list-head .lc-mf-sort-btn {
+  height: 36px;
+  min-height: 36px;
+  position: relative;
+}
+body[data-page="hotdeal"] .lc-list-head .lc-mf-sort-btn::before {
+  content: "";
+  position: absolute;
+  inset: -4px 0;
+}
+
+body[data-page="hotdeal"] .hd-controls {
     display: flex;
     flex-direction: row;
     flex-wrap: nowrap;
