@@ -791,8 +791,11 @@ def verify() -> int:
                 ([p for p in series["series"][i["id"]]["points"] if p[0] == today] or [[None, None]])[0][1] != i["price"]]
         if mism:
             errs.append(f"오늘 가격 불일치 {len(mism)}")
+        # 순위 밖 상품은 가격 직접 갱신(#48)으로 오늘 점이 찍힌다 — 그 점은 현재 가격과 같아야 한다
+        # (tests/trending.js 와 같은 규칙, #60).
         stale_today = [i for i in items if i.get("lastSeen") != today and
-                       any(p[0] == today for p in series["series"][i["id"]]["points"])]
+                       any(p[0] == today and p[1] != i["price"]
+                           for p in series["series"][i["id"]]["points"])]
         if stale_today:
             errs.append(f"오늘 관측 안 했는데 오늘 점이 있는 상품 {len(stale_today)}")
 
