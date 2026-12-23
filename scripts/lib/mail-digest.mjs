@@ -10,7 +10,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
-import { query } from './d1.mjs';
+import { query, batch as d1Batch, d1Ready } from './d1.mjs';
 import { trackerFile } from './tracker-file.mjs';
 
 export const WATCH_URL = 'https://pyw31337.github.io/cart/me/#watch';
@@ -163,15 +163,70 @@ export async function loadObservationPairs(today) {
   } catch (e) { return {}; }
   const map = {};
   for (const r of rows) {
-    const m = map[r.watch_id] || (map[r.watch_id] = {});
+    const m = map[r.watch_id] || (map[r.watch_id] = { series: [] });
     const d = String(r.observed_at || '').slice(0, 10);
+    const p = Number(r.price_krw);
+    if (p > 0) {
+      const last = m.series[m.series.length - 1];
+      if (last && last.d === d) last.p = p;
+      else m.series.push({ d, p });
+    }
     if (d === today) {
-      m.todayDate = d; m.todayPrice = Number(r.price_krw); m.todayInStock = Number(r.in_stock);
+      m.todayDate = d; m.todayPrice = p; m.todayInStock = Number(r.in_stock);
     } else if (d < today) {
-      m.prevDate = d; m.prevPrice = Number(r.price_krw); m.prevInStock = Number(r.in_stock);
+      m.prevDate = d; m.prevPrice = p; m.prevInStock = Number(r.in_stock);
     }
   }
   return map;
+}
+
+const SPEND_MARKET_LABEL = {
+  coupang: '쿠팡', kurly: '컬리', gmarket: '지마켓', naver: '네이버쇼핑', naverpay: '네이버페이',
+  payco: 'PAYCO', lotteon: '롯데온', auction: '옥션', '11st': '11번가', ssg: 'SSG닷컴',
+  megamart: '메가마트', aliexpress: '알리익스프레스', ohou: '오늘의집', cafe24: '카페24',
+  camfit: '캠핏', temu: '테무', amazon: '아마존', emart: '이마트몰', homeplus: '홈플러스',
+};
+
+export async function loadPlatformSpend(today) {
+  if (!d1Ready()) return null;
+  const monthKey = String(today || '').slice(0, 7);
+  const since30 = new Date(parseDate(today) - 30 * DAY).toISOString().slice(0, 10);
+  try {
+    const [allRows, mRows, d30Rows] = await d1Batch([
+      ['SELECT market_code AS code, COUNT(*) AS n, COALESCE(SUM(paid_total_krw),0) AS s, MIN(order_date) AS first, MAX(order_date) AS last FROM orders GROUP BY market_code ORDER BY s DESC', []],
+      ['SELECT market_code AS code, COUNT(*) AS n, COALESCE(SUM(paid_total_krw),0) AS s FROM orders WHERE substr(order_date,1,7) = ? GROUP BY market_code', [monthKey]],
+      ['SELECT market_code AS code, COUNT(*) AS n, COALESCE(SUM(paid_total_krw),0) AS s FROM orders WHERE order_date >= ? AND order_date <= ? GROUP BY market_code', [since30, today]],
+    ]);
+    const total = (allRows || []).reduce((acc, r) => acc + (Number(r.s) || 0), 0);
+    const totalCount = (allRows || []).reduce((acc, r) => acc + (Number(r.n) || 0), 0);
+    const byMonth = Object.fromEntries((mRows || []).map((r) => [r.code, { n: Number(r.n) || 0, s: Number(r.s) || 0 }]));
+    const by30 = Object.fromEntries((d30Rows || []).map((r) => [r.code, { n: Number(r.n) || 0, s: Number(r.s) || 0 }]));
+    const byCode = {};
+    for (const r of (allRows || [])) {
+      const s = Number(r.s) || 0, n = Number(r.n) || 0;
+      const m = byMonth[r.code] || { n: 0, s: 0 };
+      const d30 = by30[r.code] || { n: 0, s: 0 };
+      byCode[r.code] = {
+        code: r.code,
+        label: MARKET_LABEL[r.code] || SPEND_MARKET_LABEL[r.code] || r.code,
+        total: s, count: n, avg: n ? Math.round(s / n) : 0,
+        sharePct: total ? Math.round((s / total) * 1000) / 10 : 0,
+        month: m.s, monthCount: m.n, d30: d30.s, d30Count: d30.n,
+        first: r.first || '', last: r.last || '',
+      };
+    }
+    return {
+      monthKey,
+      total, totalCount, avg: totalCount ? Math.round(total / totalCount) : 0,
+      monthTotal: (mRows || []).reduce((a, r) => a + (Number(r.s) || 0), 0),
+      monthCount: (mRows || []).reduce((a, r) => a + (Number(r.n) || 0), 0),
+      d30Total: (d30Rows || []).reduce((a, r) => a + (Number(r.s) || 0), 0),
+      d30Count: (d30Rows || []).reduce((a, r) => a + (Number(r.n) || 0), 0),
+      byCode,
+    };
+  } catch (e) {
+    return null;
+  }
 }
 
 /* ------------------------------------------------------------ 파일 읽기 */
@@ -223,12 +278,17 @@ export async function collectDigestData({ today, alerts, repoRoot, trackerPath }
   const tracker = readJson(trackerPath || (repoRoot ? path.join(root, 'data.json') : trackerFile()), []);
   const renewal = readJson(path.join(root, 'data/renewal_alerts.json'), null);
   const hotdeals = readJson(path.join(root, 'data/hotdeals/latest.json'), null);
+  const trendingSeriesDoc = readJson(path.join(root, 'data/trending_series.json'), null);
   const list = alerts || await loadAlertsForDate(today);
-  const obsByWatch = await loadObservationPairs(today);
-  const images = await loadWatchImageMap(root);
+  const [obsByWatch, images, platformSpend] = await Promise.all([
+    loadObservationPairs(today),
+    loadWatchImageMap(root),
+    loadPlatformSpend(today),
+  ]);
   return {
     today, alerts: list, tracker: Array.isArray(tracker) ? tracker : [],
-    renewal, hotdeals, obsByWatch, images, watchTotal: Array.isArray(tracker) ? tracker.length : null,
+    renewal, hotdeals, trendingSeries: (trendingSeriesDoc && trendingSeriesDoc.series) || {},
+    obsByWatch, images, platformSpend, watchTotal: Array.isArray(tracker) ? tracker.length : null,
   };
 }
 
@@ -237,7 +297,7 @@ function platformName(item) {
   return MARKET_LABEL[item.platform] || item.platformLabel || item.platform || '–';
 }
 
-function buildPlatforms(tracker, today) {
+function buildPlatforms(tracker, today, platformSpend) {
   const map = {};
   for (const x of tracker) {
     const code = x.platform || 'other';
@@ -248,6 +308,7 @@ function buildPlatforms(tracker, today) {
     if (ld && (!p.latest || ld > p.latest)) p.latest = ld;
     if (ld) p.dates[ld] = (p.dates[ld] || 0) + 1;
   }
+  const spendByCode = (platformSpend && platformSpend.byCode) || {};
   const order = [...PLATFORM_ORDER.filter((c) => map[c]), ...Object.keys(map).filter((c) => !PLATFORM_ORDER.includes(c))];
   return order.map((c) => {
     const p = map[c];
@@ -257,7 +318,43 @@ function buildPlatforms(tracker, today) {
     if (p.stale === 0) note = `오늘 ${p.today}종 실측`;
     else if (p.today === 0) note = `최근 확인 ${shortDate(p.latest)}${daysAgo != null ? ` (${daysAgo}일 전)` : ''}`;
     else note = `오늘 ${p.today}종 · ${p.stale}종 ${staleDates.map(([d, n]) => `${shortDate(d)}(${n})`).join(' ')}`;
-    return { ...p, staleDates, daysAgo, latestShort: shortDate(p.latest), staleLatest: staleDates.length ? staleDates[0][0] : null, note };
+    const spend = spendByCode[c] || null;
+    return { ...p, staleDates, daysAgo, latestShort: shortDate(p.latest), staleLatest: staleDates.length ? staleDates[0][0] : null, note, spend };
+  });
+}
+
+/* ------------------------------------------------------------ 가격추이 시계열 정규화 */
+function normalizeSeries(raw, { livePrice = null, today = '', fallbackRef = null, refLabel = '' } = {}) {
+  const byDate = new Map();
+  for (const pt of (raw || [])) {
+    if (!pt) continue;
+    const d = Array.isArray(pt) ? String(pt[0] || '').slice(0, 10) : String(pt.date || pt.d || '').slice(0, 10);
+    const p = Number(Array.isArray(pt) ? pt[1] : (pt.price ?? pt.p));
+    if (d && isFinite(p) && p > 0) byDate.set(d, p);
+  }
+  if (livePrice != null && isFinite(Number(livePrice)) && Number(livePrice) > 0 && today) {
+    byDate.set(String(today).slice(0, 10), Number(livePrice));
+  }
+  let pts = [...byDate.entries()].sort((a, b) => a[0].localeCompare(b[0])).map(([d, p]) => ({ d, p }));
+  if (pts.length < 2 && fallbackRef != null && isFinite(Number(fallbackRef)) && Number(fallbackRef) > 0 && livePrice != null && Number(livePrice) > 0) {
+    pts = [
+      { d: refLabel || '기준', p: Number(fallbackRef) },
+      { d: today ? shortDate(today) : '현재', p: Number(livePrice) },
+    ];
+  }
+  if (pts.length > 10) pts = pts.slice(-10);
+  return pts;
+}
+
+function seriesForWatch(item, obs, today) {
+  const combined = []
+    .concat((item && item.history) || [])
+    .concat((obs && obs.series) || []);
+  return normalizeSeries(combined, {
+    livePrice: (obs && obs.todayPrice) ?? (item && item.livePrice),
+    today,
+    fallbackRef: item && (item.avgPrice || item.targetPrice),
+    refLabel: '평균',
   });
 }
 
@@ -310,6 +407,8 @@ export function pickHotdeals(deals, today, limit = 5) {
         id: d.id, title: d.title, price, priceText, market,
         sourceLabel: d.sourceLabel || '', groupLabel: group.label || '',
         url: safeUrl(d.url), image: safeUrl(d.image) || safeUrl(en && en.image) || null, beatPct, dealTag, score,
+        enuriSku: en && en.sku ? String(en.sku) : null,
+        enuriLow: en && en.lowPrice ? Number(en.lowPrice) : null,
       };
     })
     .filter(Boolean)
@@ -463,7 +562,19 @@ export function buildDigestModel(input) {
 
   const kindRank = { price: 0, restock: 1, rival: 2, surge: 3, cycle: 4 };
   const ordered = alerts.slice().sort((a, b) => (kindRank[a.kind] ?? 9) - (kindRank[b.kind] ?? 9) || String(a.createdAt || '').localeCompare(String(b.createdAt || '')));
-  const coreAlerts = ordered.map((a) => coreAlertModel(a, { today, byId, obsByWatch, images }));
+  const trendingSeries = input.trendingSeries || {};
+  const coreAlerts = ordered.map((a) => {
+    const m = coreAlertModel(a, { today, byId, obsByWatch, images });
+    const item = byId[a.watchId];
+    const obs = obsByWatch[a.watchId];
+    if (a.kind === 'rival' && a.payload && a.payload.rivalId) {
+      const ts = trendingSeries[a.payload.rivalId];
+      m.sparkPoints = normalizeSeries(ts && ts.points, { livePrice: a.price, today, fallbackRef: a.target, refLabel: '평균' });
+    } else {
+      m.sparkPoints = seriesForWatch(item, obs, today);
+    }
+    return m;
+  });
 
   // 구매 주기 도래·임박 (경과 30일 이내 ~ 7일 내)
   const cycleSoon = [];
@@ -476,6 +587,7 @@ export function buildDigestModel(input) {
       priceText: won(x.livePrice), targetText: won(x.targetPrice),
       belowTarget: x.livePrice != null && x.targetPrice != null && x.livePrice <= x.targetPrice,
       dueText: c.text, state: c.state, daysTo: c.daysTo,
+      sparkPoints: seriesForWatch(x, obsByWatch[x.id], today),
     });
   }
   cycleSoon.sort((a, b) => {
@@ -494,6 +606,7 @@ export function buildDigestModel(input) {
         id: x.id, title: x.title, url: safeUrl(x.url), image: imageOf(x.id, x), marketLabel: platformName(x),
         priceText: won(x.livePrice), targetText: won(x.targetPrice), gapPct: gap,
         gapText: gap < -0.05 ? `목표 대비 ${pctText(gap)} (${won(Number(x.targetPrice) - Number(x.livePrice))} 저렴)` : gap < 0 ? `${won(Number(x.targetPrice) - Number(x.livePrice))} 저렴` : '목표가 도달',
+        sparkPoints: seriesForWatch(x, obsByWatch[x.id], today),
       };
     })
     .sort((a, b) => a.gapPct - b.gapPct);
@@ -516,17 +629,42 @@ export function buildDigestModel(input) {
       dir: delta < 0 ? 'down' : 'up', absPct: Math.abs(pct),
       prevLabel: o.prevDate === yday ? '전일' : `직전(${shortDate(o.prevDate)})`,
       cause: info.cause || '',
+      sparkPoints: seriesForWatch(item, o, today),
     });
   }
   radar.sort((a, b) => b.absPct - a.absPct);
 
-  const platforms = buildPlatforms(tracker, today);
+  const platformSpend = input.platformSpend || null;
+  const platforms = buildPlatforms(tracker, today, platformSpend);
   const updatedToday = platforms.reduce((s, p) => s + p.today, 0);
   const stale = tracker.length - updatedToday;
 
+  const trackedCodes = new Set(platforms.map((p) => p.code));
+  const otherSpend = platformSpend && platformSpend.byCode
+    ? Object.values(platformSpend.byCode).filter((s) => !trackedCodes.has(s.code) && s.total > 0).sort((a, b) => b.total - a.total).slice(0, 5)
+    : [];
+  const spendSummary = platformSpend ? {
+    total: platformSpend.total, totalCount: platformSpend.totalCount, avg: platformSpend.avg,
+    monthKey: platformSpend.monthKey, monthTotal: platformSpend.monthTotal, monthCount: platformSpend.monthCount,
+    d30Total: platformSpend.d30Total, d30Count: platformSpend.d30Count,
+    others: otherSpend,
+  } : null;
+
   const renewal = input.renewal || null;
-  const rivals = pickRivals(renewal && renewal.rivalAlerts, 4);
-  const hotdeals = pickHotdeals(input.hotdeals && input.hotdeals.deals, today, 5);
+  const rivals = pickRivals(renewal && renewal.rivalAlerts, 4).map((r) => {
+    const ts = trendingSeries[r.rivalId];
+    return {
+      ...r,
+      sparkPoints: normalizeSeries(ts && ts.points, { livePrice: r.price, today, fallbackRef: r.avg, refLabel: '평균' }),
+    };
+  });
+  const hotdeals = pickHotdeals(input.hotdeals && input.hotdeals.deals, today, 5).map((d) => {
+    const ts = d.enuriSku ? trendingSeries['enuri-' + d.enuriSku] : null;
+    return {
+      ...d,
+      sparkPoints: normalizeSeries(ts && ts.points, { livePrice: d.price, today, fallbackRef: d.enuriLow, refLabel: '에누리' }),
+    };
+  });
 
   const model = {
     today, dateLabel: dateLabel(today), shortDateLabel: shortDateLabel(today),
@@ -534,7 +672,7 @@ export function buildDigestModel(input) {
     generatedAt: input.generatedAt || '',
     counts,
     tracked: { total: tracker.length, updatedToday, stale, watchTotal: input.watchTotal || tracker.length },
-    platforms, sync: input.sync || null,
+    platforms, spendSummary, sync: input.sync || null,
     coreAlerts, cycleSoon, belowTarget, radar, rivals, hotdeals,
     renewalDate: renewal && renewal.date ? renewal.date : null,
     hotdealDate: input.hotdeals && input.hotdeals.date ? input.hotdeals.date : null,
@@ -637,8 +775,9 @@ function coreAlertHtml(a) {
         </table>
         <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;margin:11px 0 0;border-collapse:collapse;">
           <tr>
-            <td style="font-size:26px;font-weight:900;color:${a.priceColor};letter-spacing:-0.8px;line-height:1.1;white-space:nowrap;padding:0 8px 0 0;vertical-align:bottom;">${escapeHtml(a.priceText)}</td>
-            <td align="right" style="font-size:12px;font-weight:700;color:${a.changeColor};line-height:1.5;vertical-align:bottom;">${escapeHtml(a.changeText)}${a.changeSub ? `<br><span style="font-weight:500;color:#7C827A;">${escapeHtml(a.changeSub)}</span>` : ''}</td>
+            <td style="font-size:26px;font-weight:900;color:${a.priceColor};letter-spacing:-0.8px;line-height:1.1;white-space:nowrap;padding:0 8px 0 0;vertical-align:middle;">${escapeHtml(a.priceText)}</td>
+            <td align="right" style="font-size:12px;font-weight:700;color:${a.changeColor};line-height:1.5;vertical-align:middle;">${escapeHtml(a.changeText)}${a.changeSub ? `<br><span style="font-weight:500;color:#7C827A;">${escapeHtml(a.changeSub)}</span>` : ''}</td>
+            ${a.sparkPoints && a.sparkPoints.length ? `<td width="112" align="right" valign="middle" style="width:112px;padding-left:10px;vertical-align:middle;">${sparklineHtml(a.sparkPoints, { width: 104 })}</td>` : ''}
           </tr>
         </table>
         ${a.factLines && a.factLines.length ? `<div style="margin-top:11px;background:#F1F3EC;border-radius:9px;padding:9px 11px;">${a.factLines.map((l) => `<div style="font-size:12px;line-height:1.65;color:#33383A;">${escapeHtml(l)}</div>`).join('')}</div>` : ''}
@@ -653,30 +792,131 @@ function coreAlertHtml(a) {
   </table>`;
 }
 
-function compactRow(left, right, url, image) {
+function compactWon(n) {
+  n = Number(n) || 0;
+  if (n >= 100000) return (n / 10000).toFixed(1).replace(/\.0$/, '') + '만';
+  if (n >= 10000) return (n / 10000).toFixed(1).replace(/\.0$/, '') + '만';
+  return num(Math.round(n));
+}
+
+/** 네이버 메일 100% 호환 순수 HTML <table> 가격추이 미니 그래프 (SVG·data URI 미사용) */
+export function sparklineHtml(points, { width = 104, label = '' } = {}) {
+  const pts = (points || []).filter((x) => x && isFinite(Number(x.p)) && Number(x.p) > 0).slice(-10);
+  if (!pts.length) {
+    return `<table role="presentation" width="${width}" cellpadding="0" cellspacing="0" border="0" style="width:${width}px;border-collapse:separate;border-spacing:0;background:#FAFBF7;border:1px solid #E3E6DB;border-radius:8px;">
+      <tr><td align="center" style="padding:8px 6px;font-size:10px;color:#7C827A;line-height:1.3;">추이 수집중</td></tr>
+    </table>`;
+  }
+  const prices = pts.map((x) => Number(x.p));
+  const minP = Math.min(...prices), maxP = Math.max(...prices);
+  const firstP = prices[0], lastP = prices[prices.length - 1];
+  const diff = lastP - firstP;
+  const pct = firstP > 0 ? Math.round((diff / firstP) * 1000) / 10 : 0;
+  const trendColor = diff < 0 ? '#2F6B00' : diff > 0 ? '#D7263D' : '#5B6358';
+  const trendText = pts.length === 1
+    ? (label || '단일 관측')
+    : (diff < 0 ? `▼${Math.abs(pct)}%` : diff > 0 ? `▲${pct}%` : '변동없음');
+  const rangeText = minP === maxP ? `${compactWon(minP)}원` : `${compactWon(minP)}~${compactWon(maxP)}`;
+
+  const barMaxH = 24, barMinH = 5;
+  const span = maxP - minP;
+  const barCells = pts.map((pt, idx) => {
+    const isLast = idx === pts.length - 1;
+    const h = span === 0 ? 14 : Math.max(barMinH, Math.round(barMinH + ((Number(pt.p) - minP) / span) * (barMaxH - barMinH)));
+    const bg = isLast ? trendColor : '#CBD5BC';
+    const padL = idx === 0 ? 0 : 2;
+    return `<td valign="bottom" style="vertical-align:bottom;padding:0 0 0 ${padL}px;"><div style="height:${h}px;background:${bg};border-radius:2px 2px 0 0;font-size:0;line-height:0;">&nbsp;</div></td>`;
+  }).join('');
+
+  return `<table role="presentation" width="${width}" cellpadding="0" cellspacing="0" border="0" style="width:${width}px;border-collapse:separate;border-spacing:0;background:#FAFBF7;border:1px solid #E3E6DB;border-radius:8px;">
+    <tr><td style="padding:5px 6px 3px;">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;height:${barMaxH}px;border-collapse:collapse;table-layout:fixed;">
+        <tr>${barCells}</tr>
+      </table>
+    </td></tr>
+    <tr><td style="padding:0 6px 4px;border-top:1px solid #EEF0E8;">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;border-collapse:collapse;"><tr>
+        <td style="font-size:9px;font-weight:800;color:${trendColor};white-space:nowrap;padding-top:2px;">${escapeHtml(trendText)}</td>
+        <td align="right" style="font-size:9px;font-weight:600;color:#7C827A;white-space:nowrap;padding-top:2px;">${escapeHtml(rangeText)}</td>
+      </tr></table>
+    </td></tr>
+  </table>`;
+}
+
+function sparkTd(points, { pad = '7px 0 7px 10px', border = '1px solid #EEF0E8', valign = 'middle', label = '' } = {}) {
+  return `<td width="114" align="right" valign="${valign}" style="width:114px;padding:${pad};vertical-align:${valign};${border ? `border-bottom:${border};` : ''}">${sparklineHtml(points, { width: 104, label })}</td>`;
+}
+
+function compactRow(left, right, url, image, sparkPoints) {
   const l = url
     ? `<a href="${escapeHtml(url)}" style="color:#111315;text-decoration:none;font-weight:700;">${escapeHtml(left)}</a>`
     : `<span style="color:#111315;font-weight:700;">${escapeHtml(left)}</span>`;
   return `<tr>
     ${thumbTd(image, { size: 48, alt: left, url: url, pad: '7px 10px 7px 0', border: '1px solid #EEF0E8', valign: 'middle' })}
-    <td style="padding:7px 0;border-bottom:1px solid #EEF0E8;font-size:12px;line-height:1.5;word-break:break-word;">
+    <td style="padding:7px 0;border-bottom:1px solid #EEF0E8;font-size:12px;line-height:1.5;word-break:break-word;vertical-align:middle;">
       <div>${l}</div>
       <div style="color:#4A4F4A;font-size:11px;margin-top:1px;line-height:1.5;">${right}</div>
     </td>
+    ${sparkTd(sparkPoints, { pad: '7px 0 7px 10px', border: '1px solid #EEF0E8', valign: 'middle' })}
   </tr>`;
 }
 
-function platformTableHtml(platforms) {
-  return `<div style="margin-top:8px;">${platforms.map((p) => {
+function platformTableHtml(platforms, spendSummary) {
+  const topBanner = spendSummary && spendSummary.total > 0 ? `
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;margin-top:10px;border-collapse:separate;border-spacing:0;background:#FAFBF7;border:1px solid #E3E6DB;border-radius:10px;">
+      <tr><td style="padding:10px 12px;">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;border-collapse:collapse;"><tr>
+          <td style="vertical-align:top;">
+            <div style="font-size:10px;font-weight:700;color:#7C827A;">전체 누적 주문 지출</div>
+            <div style="font-size:16px;font-weight:900;color:#111315;margin-top:2px;">${escapeHtml(won(spendSummary.total))}</div>
+            <div style="font-size:11px;color:#4A4F4A;margin-top:1px;">총 ${num(spendSummary.totalCount)}건 · 건당 ${escapeHtml(won(spendSummary.avg))}</div>
+          </td>
+          <td align="right" style="vertical-align:top;">
+            <div style="font-size:10px;font-weight:700;color:#7C827A;">최근 30일 / ${escapeHtml(String(spendSummary.monthKey || '').slice(5).replace(/^0/, ''))}월 지출</div>
+            <div style="font-size:14px;font-weight:800;color:#2F6B00;margin-top:2px;">${escapeHtml(won(spendSummary.d30Total))} <span style="font-size:11px;color:#4A4F4A;font-weight:700;">(${num(spendSummary.d30Count)}건)</span></div>
+            <div style="font-size:11px;color:#4A4F4A;margin-top:1px;">이번 달 ${escapeHtml(won(spendSummary.monthTotal))} · ${num(spendSummary.monthCount)}건</div>
+          </td>
+        </tr></table>
+      </td></tr>
+    </table>` : '';
+
+  const rows = platforms.map((p) => {
     const meas = p.today > 0 ? `<b style="color:#2F6B00;">${p.today}</b>` : '<span style="color:#B3261E;font-weight:700;">0</span>';
-    return `<div style="padding:9px 0 8px;border-bottom:1px solid #EEF0E8;">
+    const sp = p.spend;
+    const shareW = sp ? Math.max(2, Math.min(100, Math.round(sp.sharePct || 0))) : 0;
+    const spendBlock = sp && sp.total > 0 ? `
+      <div style="margin-top:5px;padding:6px 8px;background:#F7F8F3;border-radius:7px;">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;border-collapse:collapse;"><tr>
+          <td style="font-size:11px;color:#111315;font-weight:700;line-height:1.45;">
+            누적 지출 <b style="color:#111315;">${escapeHtml(won(sp.total))}</b> · ${num(sp.count)}건 <span style="color:#7C827A;font-weight:600;">(건당 ${escapeHtml(won(sp.avg))} · 비중 ${sp.sharePct}%)</span>
+          </td>
+          <td align="right" style="font-size:11px;color:#2F6B00;font-weight:700;white-space:nowrap;padding-left:6px;">
+            30일 ${sp.d30 > 0 ? `${escapeHtml(won(sp.d30))} (${num(sp.d30Count)}건)` : '0원'}
+          </td>
+        </tr></table>
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;margin-top:4px;border-collapse:collapse;background:#E6E9DF;border-radius:999px;">
+          <tr>
+            <td width="${shareW}%" style="width:${shareW}%;height:4px;background:#3F6B00;border-radius:999px;font-size:0;line-height:0;">&nbsp;</td>
+            <td style="height:4px;font-size:0;line-height:0;">&nbsp;</td>
+          </tr>
+        </table>
+      </div>` : '';
+    return `<div style="padding:10px 0 9px;border-bottom:1px solid #EEF0E8;">
       <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;border-collapse:collapse;"><tr>
         <td style="font-size:13px;font-weight:800;color:#111315;white-space:nowrap;padding:0 8px 0 0;">${escapeHtml(p.label)}</td>
         <td align="right" style="font-size:12px;color:#4A4F4A;line-height:1.45;">추적 <b style="color:#111315;">${p.total}</b> · 오늘 실측 ${meas} · 미확인 <span style="color:${p.stale ? '#B3261E' : '#7C827A'};">${p.stale}</span></td>
       </tr></table>
       <div style="font-size:11px;color:#7C827A;line-height:1.5;margin-top:1px;">${escapeHtml(p.note)}</div>
+      ${spendBlock}
     </div>`;
-  }).join('')}</div>`;
+  }).join('');
+
+  const othersBlock = spendSummary && spendSummary.others && spendSummary.others.length ? `
+    <div style="margin-top:8px;padding:8px 10px;background:#FAFBF7;border:1px solid #EEF0E8;border-radius:8px;font-size:11px;color:#4A4F4A;line-height:1.6;">
+      <b style="color:#111315;">기타 주요 결제 플랫폼</b> · ${spendSummary.others.map((o) => `${escapeHtml(o.label)} ${escapeHtml(won(o.total))} (${num(o.count)}건 · ${o.sharePct}%)`).join(' · ')}
+    </div>` : '';
+
+  return `${topBanner}<div style="margin-top:6px;">${rows}</div>${othersBlock}`;
 }
 
 export function renderHtml(model) {
@@ -724,11 +964,11 @@ export function renderHtml(model) {
     const dueColor = x.state === 'overdue' ? '#B3261E' : (x.state === 'soon' || x.state === 'today' ? '#B36B00' : '#4A4F4A');
     return compactRow(x.title,
       `<span style="color:${dueColor};font-weight:700;">${escapeHtml(x.dueText)}</span> · ${escapeHtml(x.priceText)}${x.belowTarget ? ' <span style="color:#2F6B00;font-weight:700;">목표 이하</span>' : ''}`,
-      x.url, x.image);
+      x.url, x.image, x.sparkPoints);
   }).join('');
   const belowRows = m.belowTarget.map((x) => compactRow(x.title,
     `${escapeHtml(x.priceText)} <span style="color:#7C827A;">/ 목표 ${escapeHtml(x.targetText)}</span> <span style="color:#2F6B00;font-weight:700;">${escapeHtml(x.gapText)}</span>`,
-    x.url, x.image)).join('');
+    x.url, x.image, x.sparkPoints)).join('');
 
   const summarySection = `
   <tr><td style="padding:0 22px 4px;background:#FFFFFF;">
@@ -750,7 +990,8 @@ export function renderHtml(model) {
         <div style="font-size:11px;color:#7C827A;margin-top:1px;">${escapeHtml(r.marketLabel)} · ${escapeHtml(r.prevLabel)} ${escapeHtml(r.prevText)} → 오늘 ${escapeHtml(r.priceText)}</div>
         ${cause}
       </td>
-      <td align="right" style="padding:8px 0;border-bottom:1px solid #EEF0E8;vertical-align:top;white-space:nowrap;font-size:13px;font-weight:800;color:${color};line-height:1.4;">${escapeHtml(r.deltaText)}<br><span style="font-size:12px;">${escapeHtml(r.pctText)}</span></td>
+      <td align="right" style="padding:8px 8px 8px 0;border-bottom:1px solid #EEF0E8;vertical-align:middle;white-space:nowrap;font-size:12px;font-weight:800;color:${color};line-height:1.4;">${escapeHtml(r.deltaText)}<br><span style="font-size:11px;">${escapeHtml(r.pctText)}</span></td>
+      ${sparkTd(r.sparkPoints, { pad: '8px 0', border: '1px solid #EEF0E8', valign: 'middle' })}
     </tr>`;
   }).join('');
   const radarSection = `
@@ -771,6 +1012,7 @@ export function renderHtml(model) {
           <b style="color:#111315;">${escapeHtml(r.priceText)}</b> · 평균 ${escapeHtml(r.avgText)} 대비 <b style="color:#2F6B00;">${r.belowPct}% 저렴</b>${r.shop ? ` · ${escapeHtml(r.shop)}` : ''}${r.unitText ? ` · ${escapeHtml(r.unitText)}` : ''}
         </div>
       </td>
+      ${sparkTd(r.sparkPoints, { pad: '10px 0 10px 10px', border: '1px solid #EEF0E8', valign: 'middle' })}
     </tr>`).join('');
 
   const hotRows = m.hotdeals.map((d, i) => `<tr>
@@ -784,6 +1026,7 @@ export function renderHtml(model) {
           <b style="color:#111315;">${escapeHtml(d.priceText)}</b>${d.dealTag ? ` · <span style="color:#2F6B00;font-weight:700;">${escapeHtml(d.dealTag)}</span>` : ''}
         </div>
       </td>
+      ${sparkTd(d.sparkPoints, { pad: '10px 0 10px 10px', border: '1px solid #EEF0E8', valign: 'middle', label: '핫딜가' })}
     </tr>`).join('');
 
   const dealsSection = `
@@ -797,8 +1040,8 @@ export function renderHtml(model) {
   // ── 플랫폼 수집 현황
   const platformSection = `
   <tr><td style="padding:0 22px 4px;background:#FFFFFF;">
-    ${sectionHeader('📡 플랫폼별 수집 현황', '오늘 실측 vs 미확인(직전값 유지)')}
-    ${platformTableHtml(m.platforms)}
+    ${sectionHeader('📡 플랫폼별 수집 현황', '실측 현황 + 누적·최근 30일 사용지출액·건수')}
+    ${platformTableHtml(m.platforms, m.spendSummary)}
     ${m.tracked.stale ? `<div style="margin-top:8px;padding:9px 11px;border-radius:9px;background:#FFF3D6;font-size:12px;color:#7A4B00;line-height:1.55;">${escapeHtml(stalePlatformNote(m.platforms))}</div>` : ''}
     <div style="margin-top:6px;font-size:11px;color:#7C827A;line-height:1.55;">수집 기준 ${escapeHtml(m.dateLabel)} 09:00 KST${m.generatedAt ? ` · 생성 ${escapeHtml(String(m.generatedAt).slice(11, 16))}` : ''}</div>
   </td></tr>`;

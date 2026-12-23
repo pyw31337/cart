@@ -386,8 +386,26 @@
       }).join("");
     }
     if (LC.paintIcons) LC.paintIcons(document);
+    var swHtml = "";
+    try {
+      var swMap = JSON.parse(localStorage.getItem("letscart_switch_list_v1") || "{}") || {};
+      var swList = Object.keys(swMap).map(function (k) { return swMap[k]; }).filter(Boolean);
+      if (swList.length) {
+        swHtml =
+          '<div class="sec-head" style="margin-top:0"><h2>갈아타기 목록</h2><span class="tagline">' + swList.length + '종 · 홈 동종 비교에서 담음</span></div>' +
+          '<div class="list">' + swList.map(function (s) {
+            return '<div class="item"><span class="body"><span class="t">' + esc(s.rivalName || s.name) + '</span>' +
+              '<span class="meta"><span class="badge-state hit">1회 ' + C.won(s.perBuy || 0) + ' 절약 (' + (s.savePct || 0) + '%↓)</span>' +
+              '<span>기존: ' + esc(s.name || "") + '</span>' +
+              (s.unitPrice ? '<span>' + esc(s.unitLabel || "") + ' ' + C.won(s.unitPrice) + '</span>' : '') + '</span>' +
+              (s.url ? '<div style="margin-top:6px"><a class="btn btn-ghost" style="height:28px;font-size:11px" href="' + esc(s.url) + '" target="_blank" rel="noopener">대체 상품 보러 가기</a></div>' : '') +
+              '</span><span class="price"><b>' + (s.yearly ? '연 ' + C.won(s.yearly) : '1회 ' + C.won(s.perBuy || 0)) + '</b><span>예상 절약</span></span></div>';
+          }).join("") + '</div>';
+      }
+    } catch (e) {}
     $("rebuyBody").innerHTML =
-      '<div class="sec-head" style="margin-top:0"><h2>주기 도래</h2><span class="tagline">' + (d.due || 0) + "개</span></div>" +
+      swHtml +
+      '<div class="sec-head"' + (swHtml ? '' : ' style="margin-top:0"') + '><h2>주기 도래</h2><span class="tagline">' + (d.due || 0) + "개</span></div>" +
       '<div class="list">' + (rows(d.byDue, "due") || '<div class="empty2">해당 없음</div>') + "</div>" +
       '<div class="sec-head"><h2>지금 더 싸게 살 수 있는 곳</h2><span class="tagline">' +
         (d.potential ? C.won(d.potential) + " · " : "") + "내 평균 − 현재 최저가</span></div>" +
