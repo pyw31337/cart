@@ -249,14 +249,18 @@
     });
     return arr;
   }
+  function shortDay(d) {
+    var m = /^\d{4}-(\d{2})-(\d{2})/.exec(d);
+    return m ? Number(m[1]) + "월 " + Number(m[2]) + "일" : "이전";
+  }
   function buildPriceTrend(it) {
     var raw = Array.isArray(it.points) ? it.points : [];
-    var pts = [];
+    var pts = [], days = [];
     for (var i = 0; i < raw.length; i++) {
       var p = raw[i];
       if (Array.isArray(p) && p.length >= 2) {
         var v = Number(p[1]);
-        if (v > 0 && isFinite(v)) pts.push(v);
+        if (v > 0 && isFinite(v)) { pts.push(v); days.push(String(p[0] || "")); }
       }
     }
     if (pts.length < 2) return "";
@@ -270,8 +274,9 @@
       var label = pct >= 0.1
         ? (arrow + " " + pct.toFixed(pct >= 10 ? 0 : 1) + "%")
         : (arrow + " " + C.num(Math.abs(diff)) + "원");
-      var tip = "전일 대비 " + (diff > 0 ? "+" : "-") + C.num(Math.abs(diff)) + "원 (" + (diff > 0 ? "+" : "-") + pct.toFixed(1) + "%)";
-      return '<span class="pr-delta ' + (isDown ? "is-down" : "is-up") + '" title="' + esc(tip) + '">' + esc(label) + "</span>";
+      /* 관측은 매일 있지 않다 — "전일"이라 하지 않고 비교한 두 날짜를 그대로 적는다 */
+      var tip = shortDay(days[days.length - 2]) + " → " + shortDay(days[days.length - 1]) + " " + (diff > 0 ? "+" : "-") + C.num(Math.abs(diff)) + "원 (" + (diff > 0 ? "+" : "-") + pct.toFixed(1) + "%)";
+      return '<span class="pr-delta ' + (isDown ? "is-down" : "is-up") + '" title="' + esc(tip) + '" aria-label="' + esc(tip) + '">' + esc(label) + "</span>";
     }
     var series = pts.slice(-12);
     var min = series[0], max = series[0];
