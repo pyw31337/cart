@@ -4064,8 +4064,8 @@
   },
   "2026-12-23": {
    "all": {
-    "n": 23,
-    "median": 530000,
+    "n": 22,
+    "median": 535000,
     "p25": 520000,
     "p75": 590000,
     "min": 490000,
@@ -4073,26 +4073,14 @@
     "lowSample": false,
     "shown": true,
     "newRef": 1250000,
-    "refRatio": 0.424
+    "refRatio": 0.428
    },
    "newRef": 1250000,
    "headlineVariant": null,
    "sanity": null,
    "variants": {
-    "기본": {
-     "n": 5,
-     "median": 590000,
-     "p25": 560000,
-     "p75": 590000,
-     "min": 530000,
-     "max": 590000,
-     "lowSample": true,
-     "shown": false,
-     "newRef": 1250000,
-     "refRatio": 0.472
-    },
     "128gb": {
-     "n": 11,
+     "n": 10,
      "median": 520000,
      "p25": 500000,
      "p75": 530000,
@@ -4115,12 +4103,24 @@
      "newRef": 1250000,
      "refRatio": 0.608
     },
+    "기본": {
+     "n": 5,
+     "median": 590000,
+     "p25": 560000,
+     "p75": 590000,
+     "min": 530000,
+     "max": 590000,
+     "lowSample": true,
+     "shown": false,
+     "newRef": 1250000,
+     "refRatio": 0.472
+    },
     "256gb": {
      "n": 6,
      "median": 590000,
-     "p25": 587500,
-     "p75": 612500,
-     "min": 580000,
+     "p25": 572500,
+     "p75": 597500,
+     "min": 550000,
      "max": 620000,
      "lowSample": true,
      "shown": false,
@@ -4129,22 +4129,11 @@
     }
    },
    "platforms": {
-    "joongna": 530000,
-    "hellomarket": 565000,
+    "joongna": 525000,
+    "hellomarket": 545000,
     "bunjang": 530000
    },
    "representative": [
-    {
-     "platform": "joongna",
-     "id": "233852670",
-     "title": "아이폰15 128기가 무잔상 상태굿 ^^",
-     "price": 530000,
-     "variant": "128gb",
-     "postedAt": "2026-12-23T14:00:15+09:00",
-     "region": "인천광역시 계양구",
-     "url": "https://web.joongna.com/product/233852670",
-     "image": "https://img2.joongna.com/media/original/2026/12/18/1797567140119CAk_7IJIt.jpg?impolicy=thumb&size=150"
-    },
     {
      "platform": "joongna",
      "id": "235080206",
@@ -4155,6 +4144,17 @@
      "region": null,
      "url": "https://web.joongna.com/product/235080206",
      "image": "https://img2.joongna.com/media/original/2026/12/23/17980002868535AO_BrehS.jpg?impolicy=thumb&size=150"
+    },
+    {
+     "platform": "hellomarket",
+     "id": "185442505",
+     "title": "(부산중고폰) 아이폰15 블랙 128기가 공기계 판매해요",
+     "price": 540000,
+     "variant": "128gb",
+     "postedAt": "2026-12-23T12:17:14+09:00",
+     "region": null,
+     "url": "https://www.hellomarket.com/item/185442505",
+     "image": "https://ccimg.hellomarket.com/images/2026/item/12/13/11/5243728_1792200_1.jpg?size=s4"
     },
     {
      "platform": "hellomarket",
@@ -4204,6 +4204,14 @@
    "auditSample": [
     {
      "platform": "joongna",
+     "id": "235074778",
+     "title": "(급처)아이폰15 블랙 128기가, 35만",
+     "price": 350000,
+     "variant": "128gb",
+     "url": "https://web.joongna.com/product/235074778"
+    },
+    {
+     "platform": "joongna",
      "id": "235081491",
      "title": "[오늘만 할인] 아이폰 15 블루 128기가",
      "price": 400000,
@@ -4244,14 +4252,6 @@
     },
     {
      "platform": "hellomarket",
-     "id": "185495778",
-     "title": "아이폰15 128기가 무잔상  상태굿 ^^",
-     "price": 520000,
-     "variant": "128gb",
-     "url": "https://www.hellomarket.com/item/185495778"
-    },
-    {
-     "platform": "hellomarket",
      "id": "180173640",
      "title": "아이폰15 128기가 무잔상  상태굿 ^^",
      "price": 520000,
@@ -4259,12 +4259,12 @@
      "url": "https://www.hellomarket.com/item/180173640"
     },
     {
-     "platform": "joongna",
-     "id": "233852670",
-     "title": "아이폰15 128기가 무잔상 상태굿 ^^",
-     "price": 530000,
+     "platform": "hellomarket",
+     "id": "185495778",
+     "title": "아이폰15 128기가 무잔상  상태굿 ^^",
+     "price": 520000,
      "variant": "128gb",
-     "url": "https://web.joongna.com/product/233852670"
+     "url": "https://www.hellomarket.com/item/185495778"
     },
     {
      "platform": "hellomarket",
@@ -4307,6 +4307,14 @@
      "url": "https://web.joongna.com/product/235011411"
     },
     {
+     "platform": "hellomarket",
+     "id": "185497092",
+     "title": "아이폰15 256기가 블랙 / 1217",
+     "price": 550000,
+     "variant": "256gb",
+     "url": "https://www.hellomarket.com/item/185497092"
+    },
+    {
      "platform": "bunjang",
      "id": "455770774",
      "title": "아이폰15 256기가 블루 /",
@@ -4337,14 +4345,6 @@
      "price": 590000,
      "variant": "256gb",
      "url": "https://www.hellomarket.com/item/185538217"
-    },
-    {
-     "platform": "hellomarket",
-     "id": "185179253",
-     "title": "아이폰15 256기가 옐로우 (무잔상) / 1109",
-     "price": 610000,
-     "variant": "256gb",
-     "url": "https://www.hellomarket.com/item/185179253"
     },
     {
      "platform": "bunjang",
@@ -4417,23 +4417,15 @@
      "price": 590000,
      "variant": "기본",
      "url": "https://www.hellomarket.com/item/185542241"
-    },
-    {
-     "platform": "joongna",
-     "id": "233921332",
-     "title": "다모아캠 아이폰 15 pro",
-     "price": 1650000,
-     "variant": "기본",
-     "url": "https://web.joongna.com/product/233921332"
     }
    ],
    "auditSampleMeta": {
-    "kept": 28,
-    "saved": 28,
+    "kept": 27,
+    "saved": 27,
     "method": "전체 60건 이하 전수"
    }
   }
  },
- "updatedAt": "2026-12-23T14:42:07+09:00",
+ "updatedAt": "2026-12-23T18:42:34+09:00",
  "label": "아이폰 15"
 }
