@@ -24,32 +24,52 @@ function mailDate(d = new Date()) {
   return `${days[kst.getUTCDay()]}, ${p(kst.getUTCDate())} ${months[kst.getUTCMonth()]} ${kst.getUTCFullYear()} ${p(kst.getUTCHours())}:${p(kst.getUTCMinutes())}:${p(kst.getUTCSeconds())} +0900`;
 }
 
-export function buildMessage({ from, fromName = '라임리', to, subject, text, html, messageId }) {
-  const boundary = `limery_${crypto.randomBytes(8).toString('hex')}`;
+const wrapB64Buf = (b) => Buffer.from(b).toString('base64').replace(/(.{76})/g, '$1\r\n');
+
+export function buildMessage({ from, fromName = '라임리', to, subject, text, html, attachments = [], messageId }) {
+  const boundary = 'limery_' + crypto.randomBytes(8).toString('hex');
   const domain = String(from).split('@')[1] || 'limery.pages.dev';
-  const mid = messageId || `<${Date.now()}.${crypto.randomBytes(4).toString('hex')}@${domain}>`;
+  const mid = messageId || '<' + Date.now() + '.' + crypto.randomBytes(4).toString('hex') + '@' + domain + '>';
   const head = [
-    `Date: ${mailDate()}`,
-    `From: ${encWord(fromName)} <${from}>`,
-    `To: <${to}>`,
-    `Subject: ${encWord(subject)}`,
-    `Message-ID: ${mid}`,
+    'Date: ' + mailDate(),
+    'From: ' + encWord(fromName) + ' <' + from + '>',
+    'To: <' + to + '>',
+    'Subject: ' + encWord(subject),
+    'Message-ID: ' + mid,
     'MIME-Version: 1.0',
-    `Content-Type: multipart/alternative; boundary="${boundary}"`,
+    'Content-Type: multipart/alternative; boundary="' + boundary + '"',
     'Auto-Submitted: auto-generated',
     'X-Limery-Briefing: 1',
   ];
   const parts = [];
   if (text) {
-    parts.push(`--${boundary}\r\nContent-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: base64\r\n\r\n${B64(text).replace(/(.{76})/g, '$1\r\n')}`);
+    parts.push('--' + boundary + '\r\nContent-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: base64\r\n\r\n' + B64(text).replace(/(.{76})/g, '$1\r\n'));
   }
-  if (html) {
-    parts.push(`--${boundary}\r\nContent-Type: text/html; charset=UTF-8\r\nContent-Transfer-Encoding: base64\r\n\r\n${B64(html).replace(/(.{76})/g, '$1\r\n')}`);
+  if (html && attachments && attachments.length) {
+    const relBoundary = 'rel_' + crypto.randomBytes(8).toString('hex');
+    const relParts = [];
+    relParts.push('--' + relBoundary + '\r\nContent-Type: text/html; charset=UTF-8\r\nContent-Transfer-Encoding: base64\r\n\r\n' + B64(html).replace(/(.{76})/g, '$1\r\n'));
+    for (const att of attachments) {
+      if (!att || !att.cid || !att.content) continue;
+      const fn = att.filename || (att.cid + '.png');
+      const ct = att.contentType || 'image/png';
+      relParts.push(
+        '--' + relBoundary + '\r\n' +
+        'Content-Type: ' + ct + '; name="' + fn + '"\r\n' +
+        'Content-Transfer-Encoding: base64\r\n' +
+        'Content-ID: <' + att.cid + '>\r\n' +
+        'Content-Disposition: inline; filename="' + fn + '"\r\n\r\n' +
+        wrapB64Buf(att.content)
+      );
+    }
+    relParts.push('--' + relBoundary + '--');
+    parts.push('--' + boundary + '\r\nContent-Type: multipart/related; type="text/html"; boundary="' + relBoundary + '"\r\n\r\n' + relParts.join('\r\n'));
+  } else if (html) {
+    parts.push('--' + boundary + '\r\nContent-Type: text/html; charset=UTF-8\r\nContent-Transfer-Encoding: base64\r\n\r\n' + B64(html).replace(/(.{76})/g, '$1\r\n'));
   }
-  parts.push(`--${boundary}--`);
-  return `${head.join('\r\n')}\r\n\r\n${parts.join('\r\n')}\r\n`;
+  parts.push('--' + boundary + '--');
+  return head.join('\r\n') + '\r\n\r\n' + parts.join('\r\n') + '\r\n';
 }
-
 /** 한 줄씩 응답 코드를 읽는 최소 SMTP 세션 */
 function session(socket) {
   let buffer = '';
@@ -96,8 +116,8 @@ function session(socket) {
   return { cmd };
 }
 
-export async function sendMail({ host = 'smtp.naver.com', port = 587, user, pass, from, fromName, to, subject, text, html, dryRun = false, authOnly = false }) {
-  const message = buildMessage({ from: from || user, fromName, to, subject, text, html });
+export async function sendMail({ host = 'smtp.naver.com', port = 587, user, pass, from, fromName, to, subject, text, html, attachments = [], dryRun = false, authOnly = false }) {
+  const message = buildMessage({ from: from || user, fromName, to, subject, text, html, attachments });
   if (dryRun) return { ok: true, dryRun: true, bytes: Buffer.byteLength(message), messageId: (message.match(/^Message-ID: (.+)$/m) || [])[1], preview: message.slice(0, 600) };
   if (!user || !pass) throw new Error('SMTP 계정(NAVER_SMTP_USER)과 앱 비밀번호(NAVER_SMTP_PASS)가 필요합니다');
 

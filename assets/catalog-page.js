@@ -263,8 +263,23 @@
       '<span class="grp">' + esc(g.label) + "</span>" +
       '<span class="nm">' + esc(it.name) + "</span>" +
       (badges ? '<span class="rn-meta">' + badges + "</span>" : "") +
-      '<span class="pr"><b>' + C.won(it.price) + "</b>" +
-      (it.reviews ? "<span>리뷰 " + C.num(it.reviews) + "</span>" : "") + "</span></button>";
+      '<div class="rn-card-foot"><span class="pr"><b>' + C.won(it.price) + "</b>" +
+      (it.reviews ? "<span>리뷰 " + C.num(it.reviews) + "</span>" : "") + "</span>" +
+      (window.LCCompare ? window.LCCompare.btnHtml({
+        id: (it.src === "catalog" ? "c:" : "t:") + it.id,
+        rawId: it.id,
+        src: it.src || "catalog",
+        name: it.name,
+        brand: it.brand || "",
+        image: it.image ? C.media(it.image) : "",
+        group: g ? g.label : "",
+        price: it.price,
+        unitLabel: rb && rb.unitAvg != null ? ((rb.unitLabel || "") + " " + C.won(rb.unitAvg)) : "",
+        unitPrice: rb ? rb.unitAvg : null,
+        rating: it.rating,
+        reviews: it.reviews,
+        url: it.url || ""
+      }, { compact: true }) : "") + "</div></button>";
   }
   function render() {
     var list = sorted(pick());

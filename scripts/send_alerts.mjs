@@ -228,7 +228,7 @@ async function deliverMail(alerts, digest) {
       host: process.env.SMTP_HOST || 'smtp.naver.com',
       port: Number(process.env.SMTP_PORT || 587),
       user, pass, to: TO, from: user, fromName: '렛츠카트',
-      subject: digest.subject, text: digest.text, html: digest.html, dryRun: false,
+      subject: digest.subject, text: digest.text, html: digest.html, attachments: digest.attachments || [], dryRun: false,
     });
     return { ok: r.ok, via: 'smtp', to: TO, subject: digest.subject, messageId: r.messageId, bytes: r.bytes, files: base.files };
   }

@@ -10,6 +10,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
+import { renderLineChartPng } from './png-line-chart.mjs';
 import { query, batch as d1Batch, d1Ready } from './d1.mjs';
 import { trackerFile } from './tracker-file.mjs';
 
@@ -793,7 +794,7 @@ function thumbTd(image, { size, alt, url = null, pad = '0 12px 0 0', border = ''
   return `<td width="${size}" style="${deco}width:${size}px;"><table role="presentation" width="${size}" cellpadding="0" cellspacing="0" border="0" style="width:${size}px;border-collapse:separate;border-spacing:0;"><tr><td width="${size}" height="${size}" align="center" valign="middle" style="width:${size}px;height:${size}px;border:1px solid #E3E6DB;border-radius:${r}px;background:#F1F3EC;color:#7C827A;font-size:${fs}px;font-weight:800;line-height:1.2;text-align:center;vertical-align:middle;">${escapeHtml(initials(alt))}</td></tr></table></td>`;
 }
 
-function coreAlertHtml(a) {
+function coreAlertHtml(a, collector = null) {
   const meta = a.meta || KIND_META.price;
   const url = a.url || WATCH_URL;
   const title = a.url
@@ -843,67 +844,81 @@ function compactWon(n) {
 }
 
 /** 네이버 메일 100% 호환 순수 HTML <table> 가격추이 미니 그래프 (SVG·data URI 미사용) */
-export function sparklineHtml(points, { width = 104, label = '' } = {}) {
-  const pts = (points || []).filter((x) => x && isFinite(Number(x.p)) && Number(x.p) > 0).slice(-10);
-  if (!pts.length) {
-    return `<table role="presentation" width="${width}" cellpadding="0" cellspacing="0" border="0" style="width:${width}px;border-collapse:separate;border-spacing:0;background:#FAFBF7;border:1px solid #E3E6DB;border-radius:8px;">
-      <tr><td align="center" style="padding:8px 6px;font-size:10px;color:#7C827A;line-height:1.3;">추이 수집중</td></tr>
-    </table>`;
+export function sparklineHtml(points, { width = 220, height = 54, label = '', collector = null } = {}) {
+  const pts = (points || []).filter((x) => x && Number.isFinite(Number(x.p)) && Number(x.p) > 0);
+  if (!pts.length) return '';
+  const vals = pts.map((x) => Number(x.p));
+  const lo = Math.min(...vals);
+  const hi = Math.max(...vals);
+  const first = vals[0];
+  const last = vals[vals.length - 1];
+  const flat = hi === lo;
+  const pct = first > 0 ? Math.round(((last - first) / first) * 1000) / 10 : 0;
+  const dirColor = last < first ? '#2F6B00' : last > first ? '#B3261E' : '#6B7280';
+  const dirText = flat
+    ? (label || '변동없음')
+    : (last < first ? '▼' : '▲') + (pct > 0 ? '+' : '') + pct + '%';
+  const rangeText = flat ? compactWon(last) : (compactWon(lo) + '~' + compactWon(hi));
+  let imgSrc = '';
+  const pngBuf = renderLineChartPng(pts, { width, height, scale: 2, bg: '#FAFBF7' });
+  if (collector) {
+    const idx = collector.length + 1;
+    const cid = 'chart_' + String(idx).padStart(2, '0');
+    collector.push({ cid, filename: cid + '.png', contentType: 'image/png', content: pngBuf });
+    imgSrc = 'cid:' + cid;
+  } else {
+    imgSrc = 'data:image/png;base64,' + pngBuf.toString('base64');
   }
-  const prices = pts.map((x) => Number(x.p));
-  const minP = Math.min(...prices), maxP = Math.max(...prices);
-  const firstP = prices[0], lastP = prices[prices.length - 1];
-  const diff = lastP - firstP;
-  const pct = firstP > 0 ? Math.round((diff / firstP) * 1000) / 10 : 0;
-  const trendColor = diff < 0 ? '#2F6B00' : diff > 0 ? '#D7263D' : '#5B6358';
-  const trendText = pts.length === 1
-    ? (label || '단일 관측')
-    : (diff < 0 ? `▼${Math.abs(pct)}%` : diff > 0 ? `▲${pct}%` : '변동없음');
-  const rangeText = minP === maxP ? `${compactWon(minP)}원` : `${compactWon(minP)}~${compactWon(maxP)}`;
-
-  const barMaxH = 24, barMinH = 5;
-  const span = maxP - minP;
-  const barCells = pts.map((pt, idx) => {
-    const isLast = idx === pts.length - 1;
-    const h = span === 0 ? 14 : Math.max(barMinH, Math.round(barMinH + ((Number(pt.p) - minP) / span) * (barMaxH - barMinH)));
-    const bg = isLast ? trendColor : '#CBD5BC';
-    const padL = idx === 0 ? 0 : 2;
-    return `<td valign="bottom" style="vertical-align:bottom;padding:0 0 0 ${padL}px;"><div style="height:${h}px;background:${bg};border-radius:2px 2px 0 0;font-size:0;line-height:0;">&nbsp;</div></td>`;
-  }).join('');
-
-  return `<table role="presentation" width="${width}" cellpadding="0" cellspacing="0" border="0" style="width:${width}px;border-collapse:separate;border-spacing:0;background:#FAFBF7;border:1px solid #E3E6DB;border-radius:8px;">
-    <tr><td style="padding:5px 6px 3px;">
-      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;height:${barMaxH}px;border-collapse:collapse;table-layout:fixed;">
-        <tr>${barCells}</tr>
-      </table>
-    </td></tr>
-    <tr><td style="padding:0 6px 4px;border-top:1px solid #EEF0E8;">
-      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;border-collapse:collapse;"><tr>
-        <td style="font-size:9px;font-weight:800;color:${trendColor};white-space:nowrap;padding-top:2px;">${escapeHtml(trendText)}</td>
-        <td align="right" style="font-size:9px;font-weight:600;color:#7C827A;white-space:nowrap;padding-top:2px;">${escapeHtml(rangeText)}</td>
-      </tr></table>
-    </td></tr>
-  </table>`;
+  return '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:' + width + 'px;border-collapse:collapse;">' +
+    '<tr><td style="padding:0;"><img src="' + imgSrc + '" width="' + width + '" height="' + height + '" alt="가격 추이 꺾은선 그래프" style="display:block;width:100%;max-width:' + width + 'px;height:auto;border:1px solid #E8EBE2;border-radius:8px;background:#FAFBF7;"></td></tr>' +
+    '<tr><td style="padding-top:4px;font-size:10px;line-height:1.25;white-space:nowrap;">' +
+    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;border-collapse:collapse;"><tr>' +
+    '<td style="font-size:10px;font-weight:800;color:' + dirColor + ';">' + escapeHtml(dirText) + '</td>' +
+    '<td align="right" style="font-size:10px;color:#7C827A;">' + escapeHtml(rangeText) + '</td>' +
+    '</tr></table></td></tr></table>';
 }
 
-function sparkTd(points, { pad = '7px 0 7px 10px', border = '1px solid #EEF0E8', valign = 'middle', label = '' } = {}) {
-  return `<td width="114" align="right" valign="${valign}" style="width:114px;padding:${pad};vertical-align:${valign};${border ? `border-bottom:${border};` : ''}">${sparklineHtml(points, { width: 104, label })}</td>`;
+function sparkTd(points, { pad = '7px 0 7px 10px', border = '1px solid #EEF0E8', valign = 'middle', label = '', collector = null } = {}) {
+  const html = sparklineHtml(points, { width: 136, height: 42, label, collector });
+  return '<td align="right" width="146" style="width:146px;padding:' + pad + ';border-bottom:' + border + ';vertical-align:' + valign + ';">' + html + '</td>';
 }
 
-function compactRow(left, right, url, image, sparkPoints) {
-  const l = url
-    ? `<a href="${escapeHtml(url)}" style="color:#111315;text-decoration:none;font-weight:700;">${escapeHtml(left)}</a>`
-    : `<span style="color:#111315;font-weight:700;">${escapeHtml(left)}</span>`;
-  return `<tr>
-    ${thumbTd(image, { size: 48, alt: left, url: url, pad: '7px 10px 7px 0', border: '1px solid #EEF0E8', valign: 'middle' })}
-    <td style="padding:7px 0;border-bottom:1px solid #EEF0E8;font-size:12px;line-height:1.5;word-break:break-word;vertical-align:middle;">
-      <div>${l}</div>
-      <div style="color:#4A4F4A;font-size:11px;margin-top:1px;line-height:1.5;">${right}</div>
-    </td>
-    ${sparkTd(sparkPoints, { pad: '7px 0 7px 10px', border: '1px solid #EEF0E8', valign: 'middle' })}
-  </tr>`;
+function productCardHtml({ image, title, url, badgeHtml = '', metaHtml = '', priceText = '', subHtml = '', sparkPoints = [], sparkLabel = '', collector = null }) {
+  const titleEl = url
+    ? '<a href="' + escapeHtml(url) + '" style="color:#111315;text-decoration:none;">' + escapeHtml(title) + '</a>'
+    : escapeHtml(title);
+  const thumbInner = image
+    ? '<img src="' + escapeHtml(image) + '" alt="' + escapeHtml(title) + '" width="112" height="112" style="display:block;max-width:112px;max-height:112px;width:auto;height:auto;margin:0 auto;border:0;object-fit:contain;">'
+    : '<div style="width:112px;height:112px;line-height:112px;text-align:center;font-size:18px;font-weight:800;color:#8D948B;">' + escapeHtml(initials(title)) + '</div>';
+  const thumbWrapped = url
+    ? '<a href="' + escapeHtml(url) + '" style="display:block;text-decoration:none;">' + thumbInner + '</a>'
+    : thumbInner;
+  const chartBlock = sparkPoints && sparkPoints.length
+    ? '<div style="margin-top:8px;">' + sparklineHtml(sparkPoints, { width: 244, height: 52, label: sparkLabel, collector }) + '</div>'
+    : '';
+  return '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;border-collapse:separate;border-spacing:0;background:#FFFFFF;border:1px solid #E3E6DB;border-radius:12px;">' +
+    '<tr><td style="padding:11px 11px 10px;vertical-align:top;">' +
+    (badgeHtml ? '<div style="margin-bottom:7px;line-height:1.2;">' + badgeHtml + '</div>' : '') +
+    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;border-collapse:collapse;background:#FAFBF7;border:1px solid #EEF0E8;border-radius:10px;">' +
+    '<tr><td align="center" valign="middle" height="122" style="height:122px;padding:6px;text-align:center;vertical-align:middle;">' + thumbWrapped + '</td></tr></table>' +
+    (metaHtml ? '<div style="margin-top:8px;font-size:10.5px;color:#7C827A;line-height:1.35;word-break:break-word;">' + metaHtml + '</div>' : '') +
+    '<div style="margin-top:4px;font-size:13px;font-weight:800;color:#111315;line-height:1.35;height:36px;overflow:hidden;word-break:break-word;">' + titleEl + '</div>' +
+    '<div style="margin-top:5px;font-size:15px;font-weight:900;color:#111315;letter-spacing:-0.3px;line-height:1.25;">' + escapeHtml(priceText) + '</div>' +
+    (subHtml ? '<div style="margin-top:3px;font-size:11px;color:#4A4F4A;line-height:1.4;word-break:break-word;">' + subHtml + '</div>' : '') +
+    chartBlock + '</td></tr></table>';
 }
 
+function productGridHtml(cardHtmlList) {
+  if (!cardHtmlList || !cardHtmlList.length) return '';
+  const rows = [];
+  for (let i = 0; i < cardHtmlList.length; i += 2) {
+    const left = cardHtmlList[i];
+    const right = cardHtmlList[i + 1] || '';
+    rows.push('<tr><td width="50%" valign="top" style="width:50%;padding:0 5px 10px 0;vertical-align:top;">' + left + '</td>' +
+      '<td width="50%" valign="top" style="width:50%;padding:0 0 10px 5px;vertical-align:top;">' + right + '</td></tr>');
+  }
+  return '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;border-collapse:collapse;margin-top:8px;">' + rows.join('') + '</table>';
+}
 function platformTableHtml(platforms, spendSummary) {
   const topBanner = spendSummary && spendSummary.total > 0 ? `
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;margin-top:10px;border-collapse:separate;border-spacing:0;background:#FAFBF7;border:1px solid #E3E6DB;border-radius:10px;">
@@ -962,7 +977,8 @@ function platformTableHtml(platforms, spendSummary) {
   return `${topBanner}<div style="margin-top:6px;">${rows}</div>${othersBlock}`;
 }
 
-export function renderHtml(model) {
+export function renderHtml(model, opts = {}) {
+  const collector = opts.collector || null;
   const m = model;
   const c = m.counts;
 
@@ -999,29 +1015,40 @@ export function renderHtml(model) {
   const coreSection = `
   <tr><td style="padding:0 22px 4px;background:#FFFFFF;">
     ${sectionHeader('오늘의 핵심 알림', `${c.total}건 · 목표가 · 재입고 · 동종 타사`)}
-    ${m.coreAlerts.length ? m.coreAlerts.map(coreAlertHtml).join('') : `<div style="margin-top:10px;padding:14px;border:1px solid #E3E6DB;border-radius:12px;background:#FAFBF7;font-size:13px;color:#4A4F4A;line-height:1.6;">오늘은 새로 목표가에 진입하거나 재입고된 품목이 없습니다. 아래 ‘목표가 이하 유지’와 ‘가격 변동 레이더’를 참고해 주세요.</div>`}
+    ${m.coreAlerts.length ? m.coreAlerts.map((a) => coreAlertHtml(a, collector)).join('') : `<div style="margin-top:10px;padding:14px;border:1px solid #E3E6DB;border-radius:12px;background:#FAFBF7;font-size:13px;color:#4A4F4A;line-height:1.6;">오늘은 새로 목표가에 진입하거나 재입고된 품목이 없습니다. 아래 ‘목표가 이하 유지’와 ‘가격 변동 레이더’를 참고해 주세요.</div>`}
   </td></tr>`;
 
-  // ── 구매 주기 임박 · 목표가 이하 유지
-  const cycleRows = m.cycleSoon.map((x) => {
-    const dueColor = x.state === 'overdue' ? '#B3261E' : (x.state === 'soon' || x.state === 'today' ? '#B36B00' : '#4A4F4A');
-    return compactRow(x.title,
-      `<span style="color:${dueColor};font-weight:700;">${escapeHtml(x.dueText)}</span> · ${escapeHtml(x.priceText)}${x.belowTarget ? ' <span style="color:#2F6B00;font-weight:700;">목표 이하</span>' : ''}`,
-      x.url, x.image, x.sparkPoints);
-  }).join('');
-  const belowRows = m.belowTarget.map((x) => compactRow(x.title,
-    `${escapeHtml(x.priceText)} <span style="color:#7C827A;">/ 목표 ${escapeHtml(x.targetText)}</span> <span style="color:#2F6B00;font-weight:700;">${escapeHtml(x.gapText)}</span>`,
-    x.url, x.image, x.sparkPoints)).join('');
-
-  const summarySection = `
-  <tr><td style="padding:0 22px 4px;background:#FFFFFF;">
-    ${sectionHeader('구매 주기 임박 · 목표가 이하 유지', '알림은 아니지만 챙겨볼 품목')}
-    <div style="margin-top:10px;font-size:12px;font-weight:800;color:#111315;">🗓️ 구매 주기 도래·임박 <span style="color:#7C827A;font-weight:600;">${m.cycleSoon.length}종</span></div>
-    ${m.cycleSoon.length ? `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;border-collapse:collapse;margin-top:2px;">${cycleRows}</table>` : `<div style="margin-top:6px;font-size:12px;color:#7C827A;">해당 품목이 없습니다.</div>`}
-    <div style="margin-top:16px;font-size:12px;font-weight:800;color:#111315;">🎯 목표가 이하 유지 <span style="color:#7C827A;font-weight:600;">${m.belowTarget.length}종</span></div>
-    ${m.belowTarget.length ? `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;border-collapse:collapse;margin-top:2px;">${belowRows}</table>` : `<div style="margin-top:6px;font-size:12px;color:#7C827A;">해당 품목이 없습니다.</div>`}
-  </td></tr>`;
-
+  // ── 구매 주기 임박 · 목표가 이하 유지 (오픈마켓형 2열 카드 그리드)
+  const cycleCards = m.cycleSoon.map((x) => {
+    const dueBg = x.state === 'overdue' ? '#FDECEC' : (x.state === 'soon' || x.state === 'today' ? '#FFF3D6' : '#F2F4EE');
+    const dueColor = x.state === 'overdue' ? '#B3261E' : (x.state === 'soon' || x.state === 'today' ? '#9A5B00' : '#4A4F4A');
+    const badgeHtml = '<span style="display:inline-block;padding:2px 7px;border-radius:999px;background:' + dueBg + ';color:' + dueColor + ';font-size:10.5px;font-weight:800;">' + escapeHtml(x.dueText) + '</span>' +
+      (x.belowTarget ? ' <span style="display:inline-block;padding:2px 7px;border-radius:999px;background:#ECFFCB;color:#2F6B00;font-size:10.5px;font-weight:800;">목표 이하</span>' : '');
+    const metaHtml = x.platform ? (platformSymbolHtml(x.platform, 13) + ' <span style="vertical-align:middle;">' + escapeHtml(x.platform) + '</span>') : '';
+    return productCardHtml({
+      image: x.image, title: x.title, url: x.url,
+      badgeHtml, metaHtml, priceText: x.priceText,
+      subHtml: x.unitLabel ? escapeHtml(x.unitLabel) : '',
+      sparkPoints: x.sparkPoints, collector,
+    });
+  });
+  const belowCards = m.belowTarget.map((x) => {
+    const badgeHtml = '<span style="display:inline-block;padding:2px 7px;border-radius:999px;background:#ECFFCB;color:#2F6B00;font-size:10.5px;font-weight:800;">' + escapeHtml(x.gapText) + '</span>';
+    const metaHtml = x.platform ? (platformSymbolHtml(x.platform, 13) + ' <span style="vertical-align:middle;">' + escapeHtml(x.platform) + '</span>') : '';
+    return productCardHtml({
+      image: x.image, title: x.title, url: x.url,
+      badgeHtml, metaHtml, priceText: x.priceText,
+      subHtml: '<span style="color:#7C827A;">목표 ' + escapeHtml(x.targetText) + '</span>',
+      sparkPoints: x.sparkPoints, collector,
+    });
+  });
+  const summarySection = '<tr><td style="padding:0 22px 4px;background:#FFFFFF;">' +
+    sectionHeader('구매 주기 임박 · 목표가 이하 유지', '알림은 아니지만 챙겨볼 품목') +
+    '<div style="margin-top:10px;font-size:12px;font-weight:800;color:#111315;">🗓️ 구매 주기 도래·임박 <span style="color:#7C827A;font-weight:600;">' + m.cycleSoon.length + '종</span></div>' +
+    (cycleCards.length ? productGridHtml(cycleCards) : '<div style="margin-top:6px;font-size:12px;color:#7C827A;">해당 품목이 없습니다.</div>') +
+    '<div style="margin-top:14px;font-size:12px;font-weight:800;color:#111315;">🎯 목표가 이하 유지 <span style="color:#7C827A;font-weight:600;">' + m.belowTarget.length + '종</span></div>' +
+    (belowCards.length ? productGridHtml(belowCards) : '<div style="margin-top:6px;font-size:12px;color:#7C827A;">해당 품목이 없습니다.</div>') +
+    '</td></tr>';
   // ── 가격 변동 레이더
   const radarRows = m.radar.map((r) => {
     const color = r.dir === 'down' ? '#2F6B00' : '#D7263D';
@@ -1034,7 +1061,7 @@ export function renderHtml(model) {
         ${cause}
       </td>
       <td align="right" style="padding:8px 8px 8px 0;border-bottom:1px solid #EEF0E8;vertical-align:middle;white-space:nowrap;font-size:12px;font-weight:800;color:${color};line-height:1.4;">${escapeHtml(r.deltaText)}<br><span style="font-size:11px;">${escapeHtml(r.pctText)}</span></td>
-      ${sparkTd(r.sparkPoints, { pad: '8px 0', border: '1px solid #EEF0E8', valign: 'middle' })}
+      ${sparkTd(r.sparkPoints, { pad: '8px 0', border: '1px solid #EEF0E8', valign: 'middle', collector })}
     </tr>`;
   }).join('');
   const radarSection = `
@@ -1043,43 +1070,33 @@ export function renderHtml(model) {
     ${m.radar.length ? `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;border-collapse:collapse;margin-top:8px;">${radarRows}</table>` : `<div style="margin-top:8px;font-size:12px;color:#7C827A;">직전 관측과 가격이 달라진 품목이 없습니다.</div>`}
   </td></tr>`;
 
-  // ── 동종 타사 갈아타기 + 핫딜
-  const rivalRows = m.rivals.map((r) => `<tr>
-      ${thumbTd(r.image, { size: 56, alt: r.rivalName, url: r.url, pad: '10px 12px 10px 0', border: '1px solid #EEF0E8', valign: 'top' })}
-      <td style="padding:10px 0;border-bottom:1px solid #EEF0E8;vertical-align:top;">
-        <div style="font-size:11px;color:#7C827A;line-height:1.4;">내 반복구매 · ${escapeHtml(r.myName)}</div>
-        <div style="font-size:13px;font-weight:800;color:#111315;line-height:1.4;margin-top:2px;">
-          ${r.url ? `<a href="${escapeHtml(r.url)}" style="color:#111315;text-decoration:none;">${escapeHtml(r.rivalName)}</a>` : escapeHtml(r.rivalName)}
-        </div>
-        <div style="font-size:12px;color:#4A4F4A;line-height:1.55;margin-top:2px;">
-          <b style="color:#111315;">${escapeHtml(r.priceText)}</b> · 평균 ${escapeHtml(r.avgText)} 대비 <b style="color:#2F6B00;">${r.belowPct}% 저렴</b>${r.shop ? ` · ${escapeHtml(r.shop)}` : ''}${r.unitText ? ` · ${escapeHtml(r.unitText)}` : ''}
-        </div>
-      </td>
-      ${sparkTd(r.sparkPoints, { pad: '10px 0 10px 10px', border: '1px solid #EEF0E8', valign: 'middle' })}
-    </tr>`).join('');
-
-  const hotRows = m.hotdeals.map((d, i) => `<tr>
-      ${thumbTd(d.image, { size: 56, alt: d.title, url: d.url, pad: '10px 12px 10px 0', border: '1px solid #EEF0E8', valign: 'top' })}
-      <td style="padding:10px 0;border-bottom:1px solid #EEF0E8;vertical-align:top;">
-        <div style="font-size:11px;color:#7C827A;line-height:1.4;">${i + 1}. ${escapeHtml(d.market)} · ${escapeHtml(d.groupLabel || d.sourceLabel)} · 출처 ${escapeHtml(d.sourceLabel)}</div>
-        <div style="font-size:13px;font-weight:800;color:#111315;line-height:1.4;margin-top:2px;word-break:break-word;">
-          <a href="${escapeHtml(d.url)}" style="color:#111315;text-decoration:none;">${escapeHtml(d.title)}</a>
-        </div>
-        <div style="font-size:12px;color:#4A4F4A;line-height:1.55;margin-top:2px;">
-          <b style="color:#111315;">${escapeHtml(d.priceText)}</b>${d.dealTag ? ` · <span style="color:#2F6B00;font-weight:700;">${escapeHtml(d.dealTag)}</span>` : ''}
-        </div>
-      </td>
-      ${sparkTd(d.sparkPoints, { pad: '10px 0 10px 10px', border: '1px solid #EEF0E8', valign: 'middle', label: '핫딜가' })}
-    </tr>`).join('');
-
-  const dealsSection = `
-  <tr><td style="padding:0 22px 4px;background:#FFFFFF;">
-    ${sectionHeader('🔁 오늘의 동종 타사 갈아타기', m.renewalDate ? `비교 ${shortDate(m.renewalDate)} 기준` : '평균가 대비 3% 이상 저렴')}
-    ${m.rivals.length ? `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;border-collapse:collapse;margin-top:2px;">${rivalRows}</table>` : `<div style="margin-top:8px;font-size:12px;color:#7C827A;">조건에 맞는 동종 타사 상품이 없습니다.</div>`}
-    ${sectionHeader('🔥 인기 핫딜 Top 5', m.hotdealDate ? `수집 ${shortDate(m.hotdealDate)} 기준` : '장보기·생활 품목만')}
-    ${m.hotdeals.length ? `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;border-collapse:collapse;margin-top:2px;">${hotRows}</table>` : `<div style="margin-top:8px;font-size:12px;color:#7C827A;">오늘 조건에 맞는 핫딜이 없습니다.</div>`}
-  </td></tr>`;
-
+  // ── 동종 타사 갈아타기 + 핫딜 (오픈마켓형 2열 카드 그리드)
+  const rivalCards = m.rivals.map((r) => {
+    const badgeHtml = '<span style="display:inline-block;padding:2px 7px;border-radius:999px;background:#ECFFCB;color:#2F6B00;font-size:10.5px;font-weight:800;">평균 대비 ' + r.belowPct + '% 저렴</span>';
+    const metaHtml = (r.shop ? (platformSymbolHtml(r.shop, 13) + ' <span style="vertical-align:middle;">' + escapeHtml(r.shop) + '</span> · ') : '') + '내 반복구매 ' + escapeHtml(r.myName);
+    const subHtml = '평균 ' + escapeHtml(r.avgText) + (r.unitText ? ' · <b style="color:#2F6B00;">' + escapeHtml(r.unitText) + '</b>' : '');
+    return productCardHtml({
+      image: r.image, title: r.rivalName, url: r.url,
+      badgeHtml, metaHtml, priceText: r.priceText, subHtml,
+      sparkPoints: r.sparkPoints, collector,
+    });
+  });
+  const hotCards = m.hotdeals.map((d, i) => {
+    const badgeHtml = '<span style="display:inline-block;padding:2px 7px;border-radius:999px;background:#111315;color:#B6F53D;font-size:10.5px;font-weight:800;">TOP ' + (i + 1) + '</span>' +
+      (d.dealTag ? ' <span style="display:inline-block;padding:2px 7px;border-radius:999px;background:#ECFFCB;color:#2F6B00;font-size:10.5px;font-weight:800;">' + escapeHtml(d.dealTag) + '</span>' : '');
+    const metaHtml = platformSymbolHtml(d.market, 13) + ' <span style="vertical-align:middle;">' + escapeHtml(d.market) + '</span> · ' + escapeHtml(d.groupLabel || d.sourceLabel) + ' · 출처 ' + escapeHtml(d.sourceLabel);
+    return productCardHtml({
+      image: d.image, title: d.title, url: d.url,
+      badgeHtml, metaHtml, priceText: d.priceText,
+      subHtml: '', sparkPoints: d.sparkPoints, sparkLabel: '핫딜가', collector,
+    });
+  });
+  const dealsSection = '<tr><td style="padding:0 22px 4px;background:#FFFFFF;">' +
+    sectionHeader('🔁 오늘의 동종 타사 갈아타기', m.renewalDate ? ('비교 ' + shortDate(m.renewalDate) + ' 기준') : '평균가 대비 3% 이상 저렴') +
+    (rivalCards.length ? productGridHtml(rivalCards) : '<div style="margin-top:8px;font-size:12px;color:#7C827A;">조건에 맞는 동종 타사 상품이 없습니다.</div>') +
+    sectionHeader('🔥 인기 핫딜 Top 5', m.hotdealDate ? ('수집 ' + shortDate(m.hotdealDate) + ' 기준') : '장보기·생활 품목만') +
+    (hotCards.length ? productGridHtml(hotCards) : '<div style="margin-top:8px;font-size:12px;color:#7C827A;">오늘 조건에 맞는 핫딜이 없습니다.</div>') +
+    '</td></tr>';
   // ── 플랫폼 수집 현황
   const platformSection = `
   <tr><td style="padding:0 22px 4px;background:#FFFFFF;">
@@ -1219,34 +1236,56 @@ function rfc2822(d = new Date()) {
 }
 const wrapB64 = (s) => B64(s).replace(/(.{76})/g, '$1\r\n');
 
-export function buildDigestEml({ from = 'pyw213@naver.com', fromName = '렛츠카트', to = 'pyw213@naver.com', subject, text, html, messageId, date } = {}) {
-  const boundary = `letscart_${crypto.randomBytes(8).toString('hex')}`;
+export function buildDigestEml({ from = 'pyw213@naver.com', fromName = '렛츠카트', to = 'pyw213@naver.com', subject, text, html, attachments = [], messageId, date } = {}) {
+  const boundary = 'letscart_' + crypto.randomBytes(8).toString('hex');
   const domain = String(from).split('@')[1] || 'naver.com';
-  const mid = messageId || `<${Date.now()}.${crypto.randomBytes(6).toString('hex')}@${domain}>`;
+  const mid = messageId || '<' + Date.now() + '.' + crypto.randomBytes(4).toString('hex') + '@' + domain + '>';
+  const wrapB64 = (s) => Buffer.from(String(s), 'utf8').toString('base64').replace(/(.{76})/g, '$1\r\n');
+  const wrapB64Buf = (b) => Buffer.from(b).toString('base64').replace(/(.{76})/g, '$1\r\n');
+  const encWord = (s) => '=?UTF-8?B?' + Buffer.from(String(s), 'utf8').toString('base64') + '?=';
   const head = [
-    `Date: ${rfc2822(date || new Date())}`,
-    // naver-mail send 는 From 이 연결 계정 주소와 정확히 같아야 한다(표시 이름을 붙이면 거부됨).
-    `From: ${from}`,
-    `To: <${to}>`,
-    `Subject: ${encWord(subject)}`,
-    `Message-ID: ${mid}`,
+    'Date: ' + rfc2822(date || new Date()),
+    'From: ' + from,
+    'To: <' + to + '>',
+    'Subject: ' + encWord(subject),
+    'Message-ID: ' + mid,
     'MIME-Version: 1.0',
-    `Content-Type: multipart/alternative; boundary="${boundary}"`,
+    'Content-Type: multipart/alternative; boundary="' + boundary + '"',
     'Auto-Submitted: auto-generated',
     'X-LetsCart-Digest: 1',
   ];
   const parts = [];
-  parts.push(`--${boundary}\r\nContent-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: base64\r\n\r\n${wrapB64(text)}`);
-  parts.push(`--${boundary}\r\nContent-Type: text/html; charset=UTF-8\r\nContent-Transfer-Encoding: base64\r\n\r\n${wrapB64(html)}`);
-  parts.push(`--${boundary}--`);
-  return { raw: `${head.join('\r\n')}\r\n\r\n${parts.join('\r\n')}\r\n`, messageId: mid };
+  parts.push('--' + boundary + '\r\nContent-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: base64\r\n\r\n' + wrapB64(text));
+  if (attachments && attachments.length) {
+    const relBoundary = 'rel_' + crypto.randomBytes(8).toString('hex');
+    const relParts = [];
+    relParts.push('--' + relBoundary + '\r\nContent-Type: text/html; charset=UTF-8\r\nContent-Transfer-Encoding: base64\r\n\r\n' + wrapB64(html));
+    for (const att of attachments) {
+      if (!att || !att.cid || !att.content) continue;
+      const fn = att.filename || (att.cid + '.png');
+      const ct = att.contentType || 'image/png';
+      relParts.push(
+        '--' + relBoundary + '\r\n' +
+        'Content-Type: ' + ct + '; name="' + fn + '"\r\n' +
+        'Content-Transfer-Encoding: base64\r\n' +
+        'Content-ID: <' + att.cid + '>\r\n' +
+        'Content-Disposition: inline; filename="' + fn + '"\r\n\r\n' +
+        wrapB64Buf(att.content)
+      );
+    }
+    relParts.push('--' + relBoundary + '--');
+    parts.push('--' + boundary + '\r\nContent-Type: multipart/related; type="text/html"; boundary="' + relBoundary + '"\r\n\r\n' + relParts.join('\r\n'));
+  } else {
+    parts.push('--' + boundary + '\r\nContent-Type: text/html; charset=UTF-8\r\nContent-Transfer-Encoding: base64\r\n\r\n' + wrapB64(html));
+  }
+  parts.push('--' + boundary + '--');
+  return { raw: head.join('\r\n') + '\r\n\r\n' + parts.join('\r\n') + '\r\n', messageId: mid };
 }
 
 export function sha256Hex(s) {
   return crypto.createHash('sha256').update(s).digest('hex');
 }
 
-/* ------------------------------------------------------------ 한 번에 만들기 */
 export function imageStats(model) {
   const sec = (list) => ({ withImage: list.filter((x) => x && x.image).length, total: list.length });
   const parts = {
@@ -1263,12 +1302,24 @@ export function imageStats(model) {
   return parts;
 }
 
+export function inlineChartsToDataUri(html, attachments) {
+  let out = html;
+  for (const att of attachments || []) {
+    if (!att || !att.cid || !att.content) continue;
+    const uri = 'data:' + (att.contentType || 'image/png') + ';base64,' + Buffer.from(att.content).toString('base64');
+    out = out.split('cid:' + att.cid).join(uri);
+  }
+  return out;
+}
+
 export function renderDigestBundle(model, opts = {}) {
   const subject = digestSubject(model, { test: !!opts.test, prefix: opts.subjectPrefix || '', suffix: opts.subjectSuffix || '' });
   const text = renderText(model);
-  const html = renderHtml(model);
+  const attachments = [];
+  const html = renderHtml(model, { collector: attachments });
+  const previewHtml = inlineChartsToDataUri(html, attachments);
   const from = opts.from || 'pyw213@naver.com';
   const to = opts.to || 'pyw213@naver.com';
-  const eml = buildDigestEml({ from, fromName: '렛츠카트', to, subject, text, html });
-  return { subject, text, html, emlRaw: eml.raw, emlMessageId: eml.messageId, emlSha256: sha256Hex(eml.raw) };
+  const eml = buildDigestEml({ from, fromName: '렛츠카트', to, subject, text, html, attachments });
+  return { subject, text, html, previewHtml, attachments, emlRaw: eml.raw, emlMessageId: eml.messageId, emlSha256: sha256Hex(eml.raw) };
 }

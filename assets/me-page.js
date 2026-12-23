@@ -344,7 +344,7 @@
           "</span>" +
           (daily.length > 1 ? '<span class="watch-graph">' + C.spark(daily, { height: 40 }) + "</span>" : "") +
           '<span class="watch-stats">' +
-          (st.low != null ? "<span>역대 최저가 <b>" + C.won(st.low) + "</b> · " + esc(st.lowDate) + "</span>" : "") +
+          (st.low != null ? "<span>역대 최저가 <b>" + C.won(st.low) + "</b> · " + esc(window.LC && LC.fmtDate ? LC.fmtDate(st.lowDate) : st.lowDate) + "</span>" : "") +
           (st.average != null ? "<span>평균가 <b>" + C.won(st.average) + "</b></span>" : "") +
           (p != null && st.average != null ? "<span>평균 대비 절약액 <b>" + (st.average - p > 0 ? C.won(st.average - p) + " 아낌" : st.average - p < 0 ? C.won(p - st.average) + " 비쌈" : "평균과 같음") + "</b></span>" : "") +
           "</span>" + buy(w.name, w.url) + "</span>" +
@@ -428,7 +428,7 @@
         '<span class="t">' + esc((o.items && o.items[0] && o.items[0].name) || (o.no || "주문")) +
         (o.lineCount > 1 ? ' <span class="tagline">외 ' + (o.lineCount - 1) + "건</span>" : "") + "</span>" +
         '<span class="meta">' + marketBadge(o.market) + '<span class="badge-state ' + cls + '">' + esc(st || "—") + "</span>" +
-        "<span>" + esc(o.date || "") + "</span>" + (o.detail ? "<span>" + esc(String(o.detail).slice(0, 24)) + "</span>" : "") +
+        "<span>" + esc(o.date && window.LC && LC.fmtDate ? LC.fmtDate(o.date) : (o.date || "")) + "</span>" + (o.detail ? "<span>" + esc(String(o.detail).slice(0, 24)) + "</span>" : "") +
         "</span></span>" +
         '<span class="price"><b>' + C.won(o.total) + "</b></span></div>";
     }).join("") : '<div class="empty2">주문이 없습니다.</div>';
@@ -443,7 +443,7 @@
         (LC.icon ? LC.icon("close", "icon-sm") : "×") + "</button></div>" +
         '<div class="draw-sec" style="margin-top:14px"><h3>주문 정보</h3>' +
         '<div class="kv"><span>마켓</span><b>' + esc(MARKETS[o.market] || o.market) + "</b></div>" +
-        '<div class="kv"><span>주문일</span><b>' + esc(o.date || "—") + "</b></div>" +
+        '<div class="kv"><span>주문일</span><b>' + esc(o.date && window.LC && LC.fmtDate ? LC.fmtDate(o.date) : (o.date || "—")) + "</b></div>" +
         '<div class="kv"><span>상태</span><b>' + esc(o.status || "—") + "</b></div>" +
         (o.no ? '<div class="kv"><span>주문번호</span><b>' + esc(o.no) + "</b></div>" : "") +
         '<div class="kv"><span>결제</span><b>' + C.won(o.total) + "</b></div></div>" +
@@ -478,7 +478,7 @@
       });
       $("ledgerList").innerHTML = list.length ? list.map(function (r) {
         return '<div class="item">' + thumb(null, r.item ? [r.item] : []) + '<span class="body"><span class="t">' + esc(r.item || "(항목 없음)") + "</span>" +
-          '<span class="meta">' + marketBadge(r.market) + "<span>" + esc(r.date || "") + "</span>" +
+          '<span class="meta">' + marketBadge(r.market) + "<span>" + esc(r.date && window.LC && LC.fmtDate ? LC.fmtDate(r.date) : (r.date || "")) + "</span>" +
           (r.order ? '<span class="badge-state hit">대조됨</span>' : '<span class="badge-state mute">미대조</span>') +
           (r.payment ? "<span>" + esc(String(r.payment).slice(0, 14)) + "</span>" : "") +
           "</span></span>" +

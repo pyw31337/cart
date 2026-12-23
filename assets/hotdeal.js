@@ -269,25 +269,44 @@
       '</article>';
   }
 
-  function miniSparkSVG(history) {
-    if (!history || history.length < 2) return '';
-    var pts = history.filter(function (h) { return h && h.price != null; });
+  function trendGraphSVG(history, ps) {
+    var pts = (history || []).filter(function (h) { return h && h.price != null && isFinite(Number(h.price)); });
     if (pts.length < 2) return '';
-    var W = 108, H = 30, P = 4;
-    var ps = pts.map(function (h) { return Number(h.price); });
-    var lo = Math.min.apply(null, ps), hi = Math.max.apply(null, ps);
+    var W = 228, H = 66, PL = 8, PR = 8, PT = 10, PB = 10;
+    var iw = W - PL - PR, ih = H - PT - PB;
+    var vals = pts.map(function (h) { return Number(h.price); });
+    var lo = Math.min.apply(null, vals), hi = Math.max.apply(null, vals);
     var span = Math.max(1, hi - lo);
+    var yLo = lo - span * 0.08, yHi = hi + span * 0.08;
     var coords = pts.map(function (h, i) {
-      var x = P + (i / (pts.length - 1)) * (W - P * 2);
-      var y = H - P - ((Number(h.price) - lo) / span) * (H - P * 2);
-      return [x, y];
+      var x = PL + (i / (pts.length - 1)) * iw;
+      var y = PT + ih - ((Number(h.price) - yLo) / Math.max(1, yHi - yLo)) * ih;
+      return [x, y, Number(h.price)];
     });
     var d = coords.map(function (c, i) { return (i ? 'L' : 'M') + c[0].toFixed(1) + ',' + c[1].toFixed(1); }).join(' ');
-    var last = coords[coords.length - 1];
-    var stroke = ps[ps.length - 1] < ps[0] ? '#3f7400' : ps[ps.length - 1] > ps[0] ? '#c9382b' : '#4a5568';
-    return '<svg class="hd-spark" width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="가격 추이">' +
-      '<path d="' + d + '" fill="none" stroke="' + stroke + '" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>' +
-      '<circle cx="' + last[0].toFixed(1) + '" cy="' + last[1].toFixed(1) + '" r="3" fill="' + stroke + '"/>' +
+    var area = d + ' L' + coords[coords.length - 1][0].toFixed(1) + ',' + (PT + ih).toFixed(1) +
+      ' L' + coords[0][0].toFixed(1) + ',' + (PT + ih).toFixed(1) + ' Z';
+    var first = coords[0], last = coords[coords.length - 1];
+    var stroke = vals[vals.length - 1] < vals[0] ? '#3f7400' : vals[vals.length - 1] > vals[0] ? '#c9382b' : '#4b5563';
+    var avgLine = '';
+    if (ps && ps.avg != null && isFinite(Number(ps.avg))) {
+      var ay = PT + ih - ((Number(ps.avg) - yLo) / Math.max(1, yHi - yLo)) * ih;
+      avgLine = '<line x1="' + PL + '" x2="' + (W - PR) + '" y1="' + ay.toFixed(1) + '" y2="' + ay.toFixed(1) + '" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3 3"/>';
+    }
+    var gid = 'hdg' + Math.random().toString(36).slice(2, 7);
+    var dots = coords.length <= 14 ? coords.slice(0, -1).map(function (c) {
+      return '<circle cx="' + c[0].toFixed(1) + '" cy="' + c[1].toFixed(1) + '" r="2.2" fill="#fff" stroke="' + stroke + '" stroke-width="1.5"/>';
+    }).join('') : '<circle cx="' + first[0].toFixed(1) + '" cy="' + first[1].toFixed(1) + '" r="2.5" fill="#fff" stroke="' + stroke + '" stroke-width="1.5"/>';
+    return '<svg class="hd-spark-lg" width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="가격 추이 그래프">' +
+      '<defs><linearGradient id="' + gid + '" x1="0" y1="0" x2="0" y2="1">' +
+        '<stop offset="0%" stop-color="' + stroke + '" stop-opacity="0.20"/>' +
+        '<stop offset="100%" stop-color="' + stroke + '" stop-opacity="0.01"/>' +
+      '</linearGradient></defs>' +
+      avgLine +
+      '<path d="' + area + '" fill="url(#' + gid + ')"/>' +
+      '<path d="' + d + '" fill="none" stroke="' + stroke + '" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>' +
+      dots +
+      '<circle cx="' + last[0].toFixed(1) + '" cy="' + last[1].toFixed(1) + '" r="3.8" fill="' + stroke + '" stroke="#fff" stroke-width="1.5"/>' +
       '</svg>';
   }
 
@@ -329,7 +348,7 @@
       return '<span class="hd-src-badge' + (c.sourceCount > 1 ? '' : ' hd-src-badge--solo') + '">' + mark + esc(s.label) + (s.count > 1 ? ' ×' + s.count : '') + '</span>';
     }).join('');
     var multiTag = c.sourceCount > 1
-      ? '<span class="hd-intel-pill hd-intel-pill--comm">' + c.sourceCount + '개 커뮤니티 · ' + c.postCount + '건 통합</span>'
+      ? '<span class="hd-intel-pill hd-intel-pill--comm">' + c.sourceCount + '개 커뮤니티 · ' + c.postCount + '건</span>'
       : (c.postCount > 1 ? '<span class="hd-intel-pill hd-intel-pill--comm">' + c.dayCount + '일간 ' + c.postCount + '건</span>' : '');
 
     var deltaTag = '';
@@ -356,7 +375,7 @@
           var sym = window.LCBrand ? window.LCBrand.symbol(ch.market || ch.marketLabel, 14) : '';
           var cls = 'hd-chan-pill' + (ch.isLowest ? ' is-low' : '');
           var inner = sym + '<span>' + esc(ch.marketLabel) + '</span><b>' + won(ch.latestPrice) + '</b>' +
-            (ch.unitLabel ? '<small style="opacity:.72;font-weight:600">(' + esc(ch.unitLabel) + ')</small>' : '') +
+            (ch.unitLabel ? '<small style="opacity:.72;font-weight:500">(' + esc(ch.unitLabel) + ')</small>' : '') +
             (ch.isLowest ? '<i>' + (ch.unitLabel ? '단가 최저' : '최저') + '</i>' : '');
           return ch.url
             ? '<a class="' + cls + '" href="' + esc(ch.url) + '" target="_blank" rel="noopener" onclick="event.stopPropagation()">' + inner + '</a>'
@@ -365,17 +384,34 @@
         '</div></div>';
     }
 
-    var histLine = '';
-    if (ps.observations >= 2 && ps.min != null && ps.max != null) {
-      histLine = '<div class="hd-hist-line">' +
-        miniSparkSVG(c.history) +
-        '<span class="hd-hist-nums">' + c.dayCount + '일 · ' + ps.observations + '회 관측 · 평균 <b>' + won(ps.avg) + '</b> (' + won(ps.min) + ' ~ ' + won(ps.max) + ')</span>' +
-      '</div>';
-    }
+    var cmpBtn = window.LCCompare ? window.LCCompare.btnHtml({
+      id: 'hd:' + (c.clusterId || dealId),
+      rawId: c.clusterId || dealId,
+      src: 'hotdeal',
+      name: c.canonicalTitle,
+      image: c.image || '',
+      emoji: g.emoji || '🛒',
+      group: g.label || '',
+      price: c.latestPrice,
+      unitLabel: c.latestUnitLabel || '',
+      mall: c.latestMarketLabel || '',
+      url: c.latestUrl || '',
+      points: (c.history || []).map(function (h) { return [h.date, h.price]; }),
+      priceMin: ps.min,
+      priceAvg: ps.avg,
+      priceMax: ps.max,
+      specs: [
+        c.latestComposition ? { k: '구성 · 용량', v: c.latestComposition } : null,
+        c.latestUnitLabel ? { k: '단위가격', v: c.latestUnitLabel } : null,
+        c.latestMarketLabel ? { k: '판매처', v: c.latestMarketLabel } : null,
+        g.label ? { k: '카테고리', v: g.label } : null,
+        c.compositionDiff ? { k: '구성 변화', v: c.compositionDiff.summary } : null
+      ].filter(Boolean)
+    }, { compact: true }) : '';
 
     var specRow = (window.LC && LC.specLinksHtml)
-      ? '<div class="hd-card-foot" onclick="event.stopPropagation()">' + LC.specLinksHtml(c.canonicalTitle, '', { compact: true }) + '</div>'
-      : '';
+      ? '<div class="hd-card-foot" onclick="event.stopPropagation()">' + LC.specLinksHtml(c.canonicalTitle, '', { compact: true }) + cmpBtn + '</div>'
+      : (cmpBtn ? '<div class="hd-card-foot" onclick="event.stopPropagation()">' + cmpBtn + '</div>' : '');
 
     var price = c.latestPrice != null ? '<b>' + won(c.latestPrice) + '</b>' : '<b>가격 확인</b>';
     var was = c.listPrice && c.latestPrice && c.listPrice > c.latestPrice ? '<span class="was">' + won(c.listPrice) + '</span>' : '';
@@ -383,6 +419,22 @@
     var specParts = [];
     if (c.latestComposition) specParts.push('<span class="hd-spec-t">' + esc(c.latestComposition) + '</span>');
     if (c.latestUnitLabel) specParts.push('<b class="hd-spec-u">' + esc(c.latestUnitLabel) + '</b>');
+
+    // Right-side prominent price trend graph block
+    var rightGraph = '';
+    if (ps.observations >= 2 && ps.min != null && ps.max != null) {
+      rightGraph = '<div class="hd-right-graph">' +
+        '<div class="hd-right-graph-top"><span>' + c.dayCount + '일 · ' + ps.observations + '회 관측</span><b>평균 ' + won(ps.avg) + '</b></div>' +
+        trendGraphSVG(c.history, ps) +
+        '<div class="hd-right-graph-range"><span>최저 ' + won(ps.min) + '</span><span>최고 ' + won(ps.max) + '</span></div>' +
+      '</div>';
+    } else {
+      rightGraph = '<div class="hd-right-graph hd-right-graph--single">' +
+        '<span class="hd-rg-lbl">가격 히스토리</span>' +
+        '<span class="hd-rg-val">' + (c.latestUnitLabel ? esc(c.latestUnitLabel) : '오늘 첫 관측') + '</span>' +
+        '<small>' + (c.sourceCount > 1 ? c.sourceCount + '개 커뮤니티 동시 소개' : '추가 관측 시 추이 표시') + '</small>' +
+      '</div>';
+    }
 
     return '<article class="hd-row hd-row--cluster" data-id="' + esc(dealId) + '" data-cluster="' + esc(c.clusterId) + '" tabindex="0" role="button" aria-label="' + esc(c.canonicalTitle) + ' 상세 보기">' +
       thumb +
@@ -396,14 +448,16 @@
         '</div>' +
         '<h3 class="hd-row-title">' + esc(c.canonicalTitle) + '</h3>' +
         (specParts.length ? '<div class="hd-spec">' + specParts.join('<i>·</i>') + '</div>' : '') +
-        histLine +
         compBox +
         chanBox +
         specRow +
       '</div>' +
-      '<div class="hd-row-right">' +
-        '<div class="hd-price">' + price + was + off + '</div>' +
-        (dealId ? '<button type="button" class="hd-like" data-like="' + esc(dealId) + '" aria-pressed="' + (liked ? 'true' : 'false') + '" aria-label="좋아요" title="좋아요 — 마이페이지에 모읍니다">' + (liked ? HEART_ON : HEART) + '</button>' : '') +
+      '<div class="hd-row-right hd-row-right--intel">' +
+        '<div class="hd-right-head">' +
+          '<div class="hd-price">' + price + was + off + '</div>' +
+          (dealId ? '<button type="button" class="hd-like" data-like="' + esc(dealId) + '" aria-pressed="' + (liked ? 'true' : 'false') + '" aria-label="좋아요" title="좋아요 — 마이페이지에 모읍니다">' + (liked ? HEART_ON : HEART) + '</button>' : '') +
+        '</div>' +
+        rightGraph +
       '</div>' +
     '</article>';
   }

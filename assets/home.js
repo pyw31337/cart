@@ -184,6 +184,13 @@
       (e.rating ? '<span class="rn-meta">' + stars(e.rating) + "<span>후기 " + C.num(e.reviews) + "건</span></span>" : "") +
       (specStr ? '<span class="rn-spec">' + esc(specStr) + "</span>" : "") +
       spark(e.history) +
+      (window.LCCompare ? '<div class="rn-card-foot"><span></span>' + window.LCCompare.btnHtml({
+        id: "c:" + e.id, rawId: e.id, src: "catalog", name: e.name, brand: e.brand || "",
+        image: e.image ? C.media(e.image) : "", emoji: e.groupEmoji || "🛒", group: e.group || "",
+        price: e.price, unitLabel: e.unitAvg ? ((e.unitLabel || "") + " " + C.won(e.unitAvg)) : "",
+        unitPrice: e.unitAvg, rating: e.rating, reviews: e.reviews, mall: e.mall || e.bestMall || "",
+        url: e.url || "", points: e.history || [], priceMin: rb.min, priceAvg: rb.avg, priceMax: rb.max
+      }, { compact: true }) + '</div>' : "") +
       "</button>";
   }
   function paintAlerts(r) {
@@ -632,18 +639,25 @@
             return '<li class="in-row"' + pidAttr + '>' + thumb +
               '<span class="in-main"><span class="in-nm" title="' + esc(item.name || "") + '">' + esc(item.name || "") + '</span>' +
               '<span class="in-meta">' + mBadge + '<span class="in-sub">' + esc(catShort) + '</span></span></span>' +
-              '<span class="in-val">' + esc(item.unit_label || "") + "</span></li>";
+              '<span class="in-val">' + (LC.unitPriceHtml ? LC.unitPriceHtml(item.unit_label || "") : esc(item.unit_label || "")) + "</span></li>";
           }).join("") + "</ul></div>" : "") +
         (upcoming.length ? '<div class="rn-panel"><h4>다가오는 재구매 예정 <small>활성 품목</small></h4><ul class="rn-insight-list">' +
           upcoming.map(function (p) {
-            var overdue = String(p.rebuy.next) < todayIso;
+            var nextIso = String(p.rebuy.next).slice(0, 10);
+            var diffDays = Math.round((new Date(todayIso + "T00:00:00Z") - new Date(nextIso + "T00:00:00Z")) / 86400000);
+            var overdue = diffDays > 0;
+            var soon = !overdue && diffDays >= -7;
+            var topLbl = overdue ? (diffDays + "일 경과") : (diffDays === 0 ? "오늘 예정" : ("D-" + Math.abs(diffDays)));
+            var subDate = nextIso.slice(5).replace("-", ".") + " 예정";
+            var fullDate = LC.fmtDate ? LC.fmtDate(nextIso) : nextIso.replace(/-/g, ".");
+            var valCls = "in-val" + (overdue ? " is-overdue" : soon ? " is-soon" : "");
             var thumb = LC.thumb ? LC.thumb({ src: p.image, emoji: p.groupEmoji || "🛒", size: "sm", alt: p.name }) : "";
             var mall = p.mall || p.bestMall || "";
             var mBadge = (mall && window.LCBrand) ? window.LCBrand.badge(mall, { compact: true, size: 12 }) : "";
             return '<li class="in-row" data-pid="' + esc(p.id) + '" role="button" tabindex="0">' + thumb +
               '<span class="in-main"><span class="in-nm" title="' + esc(p.name) + '">' + esc(p.name) + '</span>' +
               '<span class="in-meta">' + mBadge + '<span class="in-sub">' + Math.round(p.rebuy.cycle || 0) + '일 주기</span></span></span>' +
-              '<span class="in-val" style="' + (overdue ? "color:#b3261e" : "") + '">' + esc(String(p.rebuy.next).slice(5)) + (overdue ? " 경과" : "") + "</span></li>";
+              '<span class="' + valCls + '" title="재구매 예정일 ' + esc(fullDate) + '"><b>' + esc(topLbl) + '</b><small>' + esc(subDate) + "</small></span></li>";
           }).join("") + "</ul></div>" : "") +
       "</div>";
   }
@@ -679,7 +693,12 @@
         '<span class="rn-nm">' + esc(p.name) + "</span>" +
         '<span class="rn-meta">' + stars(p.rating) + (p.group ? "<span>" + esc(p.group) + "</span>" : "") + (p.unit ? "<span>" + esc(p.unit) + "</span>" : "") + "</span>" +
         (p.spec ? '<span class="rn-spec">' + esc(p.spec) + "</span>" : "") +
-        '<span class="rn-price"><b>' + C.won(p.price) + "</b></span>" +
+        '<div class="rn-card-foot"><span class="rn-price"><b>' + C.won(p.price) + "</b></span>" +
+        (window.LCCompare ? window.LCCompare.btnHtml({
+          id: p.key, rawId: String(p.key).replace(/^[ct]:/, ""), src: String(p.key).indexOf("c:") === 0 ? "catalog" : "trending",
+          name: p.name, image: p.image ? C.media(p.image) : "", emoji: p.emoji || "🛒", group: p.group || "",
+          price: p.price, unitLabel: p.unit || "", rating: p.rating, reviews: p.reviews
+        }, { compact: true }) : "") + "</div>" +
         "</button>";
     }).join("");
   }

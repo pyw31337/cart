@@ -48,10 +48,10 @@ async function main() {
   });
 
   const files = {};
-  if (args['html-out']) files.html = writeOut(argStr('html-out'), bundle.html);
+  if (args['html-out']) files.html = writeOut(argStr('html-out'), bundle.previewHtml || bundle.html);
   if (args['text-out']) files.text = writeOut(argStr('text-out'), bundle.text);
   if (args['eml-out']) files.eml = writeOut(argStr('eml-out'), bundle.emlRaw);
-  if (!args['html-out']) files.html = writeOut(path.join(OUT_DIR, `digest-${DATE}.html`), bundle.html);
+  if (!args['html-out']) files.html = writeOut(path.join(OUT_DIR, `digest-${DATE}.html`), bundle.previewHtml || bundle.html);
   if (!args['text-out']) files.text = writeOut(path.join(OUT_DIR, `digest-${DATE}.txt`), bundle.text);
   if (!args['eml-out']) files.eml = writeOut(path.join(OUT_DIR, `digest-${DATE}.eml`), bundle.emlRaw);
 

@@ -77,7 +77,7 @@ const path = require('node:path');
   ok(md.initials('[KF365] 한돈 고추장양념 돼지불고기 1kg (냉장)') === '한돈', '플레이스홀더 이니셜 추출');
   ok(model.rivals.length > 0 && model.rivals.every((r) => /^https:\/\/pyw31337\.github\.io\/cart\/assets\/trending-media\//.test(r.image || '')), '동종타사 썸네일 절대 URL');
   ok(model.hotdeals.length > 0 && model.hotdeals.every((d) => /^https?:\/\//.test(d.image || '')), '핫딜 썸네일 URL');
-  ok(html.includes('width="56" height="56"'), '동종타사·핫딜 56px 썸네일');
+  ok(html.includes('width="112" height="112"'), '동종타사·핫딜 112px 2열 그리드 썸네일');
   ok(text.includes('썸네일: ' + IMG), '플레인텍스트 핵심 알림 썸네일 URL');
   const st = md.imageStats(model);
   ok(st.coreAlerts.total === 2 && st.coreAlerts.withImage === 1 && st.total.placeholders === st.total.total - st.total.withImage && st.total.placeholders === 3, 'imageStats 집계(플레이스홀더 3)');
@@ -98,6 +98,13 @@ const path = require('node:path');
   const rivals = md.pickRivals(renewal.rivalAlerts, 4);
   ok(rivals.length === 4 && new Set(rivals.map((r) => r.rivalId)).size === 4, '갈아타기 중복 제거 4건');
   ok(rivals.every((r) => r.belowPct >= 3 && r.productGroup !== '뷰티·화장품'), '갈아타기 비생필품 제외');
+
+  // PNG 꺾은선 그래프 + CID MIME 첨부 검증
+  ok(Array.isArray(bundle.attachments) && bundle.attachments.length >= 5, 'PNG 꺾은선 그래프 CID 첨부 생성 (' + (bundle.attachments ? bundle.attachments.length : 0) + '건)');
+  ok(bundle.attachments.every((a) => Buffer.isBuffer(a.content) && a.content.slice(0, 4).equals(Buffer.from([0x89, 0x50, 0x4e, 0x47]))), '모든 첨부가 유효한 PNG 시그니처');
+  ok(html.includes('src="cid:chart_01"') && !/<svg\b/i.test(html), 'HTML 은 cid: PNG 꺾은선 그래프 사용 (SVG 0개)');
+  ok(bundle.previewHtml.includes('data:image/png;base64,') && !bundle.previewHtml.includes('cid:chart_01'), 'previewHtml 은 로컬 미리보기용 data URI 인라인');
+  ok(bundle.emlRaw.includes('multipart/related') && bundle.emlRaw.includes('Content-ID: <chart_01>'), 'EML multipart/related + Content-ID 포함');
 
   console.log(fail ? `${fail} FAILED` : 'ALL PASS');
   process.exit(fail ? 1 : 0);

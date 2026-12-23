@@ -21,14 +21,38 @@
     if (n >= 10000) return Math.round(n / 10000).toLocaleString("ko-KR") + "만";
     return LC.num(n);
   };
-  LC.date = function (s) {
+  var WD_KO = ["일", "월", "화", "수", "목", "금", "토"];
+  LC.fmtDate = function (s) {
     if (!s) return "–";
-    return String(s).slice(0, 10).replace(/-/g, ".");
+    var raw = String(s).trim();
+    var m = raw.match(/(\d{4})[-./](\d{1,2})[-./](\d{1,2})/);
+    if (!m) return raw;
+    var y = Number(m[1]), mo = Number(m[2]), d = Number(m[3]);
+    var dt = new Date(Date.UTC(y, mo - 1, d));
+    var wd = isNaN(dt.getTime()) ? "" : " (" + WD_KO[dt.getUTCDay()] + ")";
+    return String(y) + "." + String(mo).padStart(2, "0") + "." + String(d).padStart(2, "0") + wd;
   };
+  LC.date = LC.fmtDate;
   LC.shortDate = function (s) {
     if (!s) return "";
-    var p = String(s).slice(0, 10).split("-");
-    return p[0].slice(2) + "." + p[1] + "." + p[2];
+    var m = String(s).trim().match(/(\d{4})[-./](\d{1,2})[-./](\d{1,2})/);
+    if (!m) return String(s).slice(0, 10).replace(/-/g, ".");
+    return m[1].slice(2) + "." + String(Number(m[2])).padStart(2, "0") + "." + String(Number(m[3])).padStart(2, "0");
+  };
+  LC.splitUnitPrice = function (label) {
+    var s = String(label || "").trim();
+    if (!s) return { price: "", unit: "", num: null };
+    var m = s.match(/^(.+?당)\s*([\d,]+원)$/);
+    if (m) return { unit: m[1].trim(), price: m[2].trim(), num: Number(m[2].replace(/[^\d]/g, "")) || null };
+    var m2 = s.match(/^([\d,]+원)\s*\/\s*(.+)$/);
+    if (m2) return { price: m2[1].trim(), unit: m2[2].trim(), num: Number(m2[1].replace(/[^\d]/g, "")) || null };
+    return { price: s, unit: "", num: Number(s.replace(/[^\d]/g, "")) || null };
+  };
+  LC.unitPriceHtml = function (label, cls) {
+    var p = LC.splitUnitPrice(label);
+    if (!p.price) return "";
+    return '<span class="lc-up-stack' + (cls ? " " + LC.esc(cls) : "") + '"><b>' + LC.esc(p.price) + "</b>" +
+      (p.unit ? "<small>" + LC.esc(p.unit) + "</small>" : "") + "</span>";
   };
   LC.today = function () {
     var d = new Date();
@@ -734,4 +758,480 @@
       '<a class="lc-spec-btn" href="' + esc(urls.danawa) + '" target="_blank" rel="noopener">' + symbolSvg("danawa", 16) + '<span>다나와에서 스펙 보기</span></a>' +
       '</div>';
   };
+
+  /* ==========================================================================
+     상품 스펙 스마트 그룹핑 (LC.groupSpecs) & 다나와형 상품 직접 비교 (window.LCCompare)
+     ========================================================================== */
+  var SPEC_GROUPS = [
+    { id: "basic", title: "기본 정보", icon: "📋", re: /브랜드|제조사|품목|유형|종류|형태|맛|향|색상|컬러|모델|시리즈|등급|용도|대상|연령|성별|피부|구분|제품명|카테고리|분류|부위|원두|로스팅/i },
+    { id: "pack", title: "용량 · 구성", icon: "📦", re: /용량|중량|무게|수량|개수|구성|포장|입수|개당|총중량|크기|사이즈|규격|치수|길이|너비|높이|두께|매수|롤|복용기간|일분|인분|단위|부피|캡슐수|정수/i },
+    { id: "usage", title: "섭취 · 사용 정보", icon: "✨", re: /섭취|복용|사용|조리|보관|유통|소비기한|제조일|세탁|세척|주의|권장|방법|횟수|기능성|효능|효과|개봉|해동|가열|냉장|냉동/i },
+    { id: "origin", title: "원산지 · 인증", icon: "🛡️", re: /원산지|제조국|생산지|수입|인증|haccp|해썹|무항생제|유기농|친환경|건강기능식품|kc|안전|원재료|주원료|원료|성분명|알레르기|표시|품목보고/i },
+    { id: "nutri", title: "영양성분", icon: "🧪", re: /열량|칼로리|kcal|탄수화물|당류|단백질|지방|포화|트랜스|콜레스테롤|나트륨|비타민|칼슘|철분|아연|마그네슘|엽산|나이아신|판토텐산|비오틴|오메가|유산균|식이섬유|루테인|셀렌|구리|망간|요오드|크롬|몰리브덴|칼륨|카페인|타우린|콜라겐|단위당|영양/i },
+    { id: "detail", title: "상세 사양", icon: "⚙️", re: /.*/ }
+  ];
+
+  LC.groupSpecs = function (rows) {
+    var tags = [];
+    var buckets = {};
+    SPEC_GROUPS.forEach(function (g) { buckets[g.id] = []; });
+    var inNutri = false;
+    (rows || []).forEach(function (r) {
+      var k = String(Array.isArray(r) ? r[0] : (r && r.k != null ? r.k : "")).trim();
+      var v = String(Array.isArray(r) ? r[1] : (r && r.v != null ? r.v : "")).trim();
+      if (!v || v === "-" || v === "–") return;
+      if (!k && /^\[.*\]$/.test(v)) { inNutri = /영양/.test(v); return; }
+      if (!k) { if (tags.indexOf(v) < 0) tags.push(v); return; }
+      if (inNutri) { buckets.nutri.push({ k: k, v: v }); return; }
+      for (var i = 0; i < SPEC_GROUPS.length; i++) {
+        if (SPEC_GROUPS[i].re.test(k)) {
+          buckets[SPEC_GROUPS[i].id].push({ k: k, v: v });
+          break;
+        }
+      }
+    });
+    var groups = SPEC_GROUPS.filter(function (g) { return buckets[g.id].length > 0; }).map(function (g) {
+      return { id: g.id, title: g.title, icon: g.icon, rows: buckets[g.id] };
+    });
+    return { tags: tags, groups: groups };
+  };
+
+  /* ---------------------------------------------------------------- 비교함 (LCCompare) */
+  (function initCompare() {
+    var KEY = "lc_compare_v1";
+    var MAX = 4;
+    var REG = {};
+    var DATA_CACHE = {};
+
+    function baseUrl(rel) {
+      if (window.Cart && typeof window.Cart.url === "function") return window.Cart.url(rel);
+      var p = (typeof location !== "undefined" && location.pathname) || "/";
+      var depth = /\/(catalog|hotdeal|used|me|my|hub|local|tracker|admin)\//.test(p) ? "../" : "";
+      return depth + rel;
+    }
+
+    function loadList() {
+      try {
+        var raw = localStorage.getItem(KEY);
+        var arr = raw ? JSON.parse(raw) : [];
+        return Array.isArray(arr) ? arr.slice(0, MAX) : [];
+      } catch (e) { return []; }
+    }
+    function saveList(arr) {
+      try { localStorage.setItem(KEY, JSON.stringify((arr || []).slice(0, MAX))); } catch (e) {}
+    }
+
+    function normalizeItem(it) {
+      if (!it) return null;
+      var id = String(it.id || it.clusterId || it.key || it.name || "").trim();
+      if (!id) return null;
+      var up = LC.splitUnitPrice(it.unitLabel || "");
+      var unitNum = it.unitPrice != null && isFinite(Number(it.unitPrice)) ? Number(it.unitPrice) : up.num;
+      var pts = Array.isArray(it.points) ? it.points.slice(-30) : [];
+      return {
+        id: id,
+        rawId: String(it.rawId || it.id || "").replace(/^(c:|t:|hd:)/, ""),
+        src: it.src || "catalog",
+        name: String(it.name || it.title || it.canonicalTitle || "상품"),
+        brand: String(it.brand || ""),
+        image: String(it.image || ""),
+        emoji: String(it.emoji || "🛒"),
+        group: String(it.group || ""),
+        price: it.price != null && isFinite(Number(it.price)) ? Number(it.price) : null,
+        unitLabel: String(it.unitLabel || ""),
+        unitPrice: unitNum,
+        rating: it.rating != null && isFinite(Number(it.rating)) ? Number(it.rating) : null,
+        reviews: it.reviews != null && isFinite(Number(it.reviews)) ? Number(it.reviews) : null,
+        mall: String(it.mall || it.shop || it.latestMarketLabel || ""),
+        url: String(it.url || ""),
+        points: pts,
+        priceMin: it.priceMin != null ? Number(it.priceMin) : null,
+        priceAvg: it.priceAvg != null ? Number(it.priceAvg) : null,
+        priceMax: it.priceMax != null ? Number(it.priceMax) : null,
+        specs: Array.isArray(it.specs) ? it.specs : [],
+        tags: Array.isArray(it.tags) ? it.tags : []
+      };
+    }
+
+    function fetchJsonOnce(key, rel) {
+      if (!DATA_CACHE[key]) {
+        DATA_CACHE[key] = fetch(baseUrl(rel), { cache: "default" })
+          .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+          .catch(function () { DATA_CACHE[key] = null; return null; });
+      }
+      return DATA_CACHE[key];
+    }
+
+    function enrichItems(items) {
+      var needCat = items.some(function (x) { return (!x.specs || !x.specs.length) && x.src === "catalog"; });
+      var needTr = items.some(function (x) { return (!x.specs || !x.specs.length) && x.src === "trending"; });
+      var ps = [
+        needCat ? fetchJsonOnce("catalog", "data/catalog.json") : Promise.resolve(null),
+        needTr ? fetchJsonOnce("trending", "data/trending_details.json") : Promise.resolve(null)
+      ];
+      return Promise.all(ps).then(function (res) {
+        var cat = res[0], tr = res[1];
+        return items.map(function (it) {
+          var copy = Object.assign({}, it);
+          if ((!copy.specs || !copy.specs.length) && copy.src === "catalog" && cat && cat.products) {
+            var p = cat.products.filter(function (x) { return x.id === copy.rawId || x.id === copy.id || x.name === copy.name; })[0];
+            if (p) {
+              if (p.specTable && p.specTable.length) copy.specs = p.specTable.map(function (s) { return { k: s.k, v: s.v }; });
+              if (!copy.points.length && p.points) copy.points = p.points.slice(-30);
+              if (p.rebuy) {
+                if (copy.priceMin == null && p.rebuy.min) copy.priceMin = p.rebuy.min;
+                if (copy.priceAvg == null && p.rebuy.avg) copy.priceAvg = p.rebuy.avg;
+                if (copy.priceMax == null && p.rebuy.max) copy.priceMax = p.rebuy.max;
+                if (!copy.unitLabel && p.rebuy.unitAvg != null) {
+                  copy.unitLabel = (p.rebuy.unitLabel || "단위당") + " " + LC.won(p.rebuy.unitAvg);
+                  copy.unitPrice = p.rebuy.unitAvg;
+                }
+              }
+            }
+          }
+          if ((!copy.specs || !copy.specs.length) && copy.src === "trending" && tr && tr.items) {
+            var d = tr.items[copy.rawId] || tr.items[copy.id];
+            if (d && d.specs && d.specs.length) {
+              copy.specs = d.specs.map(function (s) { return { k: s.k, v: s.v }; });
+            }
+          }
+          if ((!copy.specs || !copy.specs.length) && copy.group) {
+            copy.specs = [{ k: "카테고리", v: copy.group }];
+          }
+          return copy;
+        });
+      });
+    }
+
+    function miniLineSvg(pts) {
+      var list = (pts || []).map(function (x) {
+        return Array.isArray(x) ? Number(x[1]) : Number(x && (x.p || x.price));
+      }).filter(function (v) { return isFinite(v) && v > 0; });
+      if (list.length < 2) return '<span class="lc-cmp-muted">추이 데이터 없음</span>';
+      var W = 132, H = 34, P = 4;
+      var lo = Math.min.apply(null, list), hi = Math.max.apply(null, list);
+      var span = Math.max(1, hi - lo);
+      var coords = list.map(function (v, i) {
+        var x = P + (i / (list.length - 1)) * (W - P * 2);
+        var y = H - P - ((v - lo) / span) * (H - P * 2);
+        return [x, y];
+      });
+      var d = coords.map(function (c, i) { return (i ? "L" : "M") + c[0].toFixed(1) + "," + c[1].toFixed(1); }).join(" ");
+      var area = d + " L" + coords[coords.length - 1][0].toFixed(1) + "," + (H - P) + " L" + coords[0][0].toFixed(1) + "," + (H - P) + " Z";
+      var last = coords[coords.length - 1];
+      var stroke = list[list.length - 1] < list[0] ? "#3f7400" : list[list.length - 1] > list[0] ? "#c9382b" : "#4b5563";
+      return '<svg class="lc-cmp-spark" width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="가격 추이">' +
+        '<path d="' + area + '" fill="' + stroke + '" fill-opacity="0.1"/>' +
+        '<path d="' + d + '" fill="none" stroke="' + stroke + '" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>' +
+        '<circle cx="' + last[0].toFixed(1) + '" cy="' + last[1].toFixed(1) + '" r="3" fill="' + stroke + '"/>' +
+        '</svg>';
+    }
+
+    function syncButtons() {
+      var ids = {};
+      loadList().forEach(function (x) { ids[x.id] = true; });
+      var btns = document.querySelectorAll("[data-compare-id]");
+      Array.prototype.forEach.call(btns, function (b) {
+        var on = !!ids[b.getAttribute("data-compare-id")];
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+        b.classList.toggle("is-on", on);
+        var lbl = b.querySelector(".lc-cmp-lbl");
+        if (lbl) lbl.textContent = on ? "비교중" : "비교";
+      });
+    }
+
+    function renderBar() {
+      var list = loadList();
+      var bar = document.getElementById("lcCompareBar");
+      if (!list.length) {
+        if (bar) bar.remove();
+        return;
+      }
+      if (!bar) {
+        bar = document.createElement("div");
+        bar.id = "lcCompareBar";
+        bar.className = "lc-cmp-bar";
+        bar.setAttribute("role", "region");
+        bar.setAttribute("aria-label", "상품 비교함");
+        document.body.appendChild(bar);
+      }
+      var thumbs = list.map(function (it) {
+        var img = LC.thumb ? LC.thumb({ src: it.image, emoji: it.emoji, size: "xs", alt: it.name }) : "";
+        return '<div class="lc-cmp-chip" title="' + esc(it.name) + '">' + img +
+          '<span class="lc-cmp-chip-nm">' + esc(it.name) + '</span>' +
+          '<button type="button" class="lc-cmp-chip-x" data-cmp-rm="' + esc(it.id) + '" aria-label="비교함에서 제거">×</button></div>';
+      }).join("");
+      bar.innerHTML =
+        '<div class="lc-cmp-bar-in">' +
+          '<div class="lc-cmp-bar-head"><b>비교함</b><span>' + list.length + '/' + MAX + '</span></div>' +
+          '<div class="lc-cmp-chips">' + thumbs + '</div>' +
+          '<div class="lc-cmp-bar-acts">' +
+            '<button type="button" class="lc-cmp-clear" data-cmp-clear="1">비우기</button>' +
+            '<button type="button" class="lc-cmp-go" data-cmp-open="1"' + (list.length < 2 ? ' title="2개 이상 담으면 더 정확히 비교할 수 있어요"' : '') + '>비교표 보기 (' + list.length + ')</button>' +
+          '</div>' +
+        '</div>';
+    }
+
+    var diffOnly = false;
+    function renderModal(enriched) {
+      var modal = document.getElementById("lcCompareModal");
+      if (!modal) {
+        modal = document.createElement("div");
+        modal.id = "lcCompareModal";
+        modal.className = "lc-cmp-modal";
+        modal.setAttribute("role", "dialog");
+        modal.setAttribute("aria-modal", "true");
+        modal.setAttribute("aria-label", "상품 직접 비교");
+        document.body.appendChild(modal);
+      }
+      if (!enriched.length) { modal.remove(); return; }
+
+      var prices = enriched.map(function (x) { return x.price; }).filter(function (v) { return v != null && v > 0; });
+      var minPrice = prices.length ? Math.min.apply(null, prices) : null;
+      var uPrices = enriched.map(function (x) { return x.unitPrice; }).filter(function (v) { return v != null && v > 0; });
+      var minUnit = uPrices.length ? Math.min.apply(null, uPrices) : null;
+      var ratings = enriched.map(function (x) { return x.rating; }).filter(function (v) { return v != null && v > 0; });
+      var maxRating = ratings.length ? Math.max.apply(null, ratings) : null;
+
+      // Group specs across all products
+      var parsed = enriched.map(function (x) { return LC.groupSpecs(x.specs || []); });
+      var groupMap = {};
+      SPEC_GROUPS.forEach(function (g) { groupMap[g.id] = { meta: g, keys: [] }; });
+      parsed.forEach(function (pg) {
+        pg.groups.forEach(function (g) {
+          g.rows.forEach(function (r) {
+            if (groupMap[g.id].keys.indexOf(r.k) < 0) groupMap[g.id].keys.push(r.k);
+          });
+        });
+      });
+
+      var colHead = enriched.map(function (it) {
+        var img = LC.thumb ? LC.thumb({ src: it.image, emoji: it.emoji, size: "lg", alt: it.name, cls: "lc-cmp-th-img" }) : "";
+        var cleanB = it.brand && !/^\[?불명\]?$/.test(it.brand) ? '<span class="lc-cmp-brand">' + esc(it.brand) + "</span>" : "";
+        var urls = LC.specSearchUrls ? LC.specSearchUrls(it.name, it.brand) : null;
+        return '<th class="lc-cmp-col">' +
+          '<button type="button" class="lc-cmp-col-rm" data-cmp-rm="' + esc(it.id) + '" aria-label="제거">×</button>' +
+          '<div class="lc-cmp-col-top">' + img + cleanB + '<div class="lc-cmp-col-nm">' + esc(it.name) + '</div></div>' +
+          '<div class="lc-cmp-col-links">' +
+            (it.url ? '<a class="lc-cmp-buy" href="' + esc(it.url) + '" target="_blank" rel="noopener sponsored">판매처</a>' : "") +
+            (urls ? '<a class="lc-cmp-ext" href="' + esc(urls.danawa) + '" target="_blank" rel="noopener">다나와</a>' : "") +
+          '</div></th>';
+      }).join("");
+
+      function rowHtml(label, cells, forceDiff) {
+        var norm = cells.map(function (c) { return String(c.raw == null ? "" : c.raw).trim(); });
+        var unique = norm.filter(function (v, i) { return v && norm.indexOf(v) === i; });
+        var isDiff = forceDiff != null ? forceDiff : (unique.length > 1 || (unique.length === 1 && norm.some(function (v) { return !v; })));
+        if (diffOnly && !isDiff) return "";
+        return '<tr class="' + (isDiff ? "is-diff" : "") + '"><th>' + esc(label) + "</th>" +
+          cells.map(function (c) { return '<td class="' + (c.cls || "") + '">' + c.html + "</td>"; }).join("") + "</tr>";
+      }
+
+      var coreRows = [
+        rowHtml("현재가 · 최저가", enriched.map(function (it) {
+          var isMin = minPrice != null && it.price === minPrice && prices.length > 1;
+          return {
+            raw: it.price,
+            cls: isMin ? "is-best" : "",
+            html: it.price != null
+              ? '<div class="lc-cmp-price"><b>' + LC.won(it.price) + "</b>" + (isMin ? '<i class="lc-cmp-win">최저가</i>' : "") + "</div>"
+              : '<span class="lc-cmp-muted">–</span>'
+          };
+        }), true),
+        rowHtml("단위가격", enriched.map(function (it) {
+          var isMin = minUnit != null && it.unitPrice === minUnit && uPrices.length > 1;
+          return {
+            raw: it.unitLabel,
+            cls: isMin ? "is-best" : "",
+            html: it.unitLabel
+              ? '<div class="lc-cmp-up-cell">' + LC.unitPriceHtml(it.unitLabel) + (isMin ? '<i class="lc-cmp-win">단가 최저</i>' : "") + "</div>"
+              : '<span class="lc-cmp-muted">–</span>'
+          };
+        }), true),
+        rowHtml("평점 · 리뷰", enriched.map(function (it) {
+          var isBest = maxRating != null && it.rating === maxRating && ratings.length > 1;
+          return {
+            raw: it.rating ? it.rating.toFixed(1) : "",
+            cls: isBest ? "is-best" : "",
+            html: it.rating
+              ? '<span class="lc-cmp-rate">★ <b>' + it.rating.toFixed(1) + "</b>" + (it.reviews ? "<small> (" + LC.num(it.reviews) + ")</small>" : "") + "</span>"
+              : '<span class="lc-cmp-muted">–</span>'
+          };
+        })),
+        rowHtml("가격 추이", enriched.map(function (it) {
+          var ps = (it.points || []).map(function (x) { return Array.isArray(x) ? Number(x[1]) : Number(x && (x.p || x.price)); }).filter(function (v) { return isFinite(v) && v > 0; });
+          var lo = it.priceMin != null ? it.priceMin : (ps.length ? Math.min.apply(null, ps) : null);
+          var hi = it.priceMax != null ? it.priceMax : (ps.length ? Math.max.apply(null, ps) : null);
+          var avg = it.priceAvg != null ? it.priceAvg : (ps.length ? Math.round(ps.reduce(function (a, b) { return a + b; }, 0) / ps.length) : null);
+          var sub = (lo != null && hi != null) ? '<div class="lc-cmp-range">최저 ' + LC.won(lo) + (avg ? " · 평균 " + LC.won(avg) : "") + " · 최고 " + LC.won(hi) + "</div>" : "";
+          return { raw: lo + "-" + hi, html: '<div class="lc-cmp-spark-wrap">' + miniLineSvg(it.points) + sub + "</div>" };
+        })),
+        rowHtml("판매처", enriched.map(function (it) {
+          var b = it.mall && window.LCBrand ? window.LCBrand.badge(it.mall, { compact: true, size: 13 }) : esc(it.mall || "–");
+          return { raw: it.mall, html: b };
+        }))
+      ].join("");
+
+      var specSections = SPEC_GROUPS.map(function (g) {
+        var keys = groupMap[g.id].keys;
+        if (!keys.length) return "";
+        var rowsHtml = keys.map(function (k) {
+          return rowHtml(k, parsed.map(function (pg) {
+            var grp = pg.groups.filter(function (x) { return x.id === g.id; })[0];
+            var found = grp && grp.rows.filter(function (r) { return r.k === k; })[0];
+            return { raw: found ? found.v : "", html: found ? esc(found.v) : '<span class="lc-cmp-muted">–</span>' };
+          }));
+        }).filter(Boolean).join("");
+        if (!rowsHtml) return "";
+        return '<tr class="lc-cmp-sec"><th colspan="' + (enriched.length + 1) + '"><span>' + g.icon + " " + esc(g.title) + "</span></th></tr>" + rowsHtml;
+      }).filter(Boolean).join("");
+
+      modal.innerHTML =
+        '<div class="lc-cmp-backdrop" data-cmp-close="1"></div>' +
+        '<div class="lc-cmp-dialog">' +
+          '<div class="lc-cmp-head">' +
+            '<div class="lc-cmp-head-l"><h3>상품 직접 비교</h3><span>' + enriched.length + '종 선택</span></div>' +
+            '<div class="lc-cmp-head-r">' +
+              '<label class="lc-cmp-diff-toggle"><input type="checkbox" id="lcCmpDiffChk"' + (diffOnly ? " checked" : "") + '/><span>다른 항목만 보기</span></label>' +
+              '<button type="button" class="lc-cmp-btn-ghost" data-cmp-clear="1">비우기</button>' +
+              '<button type="button" class="lc-cmp-close" data-cmp-close="1" aria-label="닫기">×</button>' +
+            '</div>' +
+          '</div>' +
+          '<div class="lc-cmp-scroll">' +
+            '<table class="lc-cmp-table">' +
+              '<thead><tr><th class="lc-cmp-corner">비교 항목</th>' + colHead + '</tr></thead>' +
+              '<tbody>' + coreRows + specSections + '</tbody>' +
+            '</table>' +
+          '</div>' +
+        '</div>';
+
+      var chk = modal.querySelector("#lcCmpDiffChk");
+      if (chk) chk.addEventListener("change", function () { diffOnly = !!chk.checked; renderModal(enriched); });
+    }
+
+    var API = {
+      list: loadList,
+      has: function (id) { return loadList().some(function (x) { return x.id === String(id); }); },
+      register: function (item) {
+        var n = normalizeItem(item);
+        if (n) REG[n.id] = n;
+        return n;
+      },
+      toggle: function (itemOrId) {
+        var it = typeof itemOrId === "string" ? REG[itemOrId] : normalizeItem(itemOrId);
+        var id = typeof itemOrId === "string" ? itemOrId : (it && it.id);
+        if (!id) return false;
+        var list = loadList();
+        var idx = -1;
+        for (var i = 0; i < list.length; i++) if (list[i].id === id) { idx = i; break; }
+        if (idx >= 0) {
+          list.splice(idx, 1);
+          saveList(list);
+          syncButtons();
+          renderBar();
+          if (LC.toast) LC.toast("비교함에서 제거했어요 (" + list.length + "/" + MAX + ")");
+          return false;
+        }
+        if (list.length >= MAX) {
+          if (LC.toast) LC.toast("최대 " + MAX + "개까지 비교할 수 있어요");
+          return false;
+        }
+        if (!it) return false;
+        list.push(it);
+        saveList(list);
+        syncButtons();
+        renderBar();
+        if (LC.toast) LC.toast("비교함에 담았어요 (" + list.length + "/" + MAX + ")");
+        return true;
+      },
+      remove: function (id) {
+        var list = loadList().filter(function (x) { return x.id !== String(id); });
+        saveList(list);
+        syncButtons();
+        renderBar();
+        var modal = document.getElementById("lcCompareModal");
+        if (modal) {
+          if (list.length) API.openModal();
+          else modal.remove();
+        }
+      },
+      clear: function () {
+        saveList([]);
+        syncButtons();
+        renderBar();
+        var modal = document.getElementById("lcCompareModal");
+        if (modal) modal.remove();
+      },
+      openModal: function () {
+        var list = loadList();
+        if (!list.length) {
+          if (LC.toast) LC.toast("비교할 상품을 먼저 담아주세요");
+          return;
+        }
+        enrichItems(list).then(function (enriched) {
+          renderModal(enriched);
+        });
+      },
+      btnHtml: function (item, opts) {
+        opts = opts || {};
+        var n = API.register(item);
+        if (!n) return "";
+        var on = API.has(n.id);
+        var cls = "lc-cmp-btn" + (opts.compact ? " lc-cmp-btn--sm" : "") + (opts.cls ? " " + esc(opts.cls) : "") + (on ? " is-on" : "");
+        return '<button type="button" class="' + cls + '" data-compare-id="' + esc(n.id) + '" aria-pressed="' + (on ? "true" : "false") + '" title="상품 직접 비교함에 담기">' +
+          '<span class="lc-cmp-ico" aria-hidden="true">⇄</span><span class="lc-cmp-lbl">' + (on ? "비교중" : "비교") + '</span></button>';
+      },
+      sync: function () { syncButtons(); renderBar(); }
+    };
+
+    window.LCCompare = API;
+    LC.compare = API;
+
+    document.addEventListener("click", function (e) {
+      var btn = e.target && e.target.closest ? e.target.closest("[data-compare-id]") : null;
+      if (btn) {
+        e.preventDefault();
+        e.stopPropagation();
+        API.toggle(btn.getAttribute("data-compare-id"));
+        return;
+      }
+      var rm = e.target && e.target.closest ? e.target.closest("[data-cmp-rm]") : null;
+      if (rm) {
+        e.preventDefault();
+        e.stopPropagation();
+        API.remove(rm.getAttribute("data-cmp-rm"));
+        return;
+      }
+      if (e.target && e.target.closest && e.target.closest("[data-cmp-clear]")) {
+        e.preventDefault();
+        API.clear();
+        return;
+      }
+      if (e.target && e.target.closest && e.target.closest("[data-cmp-open]")) {
+        e.preventDefault();
+        API.openModal();
+        return;
+      }
+      if (e.target && e.target.closest && e.target.closest("[data-cmp-close]")) {
+        e.preventDefault();
+        var m = document.getElementById("lcCompareModal");
+        if (m) m.remove();
+      }
+    });
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") {
+        var m = document.getElementById("lcCompareModal");
+        if (m) m.remove();
+      }
+    });
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", function () { renderBar(); syncButtons(); });
+    } else {
+      renderBar();
+      syncButtons();
+    }
+  })();
+
 })();

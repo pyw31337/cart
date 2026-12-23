@@ -29,7 +29,7 @@
       .sort(function (a, b) { return a.d < b.d ? -1 : a.d > b.d ? 1 : 0; });
   }
   function dayNum(d) { return Math.round(new Date(d + "T00:00:00Z").getTime() / 86400000); }
-  function shortDate(d) { return String(d).slice(2).replace(/-/g, "."); }
+  function shortDate(d) { return d && LC.fmtDate ? LC.fmtDate(d) : String(d || "").slice(0, 10).replace(/-/g, "."); }
 
   /* 하루 한 점(그날 최저)으로 줄인다 */
   function daily(pts) {
@@ -128,27 +128,29 @@
     var brand = (it && it.brand) || "";
     var specLinks = (window.LC && LC.specLinksHtml && name) ? LC.specLinksHtml(name, brand) : "";
     if (!specs || !specs.length) {
-      return '<div class="lc-spec-box">' +
-        '<p>아직 수집된 상세 스펙이 없습니다.<br>에누리·다나와에서 상품 스펙과 상세 정보를 바로 확인할 수 있습니다.</p>' +
-        specLinks +
-        '</div>';
+      return '<div class="pd-empty pd-empty--spec">' +
+        '<p>아직 수집된 상품 스펙이 없습니다.</p>' +
+        '<p class="pd-empty-sub">에누리·다나와에서 원문 상품 스펙을 바로 확인할 수 있어요.</p>' +
+        specLinks + '</div>';
     }
-    var tags = [], rows = [], nutri = [], inNutri = false;
-    specs.forEach(function (s) {
-      var k = String(s.k == null ? "" : s.k).trim(), v = String(s.v == null ? "" : s.v).trim();
-      if (!v && !k) return;
-      if (!k && /^\[.*\]$/.test(v)) { inNutri = /영양/.test(v); return; }
-      if (!k) { tags.push(v); return; }
-      (inNutri ? nutri : rows).push([k, v]);
-    });
-    var table = function (list) {
-      return '<table class="pd-spec"><tbody>' + list.map(function (r) {
-        return "<tr><th>" + esc(r[0]) + "</th><td>" + esc(r[1]) + "</td></tr>";
-      }).join("") + "</tbody></table>";
-    };
-    return (tags.length ? '<div class="pd-tags">' + tags.map(function (t) { return "<span>" + esc(t) + "</span>"; }).join("") + "</div>" : "") +
-      (rows.length ? table(rows) : "") +
-      (nutri.length ? '<h4 class="pd-h4">영양정보</h4>' + table(nutri) : "") +
+    var grouped = (window.LC && LC.groupSpecs) ? LC.groupSpecs(specs) : { tags: [], groups: [{ id: "detail", title: "상세 사양", icon: "⚙️", rows: specs }] };
+    var tagsHtml = grouped.tags.length
+      ? '<div class="pd-tags">' + grouped.tags.map(function (t) { return "<span>" + esc(t) + "</span>"; }).join("") + "</div>"
+      : "";
+    var groupsHtml = '<div class="pd-spec-groups">' + grouped.groups.map(function (g) {
+      var body = "";
+      if (g.id === "nutri" && g.rows.length >= 2) {
+        body = '<div class="pd-spec-nutri-grid">' + g.rows.map(function (r) {
+          return '<div class="pd-spec-nutri-cell"><span>' + esc(r.k) + '</span><b>' + esc(r.v) + '</b></div>';
+        }).join("") + '</div>';
+      } else {
+        body = '<table class="pd-spec"><tbody>' + g.rows.map(function (r) {
+          return "<tr><th>" + esc(r.k) + "</th><td>" + esc(r.v) + "</td></tr>";
+        }).join("") + "</tbody></table>";
+      }
+      return '<section class="pd-spec-group"><header class="pd-spec-gh"><span>' + g.icon + " " + esc(g.title) + "</span><small>" + g.rows.length + "항목</small></header>" + body + "</section>";
+    }).join("") + "</div>";
+    return tagsHtml + groupsHtml +
       (source ? '<p class="pd-note">출처: ' + esc(source) + "</p>" : "") +
       (specLinks ? '<div class="pd-spec-foot"><span>더 자세한 상품 스펙 보기</span>' + (window.LC && LC.specLinksHtml ? LC.specLinksHtml(name, brand, { compact: true }) : specLinks) + "</div>" : "");
   }
@@ -231,7 +233,7 @@
       return '<li><span class="shot">' + (r.image ? '<img src="' + esc(C.media(r.image)) + '" alt="" loading="lazy" decoding="async" data-lds-blur>' : (LC.icon ? LC.icon('box', 'icon-sm') : '')) + '</span>' +
         '<div><div class="nm">' + esc(r.name) + '</div>' +
         '<div class="sub">' + esc(metaParts.join(' · ')) + '</div></div>' +
-        '<div class="pr"><b>' + esc(r.unitLabel || '') + ' ' + C.won(r.unitPrice) + '</b><small>판매가 ' + C.won(r.price) + below + '</small>' +
+        '<div class="pr">' + (LC.unitPriceHtml ? LC.unitPriceHtml((r.unitLabel || '') + ' ' + C.won(r.unitPrice)) : '<b>' + esc(r.unitLabel || '') + ' ' + C.won(r.unitPrice) + '</b>') + '<small>판매가 ' + C.won(r.price) + below + '</small>' +
         (r.url ? '<a class="btn btn-ghost pd-go" href="' + esc(r.url) + '" target="_blank" rel="noopener sponsored">보러 가기</a>' : '') + '</div></li>';
     }).join('');
     var best = rivals.filter(function (r) { return r.belowAvg; }).length;
@@ -315,6 +317,21 @@
       "</div></div>" +
       '<div class="draw-actions">' + C.buyLink(it.name, it.url, "btn btn-dark") +
       (window.LetsAuth && window.LetsAuth.likeButton ? window.LetsAuth.likeButton("p:" + it.id, { title: it.name, subtitle: it.brand || "", image: it.image ? C.media(it.image) : "", url: "https://pyw31337.github.io/cart/#catalog" }) : "") +
+      (window.LCCompare ? window.LCCompare.btnHtml({
+        id: (it.src === "catalog" ? "c:" : "t:") + it.id,
+        rawId: it.id,
+        src: it.src || "catalog",
+        name: it.name,
+        brand: it.brand || "",
+        image: it.image ? C.media(it.image) : "",
+        group: grp ? grp.label : "",
+        price: cur,
+        rating: it.rating,
+        reviews: it.reviews,
+        mall: it.shop || "",
+        url: it.url || "",
+        points: pts.map(function (x) { return [x.d, x.p]; })
+      }) : "") +
       (it.catalogUrl && it.catalogUrl !== it.url ? '<a class="btn btn-ghost" href="' + esc(it.catalogUrl) + '" target="_blank" rel="noopener">에누리·다나와</a>' : "") + "</div>" +
       '<div class="pd-tabs" role="tablist">' +
       ([["price", "가격 추이"], ["spec", "상품 스펙"], ["seller", "판매처별 가격"], ["review", "리뷰"]].concat(it.src === "catalog" ? [["rival", "동종 비교"]] : [])).map(function (t, i) {
