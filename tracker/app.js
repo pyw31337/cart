@@ -65,6 +65,16 @@
 
   const THUMB_PH_SVG = '<span class="product-thumb-ph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg></span>';
 
+  // 썸네일을 못 불러오면 자리표시로 바꾼다. 인라인 onerror 에 SVG 를 넣으면 따옴표가 속성을 끊어
+  // 카드에 글자가 새어 나온다 — error 는 버블링되지 않으므로 캡처 단계에서 한 번만 듣는다.
+  document.addEventListener('error', function (e) {
+    const img = e.target;
+    const box = img && img.tagName === 'IMG' ? img.closest('.product-thumb') : null;
+    if (!box) return;
+    box.classList.add('is-ph');
+    box.innerHTML = THUMB_PH_SVG;
+  }, true);
+
   function fmt(n) {
     if (n === null || n === undefined || isNaN(Number(n))) return '-';
     return Number(n).toLocaleString('ko-KR') + '원';
@@ -461,7 +471,7 @@
         (function () {
           const thumb = resolveThumbUrl(p);
           if (thumb) {
-            return '<div class="product-thumb"><img src="' + esc(thumb) + '" alt="" loading="lazy" decoding="async" onerror="this.parentNode.classList.add(\'is-ph\');this.parentNode.innerHTML=\'' + THUMB_PH_SVG.replace(/'/g, "\\'") + '\'"></div>';
+            return '<div class="product-thumb"><img src="' + esc(thumb) + '" alt="" loading="lazy" decoding="async"></div>';
           }
           return '<div class="product-thumb is-ph">' + THUMB_PH_SVG + '</div>';
         })() +
