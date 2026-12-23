@@ -317,7 +317,7 @@
     var box = $("grid");
     var head = S.group ? (S.byGroup[S.group] || {}).label : (S.l1 ? C.l1Label(S.l1) : "전체");
     if (S.brand) head += " › " + S.brand;
-    $("countLine").innerHTML = "<b>" + esc(head) + "</b> · " + C.num(list.length) + "개";
+    $("countLine").innerHTML = "<b>" + esc(head) + "</b> " + C.num(list.length) + "개";
     if (!list.length) {
       var clearBtn = S.q
         ? '<button type="button" class="btn btn-primary" data-empty="clear-q">검색어 지우기</button>' : "";
