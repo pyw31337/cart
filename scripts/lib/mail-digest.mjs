@@ -731,6 +731,49 @@ function sectionHeader(title, sub) {
 
 /* ---- 상품 썸네일(메일 호환: <img width/height 속성 + 인라인 CSS, 없으면 중립 플레이스홀더) */
 // 플레이스홀더에 넣을 짧은 이니셜 — [브랜드]·(용량) 괄호를 빼고 첫 두 글자.
+/* ---- 이메일 호환 플랫폼 브랜드 심볼(순수 HTML span, SVG 미사용 → 네이버 메일 100% 호환) */
+const EMAIL_BRAND_STYLE = [
+  [/쿠팡|coupang/i, "C", "#E31837", "#FFFFFF"],
+  [/네이버|스마트스토어|naver/i, "N", "#03C75A", "#FFFFFF"],
+  [/컬리|마켓컬리|kurly/i, "K", "#5F0080", "#FFFFFF"],
+  [/지마켓|g마켓|gmarket/i, "G", "#00B050", "#FFFFFF"],
+  [/옥션|auction/i, "A", "#E60012", "#FFFFFF"],
+  [/11번가|11st/i, "11", "#FF0038", "#FFFFFF"],
+  [/ssg|쓱닷컴/i, "S", "#FFB800", "#111315"],
+  [/이마트|emart/i, "e", "#FFC700", "#111315"],
+  [/롯데온|lotteon/i, "L", "#DA291C", "#FFFFFF"],
+  [/홈플러스|homeplus/i, "H", "#D91A2A", "#FFFFFF"],
+  [/카카오|톡딜|kakao/i, "K", "#FEE500", "#191919"],
+  [/토스|toss/i, "T", "#0064FF", "#FFFFFF"],
+  [/알리|ali/i, "Al", "#FF4747", "#FFFFFF"],
+  [/아마존|amazon/i, "a", "#232F3E", "#FF9900"],
+  [/오늘의집|ohouse/i, "집", "#35C5F0", "#FFFFFF"],
+  [/무신사|musinsa/i, "M", "#111315", "#FFFFFF"],
+  [/올리브영|oliveyoung/i, "OY", "#9BCE26", "#111315"],
+  [/다나와|danawa/i, "다", "#0066CC", "#FFFFFF"],
+  [/에누리|enuri/i, "에", "#00A859", "#FFFFFF"],
+  [/뽐뿌|ppomppu/i, "뽐", "#2B6CB0", "#FFFFFF"],
+  [/루리웹|ruliweb/i, "루", "#1E3A8A", "#FFFFFF"],
+  [/알구몬|algumon/i, "알", "#FF5A36", "#FFFFFF"],
+  [/딜바다|dealbada/i, "딜", "#0284C7", "#FFFFFF"],
+  [/클리앙|clien/i, "클", "#243B53", "#FFFFFF"],
+  [/어미새|eomisae/i, "어", "#18181B", "#FFFFFF"],
+  [/퀘이사존|quasarzone/i, "퀘", "#F97316", "#FFFFFF"],
+  [/아카라이브|arca/i, "아", "#3B82F6", "#FFFFFF"],
+  [/에펨|펨코|fmkorea/i, "펨", "#1D4ED8", "#FFFFFF"],
+];
+
+export function platformSymbolHtml(label, size = 18) {
+  const s = String(label || "").trim();
+  let short = s ? s.slice(0, 1).toUpperCase() : "•";
+  let bg = "#5A6058";
+  let fg = "#FFFFFF";
+  for (const [re, sh, b, f] of EMAIL_BRAND_STYLE) {
+    if (re.test(s)) { short = sh; bg = b; fg = f; break; }
+  }
+  const fs = short.length > 1 ? Math.max(8, Math.round(size * 0.46)) : Math.max(9, Math.round(size * 0.56));
+  return `<span style="display:inline-block;width:${size}px;height:${size}px;line-height:${size}px;text-align:center;border-radius:4px;background:${bg};color:${fg};font-size:${fs}px;font-weight:900;vertical-align:middle;margin-right:5px;">${escapeHtml(short)}</span>`;
+}
 export function initials(label) {
   const s = String(label || '').replace(/\[[^\]]*\]|\([^)]*\)|【[^】]*】|<[^>]*>/g, ' ').trim();
   const m = s.match(/[0-9A-Za-z가-힣]{1,2}/);
@@ -742,7 +785,7 @@ function thumbTd(image, { size, alt, url = null, pad = '0 12px 0 0', border = ''
   const r = size >= 80 ? 10 : 8;
   const deco = `padding:${pad};vertical-align:${valign};${border ? `border-bottom:${border};` : ''}`;
   if (image) {
-    const img = `<img src="${escapeHtml(image)}" width="${size}" height="${size}" alt="${escapeHtml(alt || '')}" style="display:block;width:${size}px;height:${size}px;border-radius:${r}px;object-fit:cover;border:1px solid #E3E6DB;background:#F1F3EC;">`;
+    const img = `<img src="${escapeHtml(image)}" width="${size}" height="${size}" alt="${escapeHtml(alt || '')}" style="display:block;width:${size}px;height:${size}px;border-radius:${r}px;object-fit:cover;border:1px solid #E3E6DB;background:#FFFFFF;">`;
     const inner = url ? `<a href="${escapeHtml(url)}" style="text-decoration:none;display:block;">${img}</a>` : img;
     return `<td width="${size}" style="${deco}width:${size}px;font-size:0;line-height:0;">${inner}</td>`;
   }
@@ -903,7 +946,7 @@ function platformTableHtml(platforms, spendSummary) {
       </div>` : '';
     return `<div style="padding:10px 0 9px;border-bottom:1px solid #EEF0E8;">
       <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;border-collapse:collapse;"><tr>
-        <td style="font-size:13px;font-weight:800;color:#111315;white-space:nowrap;padding:0 8px 0 0;">${escapeHtml(p.label)}</td>
+        <td style="font-size:13px;font-weight:800;color:#111315;white-space:nowrap;padding:0 8px 0 0;">${platformSymbolHtml(p.label, 18)}<span style="vertical-align:middle;">${escapeHtml(p.label)}</span></td>
         <td align="right" style="font-size:12px;color:#4A4F4A;line-height:1.45;">추적 <b style="color:#111315;">${p.total}</b> · 오늘 실측 ${meas} · 미확인 <span style="color:${p.stale ? '#B3261E' : '#7C827A'};">${p.stale}</span></td>
       </tr></table>
       <div style="font-size:11px;color:#7C827A;line-height:1.5;margin-top:1px;">${escapeHtml(p.note)}</div>
@@ -913,7 +956,7 @@ function platformTableHtml(platforms, spendSummary) {
 
   const othersBlock = spendSummary && spendSummary.others && spendSummary.others.length ? `
     <div style="margin-top:8px;padding:8px 10px;background:#FAFBF7;border:1px solid #EEF0E8;border-radius:8px;font-size:11px;color:#4A4F4A;line-height:1.6;">
-      <b style="color:#111315;">기타 주요 결제 플랫폼</b> · ${spendSummary.others.map((o) => `${escapeHtml(o.label)} ${escapeHtml(won(o.total))} (${num(o.count)}건 · ${o.sharePct}%)`).join(' · ')}
+      <b style="color:#111315;">기타 주요 결제 플랫폼</b> · ${spendSummary.others.map((o) => `${platformSymbolHtml(o.label, 15)}<span style="vertical-align:middle;">${escapeHtml(o.label)} ${escapeHtml(won(o.total))} (${num(o.count)}건 · ${o.sharePct}%)</span>`).join(' &nbsp; ')}
     </div>` : '';
 
   return `${topBanner}<div style="margin-top:6px;">${rows}</div>${othersBlock}`;

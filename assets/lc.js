@@ -486,3 +486,252 @@
   };
   if (document.readyState === 'complete') go(); else window.addEventListener('load', go);
 })();
+
+/* ==========================================================================
+   공통 비주얼 키트 — 플랫폼·몰·커뮤니티 로고/심볼(window.LCBrand),
+   일관된 상품 썸네일(LC.thumb), 에누리·다나와 스펙 바로가기(LC.specSearchUrls)
+   ========================================================================== */
+(function () {
+  "use strict";
+  var LC = window.LC || (window.LC = {});
+  var esc = LC.esc || function (s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  };
+
+  var BRANDS = {
+    coupang:    { label: "쿠팡",       short: "C",  bg: "#E31837", fg: "#FFFFFF", kind: "mall" },
+    naver:      { label: "네이버",     short: "N",  bg: "#03C75A", fg: "#FFFFFF", kind: "mall" },
+    kurly:      { label: "컬리",       short: "K",  bg: "#5F0080", fg: "#FFFFFF", kind: "mall" },
+    gmarket:    { label: "지마켓",     short: "G",  bg: "#00B050", fg: "#FFFFFF", kind: "mall" },
+    auction:    { label: "옥션",       short: "A",  bg: "#E60012", fg: "#FFFFFF", kind: "mall" },
+    "11st":     { label: "11번가",     short: "11", bg: "#FF0038", fg: "#FFFFFF", kind: "mall" },
+    ssg:        { label: "SSG",        short: "S",  bg: "#FFB800", fg: "#111315", kind: "mall" },
+    emart:      { label: "이마트",     short: "e",  bg: "#FFC700", fg: "#111315", kind: "mall" },
+    lotteon:    { label: "롯데온",     short: "L",  bg: "#DA291C", fg: "#FFFFFF", kind: "mall" },
+    homeplus:   { label: "홈플러스",   short: "H",  bg: "#D91A2A", fg: "#FFFFFF", kind: "mall" },
+    ali:        { label: "알리",       short: "Al", bg: "#FF4747", fg: "#FFFFFF", kind: "mall" },
+    amazon:     { label: "아마존",     short: "a",  bg: "#232F3E", fg: "#FF9900", kind: "mall" },
+    ohouse:     { label: "오늘의집",   short: "⌂",  bg: "#35C5F0", fg: "#FFFFFF", kind: "mall" },
+    musinsa:    { label: "무신사",     short: "M",  bg: "#111315", fg: "#FFFFFF", kind: "mall" },
+    oliveyoung: { label: "올리브영",   short: "OY", bg: "#9BCE26", fg: "#111315", kind: "mall" },
+    kakao:      { label: "카카오",     short: "K",  bg: "#FEE500", fg: "#191919", kind: "mall" },
+    toss:       { label: "토스",       short: "T",  bg: "#0064FF", fg: "#FFFFFF", kind: "mall" },
+    himart:     { label: "하이마트",   short: "HM", bg: "#E60012", fg: "#FFFFFF", kind: "mall" },
+    steam:      { label: "스팀",       short: "S",  bg: "#1B2838", fg: "#66C0F4", kind: "mall" },
+    epic:       { label: "에픽",       short: "E",  bg: "#2A2A2A", fg: "#FFFFFF", kind: "mall" },
+    gog:        { label: "GOG",        short: "G",  bg: "#86328A", fg: "#FFFFFF", kind: "mall" },
+    thirty:     { label: "떠리몰",     short: "30", bg: "#FF6B00", fg: "#FFFFFF", kind: "mall" },
+    daiso:      { label: "다이소",     short: "D",  bg: "#E60012", fg: "#FFFFFF", kind: "mall" },
+    costco:     { label: "코스트코",   short: "C",  bg: "#005DAA", fg: "#FFFFFF", kind: "mall" },
+    megamart:   { label: "메가마트",   short: "M",  bg: "#E11D48", fg: "#FFFFFF", kind: "mall" },
+    gsshop:     { label: "GS샵",       short: "GS", bg: "#00A88F", fg: "#FFFFFF", kind: "mall" },
+    cjonstyle:  { label: "CJ온스타일", short: "CJ", bg: "#6D28D9", fg: "#FFFFFF", kind: "mall" },
+    hmall:      { label: "Hmall",      short: "H",  bg: "#00704A", fg: "#FFFFFF", kind: "mall" },
+    kyobo:      { label: "교보문고",   short: "교", bg: "#0054A6", fg: "#FFFFFF", kind: "mall" },
+    aladin:     { label: "알라딘",     short: "알", bg: "#0078D7", fg: "#FFFFFF", kind: "mall" },
+    yes24:      { label: "예스24",     short: "24", bg: "#0080FF", fg: "#FFFFFF", kind: "mall" },
+    baemin:     { label: "배민",       short: "배", bg: "#2AC1BC", fg: "#FFFFFF", kind: "mall" },
+    "29cm":     { label: "29CM",       short: "29", bg: "#111315", fg: "#FFFFFF", kind: "mall" },
+    wconcept:   { label: "W컨셉",      short: "W",  bg: "#111315", fg: "#FFFFFF", kind: "mall" },
+    daesang:    { label: "대상웰라이프", short: "대", bg: "#16A34A", fg: "#FFFFFF", kind: "mall" },
+    danawa:     { label: "다나와",     short: "다", bg: "#0066CC", fg: "#FFFFFF", kind: "spec" },
+    enuri:      { label: "에누리",     short: "에", bg: "#00A859", fg: "#FFFFFF", kind: "spec" },
+    ppomppu:    { label: "뽐뿌",       short: "뽐", bg: "#2B6CB0", fg: "#FFFFFF", kind: "comm" },
+    ppomppu2:   { label: "뽐뿌(휴대폰)", short: "뽐", bg: "#1E40AF", fg: "#FFFFFF", kind: "comm" },
+    fmkorea:    { label: "에펨코리아", short: "펨", bg: "#1D4ED8", fg: "#FFFFFF", kind: "comm" },
+    ruliweb:    { label: "루리웹",     short: "루", bg: "#1E3A8A", fg: "#FFFFFF", kind: "comm" },
+    algumon:    { label: "알구몬",     short: "알", bg: "#FF5A36", fg: "#FFFFFF", kind: "comm" },
+    dealbada:   { label: "딜바다",     short: "딜", bg: "#0284C7", fg: "#FFFFFF", kind: "comm" },
+    clien:      { label: "클리앙",     short: "클", bg: "#243B53", fg: "#FFFFFF", kind: "comm" },
+    eomisae:    { label: "어미새",     short: "어", bg: "#18181B", fg: "#FFFFFF", kind: "comm" },
+    quasarzone: { label: "퀘이사존",   short: "퀘", bg: "#F97316", fg: "#FFFFFF", kind: "comm" },
+    arca:       { label: "아카라이브", short: "아", bg: "#3B82F6", fg: "#FFFFFF", kind: "comm" },
+    bunjang:    { label: "번개장터",   short: "⚡", bg: "#D80C18", fg: "#FFFFFF", kind: "used" },
+    daangn:     { label: "당근",       short: "당", bg: "#FF6F0F", fg: "#FFFFFF", kind: "used" },
+    joongna:    { label: "중고나라",   short: "중", bg: "#00C73C", fg: "#FFFFFF", kind: "used" },
+    hellomarket:{ label: "헬로마켓",   short: "헬", bg: "#00B5AD", fg: "#FFFFFF", kind: "used" },
+    kream:      { label: "크림",       short: "K",  bg: "#222222", fg: "#FFFFFF", kind: "used" }
+  };
+
+  var ALIASES = [
+    [/coupang|쿠팡|로켓/i, "coupang"],
+    [/naver|네이버|스마트스토어|네쇼/i, "naver"],
+    [/kurly|컬리|마켓컬리/i, "kurly"],
+    [/gmarket|지마켓|g마켓/i, "gmarket"],
+    [/auction|옥션/i, "auction"],
+    [/11st|11번가/i, "11st"],
+    [/ssg|쓱닷컴|신세계몰/i, "ssg"],
+    [/emart|이마트/i, "emart"],
+    [/lotteon|롯데온|롯데몰/i, "lotteon"],
+    [/homeplus|홈플러스/i, "homeplus"],
+    [/ali|알리/i, "ali"],
+    [/amazon|아마존/i, "amazon"],
+    [/ohouse|오늘의집/i, "ohouse"],
+    [/musinsa|무신사/i, "musinsa"],
+    [/oliveyoung|올리브영/i, "oliveyoung"],
+    [/kakao|카카오|톡딜/i, "kakao"],
+    [/toss|토스/i, "toss"],
+    [/himart|하이마트/i, "himart"],
+    [/steam|스팀/i, "steam"],
+    [/epic|에픽/i, "epic"],
+    [/^gog$/i, "gog"],
+    [/thirty|떠리몰/i, "thirty"],
+    [/daiso|다이소/i, "daiso"],
+    [/costco|코스트코/i, "costco"],
+    [/megamart|메가마트/i, "megamart"],
+    [/gsshop|gs샵|gs홈/i, "gsshop"],
+    [/cjonstyle|cj온/i, "cjonstyle"],
+    [/hmall|현대몰/i, "hmall"],
+    [/kyobo|교보/i, "kyobo"],
+    [/aladin|알라딘/i, "aladin"],
+    [/yes24|예스24/i, "yes24"],
+    [/baemin|배민|배달의민족/i, "baemin"],
+    [/29cm/i, "29cm"],
+    [/wconcept|w컨셉/i, "wconcept"],
+    [/daesang|대상웰/i, "daesang"],
+    [/danawa|다나와/i, "danawa"],
+    [/enuri|에누리/i, "enuri"],
+    [/ppomppu2|뽐뿌(휴대폰)/i, "ppomppu2"],
+    [/ppomppu|뽐뿌/i, "ppomppu"],
+    [/fmkorea|에펨|펨코/i, "fmkorea"],
+    [/ruliweb|루리웹/i, "ruliweb"],
+    [/algumon|알구몬/i, "algumon"],
+    [/dealbada|딜바다/i, "dealbada"],
+    [/clien|클리앙/i, "clien"],
+    [/eomisae|어미새/i, "eomisae"],
+    [/quasarzone|퀘이사존/i, "quasarzone"],
+    [/arca|아카라이브/i, "arca"],
+    [/bunjang|번개장터/i, "bunjang"],
+    [/daangn|당근/i, "daangn"],
+    [/joongna|중고나라/i, "joongna"],
+    [/hellomarket|헬로마켓/i, "hellomarket"],
+    [/kream|크림/i, "kream"]
+  ];
+
+  function resolveKey(raw) {
+    var s = String(raw || "").trim();
+    if (!s) return null;
+    var low = s.toLowerCase();
+    if (BRANDS[low]) return low;
+    for (var i = 0; i < ALIASES.length; i++) {
+      if (ALIASES[i][0].test(s)) return ALIASES[i][1];
+    }
+    return null;
+  }
+
+  function brandInfo(raw) {
+    var k = resolveKey(raw);
+    if (k && BRANDS[k]) {
+      var b = BRANDS[k];
+      return { key: k, label: b.label, short: b.short, bg: b.bg, fg: b.fg, kind: b.kind };
+    }
+    var txt = String(raw || "").trim();
+    var ch = txt ? txt.slice(0, 1).toUpperCase() : "•";
+    return { key: null, label: txt || "기타", short: ch, bg: "#5A6058", fg: "#FFFFFF", kind: "other" };
+  }
+
+  function symbolSvg(raw, size, cls) {
+    var info = brandInfo(raw);
+    var sz = Number(size) || 16;
+    var fs = info.short.length > 1 ? Math.round(sz * 0.44) : Math.round(sz * 0.58);
+    var c = "lc-bsym" + (cls ? " " + esc(cls) : "");
+    return '<svg class="' + c + '" width="' + sz + '" height="' + sz + '" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
+      '<rect width="24" height="24" rx="6" fill="' + info.bg + '"/>' +
+      '<text x="12" y="16.2" text-anchor="middle" fill="' + info.fg + '" font-family="Pretendard,-apple-system,sans-serif" font-weight="900" font-size="' + (info.short.length > 1 ? 10.5 : 13.5) + '">' + esc(info.short) + '</text>' +
+      '</svg>';
+  }
+
+  function badgeHtml(raw, opts) {
+    opts = opts || {};
+    var info = brandInfo(raw);
+    var label = opts.name || (String(raw || "").trim() || info.label);
+    var sz = opts.size || 15;
+    var cls = "lc-pbadge" + (opts.compact ? " lc-pbadge--sm" : "") + (opts.cls ? " " + esc(opts.cls) : "");
+    return '<span class="' + cls + '" data-brand="' + esc(info.key || "other") + '">' +
+      symbolSvg(info.key || raw, sz) + '<span>' + esc(label) + '</span></span>';
+  }
+
+  window.LCBrand = {
+    BRANDS: BRANDS,
+    key: resolveKey,
+    info: brandInfo,
+    symbol: symbolSvg,
+    badge: badgeHtml
+  };
+  LC.brand = window.LCBrand;
+
+  /* 일관된 상품 썸네일 렌더러 — 이미지 누락/오류 시 카테고리 이모지 플레이스홀더 */
+  var IMG_BLOCKED_RE = /^https?:\/\/([a-z0-9-]+\.)?quasarzone\.com\//i;
+  LC.__thumbErr = function (img) {
+    var wrap = img && img.parentNode;
+    if (!wrap) return;
+    wrap.classList.add("lc-thumb--ph");
+    wrap.innerHTML = '<span class="lc-thumb-em" aria-hidden="true">' + esc(img.getAttribute("data-em") || "🛒") + '</span>';
+  };
+  LC.thumb = function (opts) {
+    opts = opts || {};
+    var src = opts.src || "";
+    if (src && window.Cart && window.Cart.media && !/^https?:/i.test(src)) src = window.Cart.media(src);
+    var em = opts.emoji || "🛒";
+    var sz = opts.size || "sm";
+    var cls = "lc-thumb lc-thumb--" + esc(sz) + (opts.cls ? " " + esc(opts.cls) : "");
+    var alt = opts.alt || "";
+    if (src && !IMG_BLOCKED_RE.test(src)) {
+      return '<span class="' + cls + '"><img src="' + esc(src) + '" alt="' + esc(alt) +
+        '" loading="eager" decoding="async" referrerpolicy="no-referrer" data-em="' + esc(em) +
+        '" onerror="window.LC&&LC.__thumbErr(this)"></span>';
+    }
+    return '<span class="' + cls + ' lc-thumb--ph" aria-hidden="true"><span class="lc-thumb-em">' + esc(em) + '</span></span>';
+  };
+
+  /* 에누리·다나와 스펙 검색 URL 생성 */
+  LC.specSearchUrls = function (productName, brand) {
+    var s = String(productName || "").trim();
+    s = s
+      .replace(/\[[^\]]*\]/g, " ")
+      .replace(/【[^】]*】/g, " ")
+      .replace(/\([^)]*(원|무배|유배|배송|할인|쿠폰|체감|최종|적립|스토어|특가|무료|카드|만)[^)]*\)/gi, " ")
+      .replace(/\b\d{1,3}(?:,\d{3})+\s*원?\b/g, " ")
+      .replace(/\b\d+(?:\.\d+)?\s*만\s*원?\b/g, " ")
+      .replace(/\b(무배|무료배송|로켓배송|로켓와우|특가|초특가|역대가|최저가|체감가|최종가|할인|쿠폰적용|카드할인|당일발송|사은품|증정|국내정발)\b/gi, " ")
+      .replace(/[\/|·•~!?*+,]+/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+    var cb = String(brand || "").trim();
+    if (cb && !/^(기타|불명|\[불명\]|없음|-)$/i.test(cb) && s.toLowerCase().indexOf(cb.toLowerCase()) < 0) {
+      s = (cb + " " + s).trim();
+    }
+    if (s.length > 52) {
+      var ws = s.split(" "), acc = "";
+      for (var i = 0; i < ws.length; i++) {
+        if ((acc + " " + ws[i]).trim().length > 52) break;
+        acc = (acc + " " + ws[i]).trim();
+      }
+      if (acc.length >= 4) s = acc;
+    }
+    var q = s || String(productName || "").trim().slice(0, 48);
+    return {
+      query: q,
+      enuri: "https://www.enuri.com/search.jsp?keyword=" + encodeURIComponent(q),
+      danawa: "https://search.danawa.com/dsearch.php?query=" + encodeURIComponent(q)
+    };
+  };
+
+  LC.specLinksHtml = function (productName, brand, opts) {
+    opts = opts || {};
+    var urls = LC.specSearchUrls(productName, brand);
+    var compact = !!opts.compact;
+    if (compact) {
+      return '<span class="lc-spec-links lc-spec-links--sm">' +
+        '<a class="lc-spec-pill" href="' + esc(urls.enuri) + '" target="_blank" rel="noopener" title="에누리에서 상품 스펙 검색">' + symbolSvg("enuri", 13) + '<span>에누리 스펙</span></a>' +
+        '<a class="lc-spec-pill" href="' + esc(urls.danawa) + '" target="_blank" rel="noopener" title="다나와에서 상품 스펙 검색">' + symbolSvg("danawa", 13) + '<span>다나와 스펙</span></a>' +
+        '</span>';
+    }
+    return '<div class="lc-spec-links">' +
+      '<a class="lc-spec-btn" href="' + esc(urls.enuri) + '" target="_blank" rel="noopener">' + symbolSvg("enuri", 16) + '<span>에누리에서 스펙 보기</span></a>' +
+      '<a class="lc-spec-btn" href="' + esc(urls.danawa) + '" target="_blank" rel="noopener">' + symbolSvg("danawa", 16) + '<span>다나와에서 스펙 보기</span></a>' +
+      '</div>';
+  };
+})();

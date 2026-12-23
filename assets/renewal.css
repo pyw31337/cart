@@ -316,3 +316,17 @@ html[data-lets-theme="dark"] .rn-badge-near { background: #3b3000; color: #ffe69
 @media (prefers-reduced-motion: reduce) {
   .rn-card { transition: none; }
 }
+
+/* 데이터 인사이트 상품 썸네일 행 & 플랫폼 심볼 */
+.rn-bar-row .lbl { display: inline-flex; align-items: center; gap: 6px; min-width: 0; }
+.rn-bar-row .lbl > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rn-plat-sym { flex: none; }
+.rn-insight-list li.in-row { display: grid; grid-template-columns: 36px minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 8px 4px; border-radius: 10px; transition: background .12s; }
+.rn-insight-list li.in-row[data-pid] { cursor: pointer; }
+.rn-insight-list li.in-row[data-pid]:hover { background: var(--c-subtle, #f4f6f0); }
+.rn-insight-list .in-main { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.rn-insight-list .in-nm { font-size: 13px; font-weight: 700; color: var(--c-text, #111315); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rn-insight-list .in-meta { display: inline-flex; align-items: center; gap: 6px; min-width: 0; flex-wrap: wrap; }
+.rn-insight-list .in-sub { font-size: 11.5px; color: var(--c-text-3, #7c827a); font-weight: 600; }
+.rn-insight-list .in-val { font-size: 13px; font-weight: 800; color: #3f7400; white-space: nowrap; text-align: right; }
+.src-badge { display: inline-flex; align-items: center; gap: 4px; }

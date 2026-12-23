@@ -308,3 +308,43 @@ html[data-lets-theme="dark"] .hd-market[data-m="kakao"] { background: #2A2410; c
   .dt-main { padding-top: var(--lds-sp-6, 24px); }
   .dt-title { font-size: var(--lds-fs-h1, 32px); }
 }
+
+/* ==========================================================================
+   핫딜 상품별 통합 분석(중복 병합 · 가격 히스토리 · 구성 변화 · 판매채널 비교)
+   ========================================================================== */
+.hd-intel-bar { margin: 0 0 14px; padding: 14px 16px; border-radius: 16px; background: var(--c-surface, #fff); border: 1px solid var(--c-border, #e5e8df); display: grid; gap: 10px; }
+.hd-intel-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+.hd-intel-title { display: grid; gap: 2px; }
+.hd-intel-title b { font-size: 14px; font-weight: 800; color: var(--c-text, #111315); }
+.hd-intel-title span { font-size: 12px; color: var(--c-text-3, #6b7268); font-weight: 600; }
+.hd-mode-tabs { display: inline-flex; padding: 3px; border-radius: 10px; background: var(--c-subtle, #f1f3ec); gap: 2px; }
+.hd-mode-btn { padding: 6px 12px; border-radius: 8px; border: 0; background: transparent; font: inherit; font-size: 12px; font-weight: 700; color: var(--c-text-2, #4a4f4a); cursor: pointer; }
+.hd-mode-btn[aria-pressed="true"] { background: var(--c-text, #111315); color: #fff; }
+.hd-intel-filters { display: flex; flex-wrap: wrap; gap: 6px; }
+.hd-ichip { display: inline-flex; align-items: center; gap: 5px; padding: 5px 10px; border-radius: 999px; border: 1px solid var(--c-border, #dfe3da); background: var(--c-canvas, #fafbf7); font: inherit; font-size: 12px; font-weight: 700; color: var(--c-text-2, #3a403a); cursor: pointer; }
+.hd-ichip .n { font-size: 11px; opacity: .7; }
+.hd-ichip[aria-pressed="true"] { background: #111315; border-color: #111315; color: #fff; }
+
+.hd-intel-pill { display: inline-flex; align-items: center; padding: 2px 7px; border-radius: 999px; font-size: 11px; font-weight: 800; white-space: nowrap; }
+.hd-intel-pill--comm { background: #eef4ff; color: #1e40af; }
+.hd-intel-pill--atl { background: #e6f7d4; color: #2f6b00; }
+.hd-intel-pill--down { background: #eef8e2; color: #366f00; }
+.hd-intel-pill--up { background: #fdecec; color: #b3261e; }
+
+.hd-hist-line { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 6px; padding: 6px 10px; border-radius: 10px; background: var(--c-subtle, #f6f8f2); }
+.hd-spark { flex: none; display: block; }
+.hd-hist-nums { font-size: 12px; color: var(--c-text-2, #4a4f4a); font-weight: 600; }
+.hd-hist-nums b { color: var(--c-text, #111315); font-weight: 800; }
+
+.hd-comp-diff { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 6px; padding: 6px 10px; border-radius: 10px; background: #fff8e6; border: 1px solid #f4dc96; font-size: 12px; color: #7a4f00; }
+.hd-comp-diff b { font-weight: 800; }
+
+.hd-chan-bar { margin-top: 7px; display: grid; gap: 5px; }
+.hd-chan-lbl { font-size: 11.5px; font-weight: 700; color: var(--c-text-3, #687066); }
+.hd-chan-lbl em { font-style: normal; color: #366f00; font-weight: 800; margin-left: 4px; }
+.hd-chan-list { display: flex; flex-wrap: wrap; gap: 6px; }
+.hd-chan-pill { display: inline-flex; align-items: center; gap: 5px; padding: 4px 9px; border-radius: 999px; background: var(--c-canvas, #fff); border: 1px solid var(--c-border, #dfe3da); font-size: 12px; font-weight: 700; color: var(--c-text, #111315); text-decoration: none; }
+.hd-chan-pill b { font-weight: 800; }
+.hd-chan-pill.is-low { background: #eff9e4; border-color: #b7df82; }
+.hd-chan-pill i { font-style: normal; padding: 1px 5px; border-radius: 999px; background: #3f7400; color: #fff; font-size: 10px; font-weight: 800; }
+.hd-card-foot { margin-top: 7px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }

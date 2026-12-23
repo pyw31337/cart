@@ -280,6 +280,15 @@ def main(argv=None) -> int:
         })
         C.write_json(DATA / "state.json", state)
         C.write_json(DATA / "sources.json", state["health"])
+        try:
+            import subprocess
+            r_intel = subprocess.run(["node", str(C.ROOT / "scripts" / "lib" / "hotdeal-intel.mjs")], cwd=str(C.ROOT), capture_output=True, text=True, timeout=60)
+            if r_intel.returncode == 0 and r_intel.stdout.strip():
+                print(r_intel.stdout.strip())
+            elif r_intel.returncode != 0:
+                print(f"[hotdeal] intel.json skipped: exit {r_intel.returncode} {r_intel.stderr[:160]}")
+        except Exception as e:
+            print(f"[hotdeal] intel.json skipped: {type(e).__name__}: {e}")
         totals.write()
         print(f"[hotdeal] exported {len(latest['deals'])} deals → data/hotdeals/latest.json "
               f"(coverage {latest['stats']['coverage']:.1%}, image {latest['totals']['withImage']}/{len(latest['deals'])}, "

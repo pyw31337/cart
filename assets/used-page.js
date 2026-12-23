@@ -77,12 +77,13 @@
     var pr = m.platforms || {};
     var keys = Object.keys(pr).filter(function (k) { return pr[k] && pr[k].kept > 0; });
     if (!keys.length) return "";
-    return '<p class="meta2">' + keys.map(function (k) {
+    return '<p class="meta2" style="display:flex;flex-wrap:wrap;gap:6px;align-items:center">' + keys.map(function (k) {
       var p = pr[k];
       var label = p.label || ({ joongna: "중고나라", hellomarket: "헬로마켓", bunjang: "번개장터" })[k] || k;
-      if (p.error) return esc(label) + ' <b class="mute">수집 실패</b>';
-      return esc(label) + " <b>" + C.num(p.kept) + "</b>";
-    }).join(" · ") + "</p>";
+      var sym = window.LCBrand ? window.LCBrand.symbol(k, 14) : "";
+      if (p.error) return '<span class="lc-pbadge lc-pbadge--sm">' + sym + '<span>' + esc(label) + '</span> <b class="mute">실패</b></span>';
+      return '<span class="lc-pbadge lc-pbadge--sm">' + sym + '<span>' + esc(label) + '</span> <b>' + C.num(p.kept) + '</b></span>';
+    }).join("") + "</p>";
   }
 
   var NEW_REF_FALLBACK = {
@@ -110,6 +111,7 @@
       '<p class="meta2" id="variants-' + esc(m.model) + '"></p>' +
       (sanity ? "" : platformsHtml(m)) +
       '<p class="meta2">관측 <b>' + esc(C.kstTime(m.observedAt || S.generatedAt)) + "</b></p>" +
+      (LC.specLinksHtml ? '<div style="margin-top:8px">' + LC.specLinksHtml(m.label || m.model, "", { compact: true }) + '</div>' : "") +
       "</article>";
   }
 

@@ -463,8 +463,9 @@
   }
 
   /* ---------------------------------------------------------------- 쇼핑 지출 분석 */
-  function barRow(label, amount, share, cls, extraSub) {
-    return '<div class="rn-bar-row' + (cls ? " " + cls : "") + '"><span class="lbl">' + esc(label) + "</span>" +
+  function barRow(label, amount, share, cls, extraSub, isPlatform) {
+    var sym = (isPlatform && window.LCBrand) ? window.LCBrand.symbol(label, 15, "rn-plat-sym") : "";
+    return '<div class="rn-bar-row' + (cls ? " " + cls : "") + '"><span class="lbl">' + sym + "<span>" + esc(label) + "</span></span>" +
       '<span class="rn-track" aria-hidden="true"><i style="width:' + Math.max(2, Math.min(100, Math.round(share || 0))) + '%"></i></span>' +
       '<span class="val">' + C.won(amount) + "<small>" + (extraSub ? esc(extraSub) : (share != null ? share + "%" : "&nbsp;")) + "</small></span></div>";
   }
@@ -496,7 +497,7 @@
           "<p>" + esc(msg || "지금은 예시 숫자입니다 — 가짜 지출이 아닌 실제 주문·가계부 원장이 기준입니다.") + "</p></div>" +
         '<div class="rn-cols">' +
           '<div class="rn-panel"><h4>월별 쇼핑 지출 (예시)</h4>' + monthBars(demoMonths, true) + "</div>" +
-          '<div class="rn-panel"><h4>마켓별 (예시)</h4>' + demoMarkets.map(function (m) { return barRow(m[0], m[1], m[2], "demo"); }).join("") + "</div>" +
+          '<div class="rn-panel"><h4>마켓별 (예시)</h4>' + demoMarkets.map(function (m) { return barRow(m[0], m[1], m[2], "demo", null, true); }).join("") + "</div>" +
         "</div>" +
         '<div class="rn-cta-row"><button type="button" class="btn btn-dark" data-lauth="login">통합 로그인</button>' +
           '<a class="btn btn-ghost" href="me/">내 것 가기</a></div>' +
@@ -621,12 +622,28 @@
           bv.map(function (row) {
             var item = row.best_value || {};
             var catShort = String(row.category || "").split(">").pop().trim();
-            return '<li><span class="in-nm" title="' + esc(item.name || "") + '">' + esc(item.name || "") + '</span><span class="in-sub">' + esc(catShort) + '</span><span class="in-val">' + esc(item.unit_label || "") + "</span></li>";
+            var matched = prods.filter(function (x) { return x.name === item.name || (item.id && x.id === item.id); })[0] || null;
+            var img = item.image || (matched && matched.image) || "";
+            var em = (matched && matched.groupEmoji) || "🏷️";
+            var mall = item.mall || item.market || (matched && (matched.mall || matched.bestMall)) || "";
+            var thumb = LC.thumb ? LC.thumb({ src: img, emoji: em, size: "sm", alt: item.name || "" }) : "";
+            var mBadge = (mall && window.LCBrand) ? window.LCBrand.badge(mall, { compact: true, size: 12 }) : "";
+            var pidAttr = matched ? ' data-pid="' + esc(matched.id) + '" role="button" tabindex="0"' : "";
+            return '<li class="in-row"' + pidAttr + '>' + thumb +
+              '<span class="in-main"><span class="in-nm" title="' + esc(item.name || "") + '">' + esc(item.name || "") + '</span>' +
+              '<span class="in-meta">' + mBadge + '<span class="in-sub">' + esc(catShort) + '</span></span></span>' +
+              '<span class="in-val">' + esc(item.unit_label || "") + "</span></li>";
           }).join("") + "</ul></div>" : "") +
         (upcoming.length ? '<div class="rn-panel"><h4>다가오는 재구매 예정 <small>활성 품목</small></h4><ul class="rn-insight-list">' +
           upcoming.map(function (p) {
             var overdue = String(p.rebuy.next) < todayIso;
-            return '<li><span class="in-nm" title="' + esc(p.name) + '">' + esc(p.name) + '</span><span class="in-sub">' + Math.round(p.rebuy.cycle || 0) + '일 주기</span><span class="in-val" style="' + (overdue ? "color:#b3261e" : "") + '">' + esc(String(p.rebuy.next).slice(5)) + (overdue ? " 경과" : "") + "</span></li>";
+            var thumb = LC.thumb ? LC.thumb({ src: p.image, emoji: p.groupEmoji || "🛒", size: "sm", alt: p.name }) : "";
+            var mall = p.mall || p.bestMall || "";
+            var mBadge = (mall && window.LCBrand) ? window.LCBrand.badge(mall, { compact: true, size: 12 }) : "";
+            return '<li class="in-row" data-pid="' + esc(p.id) + '" role="button" tabindex="0">' + thumb +
+              '<span class="in-main"><span class="in-nm" title="' + esc(p.name) + '">' + esc(p.name) + '</span>' +
+              '<span class="in-meta">' + mBadge + '<span class="in-sub">' + Math.round(p.rebuy.cycle || 0) + '일 주기</span></span></span>' +
+              '<span class="in-val" style="' + (overdue ? "color:#b3261e" : "") + '">' + esc(String(p.rebuy.next).slice(5)) + (overdue ? " 경과" : "") + "</span></li>";
           }).join("") + "</ul></div>" : "") +
       "</div>";
   }
@@ -714,9 +731,12 @@
       if (LC.icon) w.insertAdjacentHTML("afterbegin", LC.icon("box"));
     };
     function srcBadges(dd) {
-      var list = (dd.sources && dd.sources.length ? dd.sources : [{ label: dd.sourceLabel || "출처" }]).slice(0, 3);
+      var list = (dd.sources && dd.sources.length ? dd.sources : [{ source: dd.source, label: dd.sourceLabel || "출처" }]).slice(0, 3);
       var rest = (dd.sources ? dd.sources.length : 1) - list.length;
-      return list.map(function (s) { return '<span class="src-badge"><i></i>' + esc(s.label) + "</span>"; }).join("") + (rest > 0 ? '<span class="tagline">+' + rest + "</span>" : "");
+      return list.map(function (s) {
+        var sym = window.LCBrand ? window.LCBrand.symbol(s.source || s.label, 13) : "<i></i>";
+        return '<span class="src-badge">' + sym + esc(s.label) + "</span>";
+      }).join("") + (rest > 0 ? '<span class="tagline">+' + rest + "</span>" : "");
     }
     function dealPrice(dd) { var p = dd.price != null ? dd.price : (dd.lastPrice != null ? dd.lastPrice : null); return p == null ? null : Number(p); }
     var list = (d.deals || []).slice(0, 6);
@@ -728,12 +748,12 @@
       var p = dealPrice(dd), hasImg = !!dd.image;
       var im = hasImg
         ? '<img src="' + esc(C.media(dd.image)) + '" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-lds-blur onerror="window.__cartDealImgFail&&window.__cartDealImgFail(this)">'
-        : (LC.icon ? LC.icon("box") : "");
+        : '<span class="rn-ph-emoji" aria-hidden="true">' + esc((dd.group && dd.group.emoji) || "🔥") + "</span>";
       return '<a class="item" href="' + esc(dd.url) + '" target="_blank" rel="noopener">' +
         '<span class="thumb' + (hasImg ? "" : " noimg") + '">' + im + "</span>" +
         '<span class="body"><span class="t">' + esc(dd.title) + "</span>" +
         '<span class="meta">' + srcBadges(dd) +
-          (dd.marketLabel ? "<span>" + esc(dd.marketLabel) + "</span>" : "") +
+          (dd.marketLabel && dd.marketLabel !== "기타" ? (window.LCBrand ? window.LCBrand.badge(dd.market || dd.marketLabel, { name: dd.marketLabel, compact: true, size: 13 }) : "<span>" + esc(dd.marketLabel) + "</span>") : "") +
           (dd.group && dd.group.label ? "<span>" + esc(dd.group.label) + "</span>" : "") +
         "</span></span>" +
         '<span class="price"><b>' + (p ? C.won(p) : "가격 확인") + "</b><span>" + esc(C.ago ? C.ago(dd.firstSeen) : C.kstTime(dd.firstSeen)) + "</span></span></a>";

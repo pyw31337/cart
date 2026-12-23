@@ -123,8 +123,16 @@
   }
 
   /* ---------------------------------------------------------------- 스펙 */
-  function specPane(specs, source) {
-    if (!specs || !specs.length) return '<div class="pd-empty">등록된 스펙이 없습니다.</div>';
+  function specPane(specs, source, it) {
+    var name = (it && it.name) || "";
+    var brand = (it && it.brand) || "";
+    var specLinks = (window.LC && LC.specLinksHtml && name) ? LC.specLinksHtml(name, brand) : "";
+    if (!specs || !specs.length) {
+      return '<div class="lc-spec-box">' +
+        '<p>아직 수집된 상세 스펙이 없습니다.<br>에누리·다나와에서 상품 스펙과 상세 정보를 바로 확인할 수 있습니다.</p>' +
+        specLinks +
+        '</div>';
+    }
     var tags = [], rows = [], nutri = [], inNutri = false;
     specs.forEach(function (s) {
       var k = String(s.k == null ? "" : s.k).trim(), v = String(s.v == null ? "" : s.v).trim();
@@ -141,7 +149,8 @@
     return (tags.length ? '<div class="pd-tags">' + tags.map(function (t) { return "<span>" + esc(t) + "</span>"; }).join("") + "</div>" : "") +
       (rows.length ? table(rows) : "") +
       (nutri.length ? '<h4 class="pd-h4">영양정보</h4>' + table(nutri) : "") +
-      (source ? '<p class="pd-note">출처: ' + esc(source) + "</p>" : "");
+      (source ? '<p class="pd-note">출처: ' + esc(source) + "</p>" : "") +
+      (specLinks ? '<div class="pd-spec-foot"><span>더 자세한 상품 스펙 보기</span>' + (window.LC && LC.specLinksHtml ? LC.specLinksHtml(name, brand, { compact: true }) : specLinks) + "</div>" : "");
   }
 
   /* ---------------------------------------------------------------- 판매처 */
@@ -153,7 +162,8 @@
     rows.sort(function (a, b) { return a.price - b.price; });
     var lowest = rows[0].price;
     return '<ul class="pd-sellers">' + rows.map(function (r, i) {
-      return "<li><span class=\"pd-shop\">" + esc(r.name) + (i === 0 && rows.length > 1 ? ' <i class="pd-best">최저가</i>' : "") +
+      var sym = window.LCBrand ? window.LCBrand.symbol(r.name, 16) : "";
+      return "<li><span class=\"pd-shop\"><span class=\"pd-shop-head\">" + sym + "<span>" + esc(r.name) + "</span>" + (i === 0 && rows.length > 1 ? ' <i class="pd-best">최저가</i>' : "") + "</span>" +
         (r.note || r.date ? "<em>" + esc([r.note, r.date && shortDate(r.date)].filter(Boolean).join(" · ")) + "</em>" : "") + "</span>" +
         '<b class="' + (r.price === lowest ? "down" : "") + '">' + C.won(r.price) + "</b>" +
         (r.url ? '<a class="btn btn-ghost pd-go" href="' + esc(r.url) + '" target="_blank" rel="noopener sponsored">보러 가기</a>' : "") + "</li>";
@@ -169,7 +179,7 @@
     if (!list || !list.length) return head + '<div class="pd-empty">미리 볼 수 있는 리뷰가 없습니다.</div>';
     return head + '<ul class="pd-reviews">' + list.slice(0, 6).map(function (r) {
       var t = String(r.text || "").replace(/\s+/g, " ").trim();
-      return "<li><div><span>" + stars(Number(r.rating)) + "</span><em>" + esc([r.author, r.date, r.mall].filter(Boolean).join(" · ")) + "</em></div>" +
+      return "<li><div><span>" + stars(Number(r.rating)) + "</span><em>" + esc([r.author, r.date].filter(Boolean).join(" · ")) + (r.mall && window.LCBrand ? " " + window.LCBrand.badge(r.mall, { compact: true, size: 12 }) : (r.mall ? " · " + esc(r.mall) : "")) + "</em></div>" +
         "<p>" + esc(t.length > 180 ? t.slice(0, 180) + "…" : t) + "</p></li>";
     }).join("") + "</ul>";
   }
@@ -344,7 +354,7 @@
             (p.rebuy.cycle ? '<span>주기 ' + Math.round(p.rebuy.cycle) + '일</span>' : '') +
             (p.belowAvg ? '<span>평균가보다 <b>' + C.won(p.belowAvg.saving) + '</b> 저렴</span>' : '') + '</div>';
         }
-        pane("spec").innerHTML = tags + specPane(st.map(function (s) { return { k: s.k, v: s.v }; }), "다나와");
+        pane("spec").innerHTML = tags + specPane(st.map(function (s) { return { k: s.k, v: s.v }; }), "다나와", it);
         if (p && p.markets && p.markets.length) pane("seller").innerHTML = sellerPane(it, p.markets);
         pane("review").innerHTML = reviewPane(it, []);
         var rp = pane("rival");
@@ -364,7 +374,7 @@
     } else {
       getJson("details", "data/trending_details.json").then(function (d) {
         var x = d && d.items && d.items[it.id];
-        pane("spec").innerHTML = specPane(x && x.specs, "에누리");
+        pane("spec").innerHTML = specPane(x && x.specs, "에누리", it);
         pane("review").innerHTML = reviewPane(it, x && x.reviews);
       });
       // 판매처별 가격(카드할인·배송비·직구 구분) — iMac 이 매일 에누리에서 읽어 data/offers/ 에 쌓는다

@@ -25,7 +25,11 @@
     battery: null,
     sidecar: null,
     sidecarPromise: null,
-    detailId: null
+    detailId: null,
+    intel: null,
+    clusterByDealId: {},
+    viewMode: 'cluster',
+    intelFilter: 'all'
   };
 
   function $(sel, root) { return (root || document).querySelector(sel); }
@@ -123,14 +127,35 @@
     return dataPath();
   }
 
+  function intelUrl() {
+    if (/(^|\.)letscart\.pages\.dev$/.test(location.hostname)) {
+      return 'https://pyw31337.github.io/cart/data/hotdeals/intel.json?t=' + Date.now();
+    }
+    var b = document.body.getAttribute('data-hd-base');
+    if (b != null) return b + 'data/hotdeals/intel.json';
+    return location.pathname.indexOf('/hotdeal/') >= 0 ? '../data/hotdeals/intel.json' : 'data/hotdeals/intel.json';
+  }
+
   function load() {
-    return fetch(dataUrl(), { cache: 'no-cache' })
-      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-      .then(function (j) {
-        S.data = j;
-        S.deals = (j.deals || []).filter(function (d) { return d && d.title; });
-        return j;
-      });
+    var pLatest = fetch(dataUrl(), { cache: 'no-cache' })
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
+    var pIntel = fetch(intelUrl(), { cache: 'no-cache' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .catch(function () { return null; });
+    return Promise.all([pLatest, pIntel]).then(function (res) {
+      var j = res[0], intel = res[1];
+      S.data = j;
+      S.deals = (j.deals || []).filter(function (d) { return d && d.title; });
+      S.intel = intel && Array.isArray(intel.clusters) ? intel : null;
+      S.clusterByDealId = {};
+      if (S.intel) {
+        S.intel.clusters.forEach(function (c) {
+          (c.memberDealIds || []).forEach(function (id) { S.clusterByDealId[id] = c; });
+          if (c.latestDealId) S.clusterByDealId[c.latestDealId] = c;
+        });
+      }
+      return j;
+    });
   }
 
   /* ------------------------------------------------------------ 필터 */
@@ -244,16 +269,226 @@
       '</article>';
   }
 
+  function miniSparkSVG(history) {
+    if (!history || history.length < 2) return '';
+    var pts = history.filter(function (h) { return h && h.price != null; });
+    if (pts.length < 2) return '';
+    var W = 108, H = 30, P = 4;
+    var ps = pts.map(function (h) { return Number(h.price); });
+    var lo = Math.min.apply(null, ps), hi = Math.max.apply(null, ps);
+    var span = Math.max(1, hi - lo);
+    var coords = pts.map(function (h, i) {
+      var x = P + (i / (pts.length - 1)) * (W - P * 2);
+      var y = H - P - ((Number(h.price) - lo) / span) * (H - P * 2);
+      return [x, y];
+    });
+    var d = coords.map(function (c, i) { return (i ? 'L' : 'M') + c[0].toFixed(1) + ',' + c[1].toFixed(1); }).join(' ');
+    var last = coords[coords.length - 1];
+    var stroke = ps[ps.length - 1] < ps[0] ? '#3f7400' : ps[ps.length - 1] > ps[0] ? '#c9382b' : '#4a5568';
+    return '<svg class="hd-spark" width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="가격 추이">' +
+      '<path d="' + d + '" fill="none" stroke="' + stroke + '" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>' +
+      '<circle cx="' + last[0].toFixed(1) + '" cy="' + last[1].toFixed(1) + '" r="3" fill="' + stroke + '"/>' +
+      '</svg>';
+  }
+
+  function visibleClusters() {
+    if (!S.intel) return [];
+    var q = S.q.trim().toLowerCase();
+    var list = S.intel.clusters.filter(function (c) {
+      if (S.group !== 'all' && (!c.group || c.group.slug !== S.group)) return false;
+      if (S.source !== 'all' && !(c.sources || []).some(function (s) { return s.label === S.source; })) return false;
+      if (S.intelFilter === 'multi' && c.sourceCount < 2) return false;
+      if (S.intelFilter === 'history' && c.dayCount < 2) return false;
+      if (S.intelFilter === 'channel' && (c.channels || []).length < 2) return false;
+      if (S.intelFilter === 'comp' && !c.compositionDiff) return false;
+      if (S.intelFilter === 'atl' && !(c.priceStats && c.priceStats.isAllTimeLow)) return false;
+      if (q) {
+        var hay = (c.canonicalTitle + ' ' + (c.latestMarketLabel || '') + ' ' + (c.group ? c.group.label : '') + ' ' + (c.channels || []).map(function (ch) { return ch.marketLabel; }).join(' ')).toLowerCase();
+        if (hay.indexOf(q) < 0) return false;
+      }
+      return true;
+    });
+    if (S.sort === 'price-asc') list.sort(function (a, b) { return (a.latestPrice || 1e12) - (b.latestPrice || 1e12); });
+    else if (S.sort === 'discount') list.sort(function (a, b) { return (b.discountPct || 0) - (a.discountPct || 0); });
+    return list;
+  }
+
+  function clusterRowHTML(c) {
+    var dealId = c.latestDealId || '';
+    var liked = dealId && S.likes.has(dealId);
+    var ps = c.priceStats || {};
+    var g = c.group || { emoji: '🛒', label: '기타' };
+
+    var thumb = thumbHTML({ image: c.image, group: g, imageAlt: c.canonicalTitle });
+    var mkt = c.latestMarketLabel && c.latestMarketLabel !== '기타'
+      ? marketBadge({ market: c.latestMarket, marketLabel: c.latestMarketLabel })
+      : '';
+
+    var commBadges = (c.sources || []).slice(0, 4).map(function (s) {
+      var mark = window.LCBrand ? window.LCBrand.symbol(s.source || s.label, 14, 'hd-src-mark') : '';
+      return '<span class="hd-src-badge' + (c.sourceCount > 1 ? '' : ' hd-src-badge--solo') + '">' + mark + esc(s.label) + (s.count > 1 ? ' ×' + s.count : '') + '</span>';
+    }).join('');
+    var multiTag = c.sourceCount > 1
+      ? '<span class="hd-intel-pill hd-intel-pill--comm">' + c.sourceCount + '개 커뮤니티 · ' + c.postCount + '건 통합</span>'
+      : (c.postCount > 1 ? '<span class="hd-intel-pill hd-intel-pill--comm">' + c.dayCount + '일간 ' + c.postCount + '건</span>' : '');
+
+    var deltaTag = '';
+    if (ps.isAllTimeLow) {
+      deltaTag += '<span class="hd-intel-pill hd-intel-pill--atl">역대가</span>';
+    }
+    if (ps.delta != null && ps.delta !== 0) {
+      var down = ps.delta < 0;
+      deltaTag += '<span class="hd-intel-pill ' + (down ? 'hd-intel-pill--down' : 'hd-intel-pill--up') + '">' +
+        '직전 대비 ' + (down ? '▼' : '▲') + won(Math.abs(ps.delta)) +
+        (ps.deltaPct != null ? ' (' + (ps.deltaPct > 0 ? '+' : '') + ps.deltaPct + '%)' : '') + '</span>';
+    }
+
+    var compBox = c.compositionDiff
+      ? '<div class="hd-comp-diff"><span class="hd-comp-ico" aria-hidden="true">📦</span><b>구성 변화</b><span>' + esc(c.compositionDiff.summary) + '</span></div>'
+      : '';
+
+    var chanBox = '';
+    if (c.channels && c.channels.length >= 2) {
+      chanBox = '<div class="hd-chan-bar">' +
+        '<span class="hd-chan-lbl">판매채널 비교' + (c.channelSpread > 0 ? ' <em>최대 ' + won(c.channelSpread) + ' 차이</em>' : '') + '</span>' +
+        '<div class="hd-chan-list">' +
+        c.channels.map(function (ch) {
+          var sym = window.LCBrand ? window.LCBrand.symbol(ch.market || ch.marketLabel, 14) : '';
+          var cls = 'hd-chan-pill' + (ch.isLowest ? ' is-low' : '');
+          var inner = sym + '<span>' + esc(ch.marketLabel) + '</span><b>' + won(ch.latestPrice) + '</b>' +
+            (ch.unitLabel ? '<small style="opacity:.72;font-weight:600">(' + esc(ch.unitLabel) + ')</small>' : '') +
+            (ch.isLowest ? '<i>' + (ch.unitLabel ? '단가 최저' : '최저') + '</i>' : '');
+          return ch.url
+            ? '<a class="' + cls + '" href="' + esc(ch.url) + '" target="_blank" rel="noopener" onclick="event.stopPropagation()">' + inner + '</a>'
+            : '<span class="' + cls + '">' + inner + '</span>';
+        }).join('') +
+        '</div></div>';
+    }
+
+    var histLine = '';
+    if (ps.observations >= 2 && ps.min != null && ps.max != null) {
+      histLine = '<div class="hd-hist-line">' +
+        miniSparkSVG(c.history) +
+        '<span class="hd-hist-nums">' + c.dayCount + '일 · ' + ps.observations + '회 관측 · 평균 <b>' + won(ps.avg) + '</b> (' + won(ps.min) + ' ~ ' + won(ps.max) + ')</span>' +
+      '</div>';
+    }
+
+    var specRow = (window.LC && LC.specLinksHtml)
+      ? '<div class="hd-card-foot" onclick="event.stopPropagation()">' + LC.specLinksHtml(c.canonicalTitle, '', { compact: true }) + '</div>'
+      : '';
+
+    var price = c.latestPrice != null ? '<b>' + won(c.latestPrice) + '</b>' : '<b>가격 확인</b>';
+    var was = c.listPrice && c.latestPrice && c.listPrice > c.latestPrice ? '<span class="was">' + won(c.listPrice) + '</span>' : '';
+    var off = c.discountPct ? '<span class="off">' + c.discountPct + '% 할인</span>' : '';
+    var specParts = [];
+    if (c.latestComposition) specParts.push('<span class="hd-spec-t">' + esc(c.latestComposition) + '</span>');
+    if (c.latestUnitLabel) specParts.push('<b class="hd-spec-u">' + esc(c.latestUnitLabel) + '</b>');
+
+    return '<article class="hd-row hd-row--cluster" data-id="' + esc(dealId) + '" data-cluster="' + esc(c.clusterId) + '" tabindex="0" role="button" aria-label="' + esc(c.canonicalTitle) + ' 상세 보기">' +
+      thumb +
+      '<div class="hd-row-main">' +
+        '<div class="hd-row-top">' +
+          mkt +
+          '<span class="hd-row-meta">' +
+            '<span class="hd-group">' + esc(g.emoji || '') + ' ' + esc(g.label) + '</span>' +
+            commBadges + multiTag + deltaTag +
+          '</span>' +
+        '</div>' +
+        '<h3 class="hd-row-title">' + esc(c.canonicalTitle) + '</h3>' +
+        (specParts.length ? '<div class="hd-spec">' + specParts.join('<i>·</i>') + '</div>' : '') +
+        histLine +
+        compBox +
+        chanBox +
+        specRow +
+      '</div>' +
+      '<div class="hd-row-right">' +
+        '<div class="hd-price">' + price + was + off + '</div>' +
+        (dealId ? '<button type="button" class="hd-like" data-like="' + esc(dealId) + '" aria-pressed="' + (liked ? 'true' : 'false') + '" aria-label="좋아요" title="좋아요 — 마이페이지에 모읍니다">' + (liked ? HEART_ON : HEART) + '</button>' : '') +
+      '</div>' +
+    '</article>';
+  }
+
+  function ensureIntelBar() {
+    var mount = $('#feed');
+    if (!mount || !S.intel) return;
+    var bar = $('#hdIntelBar');
+    if (!bar) {
+      bar = document.createElement('section');
+      bar.id = 'hdIntelBar';
+      bar.className = 'hd-intel-bar';
+      mount.parentNode.insertBefore(bar, mount);
+      bar.addEventListener('click', function (e) {
+        var modeBtn = e.target.closest && e.target.closest('[data-hd-mode]');
+        if (modeBtn) {
+          S.viewMode = modeBtn.getAttribute('data-hd-mode');
+          renderIntelBar();
+          renderFeed();
+          return;
+        }
+        var fBtn = e.target.closest && e.target.closest('[data-hd-ifilter]');
+        if (fBtn) {
+          S.intelFilter = fBtn.getAttribute('data-hd-ifilter');
+          S.viewMode = 'cluster';
+          renderIntelBar();
+          renderFeed();
+        }
+      });
+    }
+    renderIntelBar();
+  }
+
+  function renderIntelBar() {
+    var bar = $('#hdIntelBar');
+    if (!bar || !S.intel) return;
+    var s = S.intel.summary || {};
+    var filters = [
+      ['all', '전체 상품', s.todayClusters],
+      ['multi', '멀티커뮤니티', s.multiSourceClusters],
+      ['history', '다일자 추이', s.crossDayMatches],
+      ['channel', '판매채널 비교', s.multiChannelClusters],
+      ['comp', '구성 변화', s.compositionChanges],
+      ['atl', '역대가', s.allTimeLows]
+    ];
+    bar.innerHTML =
+      '<div class="hd-intel-head">' +
+        '<div class="hd-intel-title">' +
+          '<b>상품별 중복 병합 · 가격 히스토리 분석</b>' +
+          '<span>최근 ' + (S.intel.feedDays || 1) + '일 피드(' + Number(s.totalRawRecords || 0).toLocaleString('ko-KR') + '건) 대조 · 오늘 ' + (s.todayRawDeals || 0) + '건 → ' + (s.todayClusters || 0) + '개 상품' +
+            (s.mergedDuplicatesToday ? ' (당일 중복 ' + s.mergedDuplicatesToday + '건 병합)' : '') + '</span>' +
+        '</div>' +
+        '<div class="hd-mode-tabs" role="tablist" aria-label="보기 모드">' +
+          '<button type="button" class="hd-mode-btn" data-hd-mode="cluster" aria-pressed="' + (S.viewMode === 'cluster') + '">상품별 통합 분석</button>' +
+          '<button type="button" class="hd-mode-btn" data-hd-mode="raw" aria-pressed="' + (S.viewMode === 'raw') + '">전체 원문 피드</button>' +
+        '</div>' +
+      '</div>' +
+      (S.viewMode === 'cluster'
+        ? '<div class="hd-intel-filters">' + filters.map(function (f) {
+            return '<button type="button" class="hd-ichip" data-hd-ifilter="' + f[0] + '" aria-pressed="' + (S.intelFilter === f[0]) + '">' +
+              esc(f[1]) + ' <span class="n">' + Number(f[2] || 0).toLocaleString('ko-KR') + '</span></button>';
+          }).join('') + '</div>'
+        : '');
+  }
+
   function renderFeed() {
     var mount = $('#feed');
     if (!mount) return;
-    var list = visible();
+    ensureIntelBar();
     mount.setAttribute('aria-busy', 'false');
+    if (S.intel && S.viewMode === 'cluster') {
+      var clist = visibleClusters();
+      mount.innerHTML = clist.slice(0, 200).map(clusterRowHTML).join('');
+      var empty = $('#hdEmpty');
+      if (empty) empty.hidden = clist.length > 0;
+      var cnt = $('#hdCount');
+      if (cnt) cnt.textContent = clist.length + '개 상품';
+      return;
+    }
+    var list = visible();
     mount.innerHTML = list.slice(0, 200).map(function (d) { return rowHTML(d, false); }).join('');
-    var empty = $('#hdEmpty');
-    if (empty) empty.hidden = list.length > 0;
-    var cnt = $('#hdCount');
-    if (cnt) cnt.textContent = list.length + '건';
+    var empty2 = $('#hdEmpty');
+    if (empty2) empty2.hidden = list.length > 0;
+    var cnt2 = $('#hdCount');
+    if (cnt2) cnt2.textContent = list.length + '건';
   }
 
   function renderChips() {
@@ -286,7 +521,8 @@
       (el || host).textContent = val;
     };
     roll('#statDeals', (t.deals || 0).toLocaleString('ko-KR'));
-    roll('#statMulti', (t.multiSource || 0).toLocaleString('ko-KR'));
+    var msCnt = (S.intel && S.intel.summary) ? S.intel.summary.multiSourceClusters : (t.multiSource || 0);
+    roll('#statMulti', Number(msCnt || 0).toLocaleString('ko-KR'));
     var hdInfo = document.querySelector('.hd-hero-desc .lds-info');
     if (hdInfo && S.data.generatedAt) { if (!hdInfo.dataset.baseInfo) hdInfo.dataset.baseInfo = hdInfo.getAttribute('data-info') || ''; hdInfo.setAttribute('data-info', hdInfo.dataset.baseInfo + ' · 마지막 수집 ' + hm(S.data.generatedAt)); }
     var nSrc = Object.keys(S.data.sources || {}).filter(function (k) { return (S.data.sources[k].status === 200); }).length;
@@ -378,7 +614,8 @@
   function specTable(d, dt) {
     var rows = dt.specs || [];
     if (!rows.length) {
-      return '<p class="dt-empty-t">스펙 정보가 없습니다 — 제목과 가격만 있는 딜입니다. 원문에서 확인하세요.</p>';
+      var sl = (window.LC && LC.specLinksHtml) ? LC.specLinksHtml(d.title || '') : '';
+      return '<div class="lc-spec-box"><p>아직 수집된 상세 스펙이 없습니다.<br>에누리·다나와에서 상품 스펙을 바로 확인할 수 있습니다.</p>' + sl + '</div>';
     }
     var fromCatalog = !!(dt.match && dt.match.how);
     return '<dl class="dt-table">' + rows.map(function (r) {
