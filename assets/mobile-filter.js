@@ -215,6 +215,38 @@
     if (bBox) mo.observe(bBox, { childList: true, subtree: true, attributes: true, attributeFilter: ["aria-pressed"] });
     if (l2Row) mo.observe(l2Row, { attributes: true, attributeFilter: ["hidden"] });
     if (bRow) mo.observe(bRow, { attributes: true, attributeFilter: ["hidden"] });
+    var qBtn = document.getElementById("qBtn");
+    var qIn = document.getElementById("q");
+    if (qBtn && qIn) {
+      qBtn.addEventListener("click", function () {
+        qIn.dispatchEvent(new Event("input", { bubbles: true }));
+        qIn.blur();
+      });
+    }
+
+    var sortDD = document.getElementById("sortDD");
+    if (sortDD) {
+      var sortTrigger = sortDD.querySelector(".dd-btn");
+      if (sortTrigger) {
+        sortTrigger.addEventListener("click", function (e) {
+          if (window.innerWidth <= 767) {
+            e.preventDefault();
+            e.stopImmediatePropagation();
+            sortDD.classList.remove("open");
+            var items = Array.prototype.slice.call(sortDD.querySelectorAll(".dd-item")).map(function (el) {
+              return {
+                el: el,
+                label: el.getAttribute("data-label") || el.textContent.trim(),
+                count: "",
+                selected: el.getAttribute("aria-checked") === "true"
+              };
+            });
+            openSheet("정렬", items, sortTrigger);
+          }
+        }, true);
+      }
+    }
+
     sync();
   }
 
@@ -227,7 +259,18 @@
     if (!controls || !filters) return;
 
     var sortBtn = makeTrigger("lc-mf-sort-btn");
-    controls.appendChild(sortBtn);
+    var listHead = document.querySelector(".hd-list-head");
+    if (listHead) listHead.appendChild(sortBtn);
+    else controls.appendChild(sortBtn);
+
+    var hdQBtn = document.getElementById("hdQBtn");
+    var hdQ = document.getElementById("hdQ");
+    if (hdQBtn && hdQ) {
+      hdQBtn.addEventListener("click", function () {
+        hdQ.dispatchEvent(new Event("input", { bubbles: true }));
+        hdQ.blur();
+      });
+    }
 
     var bar = document.createElement("div");
     bar.className = "lc-mf-bar";
