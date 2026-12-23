@@ -597,3 +597,9 @@ body[data-page="hotdeal"] .hd-controls {
   gap: 6px;
   margin-top: 8px;
 }
+
+/* 2026-12-23 카탈로그·핫딜 검색창 border-radius 를 필터 트리거('모든 대분류', 12px)와 통일 */
+body[data-page="catalog"] .toolrow .search2,
+body[data-page="hotdeal"] .hd-search {
+  border-radius: 12px;
+}
