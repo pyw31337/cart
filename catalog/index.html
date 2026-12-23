@@ -15,8 +15,9 @@
 <link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-tokens.css?v=5.9.0">
 <link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-base.css?v=5.9.0">
 <link rel="stylesheet" href="../assets/lc.css?v=20261222s" />
-<link rel="stylesheet" href="../assets/cart.css?v=20261222b" />
+<link rel="stylesheet" href="../assets/cart.css?v=20261223b" />
 <link rel="stylesheet" href="../assets/renewal.css?v=20261222s" />
+<link rel="stylesheet" href="../assets/mobile-filter.css?v=20261223g" />
 <link rel="icon" href="../favicon.ico?v=20261208" sizes="any">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg?v=20261208">
 <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon-180.png?v=20261208">
@@ -76,9 +77,13 @@
         <span data-icon="close" data-icon-class="icon-sm"></span>
       </button>
     </div>
+    <button type="button" class="lc-search-btn" id="qBtn">검색</button>
+  </div>
+
+  <div class="lc-list-head">
+    <div class="count-line" id="countLine">불러오는 중…</div>
     <div class="dd" id="sortDD">
       <button type="button" class="dd-btn" aria-expanded="false" aria-haspopup="true">
-        <span data-icon="sort" data-icon-class="icon-sm"></span>
         <span data-dd-label>인기 순</span>
         <span data-icon="chevron" data-icon-class="icon-sm"></span>
       </button>
@@ -91,28 +96,27 @@
       </div>
     </div>
   </div>
-
-  <div class="count-line" id="countLine">불러오는 중…</div>
   <div class="pgrid" id="grid"></div>
   <nav class="pager" id="pager" aria-label="페이지" hidden></nav>
 </main>
 
 <nav class="tabbar" aria-label="하단 메뉴">
   <div class="tabbar-in">
-    <a class="tb" href="../" data-nav="home"><span data-icon="spark"></span><i>홈</i><span class="dot"></span></a>
+    <a class="tb" href="../" data-nav="home"><span data-icon="home"></span><i>홈</i><span class="dot"></span></a>
     <a class="tb" href="./" data-nav="catalog"><span data-icon="box"></span><i>카탈로그</i><span class="dot"></span></a>
     <a class="tb" href="../hotdeal/" data-nav="hotdeal"><span data-icon="flame"></span><i>핫딜</i><span class="dot"></span></a>
     <a class="tb" href="../used/" data-nav="used"><span data-icon="tag"></span><i>중고시세</i><span class="dot"></span></a>
-    <a class="tb" href="../me/" data-nav="me"><span data-icon="user"></span><i>내 것</i><span class="dot"></span></a>
+    <a class="tb" href="../me/" data-nav="me"><span data-icon="user"></span><i>마이페이지</i><span class="dot"></span></a>
   </div>
 </nav>
 
-<script src="../assets/lc.js?v=20261220a"></script>
+<script src="../assets/lc.js?v=20261223c"></script>
 <script src="https://pyw31337.github.io/lets/js/lds-info.js?v=20261211d" defer></script>
 <script src="../assets/cart.js?v=20261220a"></script>
 <script src="../assets/taxonomy.js?v=20261218e"></script>
 <script src="../assets/product-detail.js?v=20261222c"></script>
 <script src="../assets/brand.js?v=20261222a"></script>
-<script src="../assets/catalog-page.js?v=20261222a"></script>
+<script src="../assets/mobile-filter.js?v=20261223f"></script>
+<script src="../assets/catalog-page.js?v=20261223d"></script>
 </body>
 </html>

@@ -6302,74 +6302,107 @@
   },
   "2026-12-23": {
    "all": {
-    "n": 47,
-    "median": 354000,
-    "p25": 300000,
-    "p75": 390000,
-    "min": 170000,
+    "n": 49,
+    "median": 350000,
+    "p25": 288000,
+    "p75": 377500,
+    "min": 160000,
     "max": 490000,
     "lowSample": false,
     "shown": true,
     "newRef": 1155000,
-    "refRatio": 0.3065
+    "refRatio": 0.303
    },
    "newRef": 1155000,
    "headlineVariant": null,
    "sanity": null,
    "variants": {
     "256gb": {
-     "n": 27,
+     "n": 25,
      "median": 352000,
-     "p25": 300000,
-     "p75": 370000,
+     "p25": 294000,
+     "p75": 368500,
      "min": 213000,
-     "max": 434000,
+     "max": 400000,
      "lowSample": false,
      "shown": true,
      "newRef": 1155000,
      "refRatio": 0.3048
     },
     "512gb": {
-     "n": 5,
+     "n": 6,
      "median": 340000,
-     "p25": 300000,
-     "p75": 421000,
-     "min": 270000,
-     "max": 422000,
+     "p25": 327500,
+     "p75": 367500,
+     "min": 320000,
+     "max": 420000,
      "lowSample": true,
      "shown": false,
      "newRef": 1155000,
      "refRatio": 0.2944
     },
     "기본": {
-     "n": 14,
-     "median": 397500,
-     "p25": 295000,
-     "p75": 441250,
+     "n": 17,
+     "median": 365000,
+     "p25": 267500,
+     "p75": 430000,
      "min": 234000,
      "max": 490000,
      "lowSample": false,
      "shown": true,
      "newRef": 1155000,
-     "refRatio": 0.3442
+     "refRatio": 0.316
     }
    },
    "platforms": {
-    "joongna": 340000,
-    "hellomarket": 360000,
+    "joongna": 325000,
+    "hellomarket": 365000,
     "bunjang": 371000
    },
    "representative": [
     {
-     "platform": "bunjang",
-     "id": "458609344",
-     "title": "LG 갤럭시 S23 블랙 256G S급 판매합니다",
-     "price": 354000,
+     "platform": "joongna",
+     "id": "235086944",
+     "title": "(부산중고폰) 갤럭시s23 블랙 256기가 상태최상 판매해요",
+     "price": 350000,
      "variant": "256gb",
-     "postedAt": null,
+     "postedAt": "2026-12-23T17:39:43+09:00",
      "region": null,
-     "url": "https://m.bunjang.co.kr/products/458609344?imp_id=01M9ACVD3QNCS38CASYR6K6XS8&content_position=27",
-     "image": "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+     "url": "https://web.joongna.com/product/235086944",
+     "image": "https://img2.joongna.com/media/original/2026/12/23/1798015183358Ntr_9oWc0.jpg?impolicy=thumb&size=150"
+    },
+    {
+     "platform": "joongna",
+     "id": "225607898",
+     "title": "갤럭시S23 512G 자급제 깔끔 블랙",
+     "price": 350000,
+     "variant": "512gb",
+     "postedAt": "2026-12-23T15:10:00+09:00",
+     "region": "경기도 군포시",
+     "url": "https://web.joongna.com/product/225607898",
+     "image": "https://img2.joongna.com/media/original/2026/12/22/1797913857891c33_hivca.jpg?impolicy=thumb&size=150"
+    },
+    {
+     "platform": "joongna",
+     "id": "234761224",
+     "title": "갤럭시S23 256GB 크림 KT 특S급 무잔상 기능정상 중고폰 052225",
+     "price": 350000,
+     "variant": "256gb",
+     "postedAt": "2026-12-23T14:02:24+09:00",
+     "region": "경기도 부천시",
+     "url": "https://web.joongna.com/product/234761224",
+     "image": "https://img2.joongna.com/media/original/2026/12/10/1796913752005ZYm_30puc.jpg?impolicy=thumb&size=150"
+    },
+    {
+     "platform": "joongna",
+     "id": "235082606",
+     "title": "갤럭시s23 512기가 자급제 무잔상 아주깨끗 블랙",
+     "price": 350000,
+     "variant": "512gb",
+     "postedAt": "2026-12-23T14:59:02+09:00",
+     "region": "경기도 군포시",
+     "url": "https://web.joongna.com/product/235082606",
+     "image": "https://img2.joongna.com/media/original/2026/12/23/1798005541723nEw_5jywq.jpg?impolicy=thumb&size=150"
     },
     {
      "platform": "bunjang",
@@ -6383,58 +6416,25 @@
      "image": "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
     },
     {
-     "platform": "joongna",
-     "id": "234761224",
-     "title": "갤럭시S23 256GB 크림 KT 특S급 무잔상 기능정상 중고폰 052225",
-     "price": 350000,
+     "platform": "bunjang",
+     "id": "458609344",
+     "title": "LG 갤럭시 S23 블랙 256G S급 판매합니다",
+     "price": 354000,
      "variant": "256gb",
-     "postedAt": "2026-12-22T14:07:40+09:00",
-     "region": "경기도 부천시",
-     "url": "https://web.joongna.com/product/234761224",
-     "image": "https://img2.joongna.com/media/original/2026/12/10/1796913752005ZYm_30puc.jpg?impolicy=thumb&size=150"
-    },
-    {
-     "platform": "hellomarket",
-     "id": "185538243",
-     "title": "갤럭시 S23 블랙 256GB 싸게 팝니다.",
-     "price": 360000,
-     "variant": "256gb",
-     "postedAt": "2026-12-22T20:06:18+09:00",
+     "postedAt": null,
      "region": null,
-     "url": "https://www.hellomarket.com/item/185538243",
-     "image": "https://ccimg.hellomarket.com/images/2026/item/12/22/20/0618511_5178227_1.jpg?size=s4"
-    },
-    {
-     "platform": "hellomarket",
-     "id": "185537771",
-     "title": "갤럭시 S23 블랙 256GB 싸게 팝니다.",
-     "price": 360000,
-     "variant": "256gb",
-     "postedAt": "2026-12-22T18:54:19+09:00",
-     "region": null,
-     "url": "https://www.hellomarket.com/item/185537771",
-     "image": "https://ccimg.hellomarket.com/images/2026/item/12/22/18/5419282_5081363_1.jpg?size=s4"
-    },
-    {
-     "platform": "hellomarket",
-     "id": "185271615",
-     "title": "삼성 갤럭시 S23 256GB 그린 공기계",
-     "price": 360000,
-     "variant": "256gb",
-     "postedAt": "2026-12-21T09:08:28+09:00",
-     "region": null,
-     "url": "https://www.hellomarket.com/item/185271615",
-     "image": "https://ccimg.hellomarket.com/images/2026/item/12/19/13/4614271_5477768_1.jpg?size=s4"
+     "url": "https://m.bunjang.co.kr/products/458609344?imp_id=01M9ACVD3QNCS38CASYR6K6XS8&content_position=27",
+     "image": "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
     }
    ],
    "auditSample": [
     {
      "platform": "joongna",
-     "id": "234986404",
-     "title": "A급 갤럭시S23 256G 팝니다.",
-     "price": 170000,
+     "id": "235088553",
+     "title": "갤럭시 S23 256G 그라파이트 사용감있음",
+     "price": 160000,
      "variant": "256gb",
-     "url": "https://web.joongna.com/product/234986404"
+     "url": "https://web.joongna.com/product/235088553"
     },
     {
      "platform": "bunjang",
@@ -6446,27 +6446,35 @@
     },
     {
      "platform": "joongna",
-     "id": "235034796",
-     "title": "갤럭시 S23 FE 256GB 24년개통 깔끔 저렴 정상해지",
-     "price": 250000,
+     "id": "235073559",
+     "title": "갤럭시 S23fe 256기가 상태최상",
+     "price": 255000,
      "variant": "256gb",
-     "url": "https://web.joongna.com/product/235034796"
-    },
-    {
-     "platform": "hellomarket",
-     "id": "184479893",
-     "title": "갤럭시S23 256기가 화이트 *가성비폰~/#6692",
-     "price": 270000,
-     "variant": "256gb",
-     "url": "https://www.hellomarket.com/item/184479893"
+     "url": "https://web.joongna.com/product/235073559"
     },
     {
      "platform": "joongna",
-     "id": "234936341",
-     "title": "갤럭시S23 256G 블랙 공기계 65000",
+     "id": "235080095",
+     "title": "삼성 갤럭시 s23FE 256기가 그라파이트 S급",
+     "price": 260000,
+     "variant": "256gb",
+     "url": "https://web.joongna.com/product/235080095"
+    },
+    {
+     "platform": "joongna",
+     "id": "234884408",
+     "title": "(무잔상) 갤럭시 S23 256G 크림 24년 2월개통 정상해지 검수완료 가성비단말기 30만팝니다@",
      "price": 280000,
      "variant": "256gb",
-     "url": "https://web.joongna.com/product/234936341"
+     "url": "https://web.joongna.com/product/234884408"
+    },
+    {
+     "platform": "joongna",
+     "id": "234709110",
+     "title": "S911 갤럭시 S23 크림 256GB",
+     "price": 288000,
+     "variant": "256gb",
+     "url": "https://web.joongna.com/product/234709110"
     },
     {
      "platform": "hellomarket",
@@ -6477,44 +6485,12 @@
      "url": "https://www.hellomarket.com/item/185400937"
     },
     {
-     "platform": "joongna",
-     "id": "235059346",
-     "title": "(29만원) 갤럭시S23 크림 256G 잔상없이 깨끗한 미파손 단말기",
-     "price": 290000,
-     "variant": "256gb",
-     "url": "https://web.joongna.com/product/235059346"
-    },
-    {
      "platform": "hellomarket",
      "id": "185530992",
      "title": "24.8.12) 삼성 갤럭시 S23 FE 256GB 민트",
      "price": 300000,
      "variant": "256gb",
      "url": "https://www.hellomarket.com/item/185530992"
-    },
-    {
-     "platform": "joongna",
-     "id": "235034847",
-     "title": "갤럭시 S23 256GB 깔끔 저렴 정상해지",
-     "price": 330000,
-     "variant": "256gb",
-     "url": "https://web.joongna.com/product/235034847"
-    },
-    {
-     "platform": "hellomarket",
-     "id": "185498562",
-     "title": "LG 갤럭시 S23 크림 256G S급 판매합니다",
-     "price": 330000,
-     "variant": "256gb",
-     "url": "https://www.hellomarket.com/item/185498562"
-    },
-    {
-     "platform": "hellomarket",
-     "id": "185498523",
-     "title": "SK 갤럭시 S23 라벤더 256G A급 판매합니다",
-     "price": 330000,
-     "variant": "256gb",
-     "url": "https://www.hellomarket.com/item/185498523"
     },
     {
      "platform": "bunjang",
@@ -6526,11 +6502,27 @@
     },
     {
      "platform": "joongna",
-     "id": "235055500",
+     "id": "235077867",
+     "title": "[A급/KT 정상해지] 갤럭시 S23 256GB 팬텀 블랙 판매합니다",
+     "price": 345000,
+     "variant": "256gb",
+     "url": "https://web.joongna.com/product/235077867"
+    },
+    {
+     "platform": "joongna",
+     "id": "235081254",
      "title": "서울 갤럭시 S23 (S911) 크림 256기가 A급 팝니다.",
      "price": 345000,
      "variant": "256gb",
-     "url": "https://web.joongna.com/product/235055500"
+     "url": "https://web.joongna.com/product/235081254"
+    },
+    {
+     "platform": "joongna",
+     "id": "235086944",
+     "title": "(부산중고폰) 갤럭시s23 블랙 256기가 상태최상 판매해요",
+     "price": 350000,
+     "variant": "256gb",
+     "url": "https://web.joongna.com/product/235086944"
     },
     {
      "platform": "joongna",
@@ -6558,19 +6550,27 @@
     },
     {
      "platform": "hellomarket",
-     "id": "185538243",
-     "title": "갤럭시 S23 블랙 256GB 싸게 팝니다.",
-     "price": 360000,
-     "variant": "256gb",
-     "url": "https://www.hellomarket.com/item/185538243"
-    },
-    {
-     "platform": "hellomarket",
      "id": "185537771",
      "title": "갤럭시 S23 블랙 256GB 싸게 팝니다.",
      "price": 360000,
      "variant": "256gb",
      "url": "https://www.hellomarket.com/item/185537771"
+    },
+    {
+     "platform": "hellomarket",
+     "id": "185426334",
+     "title": "23.9.15) 삼성 갤럭시 S23 256GB 블랙",
+     "price": 360000,
+     "variant": "256gb",
+     "url": "https://www.hellomarket.com/item/185426334"
+    },
+    {
+     "platform": "hellomarket",
+     "id": "185538243",
+     "title": "갤럭시 S23 블랙 256GB 싸게 팝니다.",
+     "price": 360000,
+     "variant": "256gb",
+     "url": "https://www.hellomarket.com/item/185538243"
     },
     {
      "platform": "hellomarket",
@@ -6581,6 +6581,14 @@
      "url": "https://www.hellomarket.com/item/185271615"
     },
     {
+     "platform": "joongna",
+     "id": "235078782",
+     "title": "AA급)무잔상 갤럭시 S23 256기가 크림 부산",
+     "price": 368000,
+     "variant": "256gb",
+     "url": "https://web.joongna.com/product/235078782"
+    },
+    {
      "platform": "hellomarket",
      "id": "185320486",
      "title": "갤럭시S23 핸드폰 자급제 공기계/256기가",
@@ -6589,36 +6597,20 @@
      "url": "https://www.hellomarket.com/item/185320486"
     },
     {
-     "platform": "joongna",
-     "id": "235062524",
-     "title": "갤럭시 S23 블랙 256GB 싸게 팝니다.",
+     "platform": "hellomarket",
+     "id": "185399535",
+     "title": "24.9.9) 삼성 갤럭시 S23 256GB 크림",
      "price": 370000,
      "variant": "256gb",
-     "url": "https://web.joongna.com/product/235062524"
+     "url": "https://www.hellomarket.com/item/185399535"
     },
     {
      "platform": "hellomarket",
-     "id": "185499088",
-     "title": "23.9.22) 삼성 갤럭시 S23+ 256GB 블랙",
-     "price": 370000,
+     "id": "185546219",
+     "title": "(부산중고폰) 갤럭시s23 블랙 256기가 상태최상 판매해요",
+     "price": 375000,
      "variant": "256gb",
-     "url": "https://www.hellomarket.com/item/185499088"
-    },
-    {
-     "platform": "joongna",
-     "id": "235060562",
-     "title": "(무잔상)갤럭시 S23+ 크림 256GB Y2560",
-     "price": 374000,
-     "variant": "256gb",
-     "url": "https://web.joongna.com/product/235060562"
-    },
-    {
-     "platform": "hellomarket",
-     "id": "185185613",
-     "title": "(무잔상)갤럭시 S23+ 크림 256GB Y2560",
-     "price": 374000,
-     "variant": "256gb",
-     "url": "https://www.hellomarket.com/item/185185613"
+     "url": "https://www.hellomarket.com/item/185546219"
     },
     {
      "platform": "hellomarket",
@@ -6646,19 +6638,11 @@
     },
     {
      "platform": "joongna",
-     "id": "234797307",
-     "title": "갤럭시S23 256GB 블랙 S급!이체시38만",
-     "price": 434000,
-     "variant": "256gb",
-     "url": "https://web.joongna.com/product/234797307"
-    },
-    {
-     "platform": "hellomarket",
-     "id": "185353222",
-     "title": "갤럭시S23 512기가 블랙 *대용량무잔상흑멍~/#9208",
-     "price": 270000,
+     "id": "234641440",
+     "title": "(검수완료) 갤럭시 S23 512G 블랙 23년 4월개통 정상해지공기기 대용량폰 35만팝니다@@",
+     "price": 320000,
      "variant": "512gb",
-     "url": "https://www.hellomarket.com/item/185353222"
+     "url": "https://web.joongna.com/product/234641440"
     },
     {
      "platform": "joongna",
@@ -6670,11 +6654,27 @@
     },
     {
      "platform": "joongna",
-     "id": "234429247",
-     "title": "갤럭시 S23 블랙 512기가 무잔상 상태좋은단말기 34만원 판매합니다",
-     "price": 340000,
+     "id": "235082832",
+     "title": "갤럭시s23 512기가 무잔상 깔끔폰",
+     "price": 330000,
      "variant": "512gb",
-     "url": "https://web.joongna.com/product/234429247"
+     "url": "https://web.joongna.com/product/235082832"
+    },
+    {
+     "platform": "joongna",
+     "id": "225607898",
+     "title": "갤럭시S23 512G 자급제 깔끔 블랙",
+     "price": 350000,
+     "variant": "512gb",
+     "url": "https://web.joongna.com/product/225607898"
+    },
+    {
+     "platform": "joongna",
+     "id": "235082606",
+     "title": "갤럭시s23 512기가 자급제 무잔상 아주깨끗 블랙",
+     "price": 350000,
+     "variant": "512gb",
+     "url": "https://web.joongna.com/product/235082606"
     },
     {
      "platform": "hellomarket",
@@ -6685,14 +6685,6 @@
      "url": "https://www.hellomarket.com/item/185199611"
     },
     {
-     "platform": "joongna",
-     "id": "234586947",
-     "title": "갤럭시S23 512GB 블랙 A급!이체시37만",
-     "price": 422000,
-     "variant": "512gb",
-     "url": "https://web.joongna.com/product/234586947"
-    },
-    {
      "platform": "bunjang",
      "id": "458620718",
      "title": "갤럭시 s23fe",
@@ -6701,12 +6693,36 @@
      "url": "https://m.bunjang.co.kr/products/458620718?imp_id=01M9ACVD3QNCS38CASYR6K6XRZ&ref_source=care&content_position=14"
     },
     {
+     "platform": "joongna",
+     "id": "235078759",
+     "title": "갤럭시 S23FE 공기계 판매 합니다.[24만]",
+     "price": 240000,
+     "variant": "기본",
+     "url": "https://web.joongna.com/product/235078759"
+    },
+    {
+     "platform": "joongna",
+     "id": "235081880",
+     "title": "갤럭시s23FE 그레파이트 판매",
+     "price": 260000,
+     "variant": "기본",
+     "url": "https://web.joongna.com/product/235081880"
+    },
+    {
      "platform": "bunjang",
      "id": "458625988",
      "title": "갤럭시 s23fe",
      "price": 265000,
      "variant": "기본",
      "url": "https://m.bunjang.co.kr/products/458625988?imp_id=01M9ACVD3QNCS38CASYR6K6XRS&ref_source=care&content_position=5"
+    },
+    {
+     "platform": "joongna",
+     "id": "235050334",
+     "title": "갤럭시S23fe sss급 최초통화일2024년이라 조와요",
+     "price": 270000,
+     "variant": "기본",
+     "url": "https://web.joongna.com/product/235050334"
     },
     {
      "platform": "bunjang",
@@ -6830,12 +6846,12 @@
     }
    ],
    "auditSampleMeta": {
-    "kept": 50,
-    "saved": 50,
+    "kept": 52,
+    "saved": 52,
     "method": "전체 60건 이하 전수"
    }
   }
  },
- "updatedAt": "2026-12-23T06:42:24+09:00",
+ "updatedAt": "2026-12-23T18:42:35+09:00",
  "label": "갤럭시 S23"
 }

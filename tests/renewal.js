@@ -188,7 +188,7 @@ ok(catPage.includes('data/renewal.json') && catPage.includes('평균가 ') && ca
 ok(read('catalog/index.html').includes('assets/renewal.css'), '카탈로그에 renewal.css');
 const meHtml = read('me/index.html'), meJs = read('assets/me-page.js');
 ok(meHtml.includes('id="spendPanel"') && meHtml.includes('assets/renewal.css') && meJs.includes('C.me("/spend")') && meJs.includes('paintSpend'), '마이페이지 요약에 쇼핑 지출 분석 패널');
-ok(read('sw.js').includes('assets/renewal.css') && read('sw.js').includes("lc-v4-7"), '서비스워커 셸에 renewal.css·버전 갱신');
+ok(read('sw.js').includes('assets/renewal.css') && read('sw.js').includes("lc-v4-9"), '서비스워커 셸에 renewal.css·버전 갱신');
 ok(groups.totals.unclassified <= Math.ceil(groups.totals.items * 0.02), '품목군 확인 필요 2% 이하 (' + groups.totals.unclassified + '/' + groups.totals.items + ')');
 ok(rebuyProducts.filter((p) => p.rivals).every((p) => (groups.groups.find((g) => g.slug === (renewal.products.find((e) => e.id === p.id) || {}).groupSlug) || { items: [] }).items.some((it) => it.id === p.id)), '반복구매 상품이 품목군에 들어 있음');
 

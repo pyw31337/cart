@@ -204,14 +204,20 @@ input:focus-visible {
 /* (i) 정보 마크 — hover/click/touch 모두 열고, 바깥 클릭·Esc으로 닫는다 (tracker/app.js bindInfoTips 참고) */
 .info {
   position: relative;
-  width: 16px;
-  height: 16px;
+  width: 20px;
+  height: 20px;
+  min-width: 20px;
+  min-height: 20px;
+  padding: 0;
   border-radius: 50%;
-  display: inline-grid;
-  place-items: center;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  vertical-align: middle;
   color: var(--color-text-tertiary);
   background: transparent;
-  border: 1px solid var(--color-border-strong);
+  border: 0; /* 글리프 ⓘ 자체의 원 하나만 남긴다 (이중 테두리 제거) */
+  aspect-ratio: 1 / 1;
   font-size: var(--lds-fs-caption, 12px);
   line-height: 1;
   cursor: pointer;
@@ -1058,4 +1064,80 @@ input:focus-visible {
 .app-toast.is-visible {
   opacity: 1;
   transform: translateX(-50%) translateY(0);
+}
+
+/* Title row with inline account/search slot */
+.tracker-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+}
+
+.tracker-auth {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+@media (min-width: 768px) {
+  .tracker-title-row {
+    width: auto;
+    justify-content: flex-start;
+    gap: 12px;
+  }
+}
+
+/* Product Card Thumbnail Head */
+.product-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: 2px;
+}
+
+.product-thumb {
+  width: 60px;
+  height: 60px;
+  flex: 0 0 60px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--color-border-default);
+  background: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.product-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.product-thumb.is-ph {
+  background: var(--color-bg-subtle);
+  color: var(--color-text-tertiary);
+}
+
+.product-thumb-ph {
+  width: 24px;
+  height: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.7;
+}
+
+.product-thumb-ph svg {
+  width: 22px;
+  height: 22px;
+}
+
+.product-head-body {
+  flex: 1 1 auto;
+  min-width: 0;
 }

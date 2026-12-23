@@ -1,0 +1,617 @@
+/* 렛츠카트 모바일 퍼스트 축약·백드롭 필터 시트 (<= 767px)
+   데스크톱(>= 768px) 레이아웃은 기존 그대로 유지한다. */
+
+.lc-mf-bar,
+.lc-mf-sort-btn {
+  display: none;
+}
+
+.lc-mf-search-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+
+@media (min-width: 900px) {
+  body[data-page="tracker"] .lc-mf-search-row {
+    width: auto;
+    flex: 0 0 auto;
+  }
+}
+
+/* 공용 백드롭 바텀시트 */
+.lc-mf-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  background: rgba(15, 23, 42, 0.48);
+  backdrop-filter: blur(2px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease;
+}
+
+.lc-mf-backdrop.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.lc-mf-sheet {
+  width: 100%;
+  max-width: 520px;
+  max-height: 75dvh;
+  background: var(--c-surface, var(--color-bg-surface, #ffffff));
+  color: var(--c-text, var(--color-text-primary, #191f28));
+  border-radius: 20px 20px 0 0;
+  box-shadow: 0 -10px 32px rgba(15, 23, 42, 0.18);
+  display: flex;
+  flex-direction: column;
+  transform: translateY(20px);
+  transition: transform 0.2s ease;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.lc-mf-backdrop.is-open .lc-mf-sheet {
+  transform: translateY(0);
+}
+
+.lc-mf-handle {
+  width: 36px;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--c-border-strong, var(--color-border-strong, #d1d6db));
+  margin: 10px auto 4px;
+  flex: none;
+}
+
+.lc-mf-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 16px 12px;
+  border-bottom: 1px solid var(--c-border, var(--color-border-default, #e5e8eb));
+  flex: none;
+}
+
+.lc-mf-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--c-text, var(--color-text-primary, #191f28));
+}
+
+.lc-mf-close {
+  width: 32px;
+  height: 32px;
+  min-width: 32px;
+  min-height: 32px;
+  aspect-ratio: 1 / 1;
+  flex-shrink: 0;
+  border-radius: 50%;
+  border: 0;
+  background: var(--c-canvas, var(--color-bg-hover, #f2f4f6));
+  color: var(--c-text-2, var(--color-text-secondary, #4e5968));
+  font-size: 18px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.lc-mf-list {
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 8px 12px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.lc-mf-opt {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--c-text, var(--color-text-primary, #191f28));
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.lc-mf-opt:active {
+  background: var(--c-canvas, var(--color-bg-hover, #f2f4f6));
+}
+
+.lc-mf-opt.is-selected {
+  background: var(--c-ink-surface, var(--color-text-primary, #191f28));
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.lc-mf-opt-main {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lc-mf-opt-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+}
+
+.lc-mf-cnt {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--c-text-3, var(--color-text-tertiary, #8b95a1));
+  font-variant-numeric: tabular-nums;
+}
+
+.lc-mf-opt.is-selected .lc-mf-cnt {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.lc-mf-check {
+  font-size: 14px;
+  line-height: 1;
+}
+
+/* 데스크톱에서도 카탈로그 검색창·정렬 버튼 높이 규격 통일 */
+body[data-page="catalog"] .toolrow .search2,
+body[data-page="catalog"] .toolrow .dd-btn {
+  height: 40px;
+  min-height: 40px;
+  box-sizing: border-box;
+}
+
+@media (max-width: 767px) {
+  /* 1줄 접힘 필터 트리거 묶음 — 모든 검색·필터·정렬 필드 세로폭 40px 동일 */
+  .lc-mf-bar {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    width: 100%;
+  }
+
+  .lc-mf-trigger {
+    width: 100%;
+    height: 40px;
+    min-height: 40px;
+    box-sizing: border-box;
+    padding: 0 12px;
+    border-radius: 12px;
+    border: 1px solid var(--c-border, var(--color-border-default, #e5e8eb));
+    background: var(--c-surface, var(--color-bg-surface, #ffffff));
+    color: var(--c-text-2, var(--color-text-secondary, #4e5968));
+    font: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    cursor: pointer;
+    text-align: left;
+  }
+
+  .lc-mf-trigger[hidden] {
+    display: none;
+  }
+
+  .lc-mf-trigger.is-active {
+    background: var(--c-ink-surface, var(--color-text-primary, #191f28));
+    border-color: var(--c-ink-surface, var(--color-text-primary, #191f28));
+    color: #ffffff;
+  }
+
+  .lc-mf-trigger-val {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .lc-mf-chev {
+    flex: none;
+    width: 16px;
+    height: 16px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0.72;
+  }
+
+  .lc-mf-chev svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  /* ================================================================
+     1. 카탈로그 (catalog/)
+     ================================================================ */
+  body[data-page="catalog"] #catSub {
+    display: none;
+  }
+
+  body[data-page="catalog"] .page-head {
+    gap: 4px;
+  }
+
+  body[data-page="catalog"] .catbar {
+    margin-top: 10px;
+    gap: 6px;
+  }
+
+  body[data-page="catalog"] .catbar > .row {
+    display: none;
+  }
+
+  body[data-page="catalog"] .toolrow {
+    flex-wrap: nowrap;
+    gap: 6px;
+    margin-top: 8px;
+  }
+
+  body[data-page="catalog"] .toolrow .search2 {
+    flex: 1 1 auto;
+    min-width: 0;
+    height: 40px;
+    min-height: 40px;
+    box-sizing: border-box;
+    padding: 0 10px;
+    gap: 6px;
+  }
+
+  body[data-page="catalog"] .toolrow .search2 input {
+    font-size: 14px;
+    min-width: 0;
+  }
+
+  body[data-page="catalog"] .toolrow .dd {
+    flex: 0 0 auto;
+  }
+
+  body[data-page="catalog"] .toolrow .dd-btn {
+    height: 40px;
+    min-height: 40px;
+    box-sizing: border-box;
+    padding: 0 10px;
+    gap: 4px;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+
+  body[data-page="catalog"] .toolrow .dd-menu {
+    right: 0;
+    left: auto;
+    min-width: 148px;
+  }
+
+  body[data-page="catalog"] .count-line {
+    margin: 8px 0 4px;
+  }
+
+  /* ================================================================
+     2. 핫딜 (hotdeal/)
+     ================================================================ */
+  body[data-page="hotdeal"] .hd-eyebrow,
+  body[data-page="hotdeal"] .hd-hero-stats {
+    display: none;
+  }
+
+  body[data-page="hotdeal"] .hd-hero {
+    padding: 12px 0 8px;
+    gap: 6px;
+    border-bottom: 0;
+  }
+
+  body[data-page="hotdeal"] .hd-hero h1 {
+    font-size: 20px;
+    line-height: 1.25;
+  }
+
+  body[data-page="hotdeal"] .hd-hero-desc {
+    font-size: 12px;
+    margin-top: 4px;
+  }
+
+  /* 2026-12-23 목록 제목 옆 정렬 버튼은 카탈로그와 같이 36px (필터·검색창은 40px 유지). 누르는 영역은 위아래로 4px 넓힌다 */
+body[data-page="hotdeal"] .lc-list-head .lc-mf-sort-btn {
+  height: 36px;
+  min-height: 36px;
+  position: relative;
+}
+body[data-page="hotdeal"] .lc-list-head .lc-mf-sort-btn::before {
+  content: "";
+  position: absolute;
+  inset: -4px 0;
+}
+
+body[data-page="hotdeal"] .hd-controls {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 6px;
+    margin-top: 6px;
+  }
+
+  body[data-page="hotdeal"] .hd-search {
+    flex: 1 1 auto;
+    min-width: 0;
+    height: 40px;
+    min-height: 40px;
+    box-sizing: border-box;
+    padding: 0 10px;
+  }
+
+  body[data-page="hotdeal"] .hd-search input {
+    font-size: 14px;
+    min-width: 0;
+  }
+
+  body[data-page="hotdeal"] .hd-sorts {
+    display: none;
+  }
+
+  body[data-page="hotdeal"] .lc-mf-sort-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+    flex: 0 0 auto;
+    height: 40px;
+    min-height: 40px;
+    box-sizing: border-box;
+    padding: 0 10px;
+    border-radius: 12px;
+    border: 1px solid var(--c-border, #e5e8eb);
+    background: var(--c-surface, #ffffff);
+    color: var(--c-text-2, #4e5968);
+    font: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+
+  body[data-page="hotdeal"] .lc-mf-sort-btn.is-active {
+    background: var(--c-ink-surface, #191f28);
+    border-color: var(--c-ink-surface, #191f28);
+    color: #ffffff;
+  }
+
+  body[data-page="hotdeal"] .hd-filters {
+    margin-top: 6px;
+    gap: 6px;
+  }
+
+  body[data-page="hotdeal"] .hd-filters > .hd-chiprow {
+    display: none;
+  }
+
+  /* ================================================================
+     3. 통합 가격 트래커 (tracker/)
+     ================================================================ */
+  body[data-page="tracker"] .app-shell {
+    padding-top: calc(10px + env(safe-area-inset-top, 0px));
+  }
+
+  body[data-page="tracker"] .brand-wrap {
+    flex: 1 1 100%;
+    max-width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+
+  body[data-page="tracker"] div.brand-kicker {
+    display: none;
+  }
+
+  body[data-page="tracker"] a.brand-kicker {
+    max-width: 100%;
+    margin-bottom: 2px;
+  }
+
+  body[data-page="tracker"] .app-header {
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+
+  body[data-page="tracker"] .tracker-title-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    width: 100%;
+  }
+
+  body[data-page="tracker"] .app-title {
+    flex: 1 1 auto;
+    min-width: 0;
+    font-size: 20px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: nowrap;
+    white-space: nowrap;
+  }
+
+  body[data-page="tracker"] .tracker-auth {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+  }
+
+  body[data-page="tracker"] .header-actions {
+    display: none;
+  }
+
+  body[data-page="tracker"] .kpi-grid {
+    display: none;
+  }
+
+  body[data-page="tracker"] .platform-bar {
+    margin-bottom: 0;
+  }
+
+  body[data-page="tracker"] .platform-tabs,
+  body[data-page="tracker"] .chips-scroll {
+    display: none;
+  }
+
+  body[data-page="tracker"] .toolbar {
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+
+  body[data-page="tracker"] .lc-mf-search-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    width: 100%;
+  }
+
+  body[data-page="tracker"] .lc-mf-search-row .search-wrap {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  body[data-page="tracker"] .search-input {
+    height: 40px;
+    min-height: 40px;
+    box-sizing: border-box;
+    font-size: 13px;
+    padding: 0 30px 0 34px;
+    border-radius: 12px;
+  }
+
+  body[data-page="tracker"] .search-icon {
+    left: 11px;
+  }
+
+  body[data-page="tracker"] .lc-mf-search-row #btnOpenAdd {
+    flex: 0 0 auto;
+    height: 40px;
+    min-height: 40px;
+    box-sizing: border-box;
+    padding: 0 10px;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+    border-radius: 12px;
+  }
+}
+
+/* 2026-12-23 트래커 모바일: 필터 2단(플랫폼 | 상태·카테고리)을 검색 행 위에 배치, 4개 컨트롤 모두 40px */
+@media (max-width: 767px) {
+  body[data-page="tracker"] #lcMfTrackerBar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 6px;
+  }
+
+  body[data-page="tracker"] #lcMfTrackerBar .lc-mf-trigger {
+    width: 100%;
+    min-width: 0;
+  }
+}
+
+@media (max-width: 359px) {
+  body[data-page="tracker"] #lcMfTrackerBar .lc-mf-trigger {
+    padding: 0 8px;
+    gap: 4px;
+    font-size: 12px;
+  }
+}
+
+/* ================================================================
+   공통 검색 버튼 + 목록 상단 헤더 (전체 건수 좌측 · 정렬 우측)
+   ================================================================ */
+.lc-search-btn {
+  flex: 0 0 auto;
+  height: 40px;
+  min-height: 40px;
+  box-sizing: border-box;
+  padding: 0 14px;
+  border-radius: 12px;
+  border: 1px solid var(--c-ink-surface, var(--color-text-primary, #191f28));
+  background: var(--c-ink-surface, var(--color-text-primary, #191f28));
+  color: #ffffff;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lc-list-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 12px 0 8px;
+  min-height: 36px;
+}
+
+.lc-list-head .count-line {
+  margin: 0 !important;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.lc-list-head .dd {
+  flex: 0 0 auto;
+}
+
+body[data-page="catalog"] .lc-list-head .dd-btn {
+  height: 36px;
+  min-height: 36px;
+  box-sizing: border-box;
+  padding: 0 10px;
+  gap: 4px;
+  font-size: 12.5px;
+  white-space: nowrap;
+}
+
+body[data-page="hotdeal"] .hd-controls {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+/* 2026-12-23 카탈로그·핫딜 검색창 border-radius 를 필터 트리거('모든 대분류', 12px)와 통일 */
+body[data-page="catalog"] .toolrow .search2,
+body[data-page="hotdeal"] .hd-search {
+  border-radius: 12px;
+}
