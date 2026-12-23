@@ -5604,68 +5604,92 @@
   },
   "2026-12-23": {
    "all": {
-    "n": 11,
-    "median": 300000,
-    "p25": 200000,
+    "n": 12,
+    "median": 290000,
+    "p25": 177500,
     "p75": 400000,
-    "min": 150000,
+    "min": 130000,
     "max": 700000,
     "lowSample": false,
     "shown": true,
     "newRef": 410000,
-    "refRatio": 0.7317
+    "refRatio": 0.7073
    },
    "newRef": 410000,
    "headlineVariant": "기본",
    "sanity": null,
    "variants": {
     "2세대": {
-     "n": 8,
-     "median": 635000,
-     "p25": 500000,
-     "p75": 690000,
-     "min": 450000,
+     "n": 17,
+     "median": 620000,
+     "p25": 600000,
+     "p75": 667500,
+     "min": 500000,
      "max": 700000,
      "lowSample": false,
      "shown": true,
      "newRef": 758000,
-     "refRatio": 0.8377
+     "refRatio": 0.8179
     },
     "기본": {
-     "n": 11,
-     "median": 300000,
-     "p25": 200000,
+     "n": 12,
+     "median": 290000,
+     "p25": 177500,
      "p75": 400000,
-     "min": 150000,
+     "min": 130000,
      "max": 700000,
      "lowSample": false,
      "shown": true,
      "newRef": 410000,
-     "refRatio": 0.7317
+     "refRatio": 0.7073
     },
     "oled": {
-     "n": 4,
-     "median": 224000,
-     "p25": 157500,
-     "p75": 276250,
+     "n": 6,
+     "median": 212500,
+     "p25": 184750,
+     "p75": 248750,
      "min": 139000,
      "max": 290000,
      "lowSample": true,
      "shown": false,
      "newRef": 465000,
-     "refRatio": 0.4817
+     "refRatio": 0.457
+    },
+    "256gb+2세대": {
+     "n": 1,
+     "median": 880000,
+     "p25": 880000,
+     "p75": 880000,
+     "min": 880000,
+     "max": 880000,
+     "lowSample": true,
+     "shown": false,
+     "newRef": 758000,
+     "refRatio": 1.1609
+    },
+    "512gb+oled": {
+     "n": 2,
+     "median": 420000,
+     "p25": 380000,
+     "p75": 460000,
+     "min": 380000,
+     "max": 460000,
+     "lowSample": true,
+     "shown": false,
+     "newRef": 465000,
+     "refRatio": 0.9032
     },
     "라이트": {
-     "n": 7,
-     "median": 159000,
-     "p25": 120000,
+     "n": 8,
+     "median": 157000,
+     "p25": 126250,
      "p75": 200000,
      "min": 99000,
      "max": 210000,
-     "lowSample": true,
-     "shown": false,
+     "lowSample": false,
+     "shown": true,
      "newRef": 279800,
-     "refRatio": 0.5683
+     "refRatio": 0.5611
     },
     "256gb+라이트": {
      "n": 1,
@@ -5681,7 +5705,7 @@
     }
    },
    "platforms": {
-    "joongna": null,
+    "joongna": 600000,
     "hellomarket": 300000,
     "bunjang": 157000
    },
@@ -5732,6 +5756,17 @@
     },
     {
      "platform": "hellomarket",
+     "id": "182948950",
+     "title": "닌텐도 스위치",
+     "price": 200000,
+     "variant": "기본",
+     "postedAt": "2025-07-31T22:26:07+09:00",
+     "region": null,
+     "url": "https://www.hellomarket.com/item/182948950",
+     "image": "https://ccimg.hellomarket.com/images/2025/item/07/31/19/2707776_6092395_1.jpg?size=s4"
+    },
+    {
+     "platform": "hellomarket",
      "id": "181423218",
      "title": "닌텐도 스위치 마리오 레드 블루 미개봉 + 슈퍼마리오 3D월드 퓨리월드",
      "price": 400000,
@@ -5740,20 +5775,17 @@
      "region": null,
      "url": "https://www.hellomarket.com/item/181423218",
      "image": "https://ccimg.hellomarket.com/images/2026/item/08/12/13/4438201_5018608_1.jpg?size=s4"
-    },
-    {
-     "platform": "hellomarket",
-     "id": "178766891",
-     "title": "닌텐도 스위치 포트나이트 미개봉 + 슈퍼마리오 3D월드 퓨리월드 미개봉",
-     "price": 400000,
-     "variant": "기본",
-     "postedAt": "2026-12-23T07:15:24+09:00",
-     "region": null,
-     "url": "https://www.hellomarket.com/item/178766891",
-     "image": "https://ccimg.hellomarket.com/images/2026/item/08/18/07/5923559_5018608_1.jpg?size=s4"
     }
    ],
    "auditSample": [
+    {
+     "platform": "joongna",
+     "id": "235064127",
+     "title": "(안전결제) 닌텐도 스위치2 풀박(영수증) + 프로컨2 + 삼성 SD 256기가 + 시간의 오카리나 + 호리파우치",
+     "price": 880000,
+     "variant": "256gb+2세대",
+     "url": "https://web.joongna.com/product/235064127"
+    },
     {
      "platform": "bunjang",
      "id": "455980273",
@@ -5787,6 +5819,46 @@
      "url": "https://www.hellomarket.com/item/185030189"
     },
     {
+     "platform": "joongna",
+     "id": "235069098",
+     "title": "닌텐도 스위치2 일반판 판매합니다",
+     "price": 550000,
+     "variant": "2세대",
+     "url": "https://web.joongna.com/product/235069098"
+    },
+    {
+     "platform": "joongna",
+     "id": "235081208",
+     "title": "닌텐도 스위치2 판매합니다",
+     "price": 600000,
+     "variant": "2세대",
+     "url": "https://web.joongna.com/product/235081208"
+    },
+    {
+     "platform": "joongna",
+     "id": "235010018",
+     "title": "닌텐도 스위치2 풀박스",
+     "price": 600000,
+     "variant": "2세대",
+     "url": "https://web.joongna.com/product/235010018"
+    },
+    {
+     "platform": "joongna",
+     "id": "235068216",
+     "title": "닌텐도 스위치 2 새상품급",
+     "price": 600000,
+     "variant": "2세대",
+     "url": "https://web.joongna.com/product/235068216"
+    },
+    {
+     "platform": "joongna",
+     "id": "235079868",
+     "title": "닌텐도 스위치2",
+     "price": 610000,
+     "variant": "2세대",
+     "url": "https://web.joongna.com/product/235079868"
+    },
+    {
      "platform": "hellomarket",
      "id": "183224274",
      "title": "닌텐도 스위치 2",
@@ -5795,12 +5867,52 @@
      "url": "https://www.hellomarket.com/item/183224274"
     },
     {
+     "platform": "joongna",
+     "id": "235057164",
+     "title": "(미개봉) 닌텐도 스위치 2 본체 새제품 팝니다.",
+     "price": 620000,
+     "variant": "2세대",
+     "url": "https://web.joongna.com/product/235057164"
+    },
+    {
+     "platform": "joongna",
+     "id": "235046581",
+     "title": "닌텐도 스위치 2 풀세트",
+     "price": 650000,
+     "variant": "2세대",
+     "url": "https://web.joongna.com/product/235046581"
+    },
+    {
+     "platform": "joongna",
+     "id": "235070233",
+     "title": "닌텐도 스위치 2",
+     "price": 650000,
+     "variant": "2세대",
+     "url": "https://web.joongna.com/product/235070233"
+    },
+    {
      "platform": "hellomarket",
      "id": "185398273",
      "title": "닌텐도 스위치2 미개봉 세제품",
      "price": 660000,
      "variant": "2세대",
      "url": "https://www.hellomarket.com/item/185398273"
+    },
+    {
+     "platform": "joongna",
+     "id": "234973922",
+     "title": "닌텐도 스위치2 미개봉",
+     "price": 665000,
+     "variant": "2세대",
+     "url": "https://web.joongna.com/product/234973922"
+    },
+    {
+     "platform": "joongna",
+     "id": "234929445",
+     "title": "닌텐도 스위치2 미개봉 새상품(국내 매장판)",
+     "price": 670000,
+     "variant": "2세대",
+     "url": "https://web.joongna.com/product/234929445"
     },
     {
      "platform": "bunjang",
@@ -5827,12 +5939,44 @@
      "url": "https://www.hellomarket.com/item/176786677"
     },
     {
+     "platform": "joongna",
+     "id": "234455813",
+     "title": "닌텐도스위치 oled 마리오 ㅋㅍ 512gb A급",
+     "price": 380000,
+     "variant": "512gb+oled",
+     "url": "https://web.joongna.com/product/234455813"
+    },
+    {
+     "platform": "joongna",
+     "id": "234818297",
+     "title": "닌텐도 스위치1 OLED 판매 (삼성 SD 512gb)",
+     "price": 460000,
+     "variant": "512gb+oled",
+     "url": "https://web.joongna.com/product/234818297"
+    },
+    {
      "platform": "bunjang",
      "id": "457844759",
      "title": "닌텐도 스위치 OLED 본체",
      "price": 139000,
      "variant": "oled",
      "url": "https://m.bunjang.co.kr/products/457844759?imp_id=01M9BGXEZ60YC1JG870KNWA0E6&content_position=8"
+    },
+    {
+     "platform": "joongna",
+     "id": "235080272",
+     "title": "닌텐도 스위치 OLED 화이트 (23년 12월 구매, 풀구성·사제 파우치 서비스)",
+     "price": 200000,
+     "variant": "oled",
+     "url": "https://web.joongna.com/product/235080272"
+    },
+    {
+     "platform": "joongna",
+     "id": "234037026",
+     "title": "닌텐도 스위치 OLED 네온 레드/블루 풀박스",
+     "price": 212000,
+     "variant": "oled",
+     "url": "https://web.joongna.com/product/234037026"
     },
     {
      "platform": "bunjang",
@@ -5857,6 +6001,14 @@
      "price": 290000,
      "variant": "oled",
      "url": "https://www.hellomarket.com/item/185474317"
+    },
+    {
+     "platform": "joongna",
+     "id": "234953515",
+     "title": "닌텐도 스위치 프린세스 메이커 2 리제너레이션 한정판 미개봉 판매합니다.",
+     "price": 130000,
+     "variant": "기본",
+     "url": "https://web.joongna.com/product/234953515"
     },
     {
      "platform": "hellomarket",
@@ -5963,6 +6115,14 @@
      "url": "https://m.bunjang.co.kr/products/458271541?imp_id=01M9BGXEZ60YC1JG870KNWA0EX&content_position=34"
     },
     {
+     "platform": "joongna",
+     "id": "234094771",
+     "title": "닌텐도 스위치 라이트 자시안 자마젠타 에디션 팝니다",
+     "price": 145000,
+     "variant": "라이트",
+     "url": "https://web.joongna.com/product/234094771"
+    },
+    {
      "platform": "bunjang",
      "id": "428292270",
      "title": "닌텐도 스위치 라이트 코랄핑크+FIFA",
@@ -6004,12 +6164,12 @@
     }
    ],
    "auditSampleMeta": {
-    "kept": 31,
-    "saved": 31,
+    "kept": 48,
+    "saved": 48,
     "method": "전체 60건 이하 전수"
    }
   }
  },
- "updatedAt": "2026-12-23T10:42:12+09:00",
+ "updatedAt": "2026-12-23T14:42:10+09:00",
  "label": "닌텐도 스위치"
 }
