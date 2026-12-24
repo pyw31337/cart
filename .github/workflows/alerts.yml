@@ -10,8 +10,11 @@ on:
         description: 'true면 발송 없이 판정만'
         type: boolean
         default: true
-  schedule:
-    - cron: '50 0 * * *' # 09:50 KST — 09:20 로컬 판정·메일이 끝난 뒤(이미 보낸 알림은 channel 기록으로 건너뛴다)
+  # schedule 은 2026-12-24 에 껐다(CF_D1_TOKEN 시크릿이 없어 매일 실패, 판정·메일은 맥미니 로컬 09:20 작업이 매일 처리 중, 웹 푸시 구독 0건).
+  # 다시 켜는 조건: ① 웹 푸시 구독자가 생길 때 ② 로컬 09:20 작업을 없앨 때 — 둘 다 저장소 시크릿 CF_D1_TOKEN 등록 후에.
+  # 켜려면 아래 두 줄의 주석(#)을 풀면 된다.
+  # schedule:
+  #   - cron: '50 0 * * *' # 09:50 KST — 09:20 로컬 판정·메일이 끝난 뒤(이미 보낸 알림은 channel 기록으로 건너뛴다)
 permissions:
   contents: read
 concurrency:
