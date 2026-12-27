@@ -111,18 +111,24 @@ export async function onRequest(context) {
 
   // 존재 여부 일괄 확인 — 프론트가 사진 없는 품목만 골라 묻는다
   if (path === 'has') {
-    const hs = (url.searchParams.get('h') || '').split(',').filter((h) => KEY.test(h + '.webp')).slice(0, 300);
+    const hs = [...new Set((url.searchParams.get('h') || '').split(',').filter((h) => KEY.test(h + '.webp')))].slice(0, 300);
     if (!bucket) {
       return json({ have: [] });
     }
-    const got = await Promise.all(
-      hs.map((h) =>
-        bucket.head('thumbs/' + h + '.webp')
-          .then((o) => (o ? h : bucket.head(h + '.webp').then((o2) => (o2 ? h : null))))
-          .catch(() => null)
-      )
-    );
-    return json({ have: got.filter(Boolean) });
+    // 해시마다 head(최대 300개, 없으면 레거시 키까지 600개)를 날리면 이 경로 하나가
+    // CPU p99와 R2 Class B를 지배한다. 버킷 목록(1,000개/페이지)으로 한 번에 대조한다.
+    const want = new Set(hs);
+    const have = new Set();
+    let cursor;
+    do {
+      const listed = await bucket.list({ limit: 1000, cursor });
+      for (const o of listed.objects) {
+        const h = o.key.startsWith('thumbs/') ? o.key.slice(7, -5) : o.key.slice(0, -5);
+        if (want.has(h)) have.add(h);
+      }
+      cursor = listed.truncated ? listed.cursor : undefined;
+    } while (cursor && have.size < want.size);
+    return json({ have: hs.filter((h) => have.has(h)) });
   }
 
   // 사진 한 장
