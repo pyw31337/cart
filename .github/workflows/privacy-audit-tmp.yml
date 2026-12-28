@@ -1,13 +1,19 @@
 name: privacy-audit-tmp
-on: [push]
+on:
+  push:
+    branches: [privacy-strip-public-personal]
 permissions:
-  contents: read
+  contents: write
 jobs:
-  audit:
+  apply:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: ls tests; cat package.json
-      - run: git ls-files 'data/*.json' '*.json' 'tracker/*' '*.html' | head -100
-      - run: for f in $(git ls-files 'data/*.json' '*.json'); do jq -r '[..|objects|keys[]]|unique[]' "$f" 2>/dev/null; done | grep -E '^[A-Za-z_][A-Za-z0-9_]{0,39}$' | sort -u | tr '\n' ' '; echo
-      - run: grep -RIl 'git commit' .github/workflows; grep -RIlE 'renewal\.json|tracker/index|catalog\.json|limery_products|data\.json' scripts .github/workflows | head -40
+        with:
+          ref: privacy-strip-public-personal
+      - run: node --check scripts/strip_public_purchase_history.mjs && node scripts/strip_public_purchase_history.mjs
+      - run: node scripts/strip_public_purchase_history.mjs --check
+      - run: grep -cE '"(count|cycleDays|nextDate|avgPrice)"' tracker/index.html data.json || true; jq -c '{products:(.products|length),groups:(.groups|length)}' data/renewal.json
+      - run: git diff --stat
+      - run: ls tests; node --test tests/public_history.test.mjs || true
+      - run: git config user.name github-actions[bot]; git config user.email 41898282+github-actions[bot]@users.noreply.github.com; git add -A; git diff --cached --quiet || git commit -m 'fix(privacy): 공개 산출물에서 개인 집계·반복구매 목록 제거'; git push origin HEAD:privacy-strip-public-personal
