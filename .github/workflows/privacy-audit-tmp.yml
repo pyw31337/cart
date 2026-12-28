@@ -7,7 +7,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: git ls-files
-      - run: for f in $(git ls-files '*.json'); do echo "== $f"; jq -c '[..|objects|keys[]]|group_by(.)|map({key:.[0],value:length})|from_entries' "$f" || echo parse-err; done
-      - run: for f in $(git ls-files '*.html'); do echo "== $f"; grep -oE '"[A-Za-z_][A-Za-z0-9_]*"[[:space:]]*:' "$f" | sort | uniq -c | sort -rn | head -80; done
-      - run: grep -RInoE 'cycleDays|nextDate|avgPrice|minPrice|maxPrice|lastPrice|targetPrice|renewal|lastDate|firstDate|rebuy' --include='*.py' --include='*.mjs' --include='*.js' --include='*.yml' . || true
+      - run: git ls-files | grep -E '^(data|tracker|scripts|tests|limery|catalog)/|^[^/]+\.(json|html|js)$' || true
+      - run: for f in $(git ls-files 'data/*.json' '*.json'); do echo "== $f"; jq -c '[..|objects|keys[]]|group_by(.)|map({key:.[0],value:length})|from_entries' "$f" || echo parse-err; done
+      - run: grep -oE '"[A-Za-z_][A-Za-z0-9_]*"[[:space:]]*:' tracker/index.html | sort | uniq -c | sort -rn | head -60
+      - run: grep -RInoE 'cycleDays|nextDate|avgPrice|minPrice|maxPrice|lastPrice|targetPrice|renewal|lastDate|firstDate|rebuy' --include='*.py' --include='*.mjs' --include='*.js' --include='*.yml' scripts tests catalog .github 2>/dev/null | head -120 || true
