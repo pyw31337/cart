@@ -7,7 +7,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: ls data/*.json *.json tracker scripts tests 2>/dev/null; ls .github/workflows
-      - run: for f in data/*.json *.json; do echo "== $f"; jq -c '[..|objects|keys[]]|group_by(.)|map({key:.[0],value:length})|from_entries' "$f" || echo parse-err; done
-      - run: grep -oE '"[A-Za-z_][A-Za-z0-9_]*"[[:space:]]*:' tracker/index.html | sort | uniq -c | sort -rn | head -60
-      - run: grep -RIlE 'cycleDays|nextDate|avgPrice|renewal' --include='*.py' --include='*.mjs' --include='*.js' --include='*.yml' scripts tests .github 2>/dev/null || true
+      - run: ls tests; cat package.json
+      - run: git ls-files 'data/*.json' '*.json' 'tracker/*' '*.html' | head -100
+      - run: for f in $(git ls-files 'data/*.json' '*.json'); do jq -r '[..|objects|keys[]]|unique[]' "$f" 2>/dev/null; done | grep -E '^[A-Za-z_][A-Za-z0-9_]{0,39}$' | sort -u | tr '\n' ' '; echo
+      - run: grep -RIl 'git commit' .github/workflows; grep -RIlE 'renewal\.json|tracker/index|catalog\.json|limery_products|data\.json' scripts .github/workflows | head -40
