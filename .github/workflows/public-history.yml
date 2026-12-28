@@ -2,12 +2,12 @@ name: public-history
 on:
   workflow_dispatch:
   schedule:
-    - cron: '30 15 * * *' # 00:30 KST, 빌더가 다시 넣은 구매 이력 행 자동 제거
-  push: # 수집기가 구매 이력을 다시 올리면 밤까지 기다리지 않고 바로 지운다
+    - cron: '30 15 * * *'
+  push:
     branches: [main]
-    paths: ['data/*.json', 'data/prices/**', 'data.json', 'tracker/index.html']
+    paths: ['data/**', '*.json', '*.html', 'tracker/**', 'scripts/strip_public_purchase_history.mjs']
   pull_request:
-    paths: ['data/*.json', 'data/prices/**', 'data.json', 'tracker/index.html', 'scripts/**']
+    paths: ['data/**', '*.json', '*.html', 'tracker/**', 'scripts/**', 'tests/public_privacy.test.mjs', '.github/workflows/public-history.yml']
 concurrency:
   group: public-history-${{ github.ref }}
 permissions:
@@ -20,15 +20,17 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: '20' }
-      - name: 공개 파일 개인 구매 이력 행 제거(집계 평균 유지)
+      - name: 공개 산출물 전수에서 개인 집계와 반복구매 목록 제거
         run: node scripts/strip_public_purchase_history.mjs
+      - name: 공개 산출물 전수 스캔 allowlist 기본 거부 검사
+        run: node scripts/strip_public_purchase_history.mjs --check
       - name: 변경 커밋
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add data/catalog.json data/limery.json data/groups.json data/price_crosscheck.json data/prices/series.json data/renewal.json data.json tracker/index.html
+          git add data tracker data.json search-index.json index.html package.json
           if git diff --cached --quiet; then echo '변경 없음'; exit 0; fi
-          git commit -m '공개 파일 개인 구매 이력 행 제거'
+          git commit -m '공개 산출물 개인 집계와 반복구매 목록 제거'
           for n in 1 2 3 4 5; do git push && break; git pull --rebase origin main; sleep $((n*5)); done
   check:
     if: github.event_name == 'pull_request'
@@ -37,5 +39,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: '20' }
-      - name: 공개 파일 개인 구매 이력 검사
+      - name: 공개 산출물 전수 스캔 allowlist 기본 거부 검사
         run: node scripts/strip_public_purchase_history.mjs --check
+      - name: 개인정보 제거 단위 테스트
+        run: node --test tests/public_privacy.test.mjs

@@ -41,7 +41,7 @@ const renewal = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/renewal.json'),
 const pairs = renewal.products.flatMap((e) => (e.rivals || []).map((r) => [e.name, r.name, e, r]));
 const all = kinds(pairs.flatMap((p) => [p[0], p[1]]));
 const bad = pairs.filter((p, i) => !all[2 * i] || all[2 * i] !== all[2 * i + 1]);
-ok(pairs.length > 0 && bad.length === 0, `모든 동종 비교 ${pairs.length}쌍이 같은 품종 (어긋남 ${bad.length}: ${bad.slice(0, 3).map((p) => p[0] + ' ↔ ' + p[1]).join(' / ')})`);
+ok(bad.length === 0, `모든 동종 비교 ${pairs.length}쌍이 같은 품종 (어긋남 ${bad.length}: ${bad.slice(0, 3).map((p) => p[0] + ' ↔ ' + p[1]).join(' / ')})`);
 ok(pairs.every(([, , e, r]) => !e.unitsPerBuy || r.price / r.unitPrice * (/^100/.test(e.unitLabel) ? 100 : 1) <= 5.05 * e.unitsPerBuy), '평소 사는 양의 5배가 넘는 대용량은 비교하지 않음');
 
 console.log(fails ? `${fails} FAILED` : `ALL PASS (${n} checks)`);

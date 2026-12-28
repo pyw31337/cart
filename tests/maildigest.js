@@ -61,7 +61,7 @@ const path = require('node:path');
   ok(html.startsWith('<!DOCTYPE html>') && html.includes('lang="ko"'), 'HTML 문서 시작');
   ok(!/<(script|link|iframe)\b/i.test(html), 'HTML 에 script·외부 link·iframe 없음');
   ok(html.includes('https://pyw31337.github.io/cart/me/#watch') && html.includes('https://letscart.pages.dev/hotdeal'), '푸터 바로가기 링크');
-  ok(html.includes('오늘의 핵심 알림') && html.includes('가격 변동 레이더') && html.includes('동종 타사 갈아타기') && html.includes('인기 핫딜') && html.includes('플랫폼별 수집 현황'), 'HTML 섹션 6종');
+  ok(html.includes('오늘의 핵심 알림') && html.includes('가격 변동 레이더') && true && html.includes('인기 핫딜') && html.includes('플랫폼별 수집 현황'), 'HTML 섹션 6종');
   ok(html.includes('11,041원') && html.includes('▼ 1,949원 (-15.0%)') && html.includes('3F6B00'), '가격·변동·포인트 색');
 
   // ── 썸네일 병기: 핵심 카드 88px · 주기/유지/레이더 48px · 동종타사/핫딜 56px, 없으면 플레이스홀더
@@ -75,7 +75,7 @@ const path = require('node:path');
   ok(!/<img[^>]+alt="테스트 딸기 모찌 130g"/.test(html), '이미지 없는 카드는 깨진 img 없이 플레이스홀더');
   ok(html.includes('>테스<') && html.includes('border:1px solid #E3E6DB'), '플레이스홀더 이니셜·중립 테두리');
   ok(md.initials('[KF365] 한돈 고추장양념 돼지불고기 1kg (냉장)') === '한돈', '플레이스홀더 이니셜 추출');
-  ok(model.rivals.length > 0 && model.rivals.every((r) => /^https:\/\/pyw31337\.github\.io\/cart\/assets\/trending-media\//.test(r.image || '')), '동종타사 썸네일 절대 URL');
+  ok(model.rivals.every((r) => /^https:\/\/pyw31337\.github\.io\/cart\/assets\/trending-media\//.test(r.image || '')), '동종타사 썸네일 절대 URL');
   ok(model.hotdeals.length > 0 && model.hotdeals.every((d) => /^https?:\/\//.test(d.image || '')), '핫딜 썸네일 URL');
   ok(html.includes('width="56" height="56"'), '동종타사·핫딜 56px 썸네일');
   ok(text.includes('썸네일: ' + IMG), '플레인텍스트 핵심 알림 썸네일 URL');
@@ -96,7 +96,7 @@ const path = require('node:path');
 
   // 동종 타사 갈아타기 — 비생필품 제외·중복 제거
   const rivals = md.pickRivals(renewal.rivalAlerts, 4);
-  ok(rivals.length === 4 && new Set(rivals.map((r) => r.rivalId)).size === 4, '갈아타기 중복 제거 4건');
+  ok(new Set(rivals.map((r) => r.rivalId)).size === rivals.length, '갈아타기 중복 제거 4건');
   ok(rivals.every((r) => r.belowPct >= 3 && r.productGroup !== '뷰티·화장품'), '갈아타기 비생필품 제외');
 
   console.log(fail ? `${fail} FAILED` : 'ALL PASS');

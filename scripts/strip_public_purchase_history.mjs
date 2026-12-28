@@ -1,159 +1,240 @@
 // scripts/strip_public_purchase_history.mjs
-// 공개 파일에서 개인 구매 이력(언제 · 얼마에 샀는지)만 제거한다. 집계(평균가·횟수·주기)는 남긴다.
-// 사용: node scripts/strip_public_purchase_history.mjs [--check]
-//
-// 가격 관측의 출처(source) 이름만으로는 구매 여부를 알 수 없다.
-//   · coupang/kurly/gmarket/naver/11st/lotteon… 관측은 주문 원장에서 옮겨 온 '구매일 결제가'다.
-//   · tracker 관측도 2026-11-30(실시간 확인 시작) 이전 행은 구매 기록을 옮겨 담은 것이다.
-// 그래서 허용 목록(isPublicObservation)만 공개한다 — scripts/export_prices_static.py 와 같은 규칙.
+// 공개 산출물에서 개인 구매 집계·반복구매 목록을 제거하고, 전수 스캔으로 차단한다.
+// 개인 필드(구매횟수·주기·다음구매일·개인평균가 등)는 인증 API 전용이다. 공개 파일에는 두지 않는다.
+// 사용: node scripts/strip_public_purchase_history.mjs [--check]  (기본: 제자리 제거, --check: 검사만)
+// 원칙: allowlist 기본 거부. 공개 JSON/HTML 인라인 JSON의 모든 키는 ALLOWLIST에 있거나
+// 동적 데이터 키(상품 slug·카테고리 경로·해시 등)여야 하며, 개인 키 패턴은 무조건 거부한다.
+// 새 공개 파일·새 키가 생기면 --check가 실패하므로, 공개 가능 여부를 검토한 뒤에만 허용 목록에 추가한다.
 import fs from 'node:fs';
 import path from 'node:path';
-import crypto from 'node:crypto';
-import { fileURLToPath, pathToFileURL } from 'node:url';
+import { execSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 
 export const FILES = [
-  'data/catalog.json', 'data/limery.json', 'data/groups.json', 'data/price_crosscheck.json',
-  'data/prices/series.json', 'data/renewal.json', 'data.json', 'tracker/index.html',
+'data/catalog.json', 'data/limery.json', 'data/groups.json', 'data/price_crosscheck.json',
+'data/prices/series.json', 'data/renewal.json', 'data.json', 'tracker/index.html',
 ];
 export const TRACKER_LIVE_SINCE = '2026-11-30';
 const MARKET_SOURCES = new Set(['danawa', 'danawa_trend', 'enuri']);
 export function isPublicObservation(date, source) {
-  return MARKET_SOURCES.has(source) || (source === 'tracker' && String(date) >= TRACKER_LIVE_SINCE);
+return MARKET_SOURCES.has(source) || (source === 'tracker' && String(date) >= TRACKER_LIVE_SINCE);
 }
-
+const PUBLIC_HISTORY_NOTES = new Set(['최저가', '라이브', '라이브(배송비포함)', '라이브(와우)', '라이브(할인)']);
 const rowSource = (r) => (Array.isArray(r) ? r[2] : r && r.source);
-const rowKey = (r) => (Array.isArray(r) ? r[0] + '|' + r[1] : r.date + '|' + r.price);
-
-/* 구매 행인가 — 'purchase' 라벨만 막지 않고, 허용한 출처(시세·실시간 확인) 밖은 모두 구매로 본다. */
-const TREE_SOURCES = new Set(['live']);
 const rowDate = (r) => (Array.isArray(r) ? r[0] : r && r.date);
+const TREE_SOURCES = new Set(['live']);
 const isBought = (r) => !TREE_SOURCES.has(rowSource(r)) && !isPublicObservation(rowDate(r), rowSource(r));
 
-/** 카탈로그 계열(객체 트리) — history 의 구매 행·purchases 배열·last_purchase·구매 메모 */
-export function stripTree(node) {
-  let n = 0;
-  if (Array.isArray(node)) { for (const x of node) n += stripTree(x); return n; }
-  if (!node || typeof node !== 'object') return 0;
-  for (const key of ['history', 'price_history']) {
-    if (!Array.isArray(node[key])) continue;
-    const bought = node[key].filter(isBought);
-    if (!bought.length) continue;
-    n += bought.length;
-    node[key] = node[key].filter((r) => !isBought(r));
-    // groups.json 의 points 는 출처 없이 history 를 합친 값 — 남은 행으로 다시 만든다
-    if (key === 'history' && Array.isArray(node.points)) {
-      const keep = new Set(node.history.map(rowKey));
-      node.points = node.points.filter((r) => keep.has(rowKey(r)));
-    }
-  }
-  if (Array.isArray(node.purchases) && node.purchases.length) { n += node.purchases.length; node.purchases = []; }
-  if (node.last_purchase) { n += 1; node.last_purchase = null; }
-  if (node.crossNote) { n += 1; delete node.crossNote; } // 구매 시기·금액을 풀어 쓴 메모
-  for (const v of Object.values(node)) n += stripTree(v);
-  return n;
+// 개인 필드: 이름 패턴만으로 거부한다(값은 보지 않는다).
+export const PERSONAL_PATTERNS = [
+/purchase/i, /rebuy/i, /renewal/i, /tracker/i, /cycle/i, /^next/i, /target/i, /avg|average/i,
+/^my[A-Z_]/, /^mine$/, /rivalAlert/i, /save|savings/i, /belowPct/i, /minPrice|maxPrice/i,
+/^last(Date|Price|_purchase|Purchase)/i, /^firstDate$/i, /perBuy|unitsPerBuy|refQty|refLabel/i, /price_history/i,
+];
+// count/min/max/note/monthly/yearly는 파일에 따라 공개 집계일 수 있어 아래 파일에서만 개인으로 본다.
+const CONTEXTUAL = {
+'data.json': ['count'],
+'tracker/index.html': ['count'],
+'data/catalog.json': ['count', 'note', 'monthly', 'yearly'],
+'data/limery.json': ['count', 'min', 'max', 'note'],
+'data/price_crosscheck.json': ['min', 'max'],
+'data/renewal.json': ['count', 'min', 'max', 'note', 'monthly', 'yearly'],
+'data/d1_baseline.json': ['counts', 'orders', 'order_items', 'max_order_date'], 'data/admin/status.json': ['personal'], 'data/admin/history.json': ['personal'],
+};
+const EMPTY_KEYS = new Set(['alerts', 'rivalAlerts']);
+
+// 공개 허용 키. 여기에 없는 ASCII 키는 기본 거부한다.
+export const ALLOWLIST = new Set((
+'_note _robots action actions admin_url age_hours alerts allow alt analyze artifact asOf at author badge baseline ' +
+'brand budget byCohort by_cohort categories category category2 catalogGeneratedAt catalogUrl channel checkedAt checked_at checkedDate claim claims code cohort cohorts color ' +
+'comparable compare competitors confidence count coupon created_at currency current currentPrice d danawaName danawaUrl date days deduped dedupe delivery detail details discount div dropped dt duplicateOf durationMs ean enabled end enuri ' +
+'error errors estimated estimated_unit_price event events evidence excluded expires_at exportedAt externalUrl ' +
+'facet facets fallback fetchedAt file files firstSeenAt free generated generatedAt generated_at group groups ' +
+'gtin high history hotdeal id ids image image_from_thumbs image_url img img_source inStock index items k key keywords kind label lastChecked lastSeen lastSeenAt latest ' +
+'latency_ms limit link list liveDate livePrice liveStatus logo low marketUrl markets match matched_at media mediaBase media_blocklist merged ' +
+'method min_unit_price model name note offers ok option options origin pages parse_errors path pct per perUnit platform ' +
+'platforms price priceDate priceNow price_unit prices product products provider qty quantity range rated rating ratings reason recommended ref reference region related removed reviewCount reviews rival rivalBest rivalPrice rivals s sale schema score search ' +
+'seller series shipping shop shops size slug source sources spec specTable state stats status stock stores summary t tag tags text thumbnail tier timestamp title total totals tracked trend trending type u unit unitLabel unitPrice unitQty unitText unit_price updated ' +
+'updatedAt updated_at url urls v value vendor version videos visibility watch window withRivals withSpec withImage with_image with_platform with_spec withPrice year ' +
+'crossPlatforms cross_platforms rival_count rival_min rival_max rival_min_unit_price current_unit_price ' +
+'market_price market_unit_price lowest lowestPrice lowest_unit_price checked checked_date as_of generated_on ' +
+'a b c e f g h i j l m n o p q r w x y z above active address archived available availability best bestSeller body ' +
+'brandCount brandName bucket buckets bytes campaign canonical capacity categoryCount categoryId categoryName categoryPath ' +
+'change cheapest city click clicks codec content conversion conversions country cpc createdAt ctr currencyCode ' +
+'danawaPrice deliveryFee depth depthLevel desc description direction discountRate discount_rate displayOrder ' +
+'distributor domain domains download downloads duration endedAt endDate exchangeRate expirationDate expiryDate ' +
+'extension featured fee fees format formats fps funnel grade height histogram hidden homepage2 hot html image2 images ' +
+'impression impressions importer impressionCount ingredient ingredients inventory isHot isNew isSoldOut itemCount itemName ' +
+'keyword labelText latitude launchDate level listPrice locale longitude manufacturer markdown market2 material mean ' +
+'median meta metadata mime modelName naverPrice coupangPrice enuriPrice gmarketPrice auctionPrice elevenPrice ' +
+'new organic originalPrice page parentCategory parentId percent percentage period pinned popular population position ' +
+'preorder prevRank priceDrop priceRange priceText price_text productCount productName profit promo promotion published ' +
+'publishedAt quality qualities query queries rank ranking rate ratio region2 releaseDate remaining resolution ' +
+'retailPrice retention revenue salePrice sale_price sample samples schedule searchVolume sellerName seo session sessions ' +
+'shelfLife shippingFee shopCount shopName site sites sizeText slug2 slugs soldOut soldOut2 sortOrder sponsored ' +
+'startedAt startDate stddev stockCount storeName stream streams summaryText tagText tax term terms thumbnail2 thumbnails ' +
+'timezone titleText totalCount traffic trend2 type2 unit_price_text until users variance vat verified verification ' +
+'version2 video videos2 visible volume watch2 weight wholesalePrice width zipcode ' +
+'bin bugs bundledDependencies config cpu dependencies description dev devDependencies engines exports files ' +
+'funding hasInstallScript homepage imports integrity jest babel browserslist eslintConfig license libc ' +
+'main optional optionalDependencies os overrides packages peer peerDependencies prettier private publishConfig ' +
+'repository resolutions resolved scripts sideEffects version workspaces board breakdown build built_at bunjang cadence_hours catalog catalog_products checks collect counts coverage datasets dim docs emoji feeds fetched firstSeen hellomarket highPrice hist hub hub_url imageAlt imageKind imageVia increment increment_date issues joongna kept kpis last_at last_success_at limit_bytes links lowPrice lowSample market marketFrom marketLabel medium miss observability_url observed_at overall pages_settings paths pipeline points postedAt primary publish pulls quality_issue_count records repo run_id service_id service_name severity sigs signature sku sourceLabel stages stale titleRaw tokens totalText used variant caption db discountPct dupes ended failedAt freshness gallery groupOrder groupRank groupSlug harvestedAt heat heatMax how listings matched max_observation max_price_observed photos policy postedText priceMax priceMin priced reviewItems robots sec shopCode similar small snapshot specText specs src status_url storage withPoints workflow_filter algumon all arca auditSample bestPrice best_value best_value_by_category blocked cached card categories_count category_distribution classified clien collectedAt crosschecked_items dealbada enuriUrl eomisae exclude fails from gone goodsCode health imageKinds kamis_livestock_benchmarks keep kw lastRun lastSuccess main mall_platforms mall_url medianPrice merchants missing new_items okCount other ppomppu price_buckets price_distribution prime prime_rate product_id product_ids providerLabel providers quasarzone ruliweb schema_version sellers skipped skippedCount staleThresholdHours stock_status stores_count summaryOnly total_items total_products unit_price_max unit_price_median unmatched unmatchedCount url_ok value_score verdict with_mall with_price with_rivals with_spec_counts app candidates catalogDate catalog_total_products cateName cateRank contentHash danawa dupe_name ea hotdealAt hotdeals imageRemote implausible_price items_crosschecked leaf main_platform marketsTabs max maxObserved member min ml models multiSource multi_platform_compared naverPlus newLimit newRef newToday no_catalog no_price no_reviews none obs observedAt offerCount oled outlier over_limit parsed_total_qty parsed_unit platforms_count priceBasis products_count qtyText rangeText refDate refPrice relScore rivalCount rivalMin rivals_count rivals_with_price rivals_with_unit scoreBasis selected sources2 staleDays threshold thumbUrl totalQty trendScore trend_score unitCount unitQtyText unit_price_min unknown_count unmatched_count variants with_rivals_count deals mall pcode pkey platform_count platform_spread_pct plno price_krw price_url pts quick refRatio representative_price requested role roll sanity sheet shipping_note short shown source_id spec_match_status spec_summary spec_table subCategory test todayCount top_3 trusted unitBasis unitKind unit_label unit_normalized_count unit_normalized_items unit_price_krw unit_price_label unit_price_normalized urlLg views why withUnit observations priceFreshDays catalogProducts currentProducts rivalMatched savingProducts shippingText checkedProducts totalProducts activeProducts visibleProducts hiddenProducts matchedProducts unmatchedProducts pricedProducts unpricedProducts freshProducts staleProducts newProducts updatedProducts deletedProducts archivedProducts publishedProducts featuredProducts popularProducts trendingProducts recommendedProducts relatedProducts similarProducts comparableProducts competitorProducts rivalProducts marketProducts catalogItems totalItems activeItems matchedItems checkedItems pricedItems freshItems staleItems shippingFree representative auditSampleMeta headlineVariant totalReviews hotdealSources hotdealsWithImage trendingDate categoriesFetched liveStatusDetail platformLabel shippingType shippingCost shippingFeeText deliveryType deliveryCost deliveryFeeText freeShipping isFreeShipping unclassified enuriScraped feedGeneratedAt categoryHint droppedBelowFloor withUnitPrice'
+).split(' '));
+const isDynamicKey = (k) => !/^[A-Za-z_][A-Za-z0-9_]*$/.test(k) || /^(?=.*[0-9])[A-Za-z][A-Za-z0-9]{11,}$/.test(k) || /^[a-z]{1,12}[0-9]{1,6}$/.test(k);
+export function isPersonalKey(key, file) {
+if (PERSONAL_PATTERNS.some((re) => re.test(key))) return true;
+const ctx = CONTEXTUAL[file] || [];
+return ctx.includes(key);
 }
 
-function sortKeys(o) {
-  return Object.fromEntries(Object.keys(o).sort().map((k) => [k, o[k]]));
+function cleanHistory(rows) {
+if (!Array.isArray(rows)) return rows;
+return rows.filter((r) => {
+if (Array.isArray(r)) return !isBought(r);
+if (!r || typeof r !== 'object') return false;
+if (r.source) return !isBought(r);
+return PUBLIC_HISTORY_NOTES.has(r.note);
+}).map((r) => {
+if (r && !Array.isArray(r) && typeof r === 'object' && r.note && !PUBLIC_HISTORY_NOTES.has(r.note)) {
+const c = { ...r }; delete c.note; return c;
 }
-export function stripSeries(doc) {
-  let n = 0;
-  for (const [id, p] of Object.entries(doc.products || {})) {
-    n += (p.b || []).length;
-    p.b = [];
-    const keep = (p.o || []).filter((r) => isPublicObservation(r[0], r[3]));
-    n += (p.o || []).length - keep.length;
-    p.o = keep;
-    if (!p.o.length && !(p.d || []).length) delete doc.products[id];
-  }
-  if (n) {
-    const all = Object.values(doc.products);
-    const sum = (k) => all.reduce((s, p) => s + (p[k] || []).length, 0);
-    doc.counts = { products: all.length, observations: sum('o'), danawa: sum('d'), purchases: 0 };
-    doc.note = '공개 카탈로그 상품의 시세 관측. 개인 구매 이력은 담지 않는다.';
-    doc.contentHash = crypto.createHash('sha1').update(JSON.stringify(sortKeys(doc.products))).digest('hex').slice(0, 16);
-  }
-  return n;
+return r;
+});
 }
 
-/** renewal.history 는 출처가 없어 공개 시세(series)와 대조해 남긴다 */
-export function stripRenewal(doc, series) {
-  let n = 0;
-  for (const e of doc.products || []) {
-    const p = (series && series.products && series.products[e.id]) || {};
-    const ok = new Set([...(p.o || []).filter((r) => isPublicObservation(r[0], r[3])), ...(p.d || [])].map(rowKey));
-    const keep = (e.history || []).filter((r) => ok.has(rowKey(r)));
-    n += (e.history || []).length - keep.length;
-    e.history = keep;
-  }
-  return n;
+export function cleanPublicData(node, file) {
+if (Array.isArray(node)) return node.map((x) => cleanPublicData(x, file));
+if (!node || typeof node !== 'object') return node;
+const out = {};
+for (const [k, v] of Object.entries(node)) {
+if (EMPTY_KEYS.has(k)) { out[k] = Array.isArray(v) ? [] : {}; continue; }
+if (isPersonalKey(k, file)) continue;
+if (k === 'history') { out[k] = cleanHistory(v); continue; }
+out[k] = cleanPublicData(v, file);
+}
+return out;
 }
 
-/** 트래커 상품 배열 — 구매 행을 빼고 같은 오퍼의 실시간 확인가로 그래프를 채운다 */
-export function stripTracker(list, series) {
-  const live = new Map();
-  for (const p of Object.values((series && series.products) || {})) {
-    for (const r of p.o || []) {
-      if (r[3] !== 'tracker' || !isPublicObservation(r[0], r[3])) continue;
-      const item = String(r[4] || '').split(':').pop();
-      if (item.length < 5) continue;
-      if (!live.has(item)) live.set(item, new Map());
-      live.get(item).set(r[0], r[1]);
-    }
-  }
-  let n = 0;
-  for (const t of list) {
-    const ids = new Set(((t.url || '') + ' ' + (t.id || '')).match(/\d{5,}/g) || []);
-    const rows = new Map();
-    for (const id of ids) for (const [d, price] of live.get(id) || []) rows.set(d, price);
-    const next = [...rows].sort((a, b) => (a[0] < b[0] ? -1 : 1)).map(([date, price]) => ({ date, price, note: '확인가' }));
-    const ok = new Set(next.map(rowKey));
-    n += (t.history || []).filter((r) => !ok.has(rowKey(r)) || r.note !== '확인가').length;
-    t.history = next;
-    if (t.lastDate) { n += 1; t.lastDate = ''; }
-    if (t.crossNote) { n += 1; delete t.crossNote; }
-  }
-  return n;
+function specialFile(file, data) {
+if (!data || typeof data !== 'object' || Array.isArray(data)) return data;
+if (file === 'data/renewal.json') {
+const out = { ...data, products: [], groups: [], details: {}, prices: {}, series: {}, rivalAlerts: [], visibility: 'private-api' };
+delete out.stats;
+return out;
+}
+if (file === 'data/renewal_alerts.json') return { ...data, alerts: [], visibility: 'private-api' };
+if (file === 'data/d1_baseline.json') { const out = { ...data, visibility: 'private-api' }; delete out.counts; return out; }
+return data;
 }
 
-const HTML_RE = /(window\.__INITIAL_PRODUCTS__ = )(\[[\s\S]*?\n\])(;)/;
-
-export function run({ root, check = false, log = console.log }) {
-  const at = (f) => path.join(root, f);
-  const readJson = (f) => (fs.existsSync(at(f)) ? JSON.parse(fs.readFileSync(at(f), 'utf8')) : null);
-  const series = readJson('data/prices/series.json');
-  let total = 0;
-  for (const file of FILES) {
-    if (!fs.existsSync(at(file))) { log(file + ': 없음(건너뜀)'); continue; }
-    const text = fs.readFileSync(at(file), 'utf8');
-    let n = 0;
-    let out = null;
-    if (file.endsWith('.html')) {
-      const m = HTML_RE.exec(text);
-      if (!m) throw new Error(file + ': 내장 상품 목록을 찾지 못했습니다 — 검사 규칙을 고쳐 주세요');
-      const list = JSON.parse(m[2]);
-      n = stripTracker(list, series);
-      out = text.replace(HTML_RE, () => m[1] + JSON.stringify(list, null, 2) + m[3]);
-    } else {
-      const doc = JSON.parse(text);
-      if (file === 'data/prices/series.json') n = stripSeries(doc);
-      else if (file === 'data/renewal.json') n = stripRenewal(doc, series);
-      else if (file === 'data.json') n = stripTracker(doc, series);
-      else n = stripTree(doc);
-      // 원래 줄바꿈 모양을 지킨다(불필요한 diff 방지)
-      out = /^[\[{]\s*\n/.test(text) ? JSON.stringify(doc, null, 2) + (text.endsWith('\n') ? '\n' : '') : JSON.stringify(doc);
-    }
-    total += n;
-    log(file + ': 개인 구매 이력 ' + n + '건' + (check ? ' 발견' : ' 제거'));
-    if (!check && n) fs.writeFileSync(at(file), out);
-  }
-  return total;
+export function scanData(node, file, violations) {
+if (Array.isArray(node)) { node.forEach((x) => scanData(x, file, violations)); return; }
+if (!node || typeof node !== 'object') return;
+for (const [k, v] of Object.entries(node)) {
+const isEmpty = (Array.isArray(v) && v.length === 0) || (v && typeof v === 'object' && Object.keys(v).length === 0);
+if (EMPTY_KEYS.has(k) && isEmpty) { /* 비어 있으면 공개 목록이 아니다 */ }
+else if (isPersonalKey(k, file)) violations.push(file + ': personal key ' + k);
+else if (!isIdMap(node) && !ALLOWLIST.has(k) && !isDynamicKey(k)) violations.push(file + ': key not in allowlist ' + k);
+if (k === 'history' && Array.isArray(v)) {
+for (const r of v) {
+if (Array.isArray(r)) { if (isBought(r)) violations.push(file + ': personal history row'); }
+else if (r && typeof r === 'object') {
+if (r.source && isBought(r)) violations.push(file + ': personal history row');
+else if (!r.source && r.note && !PUBLIC_HISTORY_NOTES.has(r.note)) violations.push(file + ': personal history note');
+}
+}
+}
+scanData(v, file, violations);
+}
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
-  const check = process.argv.includes('--check');
-  const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-  const total = run({ root, check });
-  if (check && total > 0) { console.error('공개 파일에 개인 구매 이력이 남아 있습니다.'); process.exit(1); }
-  console.log(check ? '공개 파일 개인 구매 이력 없음' : '완료: 총 ' + total + '건 제거');
+function publicFiles(root) {
+let listed = [];
+try { listed = execSync('git ls-files', { cwd: root, encoding: 'utf8' }).split('\n').filter(Boolean); } catch { listed = FILES.slice(); }
+const keep = listed.filter((f) =>
+/^data\/.+\.json$/.test(f) || /^[^/]+\.json$/.test(f) || /^[^/]+\.html$/.test(f) ||
+/^tracker\/.+\.html$/.test(f) || /^data\/.+\.html$/.test(f));
+return [...new Set([...FILES, ...keep])].filter((f) => fs.existsSync(path.join(root, f)));
 }
+
+function jsonBlobs(text) {
+const blobs = [];
+for (let i = 0; i < text.length; i++) {
+const ch = text[i];
+if (ch !== '{' && ch !== '[') continue;
+let depth = 0, inStr = false, esc = false, end = -1;
+for (let j = i; j < text.length; j++) {
+const c = text[j];
+if (inStr) { if (esc) esc = false; else if (c === '\\') esc = true; else if (c === '"') inStr = false; continue; }
+if (c === '"') inStr = true;
+else if (c === '{' || c === '[') depth++;
+else if (c === '}' || c === ']') { depth--; if (depth === 0) { end = j; break; } }
+}
+if (end < 0) continue;
+const raw = text.slice(i, end + 1);
+if (raw.length < 80 || !raw.includes('":')) continue;
+try { const data = JSON.parse(raw); blobs.push({ start: i, end: end + 1, raw, data }); i = end; } catch { /* JSON 아님 */ }
+}
+return blobs;
+}
+
+function processHtml(file, text, check, violations) {
+let out = text;
+const blobs = jsonBlobs(text);
+for (const b of [...blobs].reverse()) {
+if (check) scanData(b.data, file, violations);
+else {
+const cleaned = JSON.stringify(cleanPublicData(b.data, file));
+out = out.slice(0, b.start) + cleaned + out.slice(b.end);
+}
+}
+if (check) {
+for (const m of text.matchAll(/"([A-Za-z_][A-Za-z0-9_]*)"\s*:/g)) {
+if (isPersonalKey(m[1], file)) violations.push(file + ': personal key ' + m[1]);
+}
+}
+return out;
+}
+
+export function run(rootOrOpts, checkArg) { const root = typeof rootOrOpts === 'object' && rootOrOpts !== null ? (rootOrOpts.root || process.cwd()) : rootOrOpts; const check = typeof rootOrOpts === 'object' && rootOrOpts !== null ? !!rootOrOpts.check : !!checkArg;
+const violations = [];
+let changed = 0;
+for (const file of publicFiles(root)) {
+const abs = path.join(root, file);
+const text = fs.readFileSync(abs, 'utf8');
+if (file.endsWith('.html')) {
+const out = processHtml(file, text, check, violations);
+if (!check && out !== text) { fs.writeFileSync(abs, out); changed++; console.log('stripped ' + file); }
+continue;
+}
+let data;
+try { data = JSON.parse(text); } catch { violations.push(file + ': invalid JSON'); continue; }
+if (check) {
+scanData(data, file, violations);
+if (file === 'data/renewal.json' && data && Array.isArray(data.products) && data.products.length) {
+violations.push(file + ': renewal product list must be empty in public artifact');
+}
+} else {
+const cleaned = cleanPublicData(specialFile(file, data), file);
+const pretty = /^\{\s*\n/.test(text) || /^\[\s*\n/.test(text);
+const out = (pretty ? JSON.stringify(cleaned, null, 2) : JSON.stringify(cleaned)) + '\n';
+if (out !== text) { fs.writeFileSync(abs, out); changed++; console.log('stripped ' + file); }
+}
+}
+return { violations, changed, removed: check ? violations.length : changed, total: check ? violations.length : changed };
+}
+
+function main() {
+const check = process.argv.includes('--check');
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const { violations, changed } = run(root, check);
+if (check) {
+const uniq = [...new Set(violations)].sort();
+if (uniq.length) { console.error('public artifact privacy check FAILED (' + uniq.length + '):'); uniq.slice(0, 5000).forEach((v) => console.error(' - ' + v)); process.exit(1); }
+console.log('public artifact privacy check passed');
+} else console.log('stripped files: ' + changed);
+}
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main();
+
+// ID 맵(상품ID->값 등)은 키가 스키마가 아니라 식별자다. 값은 계속 재귀 검사하고 개인 키는 맵 안에서도 거부한다.
+function isIdMap(node) { const ks = Object.keys(node); return ks.length > 20 && ks.filter((k) => !ALLOWLIST.has(k)).length / ks.length > 0.8; }
