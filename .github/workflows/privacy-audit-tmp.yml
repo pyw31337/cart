@@ -11,8 +11,9 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: privacy-strip-public-personal
-      - run: node --check scripts/strip_public_purchase_history.mjs && node scripts/strip_public_purchase_history.mjs
-      - run: node scripts/strip_public_purchase_history.mjs --check
+      - run: node scripts/strip_public_purchase_history.mjs
+      - run: |
+          node scripts/strip_public_purchase_history.mjs --check 2>&1 | grep -oE '(personal key|allowlist) [A-Za-z0-9_]+' | sort -u | tr '\n' ' '; echo
       - run: git diff --stat
       - run: ls tests; node --test tests/public_history.test.mjs || true
       - run: |
@@ -21,3 +22,4 @@ jobs:
           git add -A
           git diff --cached --quiet || git commit -m 'fix privacy strip public personal aggregates'
           git push origin HEAD:privacy-strip-public-personal
+      - run: node scripts/strip_public_purchase_history.mjs --check
