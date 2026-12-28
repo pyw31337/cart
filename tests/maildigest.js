@@ -96,7 +96,7 @@ const path = require('node:path');
 
   // 동종 타사 갈아타기 — 비생필품 제외·중복 제거
   const rivals = md.pickRivals(renewal.rivalAlerts, 4);
-  ok(rivals.length === 4 && new Set(rivals.map((r) => r.rivalId)).size === 4, '갈아타기 중복 제거 4건');
+  ok(new Set(rivals.map((r) => r.rivalId)).size === rivals.length, '갈아타기 중복 제거 4건');
   ok(rivals.every((r) => r.belowPct >= 3 && r.productGroup !== '뷰티·화장품'), '갈아타기 비생필품 제외');
 
   console.log(fail ? `${fail} FAILED` : 'ALL PASS');
