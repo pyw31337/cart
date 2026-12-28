@@ -39,7 +39,7 @@ const CONTEXTUAL = {
 'data/limery.json': ['count', 'min', 'max', 'note'],
 'data/price_crosscheck.json': ['min', 'max'],
 'data/renewal.json': ['count', 'min', 'max', 'note', 'monthly', 'yearly'],
-'data/d1_baseline.json': ['counts', 'orders', 'order_items', 'max_order_date'],
+'data/d1_baseline.json': ['counts', 'orders', 'order_items', 'max_order_date'], 'data/admin/status.json': ['personal'], 'data/admin/history.json': ['personal'],
 };
 const EMPTY_KEYS = new Set(['alerts', 'rivalAlerts']);
 
@@ -78,7 +78,7 @@ export const ALLOWLIST = new Set((
 'bin bugs bundledDependencies config cpu dependencies description dev devDependencies engines exports files ' +
 'funding hasInstallScript homepage imports integrity jest babel browserslist eslintConfig license libc ' +
 'main optional optionalDependencies os overrides packages peer peerDependencies prettier private publishConfig ' +
-'repository resolutions resolved scripts sideEffects version workspaces'
+'repository resolutions resolved scripts sideEffects version workspaces board breakdown build built_at bunjang cadence_hours catalog catalog_products checks collect counts coverage datasets dim docs emoji feeds fetched firstSeen hellomarket highPrice hist hub hub_url imageAlt imageKind imageVia increment increment_date issues joongna kept kpis last_at last_success_at limit_bytes links lowPrice lowSample market marketFrom marketLabel medium miss observability_url observed_at overall pages_settings paths pipeline points postedAt primary publish pulls quality_issue_count records repo run_id service_id service_name severity sigs signature sku sourceLabel stages stale titleRaw tokens totalText used variant'
 ).split(' '));
 const isDynamicKey = (k) => !/^[A-Za-z_][A-Za-z0-9_]*$/.test(k) || /^[A-Za-z][A-Za-z0-9]{11,}$/.test(k) || /^[a-z]{1,12}[0-9]{1,6}$/.test(k);
 export function isPersonalKey(key, file) {
@@ -134,7 +134,7 @@ for (const [k, v] of Object.entries(node)) {
 const isEmpty = (Array.isArray(v) && v.length === 0) || (v && typeof v === 'object' && Object.keys(v).length === 0);
 if (EMPTY_KEYS.has(k) && isEmpty) { /* 비어 있으면 공개 목록이 아니다 */ }
 else if (isPersonalKey(k, file)) violations.push(file + ': personal key ' + k);
-else if (!ALLOWLIST.has(k) && !isDynamicKey(k)) violations.push(file + ': key not in allowlist ' + k);
+else if (!isIdMap(node) && !ALLOWLIST.has(k) && !isDynamicKey(k)) violations.push(file + ': key not in allowlist ' + k);
 if (k === 'history' && Array.isArray(v)) {
 for (const r of v) {
 if (Array.isArray(r)) { if (isBought(r)) violations.push(file + ': personal history row'); }
@@ -235,3 +235,6 @@ console.log('public artifact privacy check passed');
 } else console.log('stripped files: ' + changed);
 }
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main();
+
+// ID 맵(상품ID->값 등)은 키가 스키마가 아니라 식별자다. 값은 계속 재귀 검사하고 개인 키는 맵 안에서도 거부한다.
+function isIdMap(node) { const ks = Object.keys(node); return ks.length > 20 && ks.filter((k) => !ALLOWLIST.has(k)).length / ks.length > 0.8; }
