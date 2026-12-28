@@ -1,159 +1,225 @@
 // scripts/strip_public_purchase_history.mjs
-// 공개 파일에서 개인 구매 이력(언제 · 얼마에 샀는지)만 제거한다. 집계(평균가·횟수·주기)는 남긴다.
-// 사용: node scripts/strip_public_purchase_history.mjs [--check]
-//
-// 가격 관측의 출처(source) 이름만으로는 구매 여부를 알 수 없다.
-//   · coupang/kurly/gmarket/naver/11st/lotteon… 관측은 주문 원장에서 옮겨 온 '구매일 결제가'다.
-//   · tracker 관측도 2026-11-30(실시간 확인 시작) 이전 행은 구매 기록을 옮겨 담은 것이다.
-// 그래서 허용 목록(isPublicObservation)만 공개한다 — scripts/export_prices_static.py 와 같은 규칙.
+// 공개 산출물에서 개인 구매 집계·반복구매 목록을 제거하고, 전수 스캔으로 차단한다.
+// 개인 필드(구매횟수·주기·다음구매일·개인평균가 등)는 인증 API 전용이다. 공개 파일에는 두지 않는다.
+// 사용: node scripts/strip_public_purchase_history.mjs [--check]  (기본: 제자리 제거, --check: 검사만)
+// 원칙: allowlist 기본 거부. 공개 JSON/HTML 인라인 JSON의 모든 키는 ALLOWLIST에 있거나
+// 동적 데이터 키(상품 slug·카테고리 경로·해시 등)여야 하며, 개인 키 패턴은 무조건 거부한다.
+// 새 공개 파일·새 키가 생기면 --check가 실패하므로, 공개 가능 여부를 검토한 뒤에만 허용 목록에 추가한다.
 import fs from 'node:fs';
 import path from 'node:path';
-import crypto from 'node:crypto';
-import { fileURLToPath, pathToFileURL } from 'node:url';
+import { execSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 
 export const FILES = [
-  'data/catalog.json', 'data/limery.json', 'data/groups.json', 'data/price_crosscheck.json',
-  'data/prices/series.json', 'data/renewal.json', 'data.json', 'tracker/index.html',
+'data/catalog.json', 'data/limery.json', 'data/groups.json', 'data/price_crosscheck.json',
+'data/prices/series.json', 'data/renewal.json', 'data.json', 'tracker/index.html',
 ];
 export const TRACKER_LIVE_SINCE = '2026-11-30';
 const MARKET_SOURCES = new Set(['danawa', 'danawa_trend', 'enuri']);
 export function isPublicObservation(date, source) {
-  return MARKET_SOURCES.has(source) || (source === 'tracker' && String(date) >= TRACKER_LIVE_SINCE);
+return MARKET_SOURCES.has(source) || (source === 'tracker' && String(date) >= TRACKER_LIVE_SINCE);
 }
-
+const PUBLIC_HISTORY_NOTES = new Set(['최저가', '라이브', '라이브(배송비포함)', '라이브(와우)', '라이브(할인)']);
 const rowSource = (r) => (Array.isArray(r) ? r[2] : r && r.source);
-const rowKey = (r) => (Array.isArray(r) ? r[0] + '|' + r[1] : r.date + '|' + r.price);
-
-/* 구매 행인가 — 'purchase' 라벨만 막지 않고, 허용한 출처(시세·실시간 확인) 밖은 모두 구매로 본다. */
-const TREE_SOURCES = new Set(['live']);
 const rowDate = (r) => (Array.isArray(r) ? r[0] : r && r.date);
+const TREE_SOURCES = new Set(['live']);
 const isBought = (r) => !TREE_SOURCES.has(rowSource(r)) && !isPublicObservation(rowDate(r), rowSource(r));
 
-/** 카탈로그 계열(객체 트리) — history 의 구매 행·purchases 배열·last_purchase·구매 메모 */
-export function stripTree(node) {
-  let n = 0;
-  if (Array.isArray(node)) { for (const x of node) n += stripTree(x); return n; }
-  if (!node || typeof node !== 'object') return 0;
-  for (const key of ['history', 'price_history']) {
-    if (!Array.isArray(node[key])) continue;
-    const bought = node[key].filter(isBought);
-    if (!bought.length) continue;
-    n += bought.length;
-    node[key] = node[key].filter((r) => !isBought(r));
-    // groups.json 의 points 는 출처 없이 history 를 합친 값 — 남은 행으로 다시 만든다
-    if (key === 'history' && Array.isArray(node.points)) {
-      const keep = new Set(node.history.map(rowKey));
-      node.points = node.points.filter((r) => keep.has(rowKey(r)));
-    }
-  }
-  if (Array.isArray(node.purchases) && node.purchases.length) { n += node.purchases.length; node.purchases = []; }
-  if (node.last_purchase) { n += 1; node.last_purchase = null; }
-  if (node.crossNote) { n += 1; delete node.crossNote; } // 구매 시기·금액을 풀어 쓴 메모
-  for (const v of Object.values(node)) n += stripTree(v);
-  return n;
+// 개인 필드: 이름 패턴만으로 거부한다(값은 보지 않는다).
+export const PERSONAL_PATTERNS = [
+/purchase/i, /rebuy/i, /renewal/i, /tracker/i, /cycle/i, /^next/i, /target/i, /avg/i,
+/^my[A-Z_]/, /^mine$/, /rivalAlert/i, /save|savings/i, /belowPct/i, /^last(Date|Price|_purchase|Purchase)/i,
+/^firstDate$/i, /perBuy|unitsPerBuy|refQty|refLabel/i, /price_history/i,
+];
+export const PERSONAL_KEYS = new Set([
+'count', 'min', 'max', 'note', 'monthly', 'yearly', 'orders', 'order_items', 'max_order_date',
+]);
+// count/min/max/note/monthly/yearly는 파일에 따라 공개 집계일 수 있어 아래 파일에서만 개인으로 본다.
+const CONTEXTUAL = {
+'data.json': ['count'],
+'tracker/index.html': ['count'],
+'data/catalog.json': ['count', 'note'],
+'data/limery.json': ['count', 'min', 'max', 'note'],
+'data/price_crosscheck.json': ['min', 'max'],
+'data/renewal.json': ['count', 'min', 'max', 'note', 'monthly', 'yearly'],
+'data/d1_baseline.json': ['counts', 'orders', 'order_items', 'max_order_date'],
+};
+const EMPTY_KEYS = new Set(['alerts', 'rivalAlerts']);
+
+// 공개 허용 키. 여기에 없는 ASCII 키는 기본 거부한다.
+export const ALLOWLIST = new Set((
+'_note _robots action actions admin_url age_hours allow alt analyze artifact asOf at author badge baseline ' +
+'brand budget byCohort by_cohort category category2 channel checkedAt checked_at claim claims cohort cohorts ' +
+'comparable compare competitors confidence count coupon created_at currency current currentPrice d date days ' +
+'deals dedupe delivery detail details discount div dropped dt duplicateOf durationMs ean enabled end enuri ' +
+'error errors estimated estimated_unit_price event events evidence excluded expires_at exportedAt externalUrl ' +
+'facet facets fallback fetchedAt file files firstSeenAt free generated generatedAt generated_at group groups ' +
+'gtin history hotdeal id image image_url img inStock index items k key keywords kind label lastSeenAt latest ' +
+'latency_ms limit link list liveDate livePrice liveStatus logo mall matched_at media media_blocklist merged ' +
+'method min_unit_price model name note ok option options origin pages parse_errors path pct perUnit platform ' +
+'platforms price priceDate priceNow price_unit prices product products provider qty quantity range rating ' +
+'ratings reason recommended ref reference region related removed rival rivalPrice rivals sale score search ' +
+'seller series shipping shop shops size slug source sources state stats status stock stores summary t tag tags ' +
+'thumbnail tier timestamp title total totals trend trending type u unit unitLabel unitPrice unit_price updated ' +
+'updatedAt updated_at url urls value vendor version videos visibility watch window withPrice year ' +
+'crossPlatforms cross_platforms rival_count rival_min rival_max rival_min_unit_price current_unit_price ' +
+'market_price market_unit_price lowest lowestPrice lowest_unit_price checked checked_date as_of generated_on ' +
+'bin bugs bundledDependencies config cpu dependencies description dev devDependencies engines exports files ' +
+'funding hasInstallScript homepage imports integrity jest babel browserslist eslintConfig license libc ' +
+'main optional optionalDependencies os overrides packages peer peerDependencies prettier private publishConfig ' +
+'repository resolutions resolved scripts sideEffects type version workspaces'
+).split(' '));
+const isDynamicKey = (k) => !/^[A-Za-z_][A-Za-z0-9_]*$/.test(k) || /^[a-f0-9]{16,}$/i.test(k) || /^[a-z]{1,12}[0-9]{1,6}$/.test(k);
+export function isPersonalKey(key, file) {
+if (PERSONAL_PATTERNS.some((re) => re.test(key))) return true;
+const ctx = CONTEXTUAL[file] || [];
+return ctx.includes(key);
 }
 
-function sortKeys(o) {
-  return Object.fromEntries(Object.keys(o).sort().map((k) => [k, o[k]]));
+function cleanHistory(rows) {
+if (!Array.isArray(rows)) return rows;
+return rows.filter((r) => {
+if (Array.isArray(r)) return !isBought(r);
+if (!r || typeof r !== 'object') return false;
+if (r.source) return !isBought(r);
+return PUBLIC_HISTORY_NOTES.has(r.note);
+}).map((r) => {
+if (r && !Array.isArray(r) && typeof r === 'object' && r.note && !PUBLIC_HISTORY_NOTES.has(r.note)) {
+const c = { ...r }; delete c.note; return c;
 }
-export function stripSeries(doc) {
-  let n = 0;
-  for (const [id, p] of Object.entries(doc.products || {})) {
-    n += (p.b || []).length;
-    p.b = [];
-    const keep = (p.o || []).filter((r) => isPublicObservation(r[0], r[3]));
-    n += (p.o || []).length - keep.length;
-    p.o = keep;
-    if (!p.o.length && !(p.d || []).length) delete doc.products[id];
-  }
-  if (n) {
-    const all = Object.values(doc.products);
-    const sum = (k) => all.reduce((s, p) => s + (p[k] || []).length, 0);
-    doc.counts = { products: all.length, observations: sum('o'), danawa: sum('d'), purchases: 0 };
-    doc.note = '공개 카탈로그 상품의 시세 관측. 개인 구매 이력은 담지 않는다.';
-    doc.contentHash = crypto.createHash('sha1').update(JSON.stringify(sortKeys(doc.products))).digest('hex').slice(0, 16);
-  }
-  return n;
+return r;
+});
 }
 
-/** renewal.history 는 출처가 없어 공개 시세(series)와 대조해 남긴다 */
-export function stripRenewal(doc, series) {
-  let n = 0;
-  for (const e of doc.products || []) {
-    const p = (series && series.products && series.products[e.id]) || {};
-    const ok = new Set([...(p.o || []).filter((r) => isPublicObservation(r[0], r[3])), ...(p.d || [])].map(rowKey));
-    const keep = (e.history || []).filter((r) => ok.has(rowKey(r)));
-    n += (e.history || []).length - keep.length;
-    e.history = keep;
-  }
-  return n;
+export function cleanPublicData(node, file) {
+if (Array.isArray(node)) return node.map((x) => cleanPublicData(x, file));
+if (!node || typeof node !== 'object') return node;
+const out = {};
+for (const [k, v] of Object.entries(node)) {
+if (EMPTY_KEYS.has(k)) { out[k] = Array.isArray(v) ? [] : {}; continue; }
+if (isPersonalKey(k, file)) continue;
+if (k === 'history') { out[k] = cleanHistory(v); continue; }
+out[k] = cleanPublicData(v, file);
+}
+return out;
 }
 
-/** 트래커 상품 배열 — 구매 행을 빼고 같은 오퍼의 실시간 확인가로 그래프를 채운다 */
-export function stripTracker(list, series) {
-  const live = new Map();
-  for (const p of Object.values((series && series.products) || {})) {
-    for (const r of p.o || []) {
-      if (r[3] !== 'tracker' || !isPublicObservation(r[0], r[3])) continue;
-      const item = String(r[4] || '').split(':').pop();
-      if (item.length < 5) continue;
-      if (!live.has(item)) live.set(item, new Map());
-      live.get(item).set(r[0], r[1]);
-    }
-  }
-  let n = 0;
-  for (const t of list) {
-    const ids = new Set(((t.url || '') + ' ' + (t.id || '')).match(/\d{5,}/g) || []);
-    const rows = new Map();
-    for (const id of ids) for (const [d, price] of live.get(id) || []) rows.set(d, price);
-    const next = [...rows].sort((a, b) => (a[0] < b[0] ? -1 : 1)).map(([date, price]) => ({ date, price, note: '확인가' }));
-    const ok = new Set(next.map(rowKey));
-    n += (t.history || []).filter((r) => !ok.has(rowKey(r)) || r.note !== '확인가').length;
-    t.history = next;
-    if (t.lastDate) { n += 1; t.lastDate = ''; }
-    if (t.crossNote) { n += 1; delete t.crossNote; }
-  }
-  return n;
+function specialFile(file, data) {
+if (!data || typeof data !== 'object' || Array.isArray(data)) return data;
+if (file === 'data/renewal.json') {
+const out = { ...data, products: [], groups: [], details: {}, prices: {}, series: {}, rivalAlerts: [], visibility: 'private-api' };
+delete out.stats;
+return out;
+}
+if (file === 'data/renewal_alerts.json') return { ...data, alerts: [], visibility: 'private-api' };
+if (file === 'data/d1_baseline.json') { const out = { ...data, visibility: 'private-api' }; delete out.counts; return out; }
+return data;
 }
 
-const HTML_RE = /(window\.__INITIAL_PRODUCTS__ = )(\[[\s\S]*?\n\])(;)/;
-
-export function run({ root, check = false, log = console.log }) {
-  const at = (f) => path.join(root, f);
-  const readJson = (f) => (fs.existsSync(at(f)) ? JSON.parse(fs.readFileSync(at(f), 'utf8')) : null);
-  const series = readJson('data/prices/series.json');
-  let total = 0;
-  for (const file of FILES) {
-    if (!fs.existsSync(at(file))) { log(file + ': 없음(건너뜀)'); continue; }
-    const text = fs.readFileSync(at(file), 'utf8');
-    let n = 0;
-    let out = null;
-    if (file.endsWith('.html')) {
-      const m = HTML_RE.exec(text);
-      if (!m) throw new Error(file + ': 내장 상품 목록을 찾지 못했습니다 — 검사 규칙을 고쳐 주세요');
-      const list = JSON.parse(m[2]);
-      n = stripTracker(list, series);
-      out = text.replace(HTML_RE, () => m[1] + JSON.stringify(list, null, 2) + m[3]);
-    } else {
-      const doc = JSON.parse(text);
-      if (file === 'data/prices/series.json') n = stripSeries(doc);
-      else if (file === 'data/renewal.json') n = stripRenewal(doc, series);
-      else if (file === 'data.json') n = stripTracker(doc, series);
-      else n = stripTree(doc);
-      // 원래 줄바꿈 모양을 지킨다(불필요한 diff 방지)
-      out = /^[\[{]\s*\n/.test(text) ? JSON.stringify(doc, null, 2) + (text.endsWith('\n') ? '\n' : '') : JSON.stringify(doc);
-    }
-    total += n;
-    log(file + ': 개인 구매 이력 ' + n + '건' + (check ? ' 발견' : ' 제거'));
-    if (!check && n) fs.writeFileSync(at(file), out);
-  }
-  return total;
+export function scanData(node, file, violations, trail) {
+if (Array.isArray(node)) { node.forEach((x, i) => scanData(x, file, violations, trail)); return; }
+if (!node || typeof node !== 'object') return;
+for (const [k, v] of Object.entries(node)) {
+if (isPersonalKey(k, file)) violations.push(file + ': personal key ' + k);
+else if (!ALLOWLIST.has(k) && !isDynamicKey(k)) violations.push(file + ': key not in allowlist ' + k);
+if (k === 'history' && Array.isArray(v)) {
+for (const r of v) {
+if (Array.isArray(r)) { if (isBought(r)) violations.push(file + ': personal history row'); }
+else if (r && typeof r === 'object') {
+if (r.source && isBought(r)) violations.push(file + ': personal history row');
+else if (!r.source && r.note && !PUBLIC_HISTORY_NOTES.has(r.note)) violations.push(file + ': personal history note');
+}
+}
+}
+scanData(v, file, violations, trail + '.' + k);
+}
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
-  const check = process.argv.includes('--check');
-  const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-  const total = run({ root, check });
-  if (check && total > 0) { console.error('공개 파일에 개인 구매 이력이 남아 있습니다.'); process.exit(1); }
-  console.log(check ? '공개 파일 개인 구매 이력 없음' : '완료: 총 ' + total + '건 제거');
+function publicFiles(root) {
+let listed = [];
+try { listed = execSync('git ls-files', { cwd: root, encoding: 'utf8' }).split('\n').filter(Boolean); } catch { listed = FILES.slice(); }
+const keep = listed.filter((f) =>
+/^data\/.+\.json$/.test(f) || /^[^/]+\.json$/.test(f) || /^[^/]+\.html$/.test(f) ||
+/^tracker\/.+\.html$/.test(f) || /^data\/.+\.html$/.test(f));
+return [...new Set([...FILES, ...keep])].filter((f) => fs.existsSync(path.join(root, f)));
 }
+
+// HTML 인라인 JSON 블롭(배열/객체) 찾기: 문자열을 존중하며 괄호 균형을 맞춘다.
+function jsonBlobs(text) {
+const blobs = [];
+for (let i = 0; i < text.length; i++) {
+const ch = text[i];
+if (ch !== '{' && ch !== '[') continue;
+let depth = 0, inStr = false, esc = false, end = -1;
+for (let j = i; j < text.length; j++) {
+const c = text[j];
+if (inStr) { if (esc) esc = false; else if (c === '\\') esc = true; else if (c === '"') inStr = false; continue; }
+if (c === '"') inStr = true;
+else if (c === '{' || c === '[') depth++;
+else if (c === '}' || c === ']') { depth--; if (depth === 0) { end = j; break; } }
+}
+if (end < 0) continue;
+const raw = text.slice(i, end + 1);
+if (raw.length < 80 || !raw.includes('":')) continue;
+try { const data = JSON.parse(raw); blobs.push({ start: i, end: end + 1, raw, data }); i = end; } catch { /* JSON 아님 */ }
+}
+return blobs;
+}
+
+function processHtml(file, text, check, violations) {
+let out = text;
+const blobs = jsonBlobs(text);
+for (const b of [...blobs].reverse()) {
+if (check) scanData(b.data, file, violations, '');
+else {
+const cleaned = JSON.stringify(cleanPublicData(b.data, file));
+out = out.slice(0, b.start) + cleaned + out.slice(b.end);
+}
+}
+if (check) {
+for (const m of text.matchAll(/"([A-Za-z_][A-Za-z0-9_]*)"\s*:/g)) {
+if (isPersonalKey(m[1], file)) violations.push(file + ': personal key ' + m[1]);
+}
+}
+return out;
+}
+
+export function run(root, check) {
+const violations = [];
+let changed = 0;
+for (const file of publicFiles(root)) {
+const abs = path.join(root, file);
+const text = fs.readFileSync(abs, 'utf8');
+if (file.endsWith('.html')) {
+const out = processHtml(file, text, check, violations);
+if (!check && out !== text) { fs.writeFileSync(abs, out); changed++; console.log('stripped ' + file); }
+continue;
+}
+let data;
+try { data = JSON.parse(text); } catch { violations.push(file + ': invalid JSON'); continue; }
+if (check) {
+scanData(data, file, violations, '');
+if (file === 'data/renewal.json' && data && Array.isArray(data.products) && data.products.length) {
+violations.push(file + ': renewal product list must be empty in public artifact');
+}
+} else {
+const cleaned = cleanPublicData(specialFile(file, data), file);
+const pretty = /^\{\s*\n/.test(text) || /^\[\s*\n/.test(text);
+const out = (pretty ? JSON.stringify(cleaned, null, 2) : JSON.stringify(cleaned)) + '\n';
+if (out !== text) { fs.writeFileSync(abs, out); changed++; console.log('stripped ' + file); }
+}
+}
+return { violations, changed };
+}
+
+function main() {
+const check = process.argv.includes('--check');
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const { violations, changed } = run(root, check);
+if (check) {
+const uniq = [...new Set(violations)];
+if (uniq.length) { console.error('public artifact privacy check FAILED (' + uniq.length + '):'); uniq.slice(0, 200).forEach((v) => console.error(' - ' + v)); process.exit(1); }
+console.log('public artifact privacy check passed');
+} else console.log('stripped files: ' + changed);
+}
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main();
