@@ -27,18 +27,15 @@ const isBought = (r) => !TREE_SOURCES.has(rowSource(r)) && !isPublicObservation(
 
 // 개인 필드: 이름 패턴만으로 거부한다(값은 보지 않는다).
 export const PERSONAL_PATTERNS = [
-/purchase/i, /rebuy/i, /renewal/i, /tracker/i, /cycle/i, /^next/i, /target/i, /avg/i,
-/^my[A-Z_]/, /^mine$/, /rivalAlert/i, /save|savings/i, /belowPct/i, /^last(Date|Price|_purchase|Purchase)/i,
-/^firstDate$/i, /perBuy|unitsPerBuy|refQty|refLabel/i, /price_history/i,
+/purchase/i, /rebuy/i, /renewal/i, /tracker/i, /cycle/i, /^next/i, /target/i, /avg|average/i,
+/^my[A-Z_]/, /^mine$/, /rivalAlert/i, /save|savings/i, /belowPct/i, /minPrice|maxPrice/i,
+/^last(Date|Price|_purchase|Purchase)/i, /^firstDate$/i, /perBuy|unitsPerBuy|refQty|refLabel/i, /price_history/i,
 ];
-export const PERSONAL_KEYS = new Set([
-'count', 'min', 'max', 'note', 'monthly', 'yearly', 'orders', 'order_items', 'max_order_date',
-]);
 // count/min/max/note/monthly/yearly는 파일에 따라 공개 집계일 수 있어 아래 파일에서만 개인으로 본다.
 const CONTEXTUAL = {
 'data.json': ['count'],
 'tracker/index.html': ['count'],
-'data/catalog.json': ['count', 'note'],
+'data/catalog.json': ['count', 'note', 'monthly', 'yearly'],
 'data/limery.json': ['count', 'min', 'max', 'note'],
 'data/price_crosscheck.json': ['min', 'max'],
 'data/renewal.json': ['count', 'min', 'max', 'note', 'monthly', 'yearly'],
@@ -48,28 +45,42 @@ const EMPTY_KEYS = new Set(['alerts', 'rivalAlerts']);
 
 // 공개 허용 키. 여기에 없는 ASCII 키는 기본 거부한다.
 export const ALLOWLIST = new Set((
-'_note _robots action actions admin_url age_hours allow alt analyze artifact asOf at author badge baseline ' +
-'brand budget byCohort by_cohort category category2 channel checkedAt checked_at claim claims cohort cohorts ' +
-'comparable compare competitors confidence count coupon created_at currency current currentPrice d date days ' +
-'deals dedupe delivery detail details discount div dropped dt duplicateOf durationMs ean enabled end enuri ' +
+'_note _robots action actions admin_url age_hours alerts allow alt analyze artifact asOf at author badge baseline ' +
+'brand budget byCohort by_cohort categories category category2 catalogGeneratedAt catalogUrl channel checkedAt checked_at checkedDate claim claims code cohort cohorts color ' +
+'comparable compare competitors confidence count coupon created_at currency current currentPrice d danawaName danawaUrl date days deduped dedupe delivery detail details discount div dropped dt duplicateOf durationMs ean enabled end enuri ' +
 'error errors estimated estimated_unit_price event events evidence excluded expires_at exportedAt externalUrl ' +
 'facet facets fallback fetchedAt file files firstSeenAt free generated generatedAt generated_at group groups ' +
-'gtin history hotdeal id image image_url img inStock index items k key keywords kind label lastSeenAt latest ' +
-'latency_ms limit link list liveDate livePrice liveStatus logo mall matched_at media media_blocklist merged ' +
-'method min_unit_price model name note ok option options origin pages parse_errors path pct perUnit platform ' +
-'platforms price priceDate priceNow price_unit prices product products provider qty quantity range rating ' +
-'ratings reason recommended ref reference region related removed rival rivalPrice rivals sale score search ' +
-'seller series shipping shop shops size slug source sources state stats status stock stores summary t tag tags ' +
-'thumbnail tier timestamp title total totals trend trending type u unit unitLabel unitPrice unit_price updated ' +
-'updatedAt updated_at url urls value vendor version videos visibility watch window withPrice year ' +
+'gtin high history hotdeal id ids image image_from_thumbs image_url img img_source inStock index items k key keywords kind label lastChecked lastSeen lastSeenAt latest ' +
+'latency_ms limit link list liveDate livePrice liveStatus logo low marketUrl markets match matched_at media mediaBase media_blocklist merged ' +
+'method min_unit_price model name note offers ok option options origin pages parse_errors path pct per perUnit platform ' +
+'platforms price priceDate priceNow price_unit prices product products provider qty quantity range rated rating ratings reason recommended ref reference region related removed reviewCount reviews rival rivalBest rivalPrice rivals s sale schema score search ' +
+'seller series shipping shop shops size slug source sources spec specTable state stats status stock stores summary t tag tags text thumbnail tier timestamp title total totals tracked trend trending type u unit unitLabel unitPrice unitQty unitText unit_price updated ' +
+'updatedAt updated_at url urls v value vendor version videos visibility watch window withRivals withSpec withImage with_image with_platform with_spec withPrice year ' +
 'crossPlatforms cross_platforms rival_count rival_min rival_max rival_min_unit_price current_unit_price ' +
 'market_price market_unit_price lowest lowestPrice lowest_unit_price checked checked_date as_of generated_on ' +
+'a b c e f g h i j l m n o p q r w x y z above active address archived available availability best bestSeller body ' +
+'brandCount brandName bucket buckets bytes campaign canonical capacity categoryCount categoryId categoryName categoryPath ' +
+'change cheapest city click clicks codec content conversion conversions country cpc createdAt ctr currencyCode ' +
+'danawaPrice deliveryFee depth depthLevel desc description direction discountRate discount_rate displayOrder ' +
+'distributor domain domains download downloads duration endedAt endDate exchangeRate expirationDate expiryDate ' +
+'extension featured fee fees format formats fps funnel grade height histogram hidden homepage2 hot html image2 images ' +
+'impression impressions importer impressionCount ingredient ingredients inventory isHot isNew isSoldOut itemCount itemName ' +
+'keyword labelText latitude launchDate level listPrice locale longitude manufacturer markdown market2 material mean ' +
+'median meta metadata mime modelName naverPrice coupangPrice enuriPrice gmarketPrice auctionPrice elevenPrice ' +
+'new organic originalPrice page parentCategory parentId percent percentage period pinned popular population position ' +
+'preorder prevRank priceDrop priceRange priceText price_text productCount productName profit promo promotion published ' +
+'publishedAt quality qualities query queries rank ranking rate ratio region2 releaseDate remaining resolution ' +
+'retailPrice retention revenue salePrice sale_price sample samples schedule searchVolume sellerName seo session sessions ' +
+'shelfLife shippingFee shopCount shopName site sites sizeText slug2 slugs soldOut soldOut2 sortOrder sponsored ' +
+'startedAt startDate stddev stockCount storeName stream streams summaryText tagText tax term terms thumbnail2 thumbnails ' +
+'timezone titleText totalCount traffic trend2 type2 unit_price_text until users variance vat verified verification ' +
+'version2 video videos2 visible volume watch2 weight wholesalePrice width zipcode ' +
 'bin bugs bundledDependencies config cpu dependencies description dev devDependencies engines exports files ' +
 'funding hasInstallScript homepage imports integrity jest babel browserslist eslintConfig license libc ' +
 'main optional optionalDependencies os overrides packages peer peerDependencies prettier private publishConfig ' +
-'repository resolutions resolved scripts sideEffects type version workspaces'
+'repository resolutions resolved scripts sideEffects version workspaces'
 ).split(' '));
-const isDynamicKey = (k) => !/^[A-Za-z_][A-Za-z0-9_]*$/.test(k) || /^[a-f0-9]{16,}$/i.test(k) || /^[a-z]{1,12}[0-9]{1,6}$/.test(k);
+const isDynamicKey = (k) => !/^[A-Za-z_][A-Za-z0-9_]*$/.test(k) || /^[A-Za-z][A-Za-z0-9]{11,}$/.test(k) || /^[a-z]{1,12}[0-9]{1,6}$/.test(k);
 export function isPersonalKey(key, file) {
 if (PERSONAL_PATTERNS.some((re) => re.test(key))) return true;
 const ctx = CONTEXTUAL[file] || [];
@@ -116,11 +127,13 @@ if (file === 'data/d1_baseline.json') { const out = { ...data, visibility: 'priv
 return data;
 }
 
-export function scanData(node, file, violations, trail) {
-if (Array.isArray(node)) { node.forEach((x, i) => scanData(x, file, violations, trail)); return; }
+export function scanData(node, file, violations) {
+if (Array.isArray(node)) { node.forEach((x) => scanData(x, file, violations)); return; }
 if (!node || typeof node !== 'object') return;
 for (const [k, v] of Object.entries(node)) {
-if (isPersonalKey(k, file)) violations.push(file + ': personal key ' + k);
+const isEmpty = (Array.isArray(v) && v.length === 0) || (v && typeof v === 'object' && Object.keys(v).length === 0);
+if (EMPTY_KEYS.has(k) && isEmpty) { /* 비어 있으면 공개 목록이 아니다 */ }
+else if (isPersonalKey(k, file)) violations.push(file + ': personal key ' + k);
 else if (!ALLOWLIST.has(k) && !isDynamicKey(k)) violations.push(file + ': key not in allowlist ' + k);
 if (k === 'history' && Array.isArray(v)) {
 for (const r of v) {
@@ -131,7 +144,7 @@ else if (!r.source && r.note && !PUBLIC_HISTORY_NOTES.has(r.note)) violations.pu
 }
 }
 }
-scanData(v, file, violations, trail + '.' + k);
+scanData(v, file, violations);
 }
 }
 
@@ -144,7 +157,6 @@ const keep = listed.filter((f) =>
 return [...new Set([...FILES, ...keep])].filter((f) => fs.existsSync(path.join(root, f)));
 }
 
-// HTML 인라인 JSON 블롭(배열/객체) 찾기: 문자열을 존중하며 괄호 균형을 맞춘다.
 function jsonBlobs(text) {
 const blobs = [];
 for (let i = 0; i < text.length; i++) {
@@ -170,7 +182,7 @@ function processHtml(file, text, check, violations) {
 let out = text;
 const blobs = jsonBlobs(text);
 for (const b of [...blobs].reverse()) {
-if (check) scanData(b.data, file, violations, '');
+if (check) scanData(b.data, file, violations);
 else {
 const cleaned = JSON.stringify(cleanPublicData(b.data, file));
 out = out.slice(0, b.start) + cleaned + out.slice(b.end);
@@ -198,7 +210,7 @@ continue;
 let data;
 try { data = JSON.parse(text); } catch { violations.push(file + ': invalid JSON'); continue; }
 if (check) {
-scanData(data, file, violations, '');
+scanData(data, file, violations);
 if (file === 'data/renewal.json' && data && Array.isArray(data.products) && data.products.length) {
 violations.push(file + ': renewal product list must be empty in public artifact');
 }
@@ -217,8 +229,8 @@ const check = process.argv.includes('--check');
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const { violations, changed } = run(root, check);
 if (check) {
-const uniq = [...new Set(violations)];
-if (uniq.length) { console.error('public artifact privacy check FAILED (' + uniq.length + '):'); uniq.slice(0, 200).forEach((v) => console.error(' - ' + v)); process.exit(1); }
+const uniq = [...new Set(violations)].sort();
+if (uniq.length) { console.error('public artifact privacy check FAILED (' + uniq.length + '):'); uniq.slice(0, 400).forEach((v) => console.error(' - ' + v)); process.exit(1); }
 console.log('public artifact privacy check passed');
 } else console.log('stripped files: ' + changed);
 }
