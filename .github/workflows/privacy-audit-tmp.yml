@@ -1,5 +1,5 @@
 name: privacy-audit-tmp
-on: workflow_dispatch
+on: [push]
 permissions:
   contents: read
 jobs:
@@ -7,4 +7,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: node -e "const fs=require('fs'),cp=require('child_process');const files=cp.execSync('git ls-files',{encoding:'utf8'}).trim().split('\n');console.log('==FILES==');files.forEach(f=>console.log(f,fs.statSync(f).size));console.log('==JSON KEYS==');for(const f of files.filter(f=>f.endsWith('.json'))){let d;try{d=JSON.parse(fs.readFileSync(f,'utf8'))}catch(e){console.log(f,'PARSE-ERR');continue}const c={};const walk=x=>{if(Array.isArray(x))x.forEach(walk);else if(x&&typeof x==='object')for(const k in x){c[k]=(c[k]||0)+1;walk(x[k])}};walk(d);console.log(f,'top=',Array.isArray(d)?'array':Object.keys(d),'len=',Array.isArray(d)?d.length:Object.keys(d).length);console.log(JSON.stringify(c))}console.log('==HTML KEYS==');for(const f of files.filter(f=>f.endsWith('.html'))){const s=fs.readFileSync(f,'utf8');const c={};for(const m of s.matchAll(/\"([A-Za-z_][A-Za-z0-9_]*)\"\\s*:/g))c[m[1]]=(c[m[1]]||0)+1;console.log(f,JSON.stringify(c))}console.log('==CODE REFS==');const pats=['count','cycleDays','nextDate','avgPrice','minPrice','maxPrice','lastPrice','targetPrice','renewal','lastDate','firstDate','purchase','rebuy','personal','private'];for(const f of files.filter(f=>/\\.(py|mjs|js|yml|yaml)$/.test(f))){fs.readFileSync(f,'utf8').split('\n').forEach((line,i)=>{const h=pats.filter(p=>line.includes(p));if(h.length)console.log(f,i+1,h.join(','))})}"
+      - run: git ls-files
+      - run: for f in $(git ls-files '*.json'); do echo "== $f"; jq -c '[..|objects|keys[]]|group_by(.)|map({key:.[0],value:length})|from_entries' "$f" || echo parse-err; done
+      - run: for f in $(git ls-files '*.html'); do echo "== $f"; grep -oE '"[A-Za-z_][A-Za-z0-9_]*"[[:space:]]*:' "$f" | sort | uniq -c | sort -rn | head -80; done
+      - run: grep -RInoE 'cycleDays|nextDate|avgPrice|minPrice|maxPrice|lastPrice|targetPrice|renewal|lastDate|firstDate|rebuy' --include='*.py' --include='*.mjs' --include='*.js' --include='*.yml' . || true
