@@ -196,7 +196,7 @@ if (isPersonalKey(m[1], file)) violations.push(file + ': personal key ' + m[1]);
 return out;
 }
 
-export function run(root, check) {
+export function run(rootOrOpts, checkArg) { const root = typeof rootOrOpts === 'object' && rootOrOpts !== null ? (rootOrOpts.root || process.cwd()) : rootOrOpts; const check = typeof rootOrOpts === 'object' && rootOrOpts !== null ? !!rootOrOpts.check : !!checkArg;
 const violations = [];
 let changed = 0;
 for (const file of publicFiles(root)) {
@@ -221,7 +221,7 @@ const out = (pretty ? JSON.stringify(cleaned, null, 2) : JSON.stringify(cleaned)
 if (out !== text) { fs.writeFileSync(abs, out); changed++; console.log('stripped ' + file); }
 }
 }
-return { violations, changed };
+return { violations, changed, removed: check ? violations.length : changed, total: check ? violations.length : changed };
 }
 
 function main() {
