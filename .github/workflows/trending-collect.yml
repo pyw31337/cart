@@ -15,17 +15,17 @@ concurrency:
 jobs:
   collect:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 1
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Pillow for image rehosting
+      - name: Pillow 설치 (이미지 재호스팅)
         run: pip install pillow
-      - name: Collect enuri trending + prices
+      - name: 에누리 트렌딩·가격 수집 (다나와는 러너 403으로 기존 값 유지)
         env:
           PYTHONIOENCODING: utf-8
         run: python scripts/collect_trending.py --new-limit 120 --json
@@ -34,13 +34,13 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Validate trending contract
+      - name: 트렌딩 계약 검증
         run: node tests/trending.js
-      - name: Commit if changed
+      - name: 변경분 커밋
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/trending.json data/trending_details.json data/trending_series.json data/groups.json data/totals.json assets/trending
+          git config user.name "lets-cart-bot"
+          git config user.email "lets-cart-bot@users.noreply.github.com"
+          git add data/trending.json data/trending_details.json data/trending_series.json data/groups.json data/totals.json assets/trending-media
           if git diff --cached --quiet; then echo "no change"; exit 0; fi
-          git commit -m "data: trending daily collect (enuri)"
+          git commit -m "chore(data): 에누리 트렌딩 일일 수집"
           git push
