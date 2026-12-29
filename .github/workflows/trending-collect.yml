@@ -1,34 +1,40 @@
-name: Trending collect
-
+name: trending-collect
 on:
   schedule:
-    - cron: "37 2 * * *" # KST 11:37 — popularity boards settle after the morning
-  workflow_dispatch:
-
+    - cron: "30 1 * * *" # 10:30 KST — after enuri day-boundary + morning prices
+  workflow_dispatch: {}
 permissions:
   contents: write
-
+concurrency:
+  group: trending-collect
+  cancel-in-progress: false
 jobs:
   collect:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 90
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-python@v7
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Collect trending boards (enuri/danawa/ppomppu)
-        run: python3 scripts/trending/collect_trending.py
+      - name: Collect enuri trending + prices (Danawa blocked on runners; keep prior)
+        env:
+          PYTHONIOENCODING: utf-8
+        run: python scripts/collect_trending.py --new-limit 120
+      - name: Rebuild groups + catalog media
+        run: |
+          python scripts/build_groups.py
+          python scripts/build_catalog.py
       - name: Regenerate totals
-        run: python3 scripts/hotdeal/totals.py
-      - name: Commit refreshed trending data
+        run: python scripts/hotdeal/totals.py
+      - name: Commit if changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/trending.json data/trending-history.json data/totals.json
-          if git diff --cached --quiet; then
-            echo "No trending changes."
-            exit 0
-          fi
-          git commit -m "data: refresh trending boards"
-          git push
+          git add data/trending.json data/trending-history.json data/groups.json data/catalog.json data/media.json data/totals.json
+          if git diff --cached --quiet; then echo "no change"; exit 0; fi
+          git commit -m "data: daily trending collect (enuri)"
+          for i in 1 2 3; do
+            git pull --rebase origin main && git push && break
+            sleep 10
+          done
