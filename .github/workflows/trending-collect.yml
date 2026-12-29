@@ -1,0 +1,34 @@
+name: Trending collect
+
+on:
+  schedule:
+    - cron: "37 2 * * *" # KST 11:37 — popularity boards settle after the morning
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Collect trending boards (enuri/danawa/ppomppu)
+        run: python3 scripts/trending/collect_trending.py
+      - name: Regenerate totals
+        run: python3 scripts/hotdeal/totals.py
+      - name: Commit refreshed trending data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/trending.json data/trending-history.json data/totals.json
+          if git diff --cached --quiet; then
+            echo "No trending changes."
+            exit 0
+          fi
+          git commit -m "data: refresh trending boards"
+          git push
