@@ -1,7 +1,7 @@
 name: trending-collect
 on:
   schedule:
-    - cron: "30 1 * * *" # 10:30 KST — after enuri day-boundary + morning prices
+    - cron: "30 1 * * *" # 10:30 KST — enuri refresh after midnight sales roll over
   workflow_dispatch: {}
 permissions:
   contents: write
@@ -11,27 +11,30 @@ concurrency:
 jobs:
   collect:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Collect enuri trending + prices (Danawa blocked on runners; keep prior)
+      - name: Install Pillow (image rehosting)
+        run: pip install pillow
+      - name: Collect enuri trending boards
         env:
           PYTHONIOENCODING: utf-8
-        run: python scripts/collect_trending.py --new-limit 120
-      - name: Rebuild groups + catalog media
-        run: |
-          python scripts/build_groups.py
-          python scripts/build_catalog.py
+        run: python scripts/collect_trending.py
       - name: Regenerate totals
         run: python scripts/hotdeal/totals.py
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate data contracts
+        run: node tests/data-contract.test.mjs
       - name: Commit if changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/trending.json data/trending-history.json data/groups.json data/catalog.json data/media.json data/totals.json
+          git add data/trending.json data/trending-history.json data/catalog.json data/groups.json data/media.json data/totals.json assets/trending
           if git diff --cached --quiet; then echo "no change"; exit 0; fi
           git commit -m "data: daily trending collect (enuri)"
           for i in 1 2 3; do
