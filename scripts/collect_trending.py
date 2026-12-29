@@ -962,6 +962,21 @@ def main(argv=None) -> int:
         cate_groups, cate_meta = fetch_categories(codes, args.delay)
         cate_cands = interleave(cate_groups)
         log(f"  카테고리 후보 {len(cate_cands)}개 · {len(cate_groups)}곳")
+        if len(cate_meta) < 8:
+            prev_data = load_json(TRENDING, {}) or {}
+            seen_cate = {}
+            for src in (prev_data.get("categoriesFetched") or []):
+                if isinstance(src, dict) and src.get("code") and src.get("name"):
+                    seen_cate[src["code"]] = {"code": src["code"], "name": src["name"], "count": int(src.get("count") or 0)}
+            for src in (prev_data.get("items") or []) + best_cands + cate_cands:
+                code = src.get("cate") or src.get("catCode")
+                name = src.get("cateName") or src.get("catName")
+                if code and name:
+                    entry = seen_cate.setdefault(code, {"code": code, "name": name, "count": 0})
+                    entry["count"] += 1
+            if len(seen_cate) > len(cate_meta):
+                cate_meta = sorted(seen_cate.values(), key=lambda m: -m["count"])
+            log(f"  카테고리 메타 보완: {len(cate_meta)}곳")
 
         # 마켓 순위(판매처·판매가·순위)를 먼저, 카테고리 인기순을 뒤에 — 중복은 마켓 쪽을 남긴다.
         candidates = []
