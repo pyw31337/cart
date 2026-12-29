@@ -276,7 +276,7 @@
       + '<div class="grid g2">' + card("허브 원장 계약 점검", "", chk) + hubCard + "</div>"
       + '<section class="sec"><h2>연동 주소</h2><div class="card" style="margin-top:14px">' + ep + "</div></section>"
       + '<section class="sec"><h2>바로가기</h2><div class="card"><div style="display:flex;gap:6px 22px;flex-wrap:wrap">'
-      + Object.keys(S.links).map((k) => '<a class="link" target="_blank" rel="noopener" href="' + esc(S.links[k]) + '">' + esc({ site: "사이트", repo: "저장소", actions: "Actions", issues: "이슈", pulls: "PR", pages_settings: "Pages 설정", docs: "운영 문서" }[k] || k) + " ↗</a>").join("") + "</div></div></section>";
+      + Object.keys(S.links).map((k) => '<a class="link" target="_blank" rel="noopener" href="' + esc(S.links[k]) + '">' + esc({ site: "사이트", repo: "저장소", actions: "Actions", issues: "이슈", pulls: "PR", pages_settings: "Pages 설정", docs: "운영 문서", hub: "내 지출 허브" }[k] || k) + " ↗</a>").join("") + "</div></div></section>";
   };
 
   /* 데일리 차트 값 읽기 — 모바일에는 hover가 없다 */

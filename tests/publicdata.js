@@ -16,6 +16,18 @@ const ok = (c, m) => { console.log(c ? 'ok  ' : 'FAIL', m); if (!c) fails++; };
   ok(mod.isPublicObservation('2026-11-20', 'danawa') && !mod.isPublicObservation('2026-11-20', 'coupang'), '시세는 공개, 마켓 구매 행은 비공개');
   ok(!mod.isPublicObservation('2026-11-29', 'tracker') && mod.isPublicObservation('2026-11-30', 'tracker'), '추적 가격은 자동 확인을 시작한 11-30 부터만 공개');
 
+  // 관리 상태 생성기(scripts/admin_status.py + admin/service.json)가 매 6시간 다시 쓰는 KPI·링크 키는
+  // 공개 allowlist·개인 키 패턴을 통과해야 한다. 여기서 걸리면 생성 직후 public-history 가 파일을 벗겨
+  // Unit tests 가 실패하는 왕복이 반복된다(2026-12-28 tracker·personal 키).
+  const svc = JSON.parse(fs.readFileSync(path.join(ROOT, 'admin/service.json'), 'utf8'));
+  const keyAllowed = (k, file) => !mod.isPersonalKey(k, file) && (mod.ALLOWLIST.has(k) || mod.isDynamicKey(k));
+  const badKpiKeys = (svc.datasets || []).map((d) => d.id)
+    .filter((id) => !keyAllowed(id, 'data/admin/history.json'));
+  ok(badKpiKeys.length === 0, '관리 상태 KPI(데이터셋 id)가 공개 검사에 걸리지 않음 ' + badKpiKeys.join(','));
+  const badLinkKeys = Object.keys(svc.links || {})
+    .filter((k) => !keyAllowed(k, 'data/admin/status.json'));
+  ok(badLinkKeys.length === 0, '관리 상태 링크 키가 공개 검사에 걸리지 않음 ' + badLinkKeys.join(','));
+
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'cart-public-'));
   for (const f of mod.FILES) {
     fs.mkdirSync(path.join(tmp, path.dirname(f)), { recursive: true });
