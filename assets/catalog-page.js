@@ -6,6 +6,8 @@
   var C = window.Cart, LC = window.LC || {};
   var $ = function (id) { return document.getElementById(id); };
   var esc = C.esc;
+  /* 상품명 표시 정제 — 원본 data/groups.json 은 그대로 두고 화면에 그릴 때만 (assets/product-name.js) */
+  var CN = window.CartName || { display: function (s) { return String(s == null ? "" : s); }, html: esc };
   var PAGE = 50;
   var OTHER = "기타 브랜드";
 
@@ -228,7 +230,7 @@
         if (S.brand === OTHER ? !(S.brandOther && S.brandOther[it._b]) : it._b !== S.brand) return false;
       }
       if (q) {
-        var hay = (it.name || "") + " " + (it.brand || "") + " " + (it._g.label || "");
+        var hay = (it.name || "") + " " + CN.display(it.name) + " " + (it.brand || "") + " " + (it._g.label || "");
         if (hay.toLowerCase().indexOf(q) < 0) return false;
       }
       return true;
@@ -244,7 +246,7 @@
         return pa - pb;
       }
       if (by === "reviews") return (Number(b.reviews) || 0) - (Number(a.reviews) || 0);
-      if (by === "name") return String(a.name || "").localeCompare(String(b.name || ""), "ko");
+      if (by === "name") return CN.display(a.name).localeCompare(CN.display(b.name), "ko");
       return (Number(b.heat) || 0) - (Number(a.heat) || 0) || (Number(a.groupRank) || 99) - (Number(b.groupRank) || 99);
     });
     return arr;
@@ -312,7 +314,7 @@
       (it.image ? '<img src="' + esc(C.media(it.image)) + '" alt="" loading="lazy" decoding="async" data-lds-blur>' : (LC.icon ? LC.icon("box") : "")) +
       "</span>" +
       '<span class="grp">' + esc(g.label) + "</span>" +
-      '<span class="nm">' + esc(it.name) + "</span>" +
+      '<span class="nm">' + CN.html(it.name) + "</span>" +
       (badges ? '<span class="rn-meta">' + badges + "</span>" : "") +
       '<span class="pr"><b class="pr-val">' + C.won(it.price) + "</b>" +
       buildPriceTrend(it) + "</span>" +

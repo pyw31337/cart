@@ -2,6 +2,12 @@
 // 주문·메일 원문은 브라우저 밖으로 나가지 않는다(로컬-퍼스트). 공개 카탈로그 조회는 공개 상품 정보만 읽는다.
 (() => {
   if (document.getElementById('letsbuy-widget')) return;
+  // 표시 정제 — assets/product-name.js 와 같은 규칙(엔티티 해석 · 공백 한 칸). 위젯은 content script 라 따로 둔다.
+  const cleanName = (s) => String(s == null ? '' : s)
+    .replace(/&(amp|lt|gt|quot|apos|nbsp);/gi, (m, c) => ({ amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ' }[c.toLowerCase()]))
+    .replace(/\s+/g, ' ').trim();
+  const escHtml = (s) => String(s == null ? '' : s)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
   const host = location.hostname;
   const path = location.pathname;
 
@@ -85,7 +91,7 @@
         </div>
         ${res?.catalog ? `<div class="sec">다나와 스펙</div>
         <div class="hist" style="border-left-color:#3182F6">
-          ${res.catalog.danawaName ? `<span style="color:#64748b;font-size:12px">${res.catalog.danawaName}</span><br>` : ''}
+          ${res.catalog.danawaName ? `<span style="color:#64748b;font-size:12px">${escHtml(cleanName(res.catalog.danawaName))}</span><br>` : ''}
           ${res.catalog.rating ? `★ ${Number(res.catalog.rating).toFixed(1)}${res.catalog.reviews ? ' · 후기 ' + Number(res.catalog.reviews).toLocaleString() : ''}` : ''}
           ${res.catalog.price ? ` · 최저 ${Number(res.catalog.price).toLocaleString()}원` : ''}
           ${res.catalog.pcode ? `<br><a href="${res.catalog.pcode}" target="_blank" rel="noopener" style="color:#1B64DA;font-size:12px;font-weight:700">다나와에서 스펙 보기</a>` : ''}

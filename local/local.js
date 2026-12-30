@@ -5,6 +5,8 @@
 (function () {
   "use strict";
   var LC = window.LC;
+  /* 상품명 표시 정제 — 수집·구조 분석에는 원본 이름을 쓰고, 화면에 그릴 때만 다듬는다 (assets/product-name.js) */
+  var CN = window.CartName || { display: function (s) { return String(s == null ? "" : s); }, html: function (s) { return LC.text ? LC.text(s) : LC.esc(s); } };
   var CORE = window.LetsCartCore || window.LetsBuy;
   var INS = window.LetsCartInsights || window.LetsBuyInsights;
   var ACT = window.LetsCartAction;
@@ -402,12 +404,12 @@
     var price = p.now ? p.now.price : (p.myLast ? p.myLast.price : null);
     var sp = seriesOf(p);
     var unit = p.myLast ? ACT.unitOf(p.name, p.myLast.price, 1) : null;
-    return '<button class="scard" data-key="' + LC.esc(p.key) + '" aria-label="' + LC.esc(p.name) + ' 판정 상세">' +
+    return '<button class="scard" data-key="' + LC.esc(p.key) + '" aria-label="' + CN.html(p.name) + ' 판정 상세">' +
       '<span class="thumb"' + thumbAttr(p) + '>' + thumbImg(p) + "</span>" +
       '<span class="scard-main">' +
         '<span class="scard-top">' + actBadge(p.verdict) +
           (p.count >= 2 && p.verdict.k !== "due" ? '<span class="scard-meta">' + ddayLabel(p.daysLeft) + "</span>" : "") + "</span>" +
-        '<span class="scard-name">' + LC.text(p.name) + "</span>" +
+        '<span class="scard-name">' + CN.html(p.name) + "</span>" +
         '<span class="scard-meta">' + p.count + "회 · 마지막 " + (p.myLast ? LC.won(p.myLast.price) : "–") +
           (p.avgGap ? " · 주기 " + p.avgGap + "일" : "") + "</span>" +
         '<span class="scard-price">' +
@@ -472,7 +474,7 @@
     if (unit) cells.push([unit.label, LC.won(unit.value)]);
 
     LC.sheet({
-      title: p.name,
+      title: CN.display(p.name),
       subtitle: p.cat + (p.sub ? " · " + p.sub : ""),
       variant: "sheet-detail",
       render: function (b) {
@@ -480,7 +482,7 @@
           '<div class="detail-hero"><div class="thumb"' + thumbAttr(p) + '>' + thumbImg(p) + "</div><div>" +
             '<div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:6px">' + actBadge(p.verdict, true) +
               (p.verdict.basis ? '<span class="pill-k">' + LC.esc(p.verdict.basis) + "</span>" : "") + "</div>" +
-            '<div class="item-name">' + LC.text(p.name) + "</div>" +
+            '<div class="item-name">' + CN.html(p.name) + "</div>" +
             '<div class="item-spec">' + p.count + "회 구매" + (p.myLast ? " · 마지막 " + LC.date(p.myLast.date) : "") +
               (p.count >= 2 ? " · " + ddayLabel(p.daysLeft) : "") + "</div>" +
           "</div></div>" +
@@ -576,7 +578,7 @@
     $("unitTable").innerHTML = units.length
       ? '<div class="table-scroll"><table class="utable"><thead><tr><th>품목</th><th style="text-align:right">낸 값</th><th style="text-align:right">단위가격</th></tr></thead><tbody>' +
         units.slice(0, 12).map(function (u) {
-          return "<tr><td><span class=\"tn\">" + LC.text(u.name) + "</span></td>" +
+          return "<tr><td><span class=\"tn\">" + CN.html(u.name) + "</span></td>" +
             '<td class="num">' + LC.won(u.price) + '</td><td class="num">' + LC.won(u.unit.value) + "<br><span class=\"muted\" style=\"font-weight:600;font-size:12px\">" + LC.esc(u.unit.label) + "</span></td></tr>";
         }).join("") + "</tbody></table></div>"
       : '<div class="notice">상품명에 용량·개수가 있는 품목이 아직 없습니다.</div>';
@@ -584,7 +586,7 @@
     // 슈링크플레이션
     $("shrinkList").innerHTML = A.shrink.length
       ? '<div class="mini-list">' + A.shrink.slice(0, 8).map(function (c) {
-        return '<div class="mini"><span><span class="mini-t">' + LC.text(c.name) + "</span>" +
+        return '<div class="mini"><span><span class="mini-t">' + CN.html(c.name) + "</span>" +
           '<span class="mini-s">' + LC.esc((c.s0 ? c.s0.total + c.s0.unit : "?")) + " → " + LC.esc((c.s1 ? c.s1.total + c.s1.unit : "?")) +
           " · " + LC.date(c.from) + " → " + LC.date(c.to) + "</span></span>" +
           '<span class="mini-v" style="color:var(--c-amber-text)">용량 −' + c.shrink + "%</span></div>";
@@ -599,7 +601,7 @@
       ? '<div class="mini-list">' + ch.map(function (c) {
         var up = c.pct > 0;
         var n = counts[c.key];
-        return '<div class="mini"><span><span class="mini-t">' + LC.text(c.name) + "</span>" +
+        return '<div class="mini"><span><span class="mini-t">' + CN.html(c.name) + "</span>" +
           '<span class="mini-s">' + LC.won(c.p0) + " → " + LC.won(c.p1) + (n ? " · " + n + "회" : "") + " · " + LC.date(c.from) + "~" + LC.date(c.to) + "</span></span>" +
           '<span class="mini-v" style="color:' + (up ? "var(--c-red-text)" : "var(--c-green-text)") + '">' + (up ? "+" : "") + c.pct + "%</span></div>";
       }).join("") + "</div>"
@@ -670,7 +672,7 @@
           '<span class="mk">' + LC.esc(o.mall || "–") + "</span>" + pill + "</span>" +
         '<span class="rrow-right"><span class="rrow-price tnum">' + LC.won(o.price) + "</span>" +
           '<span class="rrow-meta">' + (o.qty || 1) + "개" + (unit ? " · 개당 " + LC.num(unit) : "") + "</span></span>" +
-        '<span class="rrow-name">' + LC.text(o.name) + "</span></button>";
+        '<span class="rrow-name">' + CN.html(o.name) + "</span></button>";
     }).join("");
     $("rMore").innerHTML = rows.length > state.records.shown
       ? '<button class="btn btn-ghost" data-more="1">더 보기 (' + LC.num(rows.length - state.records.shown) + "건)</button>" : "";
@@ -682,7 +684,7 @@
     var p = profileOf(o.name);
     var u = INS.unitPrice(o.name, o.price, o.qty || 1);
     LC.sheet({
-      title: o.name,
+      title: CN.display(o.name),
       subtitle: LC.date(o.date) + " · " + LC.esc(o.mall || ""),
       render: function (b) {
         var rows = [

@@ -8,7 +8,7 @@ const me = read('assets/me-page.js');
 assert.ok(!me.includes('LCThumbs.attr'), 'me: 이름 기반 썸네일 매칭이 남아 있다');
 assert.ok(!me.includes('LCThumbs.prime'), 'me: 이름 기반 썸네일 prime 이 남아 있다');
 assert.ok(me.includes('역대 최저가') && me.includes('평균 대비 절약액') && me.includes('현재가'), 'me: 가격 세분화 표기 누락');
-assert.ok(me.includes('buy(w.name, w.url)'), 'me: 목표가 구매 링크 누락');
+assert.ok(me.includes('buy(CN.display(w.name), w.url)'), 'me: 목표가 구매 링크 누락');
 
 const cart = read('assets/cart.js');
 assert.ok(cart.includes('C.buyLink(it.name, it.url'), 'cart: 드로어 구매 링크가 항상 있지 않다');
