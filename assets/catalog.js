@@ -2,6 +2,8 @@
 (function () {
   "use strict";
   var LC = window.LC;
+  /* 상품명 표시 정제 — 원본 data/catalog.json 은 그대로 두고 화면에 그릴 때만 (assets/product-name.js) */
+  var CN = window.CartName || { display: LC.text, html: LC.text };
   var REPO = "pyw31337/cart";
   var ACT = window.LetsCartAction || null;
   var THUMBS = window.LCThumbs || null;
@@ -393,7 +395,7 @@
       '<div class="card-hit">' +
         '<div class="thumb"' + (p.media || !THUMBS ? "" : THUMBS.attr([p.danawaName, p.name])) + ">" + (img || LC.placeholder("box")) + likeBtn(p, imgSrc) + "</div>" +
         '<div class="card-body">' +
-          '<h3 class="card-name">' + LC.text(p.name) + "</h3>" +
+          '<h3 class="card-name">' + CN.html(p.name) + "</h3>" +
           '<div class="card-price"><b class="tnum v">' + LC.num(price) + "</b><span class=\"u\">원</span></div>" +
           (a && a.unit ? '<div class="card-unit">' + LC.esc(a.unit.label) + " " + LC.won(a.unit.value) + "</div>" : "") +
           '<div class="card-rating">' + (p.rating ? LC.rating(p.rating, p.reviews) : '<span class="muted">' + LC.esc(p.group || "기타") + "</span>") + "</div>" +
@@ -461,7 +463,7 @@
 
         b.innerHTML =
           '<div class="detail-hero"><div class="thumb"' + (p.media || !THUMBS ? "" : THUMBS.attr([p.danawaName, p.name])) + ">" + img + "</div><div>" +
-            '<h3 class="detail-name">' + LC.text(p.danawaName || p.name) + "</h3>" +
+            '<h3 class="detail-name">' + CN.html(p.danawaName || p.name) + "</h3>" +
             '<div class="detail-meta">' + meta.join("") + "</div>" +
             detailActs(p, p.media ? LC.mediaUrl(state.mediaBase, p.media) : "") +
             (p.category ? '<div class="muted" style="font-size:12px;margin-top:8px;line-height:1.5">' + LC.esc(p.category) + "</div>" : "") +

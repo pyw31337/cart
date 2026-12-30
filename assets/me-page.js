@@ -7,6 +7,8 @@
   var C = window.Cart, LC = window.LC || {};
   var $ = function (id) { return document.getElementById(id); };
   var esc = C.esc;
+  /* 상품명 표시 정제 — API·원본 데이터는 그대로 두고 화면에 그릴 때만 (assets/product-name.js) */
+  var CN = window.CartName || { display: function (s) { return String(s == null ? "" : s); }, html: esc };
   var MEDIA = "https://letscart.pages.dev/media/";
 
   var MARKETS = {
@@ -336,7 +338,7 @@
           : w.belowTarget ? '<span class="badge-state hit">목표가 이하</span>'
           : w.target ? '<span class="badge-state mute">추적 중</span>' : '<span class="badge-state mute">가격만</span>';
         return '<div class="item">' + thumb(w.img) +
-          '<span class="body"><span class="t">' + esc(w.name) + "</span>" +
+          '<span class="body"><span class="t">' + CN.html(w.name) + "</span>" +
           '<span class="meta">' + state +
           (w.marketName ? "<span>" + esc(w.marketName) + "</span>" : "") +
           (w.target ? "<span>목표가 " + C.won(w.target) + "</span>" : "") +
@@ -347,7 +349,7 @@
           (st.low != null ? "<span>역대 최저가 <b>" + C.won(st.low) + "</b> · " + esc(st.lowDate) + "</span>" : "") +
           (st.average != null ? "<span>평균가 <b>" + C.won(st.average) + "</b></span>" : "") +
           (p != null && st.average != null ? "<span>평균 대비 절약액 <b>" + (st.average - p > 0 ? C.won(st.average - p) + " 아낌" : st.average - p < 0 ? C.won(p - st.average) + " 비쌈" : "평균과 같음") + "</b></span>" : "") +
-          "</span>" + buy(w.name, w.url) + "</span>" +
+          "</span>" + buy(CN.display(w.name), w.url) + "</span>" +
           '<span class="price"><span>현재가</span><b>' + (p == null ? "가격 없음" : C.won(p)) + "</b>" +
           (w.deltaPct != null ? '<span class="' + (w.deltaPct > 0 ? "off-pct" : "") + '">' + (w.deltaPct > 0 ? "+" : "") + w.deltaPct + "% · 목표가 대비</span>" : "") +
           "</span></div>";
@@ -378,10 +380,10 @@
           ? "<span>" + lowLabel(r.nowDate) + "</span><b>" + C.won(r.now) + "</b><span>내 평균가 " + C.won(r.avg) + "</span>"
           : '<b>' + C.won(r.avg) + "</b><span>평균 구매가</span>";
         return '<div class="item">' + thumb(r.media, [r.label]) +
-          '<span class="body"><span class="t">' + esc(r.label) + "</span>" +
+          '<span class="body"><span class="t">' + CN.html(r.label) + "</span>" +
           '<span class="meta"><span class="badge-state ' + cls + '">' + esc(label) + "</span>" +
           "<span>주기 " + (r.cycle ? r.cycle + "일" : "—") + "</span>" +
-          "<span>구매 " + (r.buys || 0) + "회</span></span>" + buy(r.label, r.url || r.buy_url) + "</span>" +
+          "<span>구매 " + (r.buys || 0) + "회</span></span>" + buy(CN.display(r.label), r.url || r.buy_url) + "</span>" +
           '<span class="price">' + price + "</span></div>";
       }).join("");
     }
@@ -394,9 +396,9 @@
         swHtml =
           '<div class="sec-head" style="margin-top:0"><h2>갈아타기 목록</h2><span class="tagline">' + swList.length + '종 · 홈 동종 비교에서 담음</span></div>' +
           '<div class="list">' + swList.map(function (s) {
-            return '<div class="item"><span class="body"><span class="t">' + esc(s.rivalName || s.name) + '</span>' +
+            return '<div class="item"><span class="body"><span class="t">' + CN.html(s.rivalName || s.name) + '</span>' +
               '<span class="meta"><span class="badge-state hit">1회 ' + C.won(s.perBuy || 0) + ' 절약 (' + (s.savePct || 0) + '%↓)</span>' +
-              '<span>기존: ' + esc(s.name || "") + '</span>' +
+              '<span>기존: ' + CN.html(s.name || "") + '</span>' +
               (s.unitPrice ? '<span>' + esc(s.unitLabel || "") + ' ' + C.won(s.unitPrice) + '</span>' : '') + '</span>' +
               (s.url ? '<div style="margin-top:6px"><a class="btn btn-ghost" style="height:28px;font-size:11px" href="' + esc(s.url) + '" target="_blank" rel="noopener">대체 상품 보러 가기</a></div>' : '') +
               '</span><span class="price"><b>' + (s.yearly ? '연 ' + C.won(s.yearly) : '1회 ' + C.won(s.perBuy || 0)) + '</b><span>예상 절약</span></span></div>';
@@ -425,7 +427,7 @@
       var oNames = (o.items || []).map(function (i) { return i.name; });
       return '<div class="item" data-order="' + esc(o.id) + '">' +
         thumb(it0.product && it0.product.media, oNames) + '<span class="body">' +
-        '<span class="t">' + esc((o.items && o.items[0] && o.items[0].name) || (o.no || "주문")) +
+        '<span class="t">' + CN.html((o.items && o.items[0] && o.items[0].name) || (o.no || "주문")) +
         (o.lineCount > 1 ? ' <span class="tagline">외 ' + (o.lineCount - 1) + "건</span>" : "") + "</span>" +
         '<span class="meta">' + marketBadge(o.market) + '<span class="badge-state ' + cls + '">' + esc(st || "—") + "</span>" +
         "<span>" + esc(o.date || "") + "</span>" + (o.detail ? "<span>" + esc(String(o.detail).slice(0, 24)) + "</span>" : "") +
@@ -450,7 +452,7 @@
         '<div class="draw-sec"><h3>상품 ' + (o.items || []).length + "개</h3>" +
         (o.items || []).map(function (i) {
           return '<div class="kv" style="align-items:flex-start"><span style="flex:1 1 auto;min-width:0;color:var(--c-text);font-weight:650">' +
-            esc(i.name) + (i.option ? '<br><span class="tagline">' + esc(i.option) + "</span>" : "") + "</span>" +
+            CN.html(i.name) + (i.option ? '<br><span class="tagline">' + esc(i.option) + "</span>" : "") + "</span>" +
             "<b>" + (i.qty > 1 ? i.qty + " × " : "") + C.won(i.paid) + "</b></div>";
         }).join("") + "</div>" +
         (o.ledger && o.ledger.length ? '<div class="draw-sec"><h3>가계부 대조</h3>' + o.ledger.map(function (l) {

@@ -9,6 +9,8 @@
   var C = window.Cart, LC = window.LC || {};
   var $ = function (id) { return document.getElementById(id); };
   var esc = C.esc;
+  /* 상품명 표시 정제 — 원본 데이터는 그대로 두고 화면에 그릴 때만 (assets/product-name.js) */
+  var CN = window.CartName || { display: function (s) { return String(s == null ? "" : s); }, html: esc };
   var R = null;                 // renewal.json
   var RMAP = {};                // id -> renewal product
   var GROUPS = {};              // slug -> group (groups.json)
@@ -174,7 +176,7 @@
       : ("평균가보다 " + C.won(e.saving) + " 저렴");
     return '<button type="button" class="rn-card" data-pid="' + esc(e.id) + '">' +
       '<span class="' + shotCls + '">' + imgOrPh(e.image, e.groupEmoji, e.group || "생필품") + badge(badgeMsg, isNear ? "rn-badge-near" : "") + "</span>" +
-      '<span class="rn-nm">' + esc(e.name) + "</span>" +
+      '<span class="rn-nm">' + CN.html(e.name) + "</span>" +
       '<span class="rn-price"><b>' + C.won(e.price) + '</b><span class="rn-avg">평균 ' + C.won(e.avgRef) + "</span>" +
         (!isNear && e.savePct ? '<span class="rn-pct">-' + e.savePct + "%</span>" : "") + "</span>" +
       priceRangeBar(e.price, e.avgRef, rb.min, rb.max) +
@@ -235,12 +237,12 @@
         "</div>" +
         '<div class="rn-vs-pair">' +
           '<span class="rn-vs-col mine"><span class="' + mineShotCls + '">' + imgOrPh(e.image, e.groupEmoji, e.group || "내 상품") + '</span><span class="rn-k">내가 사는 것</span>' +
-            '<span class="rn-vs-nm">' + esc(e.name) + "</span>" +
+            '<span class="rn-vs-nm">' + CN.html(e.name) + "</span>" +
             '<span class="rn-up">' + (e.unitAvg ? esc(e.unitLabel || "") + " " + C.won(e.unitAvg) : "단위 미상") + "</span>" +
             '<span class="rn-sub">평균 ' + C.won(rb.avg) + " · " + C.num(rb.count) + "회</span></span>" +
           '<span class="vs-dot">VS</span>' +
           '<span class="rn-vs-col rival"><span class="' + rivalShotCls + '">' + imgOrPh(b.image, e.groupEmoji, "동종 타사") + '</span><span class="rn-k">동종 타사</span>' +
-            '<span class="rn-vs-nm">' + esc(b.name) + "</span>" +
+            '<span class="rn-vs-nm">' + CN.html(b.name) + "</span>" +
             '<span class="rn-up">' + esc(b.unitLabel || "") + " " + C.won(b.unitPrice) + "</span>" +
             '<span class="rn-sub">' + (b.price ? C.won(b.price) + " · " : "") + (b.rating ? "★ " + Number(b.rating).toFixed(1) : "후기 " + C.num(b.reviews)) + "</span>" +
             (b.belowAvg ? badge("타사 평균가 대비 " + Math.abs(b.vsAvgPct || 0) + "%↓", true) : "") + "</span>" +
@@ -621,12 +623,12 @@
           bv.map(function (row) {
             var item = row.best_value || {};
             var catShort = String(row.category || "").split(">").pop().trim();
-            return '<li><span class="in-nm" title="' + esc(item.name || "") + '">' + esc(item.name || "") + '</span><span class="in-sub">' + esc(catShort) + '</span><span class="in-val">' + esc(item.unit_label || "") + "</span></li>";
+            return '<li><span class="in-nm" title="' + CN.html(item.name || "") + '">' + CN.html(item.name || "") + '</span><span class="in-sub">' + esc(catShort) + '</span><span class="in-val">' + esc(item.unit_label || "") + "</span></li>";
           }).join("") + "</ul></div>" : "") +
         (upcoming.length ? '<div class="rn-panel"><h4>다가오는 재구매 예정 <small>활성 품목</small></h4><ul class="rn-insight-list">' +
           upcoming.map(function (p) {
             var overdue = String(p.rebuy.next) < todayIso;
-            return '<li><span class="in-nm" title="' + esc(p.name) + '">' + esc(p.name) + '</span><span class="in-sub">' + Math.round(p.rebuy.cycle || 0) + '일 주기</span><span class="in-val" style="' + (overdue ? "color:#b3261e" : "") + '">' + esc(String(p.rebuy.next).slice(5)) + (overdue ? " 경과" : "") + "</span></li>";
+            return '<li><span class="in-nm" title="' + CN.html(p.name) + '">' + CN.html(p.name) + '</span><span class="in-sub">' + Math.round(p.rebuy.cycle || 0) + '일 주기</span><span class="in-val" style="' + (overdue ? "color:#b3261e" : "") + '">' + esc(String(p.rebuy.next).slice(5)) + (overdue ? " 경과" : "") + "</span></li>";
           }).join("") + "</ul></div>" : "") +
       "</div>";
   }
@@ -659,7 +661,7 @@
       var shotCls = "rn-shot" + (p.image ? "" : " is-ph");
       return '<button type="button" class="rn-card" data-review-key="' + esc(p.key) + '">' +
         '<span class="' + shotCls + '">' + imgOrPh(p.image, p.emoji, p.group || "인기 상품") + badge("후기 " + C.num(p.reviews) + "건") + "</span>" +
-        '<span class="rn-nm">' + esc(p.name) + "</span>" +
+        '<span class="rn-nm">' + CN.html(p.name) + "</span>" +
         '<span class="rn-meta">' + stars(p.rating) + (p.group ? "<span>" + esc(p.group) + "</span>" : "") + (p.unit ? "<span>" + esc(p.unit) + "</span>" : "") + "</span>" +
         (p.spec ? '<span class="rn-spec">' + esc(p.spec) + "</span>" : "") +
         '<span class="rn-price"><b>' + C.won(p.price) + "</b></span>" +
@@ -689,7 +691,7 @@
       return '<button type="button" class="ptile" data-item="' + esc(it.id) + '" data-group="' + esc(grp.slug) + '">' +
         '<span class="pic">' + (it.image ? '<img src="' + esc(C.media(it.image)) + '" alt="" loading="lazy" decoding="async" data-lds-blur>' : (LC.icon ? LC.icon("box") : "")) + "</span>" +
         '<span class="grp">' + esc(grp.label) + "</span>" +
-        '<span class="nm">' + esc(it.name) + "</span>" +
+        '<span class="nm">' + CN.html(it.name) + "</span>" +
         '<span class="pr"><b>' + C.won(it.price) + "</b>" + (it.reviews ? "<span>리뷰 " + C.num(it.reviews) + "</span>" : "") + "</span></button>";
     }).join("");
     var info = $("infoTop");

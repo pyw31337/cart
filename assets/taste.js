@@ -11,6 +11,8 @@
   var A = window.LetsAuth;
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var esc = function (s) { return LC && LC.esc ? LC.esc(s) : String(s == null ? "" : s); };
+  /* 상품명 표시 정제 — 원본 data/catalog.json 은 그대로 두고 화면에 그릴 때만 (assets/product-name.js) */
+  var CN = window.CartName || { display: function (s) { return String(s == null ? "" : s); }, html: esc };
 
   var KIND_W = { group: 1.0, brand: 0.62, market: 0.5, price: 0.45, discount: 0.3, type: 0.15 };
   var DOWN_W = 1.5;   // 별로예요는 같은 축에서 1.5배로 덜어낸다
@@ -97,9 +99,9 @@
       p = S.products.filter(function (x) { return norm(x.name) === key; })[0] || null;
       if (!p) d = S.deals.filter(function (x) { return norm(x.title) === key; })[0] || null;
     }
-    if (p) return { kind: "p", obj: p, facets: facetsOfProduct(p), title: p.name, image: mediaOf(p), url: productUrl(p) };
-    if (d) return { kind: "d", obj: d, facets: facetsOfDeal(d), title: d.title, image: d.image || "", url: dealUrl(d) };
-    if (title) return { kind: "?", obj: { title: title, price: null }, facets: [], title: title, image: r.image_url || "", url: r.target_url || "" };
+    if (p) return { kind: "p", obj: p, facets: facetsOfProduct(p), title: CN.display(p.name), image: mediaOf(p), url: productUrl(p) };
+    if (d) return { kind: "d", obj: d, facets: facetsOfDeal(d), title: CN.display(d.title), image: d.image || "", url: dealUrl(d) };
+    if (title) return { kind: "?", obj: { title: title, price: null }, facets: [], title: CN.display(title), image: r.image_url || "", url: r.target_url || "" };
     return null;
   }
 
@@ -298,7 +300,7 @@
       var img = r.image || "";
       return '<article class="rec">' +
         '<div class="rimg">' + (img ? '<img src="' + esc(img) + '" alt="" loading="lazy" data-lds-blur onerror="this.style.display=\'none\'">' : '<span class="ph">□</span>') + heartBtn(id, r.title, img, r.url) + "</div>" +
-        '<h3 class="rname">' + esc(r.title) + "</h3>" +
+        '<h3 class="rname">' + CN.html(r.title) + "</h3>" +
         '<div class="rmeta">' + esc(r.kind === "p" ? (r.obj.group || "상품") : "핫딜") + "</div></article>";
     }).join("") + "</div>";
   }
@@ -339,11 +341,11 @@
       var img = mediaOf(p);
       var id = "p:" + p.id;
       return '<article class="rec">' +
-        '<div class="rimg">' + (img ? '<img src="' + esc(img) + '" alt="" loading="lazy" data-lds-blur onerror="this.style.display=\'none\'">' : '<span class="ph">□</span>') + heartBtn(id, p.name, img, productUrl(p)) + "</div>" +
-        '<h3 class="rname">' + esc(p.name) + "</h3>" +
+        '<div class="rimg">' + (img ? '<img src="' + esc(img) + '" alt="" loading="lazy" data-lds-blur onerror="this.style.display=\'none\'">' : '<span class="ph">□</span>') + heartBtn(id, CN.display(p.name), img, productUrl(p)) + "</div>" +
+        '<h3 class="rname">' + CN.html(p.name) + "</h3>" +
         '<div class="rprice">' + num(p.price) + "<small>원</small></div>" +
         '<div class="rmeta">' + esc(p.group || "기타") + (p.brand ? " · " + esc(p.brand) : "") + "</div>" +
-        reasonsHTML(x.reasons) + '<div class="rfoot">' + prefBar(id, p.name, productTags(p)) + "</div></article>";
+        reasonsHTML(x.reasons) + '<div class="rfoot">' + prefBar(id, CN.display(p.name), productTags(p)) + "</div></article>";
     }).join("") + "</div>";
   }
 
@@ -356,7 +358,7 @@
         '<div class="td-main"><div class="td-top">' +
           (d.group && d.group.label ? '<span class="td-group">' + esc((d.group.emoji || "") + " " + d.group.label) + "</span>" : "") +
           (d.marketLabel ? "<span>" + esc(d.marketLabel) + "</span>" : "") +
-        "</div><h3>" + esc(d.title) + "</h3>" + reasonsHTML(x.reasons) + "</div>" +
+        "</div><h3>" + CN.html(d.title) + "</h3>" + reasonsHTML(x.reasons) + "</div>" +
         '<div class="td-price"><b>' + won(d.price) + "</b>" + (d.listPrice && d.listPrice > d.price ? '<span class="was">' + won(d.listPrice) + "</span>" : "") + (d.discountPct ? '<span class="off">' + d.discountPct + "% 할인</span>" : "") + "</div>" +
         '<div class="td-foot">' + heartBtn(id, d.title, d.image || "", dealUrl(d), "t-like") + prefBar(id, d.title, dealTags(d)) + "</div></article>";
     }).join("") + "</div>";
@@ -385,13 +387,13 @@
     return '<section class="tsec"><div class="tsec-h"><h2>지금 많이 보는 상품</h2><span class="hint">좋아요가 없어도 둘러보기</span></div>' +
       '<div class="recs">' + ps.map(function (p) {
         var img = mediaOf(p);
-        return '<article class="rec"><div class="rimg">' + (img ? '<img src="' + esc(img) + '" alt="" loading="lazy" data-lds-blur>' : '<span class="ph">□</span>') + heartBtn("p:" + p.id, p.name, img, productUrl(p)) + "</div>" +
-          '<h3 class="rname">' + esc(p.name) + "</h3><div class=\"rprice\">" + num(p.price) + "<small>원</small></div><div class=\"rmeta\">" + esc(p.group || "기타") + '</div><div class="rfoot">' + prefBar("p:" + p.id, p.name, productTags(p)) + "</div></article>";
+        return '<article class="rec"><div class="rimg">' + (img ? '<img src="' + esc(img) + '" alt="" loading="lazy" data-lds-blur>' : '<span class="ph">□</span>') + heartBtn("p:" + p.id, CN.display(p.name), img, productUrl(p)) + "</div>" +
+          '<h3 class="rname">' + CN.html(p.name) + "</h3><div class=\"rprice\">" + num(p.price) + "<small>원</small></div><div class=\"rmeta\">" + esc(p.group || "기타") + '</div><div class="rfoot">' + prefBar("p:" + p.id, CN.display(p.name), productTags(p)) + "</div></article>";
       }).join("") + "</div></section>" +
       '<section class="tsec"><div class="tsec-h"><h2>최신 핫딜</h2><span class="hint">♥는 모으기 · 👍👎는 취향</span></div>' +
       '<div class="tdeals">' + ds.map(function (d) {
-        return '<article class="tdeal"><div class="td-main"><div class="td-top">' + (d.group && d.group.label ? '<span class="td-group">' + esc((d.group.emoji || "") + " " + d.group.label) + "</span>" : "") + (d.marketLabel ? "<span>" + esc(d.marketLabel) + "</span>" : "") + "</div><h3>" + esc(d.title) + "</h3></div>" +
-          '<div class="td-price"><b>' + won(d.price) + "</b></div>" + '<div class="td-foot">' + heartBtn("d:" + d.id, d.title, d.image || "", dealUrl(d), "t-like") + prefBar("d:" + d.id, d.title, dealTags(d)) + "</div></article>";
+        return '<article class="tdeal"><div class="td-main"><div class="td-top">' + (d.group && d.group.label ? '<span class="td-group">' + esc((d.group.emoji || "") + " " + d.group.label) + "</span>" : "") + (d.marketLabel ? "<span>" + esc(d.marketLabel) + "</span>" : "") + "</div><h3>" + CN.html(d.title) + "</h3></div>" +
+          '<div class="td-price"><b>' + won(d.price) + "</b></div>" + '<div class="td-foot">' + heartBtn("d:" + d.id, CN.display(d.title), d.image || "", dealUrl(d), "t-like") + prefBar("d:" + d.id, CN.display(d.title), dealTags(d)) + "</div></article>";
       }).join("") + "</div></section>";
   }
 
