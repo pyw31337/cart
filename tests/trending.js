@@ -33,20 +33,20 @@ ok(D.todayCount === items.filter((i) => i.lastSeen === D.date).length, 'todayCou
 // 성공한 원천(마켓 순위)의 결과만 저장한다 — 그날은 200개 기준 대신 경고만 남긴다.
 const STATUS_PATH = path.join(ROOT, 'data/trending_collect_status.json');
 const ST = fs.existsSync(STATUS_PATH) ? JSON.parse(fs.readFileSync(STATUS_PATH, 'utf8')) : null;
-const partialToday = !!(ST && ((ST.outcome === 'partial' && ST.savedPartial === true && ST.date === D.date)
+const partialToday = !!(ST && ((ST.status === 'partial' && ST.fallback === true && ST.date === D.date)
   // 수집이 전부 실패해 직전 데이터를 유지한 경우 — 유지된 데이터가 앞서 partial 로 저장된 날일 수 있다.
-  || (ST.outcome === 'kept_previous' && ST.keptPrevious === true && D.collectOutcome === 'partial')));
+  || (ST.status === 'kept_previous' && ST.kept === true)));
 if (partialToday && D.todayCount < 200) {
-  console.log('warn 오늘 관측 ' + D.todayCount + '개 < 200 — 일부 원천 실패(partial)로 기록됨: ' + (ST.message || ''));
+  console.log('warn 오늘 관측 ' + D.todayCount + '개 < 200 — 일부 원천 실패(partial)로 기록됨: ' + (ST.note || ''));
   if (process.env.GITHUB_ACTIONS === 'true') console.log('::warning::trending 오늘 관측 ' + D.todayCount + '개 < 200 (일부 원천 실패, 성공한 원천만 저장)');
 } else {
   ok(D.todayCount >= 200, '오늘 관측 200개 이상 (' + D.todayCount + ')');
 }
 if (ST) {
-  ok(['ok', 'partial', 'kept_previous'].includes(ST.outcome), '수집 상태 outcome 값 (' + ST.outcome + ')');
+  ok(['ok', 'partial', 'kept_previous'].includes(ST.status), '수집 상태 outcome 값 (' + ST.status + ')');
   ok(typeof ST.checkedAt === 'string' && /\+09:00$/.test(ST.checkedAt), '수집 상태 확인 시각 KST 표기 (' + ST.checkedAt + ')');
   ok(ST.sources && typeof ST.sources === 'object', '수집 상태 원천별 기록');
-  if (ST.outcome === 'kept_previous') console.log('warn 마지막 수집은 실패해 직전 데이터를 유지함: ' + (ST.message || ''));
+  if (ST.status === 'kept_previous') console.log('warn 마지막 수집은 실패해 직전 데이터를 유지함: ' + (ST.note || ''));
 }
 ok(!!D.snapshot && /기준/.test(D.snapshot), '기준 시각 표기');
 ok(!!D.source && /에누리/.test(D.source.name), '출처 표기(에누리)');

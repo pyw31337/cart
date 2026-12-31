@@ -106,13 +106,13 @@ class KeepPreviousTest(unittest.TestCase):
         self.assertEqual(rc, 0, "실패해도 워크플로가 상태·경고를 남길 수 있게 0 으로 끝난다")
         self.assertEqual(self.hashes(), before, "직전 정상 파일은 바이트 그대로 유지")
         st = self.status()
-        self.assertEqual(st["outcome"], "kept_previous")
-        self.assertTrue(st["keptPrevious"])
-        self.assertEqual(st["sources"]["market"]["httpStatus"], 403)
-        self.assertEqual(st["sources"]["category"]["httpStatus"], 403)
+        self.assertEqual(st["status"], "kept_previous")
+        self.assertTrue(st["kept"])
+        self.assertEqual(st["sources"]["market"]["status"], 403)
+        self.assertEqual(st["sources"]["category"]["status"], 403)
         self.assertTrue(st["checkedAt"].endswith("+09:00"))
-        self.assertEqual(st["lastSuccessAt"], C.to_kst(self.trending.get("generatedAt")))
-        self.assertTrue(st["lastSuccessAt"].endswith("+09:00"))
+        self.assertEqual(st["lastSuccess"], C.to_kst(self.trending.get("generatedAt")))
+        self.assertTrue(st["lastSuccess"].endswith("+09:00"))
         self.assertFalse(C.PARTIAL.exists())
 
     def test_malformed_market_response_keeps_previous_files(self):
@@ -121,7 +121,7 @@ class KeepPreviousTest(unittest.TestCase):
         before = self.hashes()
         C.main(["--new-limit", "120", "--no-media"])
         self.assertEqual(self.hashes(), before)
-        self.assertEqual(self.status()["outcome"], "kept_previous")
+        self.assertEqual(self.status()["status"], "kept_previous")
 
     def test_partial_success_is_saved_and_recorded(self):
         self.install_network()
@@ -131,15 +131,15 @@ class KeepPreviousTest(unittest.TestCase):
         after = json.loads(C.TRENDING.read_text("utf-8"))
         self.assertNotEqual(digest(C.TRENDING), before["trending.json"], "마켓 순위 결과는 저장")
         self.assertEqual(len(after["items"]), len(self.trending["items"]), "누적 상품 수는 줄지 않음")
-        self.assertEqual(after["collectOutcome"], "partial")
+        self.assertEqual(self.status()["status"], "partial")
         self.assertEqual(after["categoriesFetched"], self.trending["categoriesFetched"],
                          "카테고리 실패 시 직전 categoriesFetched 유지")
         st = self.status()
-        self.assertEqual(st["outcome"], "partial")
-        self.assertTrue(st["savedPartial"])
+        self.assertEqual(st["status"], "partial")
+        self.assertTrue(st["fallback"])
         self.assertEqual(st["sources"]["market"]["state"], "ok")
         self.assertEqual(st["sources"]["category"]["state"], "failed")
-        self.assertEqual(st["sources"]["priceRefresh"]["httpStatus"], 403)
+        self.assertEqual(st["sources"]["prices"]["status"], 403)
 
     def test_blocked_source_stops_after_three_and_does_not_retry(self):
         self.install_network()
@@ -159,8 +159,8 @@ class KeepPreviousTest(unittest.TestCase):
         C.main(["--new-limit", "120", "--no-media"])
         self.assertEqual(self.hashes(), before, "누적 상품 수가 줄면 직전 파일로 되돌림")
         st = self.status()
-        self.assertEqual(st["outcome"], "kept_previous")
-        self.assertIn("비정상", st["message"])
+        self.assertEqual(st["status"], "kept_previous")
+        self.assertIn("비정상", st["note"])
 
     def test_restore_files_restores_bytes_and_removes_new_files(self):
         a = C.DATA / "trending.json"

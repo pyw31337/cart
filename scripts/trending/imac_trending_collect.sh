@@ -36,7 +36,11 @@ else
   python3 scripts/collect_trending.py --verify
 fi
 
-OUTCOME=$(python3 -c "import json;print(json.load(open('data/trending_collect_status.json')).get('outcome','unknown'))" 2>/dev/null || echo unknown)
+# 품목군 재생성 때 되살아나는 개인 집계(purchases 등)를 공개 파일에서 제거한다.
+node scripts/strip_public_purchase_history.mjs >/dev/null
+node scripts/strip_public_purchase_history.mjs --check >/dev/null || { echo "! 공개 산출물 검사 실패 — push 하지 않습니다"; exit 1; }
+
+OUTCOME=$(python3 -c "import json;print(json.load(open('data/trending_collect_status.json')).get('status','unknown'))" 2>/dev/null || echo unknown)
 echo "수집 결과: $OUTCOME"
 
 git add data/trending.json data/trending_details.json data/trending_series.json data/groups.json data/totals.json data/trending_collect_status.json assets/trending-media

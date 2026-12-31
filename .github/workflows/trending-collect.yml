@@ -44,14 +44,14 @@ jobs:
           import json, os
           p = "data/trending_collect_status.json"
           st = json.load(open(p, encoding="utf-8")) if os.path.exists(p) else {}
-          outcome = st.get("outcome", "unknown")
-          print(f"outcome={outcome} keptPrevious={st.get('keptPrevious')} savedPartial={st.get('savedPartial')}")
-          print(st.get("message", ""))
+          outcome = st.get("status", "unknown")
+          print("outcome=%s kept=%s fallback=%s" % (outcome, st.get("kept"), st.get("fallback")))
+          print(st.get("note", ""))
           if outcome != "ok":
-              print(f"::warning title=trending-collect {outcome}::{st.get('message', '수집 상태 파일 없음')}")
+              print(f"::warning title=trending-collect {outcome}::{st.get('note', '수집 상태 파일 없음')}")
           with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
-              f.write(f"### trending-collect: {outcome}\n\n{st.get('message', '')}\n\n")
-              f.write(f"- 확인 시각: {st.get('checkedAt')}\n- 마지막 정상 수집: {st.get('lastSuccessAt')}\n")
+              f.write(f"### trending-collect: {outcome}\n\n{st.get('note', '')}\n\n")
+              f.write(f"- 확인 시각: {st.get('checkedAt')}\n- 마지막 정상 수집: %s\n" % st.get("lastSuccess"))
           PY
       - name: Regenerate totals
         run: python scripts/hotdeal/totals.py
@@ -60,6 +60,10 @@ jobs:
           node-version: 22
       - name: 트렌딩 계약 검증
         run: node tests/trending.js
+      - name: 공개 산출물 개인 집계 제거 (품목군 재생성 시 되살아나는 purchases 등)
+        run: node scripts/strip_public_purchase_history.mjs
+      - name: 공개 산출물 검사
+        run: node scripts/strip_public_purchase_history.mjs --check
       - name: 변경분 커밋
         run: |
           git config user.name "lets-cart-bot"

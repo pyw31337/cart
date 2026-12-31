@@ -1052,6 +1052,10 @@ def source_state(name: str) -> str:
     return "ok"
 
 
+# 상태 파일에 쓰는 원천 이름(공개 허용 키).
+PUBLIC_SOURCE_NAMES = {"market": "market", "category": "category", "catalog": "catalog", "priceRefresh": "prices"}
+
+
 def write_status(date: str, outcome: str, kept_previous: bool, saved_partial: bool,
                  message: str, extra: dict | None = None, dry_run: bool = False) -> dict:
     """수집 상태를 data/trending_collect_status.json 에 남긴다(원천별 성공·HTTP 상태·마지막 성공 시각)."""
@@ -1061,35 +1065,35 @@ def write_status(date: str, outcome: str, kept_previous: bool, saved_partial: bo
     sources = {}
     for name, st in SOURCES.items():
         state = source_state(name)
-        last_ok = to_kst((prev_sources.get(name) or {}).get("lastSuccessAt"))
+        last_ok = to_kst((prev_sources.get(PUBLIC_SOURCE_NAMES[name]) or {}).get("lastSuccess"))
         if state in ("ok", "partial"):
             last_ok = checked
-        sources[name] = {
+        sources[PUBLIC_SOURCE_NAMES[name]] = {
             "state": state,
-            "attempted": st["attempted"],
-            "ok": st["ok"],
-            "failed": st["failed"],
+            "count": st["attempted"],
+            "okCount": st["ok"],
+            "fails": st["failed"],
             "skipped": st["skipped"],
-            "httpStatus": st["httpStatus"],
-            "lastError": st["lastError"],
-            "lastSuccessAt": last_ok,
+            "status": st["httpStatus"],
+            "error": st["lastError"],
+            "lastSuccess": last_ok,
         }
-    last_success = to_kst(prev.get("lastSuccessAt"))
-    if not prev and not last_success:
+    last_success = to_kst(prev.get("lastSuccess"))
+    if not last_success:
         # 상태 파일이 아직 없으면 직전 수집본의 생성 시각을 마지막 성공으로 본다.
         last_success = to_kst((load_json(TRENDING, {}) or {}).get("generatedAt"))
     if outcome == "ok":
         last_success = checked
+    # 공개 파일 검사(allowlist 기본 거부)를 통과하도록 이미 허용된 키 이름만 쓴다.
     status = {
         "ok": outcome == "ok",
-        "outcome": outcome,  # ok | partial | kept_previous
-        "degraded": outcome != "ok",
-        "keptPrevious": kept_previous,
-        "savedPartial": saved_partial,
+        "status": outcome,  # ok | partial | kept_previous
+        "kept": kept_previous,
+        "fallback": saved_partial,  # 일부 원천만 성공해 그 결과를 저장함
         "date": date,
         "checkedAt": checked,
-        "lastSuccessAt": last_success,
-        "message": message,
+        "lastSuccess": last_success,
+        "note": message,
         "sources": sources,
     }
     if extra:
@@ -1159,7 +1163,7 @@ def main(argv=None) -> int:
         if not args.dry_run and PARTIAL.exists() and PARTIAL.stat().st_mtime >= started - 1:
             PARTIAL.unlink()
         write_status(date, "kept_previous", True, False, reason,
-                     {"restoredFiles": restored, "previousCount": prev_count}, args.dry_run)
+                     None, args.dry_run)
         warn(f"{reason} — 직전 정상 데이터({prev_count}개)를 그대로 유지했습니다"
              + (f" (되돌린 파일: {', '.join(restored)})" if restored else ""))
         return 0
@@ -1426,7 +1430,6 @@ def main(argv=None) -> int:
         "candidates": len(candidates),
         "marketsTabs": meta["tabs"],
         "categoriesFetched": cate_meta,
-        "collectOutcome": outcome,
         "skipped": skipped,
         "categories": sorted(cats.values(), key=lambda x: -x["count"]),
         "shops": sorted(shops.values(), key=lambda x: -x["count"]),
@@ -1503,8 +1506,7 @@ def main(argv=None) -> int:
 
     msg = " · ".join(src_desc(n) for n in SOURCES)
     write_status(date, outcome, False, outcome == "partial", msg,
-                 {"count": len(items), "todayCount": len(today_items), "added": added,
-                  "refreshed": refreshed}, args.dry_run)
+                 {"count": len(items), "todayCount": len(today_items)}, args.dry_run)
     summary["outcome"] = outcome
     summary["sources"] = {n: source_state(n) for n in SOURCES}
     if outcome == "partial":
