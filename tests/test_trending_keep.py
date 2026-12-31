@@ -111,7 +111,8 @@ class KeepPreviousTest(unittest.TestCase):
         self.assertEqual(st["sources"]["market"]["httpStatus"], 403)
         self.assertEqual(st["sources"]["category"]["httpStatus"], 403)
         self.assertTrue(st["checkedAt"].endswith("+09:00"))
-        self.assertEqual(st["lastSuccessAt"], self.trending.get("generatedAt"))
+        self.assertEqual(st["lastSuccessAt"], C.to_kst(self.trending.get("generatedAt")))
+        self.assertTrue(st["lastSuccessAt"].endswith("+09:00"))
         self.assertFalse(C.PARTIAL.exists())
 
     def test_malformed_market_response_keeps_previous_files(self):

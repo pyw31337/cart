@@ -149,6 +149,19 @@ def now_kst() -> str:
     return dt.datetime.now(KST).isoformat(timespec="seconds")
 
 
+def to_kst(iso: str | None) -> str | None:
+    """ISO 시각을 KST(+09:00) 표기로 바꾼다. 해석할 수 없으면 그대로 둔다."""
+    if not iso:
+        return iso
+    try:
+        d = dt.datetime.fromisoformat(str(iso).replace("Z", "+00:00"))
+    except ValueError:
+        return iso
+    if d.tzinfo is None:
+        d = d.replace(tzinfo=KST)
+    return d.astimezone(KST).isoformat(timespec="seconds")
+
+
 def _new_source() -> dict:
     return {"attempted": 0, "ok": 0, "failed": 0, "skipped": 0, "httpStatus": None,
             "lastError": None, "consecutiveBlocked": 0, "open": False}
@@ -1048,7 +1061,7 @@ def write_status(date: str, outcome: str, kept_previous: bool, saved_partial: bo
     sources = {}
     for name, st in SOURCES.items():
         state = source_state(name)
-        last_ok = (prev_sources.get(name) or {}).get("lastSuccessAt")
+        last_ok = to_kst((prev_sources.get(name) or {}).get("lastSuccessAt"))
         if state in ("ok", "partial"):
             last_ok = checked
         sources[name] = {
@@ -1061,10 +1074,10 @@ def write_status(date: str, outcome: str, kept_previous: bool, saved_partial: bo
             "lastError": st["lastError"],
             "lastSuccessAt": last_ok,
         }
-    last_success = prev.get("lastSuccessAt")
+    last_success = to_kst(prev.get("lastSuccessAt"))
     if not prev and not last_success:
         # 상태 파일이 아직 없으면 직전 수집본의 생성 시각을 마지막 성공으로 본다.
-        last_success = (load_json(TRENDING, {}) or {}).get("generatedAt")
+        last_success = to_kst((load_json(TRENDING, {}) or {}).get("generatedAt"))
     if outcome == "ok":
         last_success = checked
     status = {
@@ -1348,6 +1361,8 @@ def main(argv=None) -> int:
         for it in picks:
             if source_blocked("catalog") or source_blocked("priceRefresh"):
                 note_skip("priceRefresh")
+                if SOURCES["priceRefresh"]["httpStatus"] is None:
+                    SOURCES["priceRefresh"]["httpStatus"] = SOURCES["catalog"]["httpStatus"]
                 price_fail += 1
                 continue
             model = str(it["id"]).split("enuri-", 1)[1]
