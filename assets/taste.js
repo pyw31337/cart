@@ -281,7 +281,7 @@
       '<section class="tsec"><div class="tsec-h"><h2>취향 요소</h2><span class="hint">' + num(t.pos.length) + "개 축</span></div>" + barsHTML(t) + negHTML(t) + "</section>" +
       '<section class="tsec"><div class="tsec-h"><h2>오늘의 맞춤 상품</h2></div>' + recProductsHTML(recommendProducts(t, seenIds)) + "</section>" +
       '<section class="tsec"><div class="tsec-h"><h2>오늘의 맞춤 핫딜</h2><span class="hint">' + num(S.deals.length) + "개 딜</span></div>" + recDealsHTML(recommendDeals(t, seenIds)) + "</section>" +
-      (likeRows.length ? '<section class="tsec"><div class="tsec-h"><h2>♥ 좋아요로 모은 것</h2><span class="hint"><a href="https://pyw31337.github.io/lets/me.html">마이페이지에서 전체 보기</a></span></div>' + likedHTML(likeRows) + "</section>" : "");
+      (likeRows.length ? '<section class="tsec"><div class="tsec-h"><h2>♥ 좋아요로 모은 것</h2><span class="hint"><a href="https://pyw31337.github.io/lets-sdk/me.html">마이페이지에서 전체 보기</a></span></div>' + likedHTML(likeRows) + "</section>" : "");
   }
 
   /* 취향에 안 맞는 결 — 추천에서 덜어낸 축 */

@@ -100,7 +100,7 @@ function shardOf(v) { const s = searchText(v); let h = 0; for (let i = 0; i < s.
   if (!sdkPath) {
     const cache = path.join(require('os').tmpdir(), 'lets-entity-sdk.js');
     if (!fs.existsSync(cache)) {
-      const res = await fetch('https://pyw31337.github.io/lets/sdk/lets-entity.js');
+      const res = await fetch('https://pyw31337.github.io/lets-sdk/sdk/lets-entity.js');
       fs.writeFileSync(cache, await res.text());
     }
     sdkPath = cache;
