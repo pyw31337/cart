@@ -1,0 +1,17 @@
+{
+  "schema": "lets.ledger_index.v1",
+  "owner": "cart",
+  "updated_at": "2026-12-31T10:55:13+09:00",
+  "hash_rule": "NFKC -> lowercase -> collapse whitespace; h = (h * 31 + codePoint) % 256; 2-digit lowercase hex",
+  "kinds": {
+    "cart_product": {
+      "count": 2485,
+      "indexed_keys": 2485,
+      "buckets": 256,
+      "shard_template": "ledger/name-shards/product/{shard}.json",
+      "landing_template": "cart/detail.html?id={id}",
+      "fallback_url": "cart/catalog/?q={name}",
+      "source": "data/trending.json"
+    }
+  }
+}

@@ -45,6 +45,7 @@ const EMPTY_KEYS = new Set(['alerts', 'rivalAlerts']);
 
 // 공개 허용 키. 여기에 없는 ASCII 키는 기본 거부한다.
 export const ALLOWLIST = new Set((
+'owner kinds shard_template landing_template hash_rule indexed_keys aliases hint fallback_url cart_product ' +
 '_note _robots action actions admin_url age_hours alerts allow alt analyze artifact asOf at author badge baseline ' +
 'brand budget byCohort by_cohort categories category category2 catalogGeneratedAt catalogUrl channel checkedAt checked_at checkedDate claim claims code cohort cohorts color ' +
 'comparable compare competitors confidence count coupon created_at currency current currentPrice d danawaName danawaUrl date days deduped dedupe delivery detail details discount div dropped dt duplicateOf durationMs ean enabled end enuri ' +
@@ -130,11 +131,12 @@ return data;
 export function scanData(node, file, violations) {
 if (Array.isArray(node)) { node.forEach((x) => scanData(x, file, violations)); return; }
 if (!node || typeof node !== 'object') return;
+const nameShard = LEDGER_NAME_SHARD.test(file);
 for (const [k, v] of Object.entries(node)) {
 const isEmpty = (Array.isArray(v) && v.length === 0) || (v && typeof v === 'object' && Object.keys(v).length === 0);
 if (EMPTY_KEYS.has(k) && isEmpty) { /* 비어 있으면 공개 목록이 아니다 */ }
 else if (isPersonalKey(k, file)) violations.push(file + ': personal key ' + k);
-else if (!isIdMap(node) && !ALLOWLIST.has(k) && !isDynamicKey(k)) violations.push(file + ': key not in allowlist ' + k);
+else if (!nameShard && !isIdMap(node) && !ALLOWLIST.has(k) && !isDynamicKey(k)) violations.push(file + ': key not in allowlist ' + k);
 if (k === 'history' && Array.isArray(v)) {
 for (const r of v) {
 if (Array.isArray(r)) { if (isBought(r)) violations.push(file + ': personal history row'); }
@@ -148,12 +150,15 @@ scanData(v, file, violations);
 }
 }
 
+// 원장 이름 샤드(ledger/name-shards/**)의 키는 스키마가 아니라 상품 이름이다. 값은 계속 재귀 검사하고 개인 키는 그대로 거부한다.
+const LEDGER_NAME_SHARD = /^ledger\/name-shards\//;
 function publicFiles(root) {
 let listed = [];
 try { listed = execSync('git ls-files', { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).split('\n').filter(Boolean); } catch { listed = FILES.slice(); }
 const keep = listed.filter((f) =>
 /^data\/.+\.json$/.test(f) || /^[^/]+\.json$/.test(f) || /^[^/]+\.html$/.test(f) ||
-/^tracker\/.+\.html$/.test(f) || /^data\/.+\.html$/.test(f));
+/^tracker\/.+\.html$/.test(f) || /^data\/.+\.html$/.test(f) ||
+/^ledger\/.+\.json$/.test(f));
 return [...new Set([...FILES, ...keep])].filter((f) => fs.existsSync(path.join(root, f)));
 }
 
