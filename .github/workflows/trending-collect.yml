@@ -38,6 +38,13 @@ jobs:
         env:
           PYTHONIOENCODING: utf-8
         run: python scripts/collect_trending.py --new-limit 120 --json
+      - name: 게시 주체 확인
+        run: |
+          echo "ref=${GITHUB_REF} TRENDING_PUBLISHER=${PUBLISHER:-runner}"
+          if [ "$GITHUB_REF" != "refs/heads/main" ]; then echo "::notice::main 이 아닌 브랜치 실행 — 데이터는 커밋하지 않습니다"; fi
+          if [ "$PUBLISHER" = "imac" ]; then echo "::notice::TRENDING_PUBLISHER=imac — 러너는 데이터를 커밋하지 않습니다(iMac 이 게시)"; fi
+        env:
+          PUBLISHER: ${{ vars.TRENDING_PUBLISHER }}
       - name: 수집 상태 확인 (실패 시 경고, 직전 데이터 유지)
         run: |
           python - <<'PY'
@@ -65,6 +72,9 @@ jobs:
       - name: 공개 산출물 검사
         run: node scripts/strip_public_purchase_history.mjs --check
       - name: 변경분 커밋
+        # 데이터 공개는 main 에서만 한다. 기능 브랜치에서 수동 실행하면 PR diff 에 데이터 변경이 섞이므로 커밋하지 않는다.
+        # 저장소 변수 TRENDING_PUBLISHER 가 imac 이면 iMac 이 유일한 게시자다 — 러너는 수집·검증만 하고 데이터를 커밋하지 않는다.
+        if: github.ref == 'refs/heads/main' && vars.TRENDING_PUBLISHER != 'imac'
         run: |
           git config user.name "lets-cart-bot"
           git config user.email "lets-cart-bot@users.noreply.github.com"

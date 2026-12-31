@@ -175,3 +175,70 @@ class KeepPreviousTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+def json_format(raw: bytes) -> tuple:
+    """(들여쓰기, 끝 줄바꿈, 키 순서) — 내용이 아니라 형식만 본다."""
+    text = raw.decode("utf-8")
+    m = __import__("re").match(r"[\[\{]\r?\n([ \t]+)", text)
+    data = json.loads(text)
+    order = tuple(data.keys()) if isinstance(data, dict) else None
+    return (m.group(1) if m else None, raw.endswith(b"\n"), order)
+
+
+class FormatPreservedTest(unittest.TestCase):
+    """origin/main 의 데이터 파일 형식을 기준으로 검사한다(브랜치 작업본이 아니라)."""
+    FILES = ["trending.json", "trending_details.json", "trending_series.json", "groups.json", "totals.json"]
+    setUp = KeepPreviousTest.setUp
+    tearDown = KeepPreviousTest.tearDown
+    install_network = KeepPreviousTest.install_network
+    status = KeepPreviousTest.status
+
+    def setUp(self):  # noqa: F811
+        KeepPreviousTest.setUp(self)
+        import subprocess
+        for n in self.FILES:
+            try:
+                raw = subprocess.check_output(["git", "-C", str(ROOT), "show", f"origin/main:data/{n}"],
+                                              stderr=subprocess.DEVNULL)
+            except (subprocess.CalledProcessError, FileNotFoundError):
+                continue
+            (C.DATA / n).write_bytes(raw)
+        self.trending = json.loads(C.TRENDING.read_text("utf-8"))
+        self.market_mode = "ok"
+        self.market_items = 150
+        self.calls = []
+
+    def formats(self):
+        return {n: json_format((C.DATA / n).read_bytes()) for n in self.FILES if (C.DATA / n).exists()}
+
+    def test_main_formats_are_known(self):
+        f = self.formats()
+        self.assertEqual(f["trending_details.json"][0], "  ", "main 의 trending_details.json 은 indent=2")
+        self.assertIsNone(f["trending.json"][0], "main 의 trending.json 은 한 줄 compact")
+        for n, v in f.items():
+            self.assertTrue(v[1], f"{n} 끝 줄바꿈")
+
+    def test_partial_run_keeps_format(self):
+        self.install_network()
+        before = self.formats()
+        C.main(["--new-limit", "120", "--no-media"])
+        self.assertEqual(self.status()["status"], "partial")
+        self.assertEqual(self.formats(), before)
+
+    def test_kept_previous_keeps_format(self):
+        self.install_network()
+        self.market_mode = "403"
+        before = self.formats()
+        C.main(["--new-limit", "120", "--no-media"])
+        self.assertEqual(self.formats(), before)
+
+    def test_dump_json_follows_existing_file(self):
+        d = C.DATA / "trending_details.json"
+        data = json.loads(d.read_text("utf-8"))
+        C.dump_json(d, data)
+        self.assertEqual(d.read_bytes(), json.dumps(data, ensure_ascii=False, indent=2).encode() + b"\n")
+        t = C.DATA / "trending.json"
+        data = json.loads(t.read_text("utf-8"))
+        C.dump_json(t, data)
+        self.assertEqual(t.read_bytes(), json.dumps(data, ensure_ascii=False, separators=(",", ":")).encode() + b"\n")

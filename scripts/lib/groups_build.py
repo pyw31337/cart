@@ -53,9 +53,33 @@ def read_json(path: Path, default):
         return default
 
 
+def _serialize_like_existing(path: Path, data) -> str:
+    """기존 파일의 JSON 형식(들여쓰기·구분자·끝 줄바꿈)을 그대로 따른다.
+
+    main 기준: trending_details.json 은 indent=2, 나머지 트렌딩 파일은 한 줄 compact,
+    모두 끝에 줄바꿈이 있다. 파일이 없으면 compact + 끝 줄바꿈.
+    """
+    indent = None
+    trailing_nl = True
+    try:
+        old = path.read_text("utf-8")
+    except (OSError, UnicodeDecodeError):
+        old = None
+    if old is not None:
+        trailing_nl = old.endswith("\n")
+        m = re.match(r"[\[\{]\r?\n([ \t]+)", old)
+        if m:
+            indent = m.group(1)
+    if indent is not None:
+        raw = json.dumps(data, ensure_ascii=False, indent=indent)
+    else:
+        raw = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
+    return raw + ("\n" if trailing_nl else "")
+
+
 def write_json(path: Path, data) -> int:
     path.parent.mkdir(parents=True, exist_ok=True)
-    raw = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
+    raw = _serialize_like_existing(path, data)
     path.write_text(raw, "utf-8")
     return len(raw.encode("utf-8"))
 
