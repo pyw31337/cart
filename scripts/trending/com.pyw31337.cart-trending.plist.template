@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- iMac 용 LaunchAgent 템플릿. __HOME__ 을 실제 홈 경로(/Users/<계정>)로 바꿔
+     ~/Library/LaunchAgents/com.pyw31337.cart-trending.plist 로 저장한다. 매일 11:10 실행. -->
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>com.pyw31337.cart-trending</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/bash</string>
+    <string>__HOME__/Developer/cart-trending/scripts/trending/imac_trending_collect.sh</string>
+  </array>
+  <key>StartCalendarInterval</key>
+  <dict>
+    <key>Hour</key><integer>11</integer>
+    <key>Minute</key><integer>10</integer>
+  </dict>
+  <key>StandardOutPath</key><string>__HOME__/lets_ingest_logs/cart-trending.log</string>
+  <key>StandardErrorPath</key><string>__HOME__/lets_ingest_logs/cart-trending.log</string>
+  <key>ProcessType</key><string>Background</string>
+</dict>
+</plist>

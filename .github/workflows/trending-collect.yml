@@ -1,7 +1,14 @@
-
 # Daily enuri collect: refreshes trending boards + prices, rebuilds groups,
 # rehosts images. Danawa is blocked from GitHub runners (403) so this runs
 # enuri-only; existing Danawa rows keep their last prices (stale badges show).
+#
+# 에누리 price.enuri.com · mobile.enuri.com 은 GitHub 러너(클라우드 IP)에 403 을 준다.
+# m.enuri.com 마켓 순위는 러너에서도 받아진다. 수집기(scripts/collect_trending.py)는
+#   · 마켓 순위가 되면 그 결과만 저장하고(partial),
+#   · 모든 원천이 실패하거나 결과가 비정상이면 직전 정상 데이터를 그대로 두고(kept_previous)
+#   · 원천별 결과를 data/trending_collect_status.json 에 남긴다.
+# 카탈로그 상세·카테고리 인기순까지 온전히 모으려면 한국 IP 의 iMac 수집 경로를 쓴다
+# (docs/TRENDING_IMAC.md).
 name: trending-collect
 on:
   schedule:
@@ -25,10 +32,27 @@ jobs:
           python-version: "3.12"
       - name: Pillow 설치 (이미지 재호스팅)
         run: pip install pillow
+      - name: 수집기 보존 로직 테스트
+        run: python -m unittest tests/test_trending_keep.py -v
       - name: 에누리 트렌딩·가격 수집 (다나와는 러너 403으로 기존 값 유지)
         env:
           PYTHONIOENCODING: utf-8
         run: python scripts/collect_trending.py --new-limit 120 --json
+      - name: 수집 상태 확인 (실패 시 경고, 직전 데이터 유지)
+        run: |
+          python - <<'PY'
+          import json, os
+          p = "data/trending_collect_status.json"
+          st = json.load(open(p, encoding="utf-8")) if os.path.exists(p) else {}
+          outcome = st.get("outcome", "unknown")
+          print(f"outcome={outcome} keptPrevious={st.get('keptPrevious')} savedPartial={st.get('savedPartial')}")
+          print(st.get("message", ""))
+          if outcome != "ok":
+              print(f"::warning title=trending-collect {outcome}::{st.get('message', '수집 상태 파일 없음')}")
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
+              f.write(f"### trending-collect: {outcome}\n\n{st.get('message', '')}\n\n")
+              f.write(f"- 확인 시각: {st.get('checkedAt')}\n- 마지막 정상 수집: {st.get('lastSuccessAt')}\n")
+          PY
       - name: Regenerate totals
         run: python scripts/hotdeal/totals.py
       - uses: actions/setup-node@v4
@@ -40,7 +64,8 @@ jobs:
         run: |
           git config user.name "lets-cart-bot"
           git config user.email "lets-cart-bot@users.noreply.github.com"
-          git add data/trending.json data/trending_details.json data/trending_series.json data/groups.json data/totals.json assets/trending-media
+          git pull --rebase --autostash origin main || true
+          git add data/trending.json data/trending_details.json data/trending_series.json data/groups.json data/totals.json data/trending_collect_status.json assets/trending-media
           if git diff --cached --quiet; then echo "no change"; exit 0; fi
           git commit -m "chore(data): 에누리 트렌딩 일일 수집"
           git push

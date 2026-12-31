@@ -135,6 +135,85 @@ class FetchError(RuntimeError):
     pass
 
 
+# ------------------------------------------------------------------ 원천별 상태
+# 에누리 price./mobile. 호스트는 클라우드(GitHub 러너) IP 에 403 을 준다(2026-12-22 실측,
+# 2026-12-29~30 러너 로그). 원천마다 성공·실패·HTTP 상태를 기록해 data/trending_collect_status.json
+# 에 남기고, 403 처럼 다시 해도 같은 응답이면 재시도하지 않고 연속 403 이면 그 원천을 이번 실행에서 멈춘다.
+KST = dt.timezone(dt.timedelta(hours=9))
+STATUS = DATA / "trending_collect_status.json"
+BLOCK_STATUSES = {401, 403, 429}
+BREAKER_LIMIT = 3  # 같은 원천에서 연속 차단 응답이 이만큼이면 남은 요청을 건너뛴다
+
+
+def now_kst() -> str:
+    return dt.datetime.now(KST).isoformat(timespec="seconds")
+
+
+def _new_source() -> dict:
+    return {"attempted": 0, "ok": 0, "failed": 0, "skipped": 0, "httpStatus": None,
+            "lastError": None, "consecutiveBlocked": 0, "open": False}
+
+
+SOURCES: dict[str, dict] = {}
+
+
+def reset_sources() -> None:
+    SOURCES.clear()
+    for name in ("market", "category", "catalog", "priceRefresh"):
+        SOURCES[name] = _new_source()
+
+
+reset_sources()
+
+
+def http_status_of(err: BaseException | None) -> int | None:
+    """예외(또는 그 원인 문자열)에서 HTTP 상태 코드를 꺼낸다."""
+    seen = 0
+    while err is not None and seen < 4:
+        if isinstance(err, urllib.error.HTTPError):
+            return err.code
+        err = err.__cause__
+        seen += 1
+    return None
+
+
+def status_from_text(msg: str) -> int | None:
+    m = re.search(r"HTTP Error (\d{3})", msg or "")
+    return int(m.group(1)) if m else None
+
+
+def source_blocked(name: str) -> bool:
+    return bool(SOURCES.get(name, {}).get("open"))
+
+
+def note_source(name: str, ok: bool, err: BaseException | None = None, status: int | None = None) -> None:
+    st = SOURCES.setdefault(name, _new_source())
+    st["attempted"] += 1
+    if ok:
+        st["ok"] += 1
+        st["consecutiveBlocked"] = 0
+        if st["httpStatus"] is None or st["failed"] == 0:
+            st["httpStatus"] = status or 200
+        return
+    st["failed"] += 1
+    code = status if status is not None else http_status_of(err)
+    if code is None and err is not None:
+        code = status_from_text(str(err))
+    st["httpStatus"] = code if code is not None else st["httpStatus"]
+    st["lastError"] = (str(err) if err is not None else f"HTTP {code}")[:300]
+    if code in BLOCK_STATUSES:
+        st["consecutiveBlocked"] += 1
+        if st["consecutiveBlocked"] >= BREAKER_LIMIT and not st["open"]:
+            st["open"] = True
+            log(f"  ! {name}: HTTP {code} 가 {BREAKER_LIMIT}회 연속 — 이번 실행에서 이 원천의 남은 요청을 건너뜁니다")
+    else:
+        st["consecutiveBlocked"] = 0
+
+
+def note_skip(name: str) -> None:
+    SOURCES.setdefault(name, _new_source())["skipped"] += 1
+
+
 def log(msg: str) -> None:
     print(msg, flush=True)
 
@@ -158,10 +237,15 @@ def get_json(url: str, attempts: int = 3) -> dict:
         try:
             body, _ = http_get(url, accept_json=True)
             return json.loads(body.decode("utf-8", "ignore"))
+        except urllib.error.HTTPError as e:
+            last = e
+            if e.code in BLOCK_STATUSES or e.code == 404:
+                break  # 차단·없음 응답은 곧바로 다시 불러도 같다
+            time.sleep(1.5 * (i + 1))
         except Exception as e:  # noqa: BLE001 - 재시도 후 마지막 오류를 올린다
             last = e
             time.sleep(1.5 * (i + 1))
-    raise FetchError(f"{url} → {last}")
+    raise FetchError(f"{url} → {last}") from last
 
 
 def get_html(url: str, attempts: int = 3, referer: str | None = None) -> str:
@@ -181,11 +265,13 @@ def get_html(url: str, attempts: int = 3, referer: str | None = None) -> str:
             if e.code == 404:
                 raise
             last = e
+            if e.code in BLOCK_STATUSES:
+                break  # 차단 응답은 곧바로 다시 불러도 같다
             time.sleep(1.5 * (i + 1))
         except Exception as e:  # noqa: BLE001
             last = e
             time.sleep(1.5 * (i + 1))
-    raise FetchError(f"{url} → {last}")
+    raise FetchError(f"{url} → {last}") from last
 
 
 def int_or_none(v):
@@ -209,25 +295,38 @@ def float_or_none(v):
 # ------------------------------------------------------------------ 1. 마켓 순위
 def fetch_rankings(delay: float) -> tuple[list[dict], dict]:
     """HOT + 마켓별 베스트 목록 → 후보 목록(마켓별 순위 라운드로빈) + 메타."""
-    first = get_json(BEST_URL.format(code=0))
+    try:
+        first = get_json(BEST_URL.format(code=0))
+    except FetchError as e:
+        note_source("market", False, e)
+        raise
     if not first.get("success", True):
+        note_source("market", False, FetchError("쇼핑베스트 응답 success=false"))
         raise FetchError("쇼핑베스트 응답 success=false")
     tabs = first.get("tablist") or []
     snapshot = first.get("timeText") or ""
     lists = {"0": first.get("list") or []}
+    note_source("market", bool(lists["0"]), None if lists["0"] else FetchError("쇼핑베스트 HOT 목록이 비어 있음"))
     time.sleep(delay)
     for tab in tabs:
         code = str(tab.get("shopCode") or "")
         if not code or code == "0":
             continue
+        if source_blocked("market"):
+            note_skip("market")
+            continue
         try:
             data = get_json(BEST_URL.format(code=code))
         except FetchError as e:
+            note_source("market", False, e)
             log(f"  ! 마켓 {tab.get('shopName')} 순위 실패: {e}")
             time.sleep(delay)
             continue
         if data.get("success") and data.get("list"):
             lists[code] = data["list"]
+            note_source("market", True)
+        else:
+            note_source("market", False, FetchError("마켓 목록이 비어 있음"))
         time.sleep(delay)
 
     shop_names = {str(t.get("shopCode")): t.get("shopName") for t in tabs}
@@ -360,14 +459,20 @@ def fetch_categories(codes: list[str], delay: float) -> tuple[list[list[dict]], 
     groups: list[list[dict]] = []
     meta: list[dict] = []
     for code in codes:
+        if source_blocked("category"):
+            note_skip("category")
+            continue
         url = PRICE_LIST_URL.format(code=code)
         try:
             html = get_html(url, referer="https://price.enuri.com/")
         except Exception as e:  # noqa: BLE001
+            note_source("category", False, e)
             log(f"  ! 카테고리 {code} 실패: {e}")
             time.sleep(delay)
             continue
         parsed = parse_price_list(html, code)
+        note_source("category", bool(parsed and parsed["items"]),
+                    None if parsed and parsed["items"] else FetchError("상품 목록(JSON-LD ItemList)을 찾지 못함"))
         time.sleep(delay)
         if not parsed or not parsed["items"]:
             log(f"  ! 카테고리 {code}: 상품 목록을 찾지 못했습니다")
@@ -445,6 +550,8 @@ def fetch_catalog(model: str) -> dict | None:
         if e.code == 404:
             return None
         raise
+    if "application/ld+json" not in html:
+        raise FetchError(f"{url} → 상품 데이터(JSON-LD)가 없는 응답")
     product = None
     crumbs: list[str] = []
     for m in LD_RE.finditer(html):
@@ -903,6 +1010,88 @@ def write_partial(date: str, now_iso: str, snapshot: str, items: list[dict], det
     dump_json(DETAILS, {"ok": True, "generatedAt": now_iso, "items": details})
 
 
+def snapshot_files(paths: list[Path]) -> dict:
+    """직전 정상 파일을 메모리에 떠 둔다 — 수집이 실패하면 그대로 되돌린다."""
+    return {p: (p.read_bytes() if p.exists() else None) for p in paths}
+
+
+def restore_files(snap: dict) -> list[str]:
+    restored = []
+    for p, raw in snap.items():
+        if raw is None:
+            if p.exists():
+                p.unlink()
+                restored.append(p.name)
+        elif not p.exists() or p.read_bytes() != raw:
+            p.write_bytes(raw)
+            restored.append(p.name)
+    return restored
+
+
+def source_state(name: str) -> str:
+    st = SOURCES.get(name) or _new_source()
+    if st["attempted"] == 0 and st["skipped"] == 0:
+        return "not_run"
+    if st["ok"] == 0 and (st["failed"] or st["skipped"]):
+        return "failed"
+    if st["failed"] or st["skipped"]:
+        return "partial"
+    return "ok"
+
+
+def write_status(date: str, outcome: str, kept_previous: bool, saved_partial: bool,
+                 message: str, extra: dict | None = None, dry_run: bool = False) -> dict:
+    """수집 상태를 data/trending_collect_status.json 에 남긴다(원천별 성공·HTTP 상태·마지막 성공 시각)."""
+    prev = load_json(STATUS, {}) or {}
+    prev_sources = prev.get("sources") or {}
+    checked = now_kst()
+    sources = {}
+    for name, st in SOURCES.items():
+        state = source_state(name)
+        last_ok = (prev_sources.get(name) or {}).get("lastSuccessAt")
+        if state in ("ok", "partial"):
+            last_ok = checked
+        sources[name] = {
+            "state": state,
+            "attempted": st["attempted"],
+            "ok": st["ok"],
+            "failed": st["failed"],
+            "skipped": st["skipped"],
+            "httpStatus": st["httpStatus"],
+            "lastError": st["lastError"],
+            "lastSuccessAt": last_ok,
+        }
+    last_success = prev.get("lastSuccessAt")
+    if not prev and not last_success:
+        # 상태 파일이 아직 없으면 직전 수집본의 생성 시각을 마지막 성공으로 본다.
+        last_success = (load_json(TRENDING, {}) or {}).get("generatedAt")
+    if outcome == "ok":
+        last_success = checked
+    status = {
+        "ok": outcome == "ok",
+        "outcome": outcome,  # ok | partial | kept_previous
+        "degraded": outcome != "ok",
+        "keptPrevious": kept_previous,
+        "savedPartial": saved_partial,
+        "date": date,
+        "checkedAt": checked,
+        "lastSuccessAt": last_success,
+        "message": message,
+        "sources": sources,
+    }
+    if extra:
+        status.update(extra)
+    if not dry_run:
+        dump_json(STATUS, status)
+    return status
+
+
+def warn(msg: str) -> None:
+    """GitHub Actions 에서는 경고 주석으로, 터미널에서는 그냥 한 줄로 보인다."""
+    prefix = "::warning::" if os.environ.get("GITHUB_ACTIONS") == "true" else ""
+    log(f"{prefix}[trending] 경고: {msg}")
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description="렛츠카트 인기 상품 대량 수집기")
     ap.add_argument("--limit", type=int, default=DEFAULT_LIMIT,
@@ -937,6 +1126,7 @@ def main(argv=None) -> int:
     if args.verify:
         return verify()
 
+    reset_sources()
     now = dt.datetime.now().astimezone()
     date = args.date or now.date().isoformat()
     now_iso = now.isoformat(timespec="seconds")
@@ -945,6 +1135,21 @@ def main(argv=None) -> int:
 
     log(f"[trending] {date} 수집 시작 (누적 상한 {args.limit}, 새 상품 {args.new_limit}, "
         f"카테고리 {n_cates}곳, delay={args.delay}s)")
+
+    # 직전 정상본 — 원천이 모두 실패하거나 결과가 비정상(빈 목록·급감)이면 이 바이트 그대로 되돌린다.
+    guarded = [TRENDING, DETAILS, SERIES, GROUPS, DATA / "totals.json"]
+    before = snapshot_files(guarded)
+    prev_count = len((load_json(TRENDING, {}) or {}).get("items") or [])
+
+    def keep_previous(reason: str) -> int:
+        restored = [] if args.dry_run else restore_files(before)
+        if not args.dry_run and PARTIAL.exists() and PARTIAL.stat().st_mtime >= started - 1:
+            PARTIAL.unlink()
+        write_status(date, "kept_previous", True, False, reason,
+                     {"restoredFiles": restored, "previousCount": prev_count}, args.dry_run)
+        warn(f"{reason} — 직전 정상 데이터({prev_count}개)를 그대로 유지했습니다"
+             + (f" (되돌린 파일: {', '.join(restored)})" if restored else ""))
+        return 0
 
     partial = load_json(PARTIAL, {})
     resumed = (not args.fresh and partial.get("date") == date and partial.get("candidates"))
@@ -955,7 +1160,13 @@ def main(argv=None) -> int:
         cate_meta = partial.get("categoriesFetched") or []
         log(f"  이어달리기: 남겨 둔 후보 {len(candidates)}개로 계속합니다")
     else:
-        best_cands, meta = fetch_rankings(args.delay)
+        market_error = None
+        try:
+            best_cands, meta = fetch_rankings(args.delay)
+        except Exception as e:  # noqa: BLE001 - 마켓 순위가 막혀도 카테고리 원천은 시도한다
+            market_error = e
+            best_cands, meta = [], {"snapshot": "", "tabs": []}
+            log(f"  ! 마켓 순위 실패: {e}")
         log(f"  마켓 후보 {len(best_cands)}개 · 스냅샷 {meta['snapshot']} · 마켓 {len(meta['tabs'])}")
 
         codes = categories_for(date, n_cates)
@@ -987,6 +1198,11 @@ def main(argv=None) -> int:
             seen_model.add(c["model"])
             candidates.append(c)
         log(f"  합친 후보 {len(candidates)}개(중복 제거)")
+        if not candidates and prev_count:
+            why = f"마켓 순위 실패({market_error})" if market_error else "마켓 순위 결과 없음"
+            cat_st = SOURCES["category"]
+            return keep_previous(f"{why} · 카테고리 인기순 {cat_st['ok']}곳 성공/{cat_st['failed']}곳 실패"
+                                 + (f"(HTTP {cat_st['httpStatus']})" if cat_st["httpStatus"] else ""))
 
     # --- 누적 아카이브 불러오기 -----------------------------------------
     prev = load_json(TRENDING, {})
@@ -1041,14 +1257,22 @@ def main(argv=None) -> int:
         if added >= args.new_limit or len(base) >= args.limit:
             skipped["over_limit"] += 1
             continue
+        if source_blocked("catalog"):
+            note_skip("catalog")
+            skipped["error"] += 1
+            continue
         url = CATALOG_URL.format(model=cand["model"])
         try:
             cat = fetch_catalog(cand["model"])
         except Exception as e:  # noqa: BLE001
+            note_source("catalog", False, e)
             skipped["error"] += 1
             log(f"  ! 상세 실패 {cand['model']}: {e}")
             time.sleep(args.delay)
             continue
+        note_source("catalog", bool(cat and cat.get("name")),
+                    None if cat and cat.get("name") else FetchError("카탈로그 없음(404) 또는 상품명 없음"),
+                    404 if not cat else None)
         if not cat or not cat["name"]:
             skipped["no_catalog"] += 1
             time.sleep(args.delay)
@@ -1092,6 +1316,7 @@ def main(argv=None) -> int:
 
     if not base:
         log("수집된 상품이 없습니다 — 기존 파일을 그대로 둡니다.")
+        write_status(date, "kept_previous", True, False, "수집된 상품이 없음", None, args.dry_run)
         return 2
 
     # --- 저장 -----------------------------------------------------------
@@ -1121,20 +1346,27 @@ def main(argv=None) -> int:
         log(f"  가격 직접 갱신 {len(picks)}개(순위 밖·기록이 오래된 순)")
         touched = []
         for it in picks:
+            if source_blocked("catalog") or source_blocked("priceRefresh"):
+                note_skip("priceRefresh")
+                price_fail += 1
+                continue
             model = str(it["id"]).split("enuri-", 1)[1]
             try:
                 cat = fetch_catalog(model)
             except Exception as e:  # noqa: BLE001
+                note_source("priceRefresh", False, e)
                 price_fail += 1
                 log(f"  ! 가격 갱신 실패 {model}: {e}")
                 time.sleep(args.delay)
                 continue
             price = (cat or {}).get("price")
             if price and price >= 500:
+                note_source("priceRefresh", True)
                 it["price"] = price
                 touched.append(it)
                 price_ok += 1
             else:
+                note_source("priceRefresh", False, FetchError("가격 없음"))
                 price_fail += 1
             time.sleep(args.delay)
         if touched:
@@ -1150,6 +1382,16 @@ def main(argv=None) -> int:
         s["count"] += 1
 
     today_items = [i for i in items if i.get("lastSeen") == date]
+
+    # 카테고리 인기순을 한 곳도 못 받았으면, 누적 상품에서 다시 센 값 대신 직전 정상 목록을 그대로 둔다.
+    if not resumed and source_state("category") == "failed":
+        prev_cates = (load_json(TRENDING, {}) or {}).get("categoriesFetched") or []
+        if prev_cates:
+            cate_meta = prev_cates
+            log(f"  카테고리 인기순 실패 — 직전 categoriesFetched {len(cate_meta)}곳을 유지합니다")
+
+    failed_sources = [n for n in SOURCES if source_state(n) in ("failed", "partial")]
+    outcome = "partial" if failed_sources else "ok"
     payload = {
         "ok": True,
         "date": date,
@@ -1169,6 +1411,7 @@ def main(argv=None) -> int:
         "candidates": len(candidates),
         "marketsTabs": meta["tabs"],
         "categoriesFetched": cate_meta,
+        "collectOutcome": outcome,
         "skipped": skipped,
         "categories": sorted(cats.values(), key=lambda x: -x["count"]),
         "shops": sorted(shops.values(), key=lambda x: -x["count"]),
@@ -1183,6 +1426,16 @@ def main(argv=None) -> int:
                    for k, v in series.items()},
     }
     details_payload = {"ok": True, "generatedAt": now_iso, "items": details}
+
+    # 결과가 비정상이면(빈 목록·직전보다 줄어듦·상세 유실) 직전 정상본으로 되돌린다.
+    try:
+        prev_details_n = len(((json.loads(before[DETAILS].decode("utf-8")) if before.get(DETAILS) else {}) or {}).get("items") or {})
+    except (ValueError, AttributeError):
+        prev_details_n = 0
+    if not items or (prev_count and len(items) < prev_count):
+        return keep_previous(f"수집 결과가 비정상입니다(상품 {len(items)}개, 직전 {prev_count}개)")
+    if prev_details_n and len(details) < prev_details_n:
+        return keep_previous(f"상세 기록이 줄었습니다({len(details)} < 직전 {prev_details_n})")
 
     if args.dry_run:
         log(f"[dry-run] 누적 {len(items)}개(오늘 {len(today_items)}·신규 {added}) · "
@@ -1227,6 +1480,20 @@ def main(argv=None) -> int:
     }
     log(f"[trending] 누적 {len(items)}개(오늘 {len(today_items)} · 새로 {added} · 갱신 {refreshed}) · "
         f"사진 {media_n} · 시계열 {len(series)} · {summary['seconds']}s · 건너뜀 {skipped}")
+
+    def src_desc(n: str) -> str:
+        st = SOURCES[n]
+        code = f", HTTP {st['httpStatus']}" if st["httpStatus"] and st["failed"] else ""
+        return f"{n} {source_state(n)}(성공 {st['ok']}·실패 {st['failed']}·건너뜀 {st['skipped']}{code})"
+
+    msg = " · ".join(src_desc(n) for n in SOURCES)
+    write_status(date, outcome, False, outcome == "partial", msg,
+                 {"count": len(items), "todayCount": len(today_items), "added": added,
+                  "refreshed": refreshed}, args.dry_run)
+    summary["outcome"] = outcome
+    summary["sources"] = {n: source_state(n) for n in SOURCES}
+    if outcome == "partial":
+        warn(f"일부 원천 실패 — 성공한 원천의 결과만 저장했습니다: {msg}")
 
     if args.commit and not args.dry_run:
         rc, out = git(["add", "data/trending.json", "data/trending_details.json",
