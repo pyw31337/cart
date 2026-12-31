@@ -45,6 +45,23 @@ const ok = (c, m) => { console.log(c ? 'ok  ' : 'FAIL', m); if (!c) fails++; };
   ok(!fs.readFileSync(cat, 'utf8').includes('"date":"2025-03-03","price":12345'), '정리하면 그 행이 사라진다');
   ok(count(mod.run({ root: tmp, check: true, log: quiet })) === 0, '정리한 뒤에는 0건');
   fs.rmSync(tmp, { recursive: true, force: true });
+
+  // 한글 파일명도 core.quotePath 설정과 무관하게 검사해야 한다(번개장터 harvest 56개가 검사에서 빠지던 문제).
+  {
+    const repo = fs.mkdtempSync(path.join(os.tmpdir(), 'cart-public-ko-'));
+    const rel = 'data/hotdeals/harvest/bunjang-테스트-20261208-0000.json';
+    fs.mkdirSync(path.join(repo, 'data/hotdeals/harvest'), { recursive: true });
+    const git = (...a) => spawnSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@t', ...a], { cwd: repo, encoding: 'utf8' });
+    git('init', '-q');
+    fs.writeFileSync(path.join(repo, rel), JSON.stringify({ source: 'bunjang', listings: [{ id: '1', ad: false, purchases: 3 }] }));
+    git('add', '-A');
+    const chk = mod.run({ root: repo, check: true, log: quiet });
+    ok(chk.violations.some((v) => v.includes('bunjang-테스트') && v.includes('personal key purchases')), '한글 파일명의 공개 파일도 개인 키를 잡아낸다 ' + chk.violations.join(' | '));
+    fs.writeFileSync(path.join(repo, rel), JSON.stringify({ source: 'bunjang', listings: [{ id: '1', ad: false }] }));
+    const chk2 = mod.run({ root: repo, check: true, log: quiet });
+    ok(chk2.violations.length === 0, '번개장터 매물 광고 표시(ad, 불리언)는 공개 허용 ' + chk2.violations.join(' | '));
+    fs.rmSync(repo, { recursive: true, force: true });
+  }
   console.log(fails ? `${fails} FAILED` : 'ALL PASS');
   process.exit(fails ? 1 : 0);
 })();
