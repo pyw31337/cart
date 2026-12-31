@@ -5,9 +5,9 @@ on:
     - cron: '30 15 * * *'
   push:
     branches: [main]
-    paths: ['data/**', '*.json', '*.html', 'tracker/**', 'scripts/strip_public_purchase_history.mjs']
+    paths: ['data/**', '*.json', '*.html', 'tracker/**', 'ledger/**', 'scripts/strip_public_purchase_history.mjs']
   pull_request:
-    paths: ['data/**', '*.json', '*.html', 'tracker/**', 'scripts/**', 'tests/public_privacy.test.mjs', '.github/workflows/public-history.yml']
+    paths: ['data/**', '*.json', '*.html', 'tracker/**', 'ledger/**', 'scripts/**', 'tests/public_privacy.test.mjs', 'tests/publicdata.js', '.github/workflows/public-history.yml']
 concurrency:
   group: public-history-${{ github.ref }}
 permissions:
@@ -28,7 +28,7 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add data tracker data.json search-index.json index.html package.json
+          git add data tracker data.json search-index.json index.html package.json ledger
           if git diff --cached --quiet; then echo '변경 없음'; exit 0; fi
           git commit -m '공개 산출물 개인 집계와 반복구매 목록 제거'
           for n in 1 2 3 4 5; do git push && break; git pull --rebase origin main; sleep $((n*5)); done
